@@ -183,6 +183,8 @@ jq -e '.models[] | select(.id == "tiny") | .loaded == true and .contextLength ==
   fail "status of the loaded model: $(cat status.json)"
 jq -e '.models[] | select(.id == "tiny-hf") | .loaded == false and .contextLength == 40960' status.json >/dev/null ||
   fail "status of the unloaded model: $(cat status.json)"
+# A carried model has no path, tiny-hf's cache layout included: only a
+# borrowed one does.
 jq -e '[.models[] | keys] | all(. == ["contextLength", "id", "loaded"])' status.json >/dev/null ||
   fail "status shape: $(cat status.json)"
 # Without /v1 too.
@@ -258,6 +260,11 @@ curl -fsS "$url/v1/chat/completions" -H 'content-type: application/json' \
   -d '{"model":"o--tiny-mlx","messages":[{"role":"user","content":"Once upon a time"}],"max_tokens":8}' >bchat.json ||
   fail "borrowed chat: $(tail -20 borrowed.err)"
 jq -e '.choices[0].message | has("content")' bchat.json >/dev/null || fail "borrowed chat: $(cat bchat.json)"
+# status names the snapshot directory in the cache oMLX loads it from.
+"$gw" status --url "$url" >bstatus.json
+jq -e --arg p "$hub/models--o--tiny-mlx/snapshots/$commit" \
+  '.models | length == 1 and .[0].id == "o--tiny-mlx" and .[0].path == $p' bstatus.json >/dev/null ||
+  fail "status of a borrowed model: $(cat bstatus.json)"
 kill -TERM "$pid"
 for _ in $(seq 200); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
 if kill -0 "$pid" 2>/dev/null; then fail "serve with borrowed models still running after SIGTERM"; fi

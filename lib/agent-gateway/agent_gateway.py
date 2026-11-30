@@ -29,7 +29,9 @@ module with:
   command(state, host, port, server_args) -> (argv, env or None)
   reload(base, state, server_args)
                           makes the running server re-read state
-  status(base)            -> [{"id", "loaded", "contextLength"}]
+  status(base)            -> [{"id", "loaded", "contextLength"}], and
+                          "path" for a borrowed model: where in the
+                          Hugging Face cache the server finds it
 """
 
 import json
@@ -73,6 +75,34 @@ def hf_cache():
         if env.get(var):
             return Path(env[var], *sub).expanduser()
     return Path.home() / ".cache" / "huggingface" / "hub"
+
+
+def hf_snapshot(repo):
+    """The snapshot of the Hugging Face repository repo ("<owner>/<repo>")
+    in the cache the backend's server borrows from: the one refs/main
+    names, as the Hugging Face libraries pick it. None when there is
+    none."""
+    cache = getattr(B, "hf_cache", hf_cache)()
+    d = cache / f"models--{repo.replace('/', '--')}"
+    try:
+        snap = d / "snapshots" / (d / "refs" / "main").read_text().strip()
+    except OSError:
+        return None
+    return snap if snap.is_dir() else None
+
+
+def in_hf_snapshot(path):
+    """path when it is in a Hugging Face cache snapshot,
+    <cache>/models--<owner>--<repo>/snapshots/<revision>[/<file>], and
+    None otherwise: a carried model's files are the gateway's own
+    links, whatever they point at."""
+    if not path:
+        return None
+    p = Path(path)
+    for d in (p, p.parent):
+        if d.parent.name == "snapshots" and d.parent.parent.name.startswith("models--"):
+            return str(p)
+    return None
 
 
 def borrowed_from():

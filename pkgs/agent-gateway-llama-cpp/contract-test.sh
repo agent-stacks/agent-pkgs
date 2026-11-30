@@ -150,6 +150,7 @@ jq -e '.models[] | select(.id == "tiny") | .loaded == true and .contextLength ==
 # Not loaded: the context it was trained for, from the GGUF header.
 jq -e '.models[] | select(.id == "tiny-hf") | .loaded == false and .contextLength == 2048' status.json >/dev/null ||
   fail "status of the unloaded model: $(cat status.json)"
+# A carried model has no path: only a borrowed one does.
 jq -e '[.models[] | keys] | all(. == ["contextLength", "id", "loaded"])' status.json >/dev/null ||
   fail "status shape: $(cat status.json)"
 # Without /v1 too.
@@ -207,6 +208,12 @@ curl -fsS "$url/v1/chat/completions" -H 'content-type: application/json' \
   -d '{"model":"o/stories-GGUF:F32","messages":[{"role":"user","content":"Once upon a time"}],"max_tokens":8}' >bchat.json ||
   fail "borrowed chat: $(tail -20 borrowed.err)"
 jq -e '.choices[0].message | has("content")' bchat.json >/dev/null || fail "borrowed chat: $(cat bchat.json)"
+# status names the file in the cache a borrowed model is loaded from:
+# llama-server's own, once it is loaded.
+"$gw" status --url "$url" >bstatus.json
+jq -e --arg p "$hub/models--o--stories-GGUF/snapshots/$commit/stories-F32.gguf" \
+  '.models == [{"id": "o/stories-GGUF:F32", "loaded": true, "contextLength": 512, "path": $p}]' bstatus.json >/dev/null ||
+  fail "status of a loaded borrowed model: $(cat bstatus.json)"
 # One downloaded while it runs is listed after SIGHUP.
 cached models--o--later-GGUF later-Q8_0.gguf "$gguf"
 kill -HUP "$pid"
@@ -216,6 +223,16 @@ for _ in $(seq 100); do
 done
 [ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id] | sort')" = '["o/later-GGUF:Q8_0","o/stories-GGUF:F32"]' ] ||
   fail "borrowed after SIGHUP: $(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')"
+# Not loaded, asking llama-server would load it: status finds the file
+# in the cache it sees, the one serve reads here.
+env -u LLAMA_CACHE HF_HUB_CACHE="$hub" "$gw" status --url "$url" >bstatus.json
+jq -e --arg p "$hub/models--o--later-GGUF/snapshots/$commit/later-Q8_0.gguf" \
+  '.models[] | select(.id == "o/later-GGUF:Q8_0") | .loaded == false and .path == $p' bstatus.json >/dev/null ||
+  fail "status of an unloaded borrowed model: $(cat bstatus.json)"
+# A cache status does not see holds no path, and none is guessed.
+"$gw" status --url "$url" >bstatus.json
+jq -e '.models[] | select(.id == "o/later-GGUF:Q8_0") | has("path") | not' bstatus.json >/dev/null ||
+  fail "status guessed a path: $(cat bstatus.json)"
 kill -TERM "$pid"
 for _ in $(seq 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
 if kill -0 "$pid" 2>/dev/null; then fail "serve with borrowed models still running after SIGTERM"; fi

@@ -114,6 +114,24 @@ borrowed:
 note: model gateway http://127.0.0.1:9931/v1 (from --model-url), claude talks anthropic-messages: Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M (borrowed)
 ```
 
+To have it say where in the cache each one is, name the gateway
+package in `AGENT_STACKS_GATEWAY`. Launch then asks the package's
+`status`, which reports each borrowed model's `path`: the file
+llama.cpp loads, or the snapshot directory oMLX loads:
+
+```sh
+AGENT_STACKS_GATEWAY=agent-gateway-llama-cpp \
+  agent-stacks launch --model-url http://127.0.0.1:9931/v1 claude
+```
+
+```text
+note: model gateway http://127.0.0.1:9931/v1 (from --model-url), claude talks anthropic-messages: Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M (borrowed from /Users/you/.cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct-GGUF/snapshots/9217f5d…/qwen2.5-0.5b-instruct-q4_k_m.gguf)
+```
+
+For a model llama.cpp has not loaded yet, `status` looks the file up
+in the cache it sees itself, so run it with the same `HF_HUB_CACHE`
+or `LLAMA_CACHE` as `serve`; without the file there, it names no path.
+
 With several models in the cache, `--default-model <id>` picks the
 one the agent starts with. Launch hides a model whose context window
 is too small for the agent, and warns about one that is tight; the
