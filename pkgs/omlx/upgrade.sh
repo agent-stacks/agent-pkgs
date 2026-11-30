@@ -32,7 +32,7 @@ fi
 
 tag="${1:-}"
 if [ -z "$tag" ]; then
-  tag="$(curl -sSfL "${auth[@]}" https://api.github.com/repos/jundot/omlx/releases/latest |
+  tag="$(curl -sSfL ${auth[@]+"${auth[@]}"} https://api.github.com/repos/jundot/omlx/releases/latest |
     python3 -c 'import json, sys; print(json.load(sys.stdin)["tag_name"])')"
 fi
 case "$tag" in
