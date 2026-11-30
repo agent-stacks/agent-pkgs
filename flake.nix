@@ -207,7 +207,8 @@
         };
         # lib/build-agent-model.nix is written by import beside it, and
         # takes the same package: its bare binary writes each model's
-        # model.json and checks it (agent-stacks ADR 0051).
+        # model.json and checks it (agent-stacks ADR 0051, "A model
+        # package links each file and writes model.json at build").
         buildAgentModel = pkgs.callPackage ./lib/build-agent-model.nix {
           agent-stacks = (mkPackages pkgs).agent-stacks;
         };
@@ -753,7 +754,8 @@
             '';
 
           # modelRoles reaches launch as AGENT_STACKS_MODEL_ROLES, which
-          # the launcher exports (agent-stacks ADR 0052); a stack with
+          # the launcher exports (agent-stacks ADR 0052, "Launch runs
+          # each model role on the model the stack declares"); a stack with
           # none exports nothing, and a role or model that cannot be
           # written into the variable fails evaluation.
           stack-model-roles =
@@ -771,6 +773,10 @@
             assert stack.passthru.agentStack.modelRoles.haiku == "qwen3-0.6b";
             assert refused { haiku = "a,b"; };
             assert refused { "hai ku" = "a"; };
+            # Any whitespace, not only a space, tab or newline.
+            assert refused { haiku = "a\rb"; };
+            assert refused { haiku = builtins.fromJSON ''"a\u000bb"''; };
+            assert refused { haiku = builtins.fromJSON ''"a\u000cb"''; };
             assert refused { haiku = ""; };
             assert refused { haiku = 1; };
             assert refused [ "haiku" ];
