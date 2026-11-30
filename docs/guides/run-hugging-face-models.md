@@ -1,0 +1,184 @@
+# Run an agent on a model you downloaded
+
+The quickest way to give an agent a local model is to download it
+yourself with the Hugging Face CLI and point a model gateway at it.
+The gateway reads the models where `hf download` puts them, the
+Hugging Face cache, and serves them at one endpoint. `agent-stacks
+launch` asks that endpoint which models it serves and hands them to
+the agent.
+
+Nothing here is built into a package: the model stays in your own
+cache, and the agent-stacks spec calls it *borrowed*. A model built into a
+stack, *carried*, is a later step.
+
+This guide downloads a small model, serves it, and starts Claude Code
+on it.
+
+## Prerequisites
+
+- Nix with flakes enabled, as in the [README](../../README.md#prerequisites).
+- The Hugging Face CLI, `hf`. Any install works; with Nix:
+
+  ```sh
+  nix shell nixpkgs#python3Packages.huggingface-hub
+  ```
+
+- For `agent-gateway-omlx`: a Mac with Apple silicon and macOS 15 or
+  later. `agent-gateway-llama-cpp` runs on macOS and Linux.
+
+## 1. Download a model
+
+Pick the format your gateway serves:
+
+| Gateway | Format | Example repository |
+| ------- | ------ | ------------------ |
+| `agent-gateway-llama-cpp` | GGUF | `Qwen/Qwen2.5-0.5B-Instruct-GGUF` |
+| `agent-gateway-omlx` | MLX | `mlx-community/Qwen3-0.6B-4bit` |
+
+A GGUF repository usually holds one file per quantisation. Name the
+one you want, or `hf download` fetches all of them:
+
+```sh
+hf download Qwen/Qwen2.5-0.5B-Instruct-GGUF qwen2.5-0.5b-instruct-q4_k_m.gguf
+```
+
+An MLX repository is one model, so download all of it:
+
+```sh
+hf download mlx-community/Qwen3-0.6B-4bit
+```
+
+Both land in the Hugging Face cache: `HF_HUB_CACHE` when it is set,
+else `HF_HOME/hub`, else `~/.cache/huggingface/hub`.
+
+A gated repository, such as Meta's or Google's, needs you to accept
+its terms on its page and download with your token: `hf auth login`,
+or `HF_TOKEN` in the environment. Only the download needs the token.
+The gateway reads the files from the cache and never needs it.
+
+## 2. Start the gateway
+
+With no models directory named, `serve` serves what is in the cache:
+
+```sh
+nix run github:agent-stacks/agent-pkgs#agent-gateway-llama-cpp -- serve
+```
+
+It prints `ready` once the server takes requests, and its log names
+the cache it reads:
+
+```text
+agent-gateway-llama-cpp: serving 0 model(s) from no models directory; borrowed models from the Hugging Face cache at /Users/you/.cache/huggingface/hub too
+ready
+```
+
+The "0 model(s)" are the carried ones; borrowed models are listed by
+the server itself. Ask it what it serves:
+
+```sh
+curl -s http://127.0.0.1:9931/v1/models | jq -r '.data[].id'
+```
+
+```text
+Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M
+```
+
+`agent-gateway-omlx` is the same, at port 8000:
+
+```sh
+nix run github:agent-stacks/agent-pkgs#agent-gateway-omlx -- serve
+curl -s http://127.0.0.1:8000/v1/models | jq -r '.data[].id'
+```
+
+```text
+mlx-community--Qwen3-0.6B-4bit
+```
+
+Leave the gateway running in its own terminal. A model you download
+while it runs is listed once you send it `SIGHUP`
+(`kill -HUP <pid>`), or after a restart.
+
+## 3. Launch an agent
+
+Tell `agent-stacks launch` where the gateway is:
+
+```sh
+agent-stacks launch --model-url http://127.0.0.1:9931/v1 claude
+```
+
+or set `AGENT_STACKS_MODEL_URL=http://127.0.0.1:9931/v1` once in
+your shell. Launch says which models it found and marks each one
+borrowed:
+
+```text
+note: model gateway http://127.0.0.1:9931/v1 (from --model-url), claude talks anthropic-messages: Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M (borrowed)
+```
+
+With several models in the cache, `--default-model <id>` picks the
+one the agent starts with. Launch hides a model whose context window
+is too small for the agent, and warns about one that is tight; the
+rules are in agent-stacks'
+[model gateway reference](https://github.com/agent-stacks/agent-stacks-cli/blob/main/docs/reference/model-gateway.md).
+
+## Models in a folder of your own
+
+To keep models somewhere other than the default cache, download them
+into a cache of their own and point the gateway at it with the same
+variable the Hugging Face tools use:
+
+```sh
+hf download --cache-dir /models/hf Qwen/Qwen2.5-0.5B-Instruct-GGUF qwen2.5-0.5b-instruct-q4_k_m.gguf
+HF_HUB_CACHE=/models/hf agent-gateway-llama-cpp serve
+```
+
+Exporting `HF_HUB_CACHE=/models/hf` for both commands does the same,
+and `HF_HOME` moves the whole Hugging Face directory, with the cache
+in its `hub/`. A gateway reads one cache: that one, in place of the
+default.
+
+The folder must be a Hugging Face cache, which is what `--cache-dir`
+and `HF_HUB_CACHE` write. `hf download --local-dir` writes plain
+files with no cache around them, and no gateway reads those.
+
+`agent-gateway-llama-cpp` reads `LLAMA_CACHE` before `HF_HUB_CACHE`,
+as llama.cpp does. If you set it for llama.cpp before, unset it or
+point it at the same folder.
+
+## Which models each gateway lists
+
+The two gateways can share one cache. Each lists only what its server
+loads:
+
+| Gateway | Lists | Model ID |
+| ------- | ----- | -------- |
+| `agent-gateway-llama-cpp` | Every `.gguf` whose name ends in a `-` or `.` part, taken as its quantisation (`-Q4_K_M`, `-f16`), one entry each; a split model by its first part; no `mmproj` files | `<owner>/<repo>:<QUANT>`, such as `Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M` |
+| `agent-gateway-omlx` | Every repository with a `config.json` and `model*.safetensors` that is MLX: its weights say so in their metadata, or its name is under `mlx-community/` or has `mlx` as a word | `<owner>--<repo>`, such as `mlx-community--Qwen3-0.6B-4bit` |
+
+So a GGUF repository with two quantisations downloaded is two models,
+`…:Q4_K_M` and `…:Q8_0`; the repository without a quantisation is
+not a model ID. A GGUF named with no `-` or `.` part, such as
+`model.gguf`, is not listed. oMLX sees GGUF files too, but lists
+them only when an engine that runs them, which is not packaged, is
+installed. A plain Hugging Face model in safetensors, such as
+`Qwen/Qwen3-0.6B`, is not listed by either; download its MLX
+conversion instead.
+
+Each gateway reads the snapshot the repository's `refs/main` names,
+which is what `hf download` updates. A model downloaded with
+`--revision <commit>` alone has no such ref: llama.cpp skips it, and
+oMLX takes the newest snapshot.
+
+## The network
+
+`agent-gateway-omlx` loads borrowed models from the cache and asks the
+Hub nothing. `agent-gateway-llama-cpp` asks the Hub for the
+repository's latest commit each time it loads a model, with
+`HF_TOKEN` if it is set, and fetches the model's files at that
+commit into the cache when the cache lacks them. When the Hub
+refuses, as it does for a gated repository without a token, or
+cannot be reached, it loads what the cache holds. To keep it off
+the network, pass llama.cpp's `--offline`:
+
+```sh
+agent-gateway-llama-cpp serve -- --offline
+```

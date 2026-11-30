@@ -21,6 +21,9 @@ module with:
   check_files(d, m, mid)  -> {"id": mid, ...}, or raise Skip
   id_problem(mid)         why the server cannot take an ID the spec
                           allows, or None (optional)
+  hf_cache()              the Hugging Face cache its server borrows
+                          models from, when it does not look where
+                          the Hugging Face libraries do (optional)
   prepare(state, models, host, server_args)
                           writes what the server reads into state
   command(state, host, port, server_args) -> (argv, env or None)
@@ -58,6 +61,24 @@ B = None  # the backend, set by main()
 
 def log(msg):
     print(f"{B.NAME}: {msg}", file=sys.stderr, flush=True)
+
+
+def hf_cache():
+    """The Hugging Face cache a server borrows models from, found as
+    the Hugging Face libraries find it. A backend whose server looks
+    elsewhere first says so with its own hf_cache()."""
+    env = os.environ
+    for var, sub in (("HF_HUB_CACHE", ()), ("HUGGINGFACE_HUB_CACHE", ()),
+                     ("HF_HOME", ("hub",)), ("XDG_CACHE_HOME", ("huggingface", "hub"))):
+        if env.get(var):
+            return Path(env[var], *sub).expanduser()
+    return Path.home() / ".cache" / "huggingface" / "hub"
+
+
+def borrowed_from():
+    """Where the server finds borrowed models, for the log."""
+    cache = getattr(B, "hf_cache", hf_cache)()
+    return f"the Hugging Face cache at {cache}{'' if cache.is_dir() else ' (no such directory)'}"
 
 
 def host_platform():
@@ -316,7 +337,7 @@ def serve(state, dirs, host, port, server_args):
     models = scan(dirs)
     B.prepare(state, models, host, server_args)
     log(f"serving {len(models)} model(s) from {', '.join(dirs) or 'no models directory'}"
-        f"{': ' + ', '.join(models) if models else ''}; borrowed models from the Hugging Face cache too")
+        f"{': ' + ', '.join(models) if models else ''}; borrowed models from {borrowed_from()} too")
     argv, env = B.command(state, host, port, server_args)
     # In this process group, so that a service manager or a terminal
     # stopping the group stops the server and the models it runs too.
