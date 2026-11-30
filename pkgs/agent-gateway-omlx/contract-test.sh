@@ -217,4 +217,49 @@ if ls "$TMPDIR" | grep -q '^agent-gateway-omlx'; then fail "state left in $TMPDI
 # oMLX writes ~/.omlx/bin/omlx-cluster-python whatever its base path.
 [ ! -e "$HOME/.omlx" ] || fail "wrote to ~/.omlx: $(find "$HOME/.omlx")"
 [ -z "$(ls -A "$HOME")" ] || fail "wrote to HOME: $(ls -A "$HOME")"
+
+# --- borrowed: the Hugging Face cache, nothing carried ----------------
+# What `hf download` leaves: refs/main names a snapshot of links to
+# blobs. oMLX names the model by its cache directory, and takes a
+# repository for MLX by its weights' metadata or by an "mlx" in its
+# name: the tiny model's weights say nothing, so the same files under
+# another name are passed over. No token, and a Hub that cannot be
+# reached: the cache is enough.
+hub=$root/borrowed/hub
+commit=0123456789abcdef0123456789abcdef01234567
+cached() { # <repo dir>
+  local c=$hub/$1
+  mkdir -p "$c/blobs" "$c/refs" "$c/snapshots/$commit"
+  for f in "$tiny"/*; do
+    ln -s "$f" "$c/blobs/$(basename "$f").blob"
+    ln -s "../../blobs/$(basename "$f").blob" "$c/snapshots/$commit/$(basename "$f")"
+  done
+  echo "$commit" >"$c/refs/main"
+}
+cached models--o--tiny-mlx
+cached models--o--tiny
+port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
+url=http://127.0.0.1:$port
+env -u HF_TOKEN HF_HUB_CACHE="$hub" HF_ENDPOINT=http://127.0.0.1:1 \
+  "$gw" serve --listen "127.0.0.1:$port" >borrowed.out 2>borrowed.err &
+pid=$!
+trap stop EXIT
+for _ in $(seq 1500); do
+  [ -s borrowed.out ] && break
+  kill -0 "$pid" 2>/dev/null || break
+  sleep 0.1
+done
+[ "$(cat borrowed.out)" = ready ] || fail "serve with borrowed models did not print ready: $(cat borrowed.out) $(tail -20 borrowed.err)"
+grep -qF "borrowed models from the Hugging Face cache at $hub too" borrowed.err ||
+  fail "serve did not name the Hugging Face cache: $(head -5 borrowed.err)"
+[ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')" = '["o--tiny-mlx"]' ] ||
+  fail "borrowed: served $(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')"
+curl -fsS "$url/v1/chat/completions" -H 'content-type: application/json' \
+  -d '{"model":"o--tiny-mlx","messages":[{"role":"user","content":"Once upon a time"}],"max_tokens":8}' >bchat.json ||
+  fail "borrowed chat: $(tail -20 borrowed.err)"
+jq -e '.choices[0].message | has("content")' bchat.json >/dev/null || fail "borrowed chat: $(cat bchat.json)"
+kill -TERM "$pid"
+for _ in $(seq 200); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
+if kill -0 "$pid" 2>/dev/null; then fail "serve with borrowed models still running after SIGTERM"; fi
+trap - EXIT
 echo "agent-gateway-omlx: contract OK"

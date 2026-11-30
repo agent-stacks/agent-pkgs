@@ -169,4 +169,55 @@ trap - EXIT
 if curl -fsS "$url/health" >/dev/null 2>&1; then fail "llama-server still answering after SIGTERM"; fi
 # The state it wrote (links, preset) is gone.
 if grep -rl "$m" "$TMPDIR" 2>/dev/null | grep -q .; then fail "state left in $TMPDIR"; fi
+
+# --- borrowed: the Hugging Face cache, nothing carried ----------------
+# What `hf download` leaves: refs/main names a snapshot of links to
+# blobs. llama-server lists each GGUF whose name ends in a quantisation
+# as <repo>:<QUANT>, and nothing else: not the MLX repository beside it.
+# No token, and a Hub that cannot be reached: the cache is enough.
+hub=$root/borrowed/hub
+commit=0123456789abcdef0123456789abcdef01234567
+cached() { # <repo dir> <file name> <target>
+  mkdir -p "$hub/$1/blobs" "$hub/$1/refs" "$hub/$1/snapshots/$commit"
+  ln -s "$3" "$hub/$1/blobs/$2.blob"
+  ln -s "../../blobs/$2.blob" "$hub/$1/snapshots/$commit/$2"
+  echo "$commit" >"$hub/$1/refs/main"
+}
+cached models--o--stories-GGUF stories-F32.gguf "$gguf"
+echo '{}' >"$root/config.json"
+cached models--o--stories-mlx config.json "$root/config.json"
+cached models--o--stories-mlx model.safetensors "$gguf"
+port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
+url=http://127.0.0.1:$port
+env -u LLAMA_CACHE -u HF_TOKEN HF_HUB_CACHE="$hub" HF_ENDPOINT=http://127.0.0.1:1 \
+  "$gw" serve --listen "127.0.0.1:$port" -- --device none -c 512 >borrowed.out 2>borrowed.err &
+pid=$!
+trap stop EXIT
+for _ in $(seq 600); do
+  [ -s borrowed.out ] && break
+  kill -0 "$pid" 2>/dev/null || break
+  sleep 0.1
+done
+[ "$(cat borrowed.out)" = ready ] || fail "serve with borrowed models did not print ready: $(cat borrowed.out) $(tail -20 borrowed.err)"
+grep -qF "borrowed models from the Hugging Face cache at $hub too" borrowed.err ||
+  fail "serve did not name the Hugging Face cache: $(head -5 borrowed.err)"
+[ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')" = '["o/stories-GGUF:F32"]' ] ||
+  fail "borrowed: served $(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')"
+curl -fsS "$url/v1/chat/completions" -H 'content-type: application/json' \
+  -d '{"model":"o/stories-GGUF:F32","messages":[{"role":"user","content":"Once upon a time"}],"max_tokens":8}' >bchat.json ||
+  fail "borrowed chat: $(tail -20 borrowed.err)"
+jq -e '.choices[0].message | has("content")' bchat.json >/dev/null || fail "borrowed chat: $(cat bchat.json)"
+# One downloaded while it runs is listed after SIGHUP.
+cached models--o--later-GGUF later-Q8_0.gguf "$gguf"
+kill -HUP "$pid"
+for _ in $(seq 100); do
+  curl -fsS "$url/v1/models" | jq -e '[.data[].id] | index("o/later-GGUF:Q8_0")' >/dev/null 2>&1 && break
+  sleep 0.1
+done
+[ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id] | sort')" = '["o/later-GGUF:Q8_0","o/stories-GGUF:F32"]' ] ||
+  fail "borrowed after SIGHUP: $(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')"
+kill -TERM "$pid"
+for _ in $(seq 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
+if kill -0 "$pid" 2>/dev/null; then fail "serve with borrowed models still running after SIGTERM"; fi
+trap - EXIT
 echo "agent-gateway-llama-cpp: contract OK"
