@@ -25,6 +25,10 @@ on it.
 
 - For `agent-gateway-omlx`: a Mac with Apple silicon and macOS 15 or
   later. `agent-gateway-llama-cpp` runs on macOS and Linux.
+- `agent-stacks` from the release after 0.10.0, for step 3. Launch
+  finds a model gateway from that release on; the 0.10.0-126 build
+  this set pins as `.#agent-stacks` has no `--model-url` and does not
+  read `AGENT_STACKS_MODEL_URL` or `AGENT_STACKS_GATEWAY`.
 
 ## 1. Download a model
 
@@ -58,10 +62,17 @@ The gateway reads the files from the cache and never needs it.
 
 ## 2. Start the gateway
 
+Install the gateway into your profile, so that its command is on your
+`PATH` in every shell, where `agent-stacks launch` finds it too:
+
+```sh
+nix profile install github:agent-stacks/agent-pkgs#agent-gateway-llama-cpp
+```
+
 With no models directory named, `serve` serves what is in the cache:
 
 ```sh
-nix run github:agent-stacks/agent-pkgs#agent-gateway-llama-cpp -- serve
+agent-gateway-llama-cpp serve
 ```
 
 It prints `ready` once the server takes requests, and its log names
@@ -86,7 +97,8 @@ Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M
 `agent-gateway-omlx` is the same, at port 8000:
 
 ```sh
-nix run github:agent-stacks/agent-pkgs#agent-gateway-omlx -- serve
+nix profile install github:agent-stacks/agent-pkgs#agent-gateway-omlx
+agent-gateway-omlx serve
 curl -s http://127.0.0.1:8000/v1/models | jq -r '.data[].id'
 ```
 
@@ -97,6 +109,12 @@ mlx-community--Qwen3-0.6B-4bit
 Leave the gateway running in its own terminal. A model you download
 while it runs is listed once you send it `SIGHUP`
 (`kill -HUP <pid>`), or after a restart.
+
+To give oMLX an API key, set `OMLX_API_KEY` in the environment of
+`serve` and of every `status` call, launch's included. Passing it as
+`agent-gateway-omlx serve -- --api-key <key>` is not supported:
+`status` reads the key only from `OMLX_API_KEY`, and fails without
+it. On `127.0.0.1` no key is needed.
 
 ## 3. Launch an agent
 
@@ -114,10 +132,11 @@ borrowed:
 note: model gateway http://127.0.0.1:9931/v1 (from --model-url), claude talks anthropic-messages: Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M (borrowed)
 ```
 
-To have it say where in the cache each one is, name the gateway
-package in `AGENT_STACKS_GATEWAY`. Launch then asks the package's
-`status`, which reports each borrowed model's `path`: the file
-llama.cpp loads, or the snapshot directory oMLX loads:
+To have it say where in the cache each one is, name the gateway's
+command in `AGENT_STACKS_GATEWAY`; launch finds it on `PATH`, where
+step 2 installed it. Launch then asks the gateway's `status`, which
+reports each borrowed model's `path`: the file llama.cpp loads, or
+the snapshot directory oMLX loads:
 
 ```sh
 AGENT_STACKS_GATEWAY=agent-gateway-llama-cpp \
