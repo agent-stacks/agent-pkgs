@@ -48,6 +48,13 @@ def id_problem(mid):
     return None
 
 
+def hf_cache():
+    """llama.cpp reads LLAMA_CACHE before the Hugging Face variables."""
+    if os.environ.get("LLAMA_CACHE"):
+        return Path(os.environ["LLAMA_CACHE"]).expanduser()
+    return ag.hf_cache()
+
+
 def check_files(d, m, mid):
     ag.check_format_and_platform(m)
     layout = m.get("layout", "plain")
