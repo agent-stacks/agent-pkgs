@@ -189,6 +189,9 @@ def reload(base, state, server_args):
 
 
 def status(base):
+    # status runs apart from serve and sees only its environment, so
+    # the key reaches it as OMLX_API_KEY alone; a key passed to serve
+    # as `-- --api-key` is not one status can send.
     h = auth_headers(os.environ.get("OMLX_API_KEY"))
     listed = ag.get_json(f"{base}/v1/models", h).get("data", [])
     detail = {s["id"]: s for s in ag.get_json(f"{base}/v1/models/status", h).get("models", [])}
