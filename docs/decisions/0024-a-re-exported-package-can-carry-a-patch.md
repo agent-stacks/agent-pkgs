@@ -100,6 +100,20 @@ not without it. A patch that compiles but stops loading plugins fails
 Hydra's build instead of being caught by nothing. The other
 consequences above still hold.
 
+## Amended 2026-11-30
+
+The patch also adds a hidden `codex debug base-instructions` command,
+which prints the instructions codex gives a model it does not know.
+They are only in codex's binary (`models-manager/prompt.md`, included
+at build), and codex refuses a model catalog entry without
+instructions. `agent-stacks launch` hands codex a catalog of a local
+model gateway's models, and fills each entry's instructions from this
+command.
+
+The codex build's check also runs the command, and fails when it
+prints no instructions, so a codex bump that moves them is caught by
+Hydra's build.
+
 ---
 
 Extends [0008](0008-re-export-llm-agents-nix.md).
