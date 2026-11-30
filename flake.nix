@@ -781,6 +781,19 @@
               touch $out
             '';
 
+          # The agent-gateway-* packages' shared serve, with a stub server
+          # that does what no real one in their builds can be made to:
+          # ignore SIGTERM, never answer, or fail a reload. Run here
+          # because the packages' own contract tests build only where
+          # their server does.
+          agent-gateway-serve = pkgs.runCommand "agent-gateway-serve" {
+            nativeBuildInputs = [ pkgs.python3 ];
+            __darwinAllowLocalNetworking = true;
+          } ''
+            python3 -I ${./tests/agent-gateway/serve_test.py} ${./lib/agent-gateway}
+            touch $out
+          '';
+
           # The reference tells readers to attach postAssemble with
           # overrideAttrs. This is the check that sentence promises:
           # the hook runs on the assembled tree, and passthru survives

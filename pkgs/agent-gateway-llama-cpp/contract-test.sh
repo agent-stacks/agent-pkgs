@@ -60,6 +60,10 @@ mk bad-id '{"schemaVersion":1,"id":"a/b","layout":"plain","format":"gguf","entry
 mkdir -p "$m/broken" && echo '{nope' >"$m/broken/model.json"
 mkdir -p "$m/empty"
 mk both '{"schemaVersion":1,"id":"both","layout":"plain","format":"gguf","entry":"files/stories.gguf","endpoint":{"url":"https://models.example.com/v1","model":"x"}}'
+# Fields of the wrong type: model-json skips, not a traceback.
+mk ep-string '{"schemaVersion":1,"id":"ep-string","endpoint":"https://models.example.com/v1"}'
+mk path-number '{"schemaVersion":1,"id":"path-number","layout":"plain","format":"gguf","entry":"files/stories.gguf","files":[{"path":7,"role":"weights"}]}'
+mk config-list '{"schemaVersion":1,"id":"config-list","layout":"plain","format":"gguf","entry":"files/stories.gguf","config":[]}'
 # Named by its id, which any character but '/' and ':' may make up.
 wide='Tiny (Q8) #1 é'
 mk wide '{"schemaVersion":1,"id":"'"$wide"'","layout":"plain","format":"gguf","entry":"files/stories.gguf"}'
@@ -95,6 +99,9 @@ line bad-id | grep -q '^bad-id skip model-json ' || fail "bad-id: $(line bad-id)
 line broken | grep -q '^broken skip model-json ' || fail "broken: $(line broken)"
 line empty | grep -q '^empty skip model-json ' || fail "empty: $(line empty)"
 line both | grep -q '^both skip model-json ' || fail "both: $(line both)"
+for w in ep-string path-number config-list; do
+  line $w | grep -q "^$w skip model-json " || fail "$w: $(line $w)"
+done
 grep -qxF "$wide ok" check.out || fail "wide: $(cat check.out)"
 [ "$(line noid)" = "noid ok" ] || fail "noid: $(line noid)"
 [ "$("$gw" check "$m2/tiny-again")" = "tiny ok" ] || fail "check names a model by its id"
@@ -104,6 +111,13 @@ grep -qxF "$wide ok" check.out || fail "wide: $(cat check.out)"
 AGENT_GATEWAY_MEMORY_BYTES=1000 "$gw" check "$m/tiny" | grep -q '^tiny skip memory ' || fail "memory"
 AGENT_GATEWAY_PLATFORM=riscv64-linux "$gw" check "$m/tiny" | grep -q '^tiny skip platform ' || fail "platform"
 if "$gw" check 2>/dev/null; then fail "check with no model accepted"; fi
+# A memory override that is not a number is a plain error, for check
+# and for serve.
+if AGENT_GATEWAY_MEMORY_BYTES=lots "$gw" check "$m/tiny" >/dev/null 2>bad.err; then fail "check took a bad memory override"; fi
+grep -q 'AGENT_GATEWAY_MEMORY_BYTES is .lots., not a whole number' bad.err || fail "bad memory override: $(cat bad.err)"
+if grep -q Traceback bad.err; then fail "bad memory override: $(cat bad.err)"; fi
+if AGENT_GATEWAY_MEMORY_BYTES=lots "$gw" serve "$m" >bad.out 2>/dev/null; then fail "serve took a bad memory override"; fi
+grep -q '^error other AGENT_GATEWAY_MEMORY_BYTES' bad.out || fail "bad memory override: $(cat bad.out)"
 
 # --- serve -----------------------------------------------------------
 port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
@@ -155,6 +169,33 @@ jq -e '[.models[] | keys] | all(. == ["contextLength", "id", "loaded"])' status.
   fail "status shape: $(cat status.json)"
 # Without /v1 too.
 "$gw" status --url "$url" | jq -e '.models | length == 5' >/dev/null || fail "status without /v1"
+
+# --- SIGHUP re-reads the models dirs ---------------------------------
+# A model added, and one whose model.json has a field of the wrong type,
+# which is skipped with a warning and does not stop the reload.
+mk late '{"schemaVersion":1,"id":"late","layout":"plain","format":"gguf","entry":"files/stories.gguf"}'
+mkdir -p "$m/late/files" && ln -s "$gguf" "$m/late/files/stories.gguf"
+mk late-bad '{"schemaVersion":1,"id":"late-bad","layout":"plain","format":"gguf","entry":"files/stories.gguf","files":[{"path":7}]}'
+kill -HUP "$pid"
+for _ in $(seq 100); do
+  curl -fsS "$url/v1/models" | jq -e '[.data[].id] | index("late")' >/dev/null 2>&1 && break
+  sleep 0.1
+done
+served="$(jq -cn --arg w "$wide" '["late","noid","second","tiny","tiny-hf",$w] | sort')"
+[ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id] | sort')" = "$served" ] ||
+  fail "after SIGHUP: $(curl -fsS "$url/v1/models") $(tail -5 serve.err)"
+grep -q 'late-bad skip model-json' serve.err || fail "reload did not warn about late-bad: $(tail -5 serve.err)"
+# A reload that fails warns and keeps serving what it served.
+if [ "$(id -u)" != 0 ]; then
+  chmod 000 "$m2"
+  kill -HUP "$pid"
+  for _ in $(seq 100); do grep -q 'reload failed' serve.err && break; sleep 0.1; done
+  chmod 755 "$m2"
+  grep -q 'warning: reload failed' serve.err || fail "no reload warning: $(tail -5 serve.err)"
+  kill -0 "$pid" 2>/dev/null || fail "serve exited when a reload failed: $(tail -5 serve.err)"
+  [ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id] | sort')" = "$served" ] ||
+    fail "after a failed reload: $(curl -fsS "$url/v1/models") $(tail -5 serve.err)"
+fi
 
 # --- a taken address -------------------------------------------------
 if "$gw" serve --listen "127.0.0.1:$port" "$m" >taken.out 2>/dev/null; then fail "served on a taken port"; fi

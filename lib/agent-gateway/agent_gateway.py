@@ -53,6 +53,8 @@ ID_FORBIDDEN = "/:"
 # The fields of a model with files; one with an endpoint has none of them.
 FILE_FIELDS = ("layout", "format", "entry", "files")
 READY_TIMEOUT = 120
+# How long the server has to stop after SIGTERM before it is killed.
+STOP_GRACE = 10
 # Where nothing better is known, Metal wires about three quarters of
 # unified memory by default, and a model bigger than that does not
 # load or swaps.
@@ -125,6 +127,14 @@ def memory_override():
     return int(v) if v else None
 
 
+def memory_override_problem():
+    """Why AGENT_GATEWAY_MEMORY_BYTES is not a byte count, or None."""
+    v = os.environ.get("AGENT_GATEWAY_MEMORY_BYTES")
+    if v and not re.fullmatch(r"\d+", v.strip()):
+        return f"AGENT_GATEWAY_MEMORY_BYTES is {v!r}, not a whole number of bytes"
+    return None
+
+
 def memory_fraction_limit():
     """Bytes of weights this host can load by the flat rule, or 0."""
     if memory_override() is not None:
@@ -156,11 +166,8 @@ def check_listed_files(base, m):
     size. Returns the bytes of the weights files, or None when files[]
     names none."""
     weights = None
-    files = m.get("files") or []
-    if not isinstance(files, list) or not all(isinstance(f, dict) for f in files):
-        raise Skip("model-json", "files is not a list of objects")
-    for f in files:
-        fp = base / f.get("path", "")
+    for f in m.get("files") or []:
+        fp = base / f["path"]
         if not fp.is_file():
             raise Skip("weights", f"{f.get('path')} is missing")
         size = fp.stat().st_size
@@ -174,6 +181,28 @@ def check_listed_files(base, m):
 def check_memory(weights, limit):
     if limit and weights > limit:
         raise Skip("memory", f"weights are {gib(weights)}, more than the {gib(limit)} this host can load")
+
+
+def check_fields(m):
+    """The model.json fields the gateway reads have the types the spec
+    gives them, so that a wrong one is a model-json skip rather than a
+    traceback."""
+    if "endpoint" in m and not isinstance(m["endpoint"], dict):
+        raise Skip("model-json", "endpoint is not an object")
+    if "config" in m and not isinstance(m["config"], dict):
+        raise Skip("model-json", "config is not an object")
+    files = m.get("files")
+    if files is None:
+        return
+    if not isinstance(files, list) or not all(isinstance(f, dict) for f in files):
+        raise Skip("model-json", "files is not a list of objects")
+    for f in files:
+        if not isinstance(f.get("path"), str) or not f["path"]:
+            raise Skip("model-json", f"a file's path is {f.get('path')!r}, not a non-empty string")
+        if "size" in f and (not isinstance(f["size"], int) or isinstance(f["size"], bool)):
+            raise Skip("model-json", f"{f['path']}'s size is {f['size']!r}, not a whole number")
+        if "role" in f and not isinstance(f["role"], str):
+            raise Skip("model-json", f"{f['path']}'s role is {f['role']!r}, not a string")
 
 
 def check_format_and_platform(m):
@@ -238,11 +267,12 @@ def _check(d):
     if problem:
         raise Skip("model-json", f"id {mid!r} {problem}")
     try:
+        check_fields(m)
         if "endpoint" in m:
             both = [k for k in FILE_FIELDS if k in m]
             if both:
                 raise Skip("model-json", f"model.json has both an endpoint and {', '.join(both)}")
-            raise Skip("endpoint", f"the model has an endpoint ({(m['endpoint'] or {}).get('url')}); launch talks to it directly")
+            raise Skip("endpoint", f"the model has an endpoint ({m['endpoint'].get('url')}); launch talks to it directly")
         return B.check_files(d, m, mid)
     except Skip as e:
         e.name = mid
@@ -381,6 +411,14 @@ def serve(state, dirs, host, port, server_args):
     ready = False
     deadline = time.monotonic() + READY_TIMEOUT
     stopping = False
+    kill_at = None
+
+    def stop():
+        nonlocal stopping, kill_at
+        stopping = True
+        kill_at = time.monotonic() + STOP_GRACE
+        proc.terminate()
+
     while True:
         try:
             code = proc.wait(timeout=0.1 if not ready else 0.5)
@@ -388,19 +426,29 @@ def serve(state, dirs, host, port, server_args):
             code = None
         if code is not None:
             break
+        if kill_at is not None and time.monotonic() > kill_at:
+            log(f"{B.SERVER} did not stop within {STOP_GRACE}s of SIGTERM; killing it")
+            proc.kill()
+            kill_at = None
         while events:
             sig = events.pop(0)
             if sig == signal.SIGHUP and ready:
-                models = scan(dirs)
-                B.prepare(state, models, host, server_args)
+                # A reload that fails leaves the server serving what it
+                # served before (proposal 0002, section 7).
                 try:
+                    fresh = scan(dirs)
+                    B.prepare(state, fresh, host, server_args)
                     B.reload(base, state, server_args)
+                    models = fresh
                     log(f"reloaded: {', '.join(models) or 'no carried models'}")
-                except (OSError, ValueError, urllib.error.URLError) as e:
-                    log(f"warning: reload failed: {e}")
+                except Exception as e:  # noqa: BLE001 - any failure keeps serving
+                    log(f"warning: reload failed, still serving what was served before: {e}")
+                    try:
+                        B.prepare(state, models, host, server_args)
+                    except Exception as e2:  # noqa: BLE001
+                        log(f"warning: cannot restore the state of the last reload: {e2}")
             elif sig != signal.SIGHUP and not stopping:
-                stopping = True
-                proc.terminate()
+                stop()
         if not ready and not stopping:
             try:
                 with urllib.request.urlopen(f"{base}{B.HEALTH_PATH}", timeout=2) as r:
@@ -410,8 +458,7 @@ def serve(state, dirs, host, port, server_args):
             if ready:
                 print("ready", flush=True)
             elif time.monotonic() > deadline:
-                proc.terminate()
-                stopping = True
+                stop()
                 print(f"error other {B.SERVER} did not answer at {base} within {READY_TIMEOUT}s", flush=True)
     if stopping:
         sys.exit(0 if ready else 1)
@@ -457,4 +504,10 @@ def main(backend):
     commands = {"describe": cmd_describe, "check": cmd_check, "serve": cmd_serve, "status": cmd_status}
     if len(sys.argv) < 2 or sys.argv[1] not in commands:
         die_usage(f"unknown command {sys.argv[1]!r}" if len(sys.argv) > 1 else "no command")
+    problem = memory_override_problem()
+    if problem and sys.argv[1] == "serve":
+        emit_error("other", problem)
+    elif problem and sys.argv[1] == "check":
+        log(problem)
+        sys.exit(2)
     commands[sys.argv[1]](sys.argv[2:])
