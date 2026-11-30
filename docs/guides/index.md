@@ -30,3 +30,4 @@ A stack is built in three steps:
 | ----- | --------------------- |
 | [create-agent-plugin.md](create-agent-plugin.md) | Create an agent-plugin package from an existing skills repository |
 | [create-agent-stack.md](create-agent-stack.md) | Create and use an agent-stack with harness and agent-plugins packages |
+| [run-hugging-face-models.md](run-hugging-face-models.md) | Run an agent on a model downloaded with `hf download`, served by a model gateway |
