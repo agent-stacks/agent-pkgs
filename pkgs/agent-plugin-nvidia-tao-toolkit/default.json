@@ -1,11 +1,11 @@
 {
   "name": "nvidia-tao-toolkit",
-  "version": "0.1.19",
+  "version": "0.1.20",
   "src": {
     "owner": "NVIDIA",
     "repo": "skills",
-    "rev": "483acfca0679a613f2df800e55a3e999da3bcdbb",
-    "hash": "sha256-T51lE4djkyQbDZOC4b2rSxikv/AUDTvHfu43bvFeVRU="
+    "rev": "a0760eb616bf6a6b862de5c3015b77edeb7320b1",
+    "hash": "sha256-Tf8rd79j+tkuu5hiW8cjCIng1WJhwiaY6Ebm4rWkpI8="
   },
   "sourceUrl": "https://github.com/NVIDIA/skills",
   "manifest": {
@@ -25,6 +25,7 @@
             "Interactive"
           ],
           "category": "Developer Tools",
+          "composerIcon": "./com.openai/assets/nvidia.png",
           "defaultPrompt": [
             "What can NVIDIA TAO do?",
             "Choose and run a TAO workflow for my dataset.",
@@ -32,8 +33,13 @@
           ],
           "developerName": "NVIDIA",
           "displayName": "NVIDIA TAO Toolkit",
+          "logo": "./com.openai/assets/nvidia.png",
           "longDescription": "Agent skills for NVIDIA TAO: fine-tune, evaluate, export, and deploy vision and multimodal models; prepare and generate training data; run AutoML and application workflows; and launch jobs on Docker, Kubernetes, SLURM, or Brev. The plugin exposes every skill under ./skills/. Capability answers are generated from the packaged skills by scripts/list_tao_capabilities.py rather than hard-coded in plugin metadata.",
-          "shortDescription": "TAO workflows, models, AutoML"
+          "privacyPolicyURL": "https://www.nvidia.com/en-us/about-nvidia/privacy-center/",
+          "shortDescription": "TAO workflows, models, AutoML",
+          "supportURL": "https://github.com/NVIDIA/skills/issues",
+          "termsOfServiceURL": "https://developer.nvidia.com/legal/terms",
+          "websiteURL": "https://build.nvidia.com/agentic-tools/plugins"
         },
         "skills": "./skills/"
       }
@@ -50,10 +56,10 @@
       "vlm",
       "automl"
     ],
-    "license": "Apache-2.0",
+    "license": "Apache-2.0 AND CC-BY-4.0",
     "name": "nvidia-tao-toolkit",
     "repository": "https://github.com/NVIDIA-TAO/tao-skill-bank",
-    "version": "0.1.19"
+    "version": "0.1.20"
   },
   "skills": {
     "paidf-cosmos-predict": "plugins/nvidia-tao-toolkit/skills/paidf-cosmos-predict",
@@ -149,26 +155,7 @@
     "nodejs"
   ],
   "pluginRootPaths": {
-    "AGENTS.md": "plugins/nvidia-tao-toolkit/AGENTS.md",
-    "README.md": "plugins/nvidia-tao-toolkit/README.md",
-    "com.anthropic.claude-code/hooks": "plugins/nvidia-tao-toolkit/hooks",
-    "scripts": "plugins/nvidia-tao-toolkit/scripts"
-  },
-  "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session_start.sh\" identity",
-            "type": "command"
-          },
-          {
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/session_start.sh\" context",
-            "type": "command"
-          }
-        ]
-      }
-    ]
+    "com.openai/assets": "plugins/nvidia-tao-toolkit/assets"
   },
   "meta": {
     "description": "NVIDIA TAO skill bank with generated capability discovery for model training, data processing, application workflows, AutoML, and platform execution",
@@ -182,8 +169,8 @@
     ],
     "warnings": [
       {
-        "path": "plugins/nvidia-tao-toolkit/skills/paidf-cosmos-predict/SKILL.md/metadata/tags",
-        "message": "must be a string value"
+        "path": "plugins/nvidia-tao-toolkit/skills/paidf-cosmos-predict/SKILL.md",
+        "message": "unknown frontmatter fields: tags"
       },
       {
         "path": "plugins/nvidia-tao-toolkit/skills/tao-analyze-changenet-rca/SKILL.md",
@@ -250,8 +237,8 @@
         "message": "unknown frontmatter fields: tags"
       },
       {
-        "path": "plugins/nvidia-tao-toolkit/skills/tao-generate-anomalies/SKILL.md/metadata/tags",
-        "message": "must be a string value"
+        "path": "plugins/nvidia-tao-toolkit/skills/tao-generate-anomalies/SKILL.md",
+        "message": "unknown frontmatter fields: tags"
       },
       {
         "path": "plugins/nvidia-tao-toolkit/skills/tao-generate-image-embeddings/SKILL.md",
@@ -334,8 +321,8 @@
         "message": "unknown frontmatter fields: tags"
       },
       {
-        "path": "plugins/nvidia-tao-toolkit/skills/tao-run-deft-pas/SKILL.md/metadata/tags",
-        "message": "must be a string value"
+        "path": "plugins/nvidia-tao-toolkit/skills/tao-run-deft-pas/SKILL.md",
+        "message": "unknown frontmatter fields: tags"
       },
       {
         "path": "plugins/nvidia-tao-toolkit/skills/tao-run-dinov3-ssl-deft/SKILL.md",
@@ -402,8 +389,8 @@
         "message": "unknown frontmatter fields: tags"
       },
       {
-        "path": "plugins/nvidia-tao-toolkit/skills/tao-train-dino/SKILL.md/metadata/tags",
-        "message": "must be a string value"
+        "path": "plugins/nvidia-tao-toolkit/skills/tao-train-dino/SKILL.md",
+        "message": "unknown frontmatter fields: tags"
       },
       {
         "path": "plugins/nvidia-tao-toolkit/skills/tao-train-dinov3/SKILL.md",
@@ -510,20 +497,8 @@
         "message": "unknown frontmatter fields: tags"
       },
       {
-        "path": "plugins/nvidia-tao-toolkit/hooks/hooks.json",
-        "message": "Claude Code runs this on SessionStart: \"${CLAUDE_PLUGIN_ROOT}/hooks/session_start.sh\" identity"
-      },
-      {
-        "path": "plugins/nvidia-tao-toolkit/hooks/hooks.json",
-        "message": "Claude Code runs this on SessionStart: \"${CLAUDE_PLUGIN_ROOT}/hooks/session_start.sh\" context"
-      },
-      {
-        "path": "scripts/skill_layers.py",
-        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
-      },
-      {
-        "path": "scripts/tao_slurm_ssh.py",
-        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+        "path": "plugins/nvidia-tao-toolkit/plugin.json",
+        "message": "license \"Apache-2.0 AND CC-BY-4.0\" is not one SPDX identifier or a spelling import recognises, so the package carries no meta.license"
       },
       {
         "path": "skills/tao-generate-video-reasoning-annotations/references/prompts_traffic.py",
