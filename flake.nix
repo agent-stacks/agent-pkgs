@@ -752,6 +752,35 @@
               touch $out
             '';
 
+          # modelRoles reaches launch as AGENT_STACKS_MODEL_ROLES, which
+          # the launcher exports (agent-stacks ADR 0052); a stack with
+          # none exports nothing, and a role or model that cannot be
+          # written into the variable fails evaluation.
+          stack-model-roles =
+            let
+              lib' = mkLib pkgs;
+              call = modelRoles: lib'.mkAgentStack {
+                name = "roles-stack";
+                harness = "claude";
+                inherit modelRoles;
+              };
+              stack = call { default = "qwen3-8b"; haiku = "qwen3-0.6b"; };
+              none = call { };
+              refused = r: !(builtins.tryEval (call r).drvPath).success;
+            in
+            assert stack.passthru.agentStack.modelRoles.haiku == "qwen3-0.6b";
+            assert refused { haiku = "a,b"; };
+            assert refused { "hai ku" = "a"; };
+            assert refused { haiku = ""; };
+            assert refused { haiku = 1; };
+            assert refused [ "haiku" ];
+            pkgs.runCommand "stack-model-roles" { } ''
+              grep -qx "export AGENT_STACKS_MODEL_ROLES='default=qwen3-8b,haiku=qwen3-0.6b'" \
+                ${stack}/bin/roles-stack
+              ! grep -q AGENT_STACKS_MODEL_ROLES ${none}/bin/roles-stack
+              touch $out
+            '';
+
           # The reference tells readers to attach postAssemble with
           # overrideAttrs. This is the check that sentence promises:
           # the hook runs on the assembled tree, and passthru survives

@@ -24,6 +24,7 @@ repo, `docs/architecture/launch.md`.
 | `harness` | required | The agent to run. See below. |
 | `plugins` | `[ ]` | Packages built by `buildAgentPlugin`. |
 | `agentStacks` | this set's | The agent-stacks package the launcher runs. |
+| `modelRoles` | `{ }` | The model the agent uses for each of its roles. See below. |
 
 `audit` is no longer an argument. Passing it fails evaluation with a
 message saying it was removed; see [Auditing a
@@ -46,6 +47,44 @@ both are set:
 ```sh
 AGENT_STACKS_BIN=./agent-stacks ./result/bin/my-stack
 ```
+
+## Model roles
+
+Some agents use more than one model in a session. `modelRoles` says
+which model the stack's agent uses for each of its roles, in the
+agent's own words (Proposal 0002 of the agent-stacks spec, "Model
+roles"):
+
+```nix
+mkAgentStack {
+  name = "my-stack";
+  harness = claude-code;
+  modelRoles = {
+    default = "qwen3-8b";
+    haiku = "qwen3-0.6b";
+  };
+}
+```
+
+Every agent has `default`, the model it starts with. Claude Code
+also has `opus`, `sonnet`, `haiku` (which its background tasks run
+on) and `subagent`; the other agents have only `default`. A model is
+named by its directory under `share/agent-models/`, or, for a model
+the stack does not carry, by the ID its gateway lists.
+
+The launcher exports the roles as `AGENT_STACKS_MODEL_ROLES`,
+`<role>=<model>` pairs separated by commas, and `agent-stacks launch`
+does the rest when it finds a model gateway: it sets each role's
+model in the agent's own settings, sets every role left out to the
+default, warns about a role the agent does not have, and stops when a
+role names a model the gateway does not serve (agent-stacks
+`docs/reference/model-gateway.md`, ADR 0052). With no gateway the
+roles are not read. A stack without `modelRoles` exports nothing.
+
+Evaluation checks only that each role and model is a string that can
+be written into that value: no `,`, `=` or whitespace, and not empty.
+Whether a role names one of the stack's models is checked once the
+stack takes `models`.
 
 ## The harness
 
@@ -157,6 +196,8 @@ An invalid stack never builds:
 - a `harness` that is a Nix path literal, a list, or a number rather than
   a name, a binary path written as a string, or a package
 - an `audit` argument, which was removed
+- `modelRoles` that is not an attribute set, or a role or model in it
+  that is not a string, is empty, or holds `,`, `=` or whitespace
 
 ## Passthru
 
@@ -167,6 +208,7 @@ passthru.agentStack = {
   harness;     # the harness as given: a name, a binary path, or a package
   agentStacks; # the agent-stacks package the scripts run, or null
   plugins;     # the plugin names in the stack
+  modelRoles;  # the model each role names, as given; { } for none
 };
 ```
 
