@@ -149,6 +149,24 @@ def memory_fraction_limit():
     return int(total * MEMORY_FRACTION)
 
 
+_metal_limit = None
+
+
+def metal_memory_limit(probe):
+    """Bytes of weights this host can load: AGENT_GATEWAY_MEMORY_BYTES
+    when set; on macOS, Metal's recommended working set
+    (recommendedMaxWorkingSetSize), which probe() asks the backend's
+    server for and returns as bytes, or 0 when it cannot tell; else,
+    or when it cannot, the flat rule. Asked once per run."""
+    global _metal_limit
+    if _metal_limit is None:
+        limit = memory_override()
+        if limit is None and sys.platform == "darwin":
+            limit = probe() or 0
+        _metal_limit = limit or memory_fraction_limit()
+    return _metal_limit
+
+
 def gib(n):
     return f"{n / 2**30:.1f} GiB"
 

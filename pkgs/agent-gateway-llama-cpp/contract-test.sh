@@ -108,6 +108,20 @@ grep -qxF "$wide ok" check.out || fail "wide: $(cat check.out)"
 # A model.json path is the same as its directory.
 [ "$("$gw" check "$m/tiny/model.json")" = "tiny ok" ] || fail "check by model.json"
 # Too big for this host, and a host it does not run on.
+# On macOS the memory limit is Metal's recommended working set, as
+# llama-server's Metal backend reports it; elsewhere, or with no Metal
+# device, three quarters of RAM.
+lib=$(dirname "$(readlink -f "$gw")")/../libexec/agent-gateway-llama-cpp
+limit=$(python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import gateway; print(gateway.ag.metal_memory_limit(gateway.metal_working_set))' "$lib")
+[ "$limit" -gt 0 ] 2>/dev/null || fail "memory limit: $limit"
+server=$(sed -n 's/^LLAMA_SERVER = "\(.*\)"$/\1/p' "$lib/gateway.py")
+mib=$("$server" --list-devices 2>/dev/null | sed -n 's/^ *\(MTL[0-9]*\|Metal\): .*(\([0-9]*\) MiB, [0-9]* MiB free)$/\2/p' | head -1)
+if [ "$(uname)" = Darwin ] && [ -n "$mib" ]; then
+  [ "$limit" = "$((mib * 1048576))" ] || fail "memory limit $limit is not Metal's ${mib} MiB"
+  echo "agent-gateway-llama-cpp: memory limit $limit (Metal recommended working set)"
+else
+  echo "agent-gateway-llama-cpp: memory limit $limit (three quarters of RAM)"
+fi
 AGENT_GATEWAY_MEMORY_BYTES=1000 "$gw" check "$m/tiny" | grep -q '^tiny skip memory ' || fail "memory"
 AGENT_GATEWAY_PLATFORM=riscv64-linux "$gw" check "$m/tiny" | grep -q '^tiny skip platform ' || fail "platform"
 if "$gw" check 2>/dev/null; then fail "check with no model accepted"; fi

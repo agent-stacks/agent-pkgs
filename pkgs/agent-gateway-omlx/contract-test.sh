@@ -136,7 +136,7 @@ mlxpy=$(sed -n 's/^MLX_PYTHON = "\(.*\)"$/\1/p' "$lib/gateway.py")
 ws=$("$mlxpy" -I -c 'import mlx.core as mx; print(mx.device_info()["max_recommended_working_set_size"])') ||
   fail "oMLX's MLX cannot ask Metal"
 [ "$ws" -gt 0 ] 2>/dev/null || fail "recommended working set: $ws"
-limit=$(python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import gateway; print(gateway.memory_limit())' "$lib")
+limit=$(python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import gateway; print(gateway.ag.metal_memory_limit(gateway.metal_working_set))' "$lib")
 [ "$limit" = "$ws" ] || fail "memory limit $limit is not Metal's $ws"
 echo "agent-gateway-omlx: memory limit $limit (Metal recommended working set)"
 AGENT_GATEWAY_MEMORY_BYTES=1000 "$gw" check "$m/tiny" | grep -q '^tiny skip memory ' || fail "memory"
