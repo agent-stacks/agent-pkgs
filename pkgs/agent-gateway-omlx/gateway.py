@@ -215,6 +215,11 @@ def status(base):
             # what the model's config.json says.
             "contextLength": s.get("max_context_window") or s.get("model_context_length"),
         })
+        # A borrowed model is loaded from its snapshot in the Hugging
+        # Face cache; a carried one from the gateway's link to it.
+        path = ag.in_hf_snapshot(s.get("model_path"))
+        if path:
+            out[-1]["path"] = path
     return out
 
 

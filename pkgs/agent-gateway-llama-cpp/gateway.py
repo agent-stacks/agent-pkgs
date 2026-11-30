@@ -122,23 +122,52 @@ def reload(base, state, server_args):
     urllib.request.urlopen(f"{base}/v1/models?reload=1", timeout=30).read()
 
 
+def cached_file(mid):
+    """The GGUF in the Hugging Face cache llama-server lists as mid,
+    "<owner>/<repo>:<QUANT>": the snapshot's file whose name ends in the
+    quantisation, its first shard when split. None when the cache this
+    process sees does not hold it."""
+    repo, _, quant = mid.rpartition(":")
+    snap = ag.hf_snapshot(repo) if repo and quant else None
+    if snap is None:
+        return None
+    for f in sorted(snap.glob("*.gguf")):
+        sm = SPLIT_RE.search(f.name)
+        if sm and sm.group(1) != "00001":
+            continue
+        stem = f.name[:sm.start()] if sm else f.name[:-len(".gguf")]
+        if not f.name.startswith("mmproj") and stem.upper().endswith(quant.upper()):
+            return str(f)
+    return None
+
+
 def status(base):
     out = []
     for e in ag.get_json(f"{base}/v1/models").get("data", []):
         st = (e.get("status") or {}).get("value")
         # A server started on one model (not a router) reports no status.
         loaded = st == "loaded" if st else True
-        ctx = None
+        ctx = path = None
         if loaded:
             q = f"?model={urllib.parse.quote(e['id'], safe='')}" if st else ""
             try:
                 props = ag.get_json(f"{base}/props{q}")
                 ctx = (props.get("default_generation_settings") or {}).get("n_ctx") or props.get("n_ctx")
+                path = props.get("model_path")
             except (OSError, ValueError):
                 pass
         if ctx is None:
             ctx = e.get("context_length") or (e.get("meta") or {}).get("n_ctx_train")
-        out.append({"id": e["id"], "loaded": loaded, "contextLength": ctx})
+        m = {"id": e["id"], "loaded": loaded, "contextLength": ctx}
+        # A router lists what it found in the Hugging Face cache as
+        # "cache", and a carried model, from the preset, as "preset".
+        # Asking an unloaded model for its path would load it, so its
+        # file is looked up in the cache.
+        if e.get("source") == "cache":
+            path = ag.in_hf_snapshot(path) or cached_file(e["id"])
+            if path:
+                m["path"] = path
+        out.append(m)
     return out
 
 
