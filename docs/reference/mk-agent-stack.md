@@ -67,10 +67,10 @@ mkAgentStack {
 ```
 
 Every agent has `default`, the model it starts with. Claude Code
-also has `opus`, `sonnet`, `haiku` (which its background tasks run
-on) and `subagent`; the other agents have only `default`. A model is
-named by its directory under `share/agent-models/`, or, for a model
-the stack does not carry, by the ID its gateway lists.
+also has `fable`, `opus`, `sonnet`, `haiku` (which its background
+tasks run on) and `subagent`; the other agents have only `default`.
+A model is named by its directory under `share/agent-models/`, or,
+for a model the stack does not carry, by the ID its gateway lists.
 
 The launcher exports the roles as `AGENT_STACKS_MODEL_ROLES`,
 `<role>=<model>` pairs separated by commas, and `agent-stacks launch`
@@ -78,8 +78,16 @@ does the rest when it finds a model gateway: it sets each role's
 model in the agent's own settings, sets every role left out to the
 default, warns about a role the agent does not have, and stops when a
 role names a model the gateway does not serve (agent-stacks
-`docs/reference/model-gateway.md`, ADR 0052). With no gateway the
-roles are not read. A stack without `modelRoles` exports nothing.
+`docs/reference/model-gateway.md`, and agent-stacks ADR 0052, *Launch
+runs each model role on the model the stack declares*, in the series
+agent-stacks restarted on 2026-11-17). With no gateway the roles are
+not read. A stack without `modelRoles` exports nothing.
+
+Reading the roles needs the agent-stacks release after 0.10.0. The
+0.10.0-126 build this set pins as `pkgs/agent-stacks`, which a stack
+runs by default, has no model gateway support and ignores
+`AGENT_STACKS_MODEL_ROLES`; pass a newer one as `agentStacks` or with
+`AGENT_STACKS_BIN` until the pin moves.
 
 Evaluation checks only that each role and model is a string that can
 be written into that value: no `,`, `=` or whitespace, and not empty.

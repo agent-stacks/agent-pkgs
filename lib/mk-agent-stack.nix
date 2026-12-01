@@ -22,9 +22,12 @@
   # Override the agent-stacks CLI this stack runs.
 , agentStacks ? defaultAgentStacks
   # The model the agent uses for each of its roles, by role: the
-  # agent's own role names (`default`, and claude's `opus`, `sonnet`,
-  # `haiku`, `subagent`) to a model's name. agent-stacks launch reads
-  # it from AGENT_STACKS_MODEL_ROLES (agent-stacks ADR 0052).
+  # agent's own role names (`default`, and claude's `fable`, `opus`,
+  # `sonnet`, `haiku`, `subagent`) to a model's name. agent-stacks
+  # launch reads it from AGENT_STACKS_MODEL_ROLES (agent-stacks ADR
+  # 0052, "Launch runs each model role on the model the stack
+  # declares", in the series it restarted on 2026-11-17), from the
+  # release after 0.10.0; the 0.10.0-126 pkgs/agent-stacks ignores it.
 , modelRoles ? { }
   # Removed: a stack no longer has an audit output. Accepted here only
   # so that passing it fails with the reason below rather than Nix's
@@ -107,12 +110,13 @@ let
   '';
 
   # A role and a model name are each written into one
-  # `<role>=<model>,…` value, so neither may hold the separators, a
-  # space, or nothing. Which roles the agent has, and whether the
-  # model is served, launch decides (agent-stacks ADR 0052).
+  # `<role>=<model>,…` value, so neither may hold the separators,
+  # whitespace, or nothing. Which roles the agent has, and whether the
+  # model is served, launch decides (agent-stacks ADR 0052, "Launch
+  # runs each model role on the model the stack declares").
   checkedModelRoles =
     let
-      ok = v: builtins.isString v && builtins.match "[^,= \t\n]+" v != null;
+      ok = v: builtins.isString v && builtins.match "[^,=[:space:]]+" v != null;
       bad = lib.filterAttrs (role: model: !(ok role && ok model)) modelRoles;
     in
     if !builtins.isAttrs modelRoles then
@@ -125,7 +129,7 @@ let
       throw ''
         mkAgentStack: stack '${name}' has modelRoles that are not a
         model's name: ${lib.concatStringsSep ", " (lib.attrNames bad)}.
-        Each role names a model by a string with no ',', '=' or space.
+        Each role names a model by a string with no ',', '=' or whitespace.
       ''
     else modelRoles;
 

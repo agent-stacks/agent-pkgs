@@ -60,29 +60,17 @@ def version_tuple(v):
     return tuple(int(p) for p in v.split(".") if p.isdigit())
 
 
-_limit = None
-
-
-def memory_limit():
-    """Bytes of weights Metal will keep resident: its recommended
-    working set, asked of oMLX's own MLX. The flat rule where MLX
-    cannot answer."""
-    global _limit
-    if _limit is not None:
-        return _limit
-    _limit = ag.memory_override()
-    if _limit is None:
-        probe = ("import mlx.core as mx\n"
-                 "info = mx.device_info() if hasattr(mx, 'device_info') else mx.metal.device_info()\n"
-                 "print(info['max_recommended_working_set_size'])")
-        try:
-            r = subprocess.run([MLX_PYTHON, "-I", "-c", probe], capture_output=True, text=True, timeout=60)
-            _limit = int(r.stdout.strip()) if r.returncode == 0 else 0
-        except (OSError, ValueError, subprocess.TimeoutExpired):
-            _limit = 0
-    if not _limit:
-        _limit = ag.memory_fraction_limit()
-    return _limit
+def metal_working_set():
+    """Metal's recommended working set in bytes, asked of oMLX's own
+    MLX; 0 when MLX cannot answer."""
+    probe = ("import mlx.core as mx\n"
+             "info = mx.device_info() if hasattr(mx, 'device_info') else mx.metal.device_info()\n"
+             "print(info['max_recommended_working_set_size'])")
+    try:
+        r = subprocess.run([MLX_PYTHON, "-I", "-c", probe], capture_output=True, text=True, timeout=60)
+        return int(r.stdout.strip()) if r.returncode == 0 else 0
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return 0
 
 
 def check_files(d, m, mid):
@@ -121,7 +109,7 @@ def check_files(d, m, mid):
     if weights is None:
         weights = sum(p.stat().st_size for p in tensors)
     check_quantization(m, cfg)
-    ag.check_memory(weights, memory_limit())
+    ag.check_memory(weights, ag.metal_memory_limit(metal_working_set))
     return {"id": mid, "entry": ep}
 
 
@@ -201,6 +189,9 @@ def reload(base, state, server_args):
 
 
 def status(base):
+    # status runs apart from serve and sees only its environment, so
+    # the key reaches it as OMLX_API_KEY alone; a key passed to serve
+    # as `-- --api-key` is not one status can send.
     h = auth_headers(os.environ.get("OMLX_API_KEY"))
     listed = ag.get_json(f"{base}/v1/models", h).get("data", [])
     detail = {s["id"]: s for s in ag.get_json(f"{base}/v1/models/status", h).get("models", [])}

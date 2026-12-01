@@ -21,6 +21,13 @@
 # per-run one, and runs it with HOME there too, so the user's ~/.omlx
 # (and the ~/.omlx/bin shim oMLX publishes) is never read or written.
 #
+# An API key is set with OMLX_API_KEY in the environment of both
+# `serve` and `status`, never as `serve -- --api-key <key>`: oMLX reads
+# the variable itself, and `status`, a separate process, has only its
+# own environment to find the key in. With the key passed to serve
+# alone, status is refused by oMLX and exits 1, and launch and doctor
+# see a failing gateway. On loopback with no key, none is needed.
+#
 # MLX only: oMLX serves GGUF for a few families through a separate
 # engine (Splash) that is not packaged. The build runs the contract on
 # the built command against the pinned oMLX, on Metal, with a 5 MB

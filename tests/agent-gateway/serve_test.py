@@ -1,0 +1,194 @@
+"""What lib/agent-gateway's serve does with a server that misbehaves,
+which no real server in the agent-gateway-* builds can be made to do:
+one that ignores SIGTERM, one that never answers, and a reload that
+fails while the backend prepares it.
+
+  python3 serve_test.py <dir holding agent_gateway.py>
+
+Standard library only; needs a loopback interface.
+"""
+
+import atexit
+import os
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import textwrap
+import time
+import urllib.request
+from pathlib import Path
+
+LIB = Path(sys.argv[1]).resolve()
+WORK = Path(tempfile.mkdtemp(prefix="agent-gateway-serve-test."))
+
+# A server that answers /health, writes its pid, and ignores SIGTERM
+# when told to.
+SERVER = WORK / "server.py"
+SERVER.write_text(textwrap.dedent("""\
+    import http.server, os, signal, sys
+    port, pidfile = int(sys.argv[1]), sys.argv[2]
+    if os.environ.get("STUB_IGNORE_TERM"):
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    with open(pidfile, "w") as f:
+        f.write(str(os.getpid()))
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            ok = self.path == "/health" and not os.environ.get("STUB_NO_HEALTH")
+            self.send_response(200 if ok else 503)
+            self.end_headers()
+        def log_message(self, *a):
+            pass
+    http.server.HTTPServer(("127.0.0.1", port), H).serve_forever()
+"""))
+
+# The backend: no models, the server above, a prepare that fails while
+# STUB_FAIL_FLAG names a file that exists.
+BACKEND = WORK / "stub_gateway.py"
+BACKEND.write_text(textwrap.dedent(f"""\
+    import os, sys
+    sys.path.insert(0, {str(LIB)!r})
+    import agent_gateway as ag
+    NAME = "agent-gateway-stub"
+    SERVER = "stub"
+    VERSION = "0"
+    PLATFORMS = []
+    FORMATS = []
+    PROTOCOLS = []
+    DEFAULT_PORT = 1
+    DESCRIBE_EXTRA = {{}}
+    HEALTH_PATH = "/health"
+    def check_files(d, m, mid):
+        raise ag.Skip("format", "stub")
+    def prepare(state, models, host, server_args):
+        if os.path.exists(os.environ["STUB_FAIL_FLAG"]):
+            raise RuntimeError("prepare failed on purpose")
+    def command(state, host, port, server_args):
+        return [sys.executable, {str(SERVER)!r}, str(port), os.environ["STUB_PIDFILE"]], None
+    def reload(base, state, server_args):
+        pass
+    def status(base):
+        return []
+    if __name__ == "__main__":
+        ag.STOP_GRACE = 1
+        ag.READY_TIMEOUT = int(os.environ.get("STUB_READY_TIMEOUT", "30"))
+        ag.main(sys.modules[__name__])
+"""))
+
+
+STARTED = []  # every gateway and server pid, killed on the way out
+
+
+@atexit.register
+def cleanup():
+    for pid in STARTED:
+        try:
+            os.kill(pid, signal.SIGKILL)
+        except OSError:
+            pass
+    shutil.rmtree(WORK, ignore_errors=True)
+
+
+def fail(msg):
+    print(f"serve_test: {msg}", file=sys.stderr)
+    sys.exit(1)
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def alive(pid):
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    # serve waits for the server, so a stopped one is not left a zombie.
+    return True
+
+
+def start(name, **env):
+    port = free_port()
+    pidfile = WORK / f"{name}.pid"
+    out = open(WORK / f"{name}.out", "w")
+    err = open(WORK / f"{name}.err", "w")
+    e = dict(os.environ, STUB_PIDFILE=str(pidfile), STUB_FAIL_FLAG=str(WORK / f"{name}.fail"), **env)
+    e.pop("AGENT_STACKS_MODELS_DIR", None)
+    e.pop("FLOX_ENV", None)
+    gw = subprocess.Popen([sys.executable, "-I", str(BACKEND), "serve", "--listen", f"127.0.0.1:{port}"],
+                          stdout=out, stderr=err, env=e)
+    STARTED.append(gw.pid)
+    return gw, port, pidfile
+
+
+def wait_for(cond, secs, what):
+    deadline = time.monotonic() + secs
+    while time.monotonic() < deadline:
+        if cond():
+            return
+        time.sleep(0.1)
+    fail(f"timed out waiting for {what}")
+
+
+def read(name, ext):
+    return (WORK / f"{name}.{ext}").read_text()
+
+
+def server_pid(pidfile):
+    wait_for(lambda: pidfile.exists() and pidfile.read_text(), 30, "the server's pid")
+    pid = int(pidfile.read_text())
+    STARTED.append(pid)
+    return pid
+
+
+# --- a server that ignores SIGTERM is killed after the grace period ---
+gw, port, pidfile = start("stubborn", STUB_IGNORE_TERM="1")
+wait_for(lambda: read("stubborn", "out") == "ready\n", 30, "ready")
+pid = server_pid(pidfile)
+gw.send_signal(signal.SIGTERM)
+try:
+    gw.wait(timeout=15)
+except subprocess.TimeoutExpired:
+    gw.kill()
+    fail("serve did not stop a server that ignores SIGTERM")
+wait_for(lambda: not alive(pid), 5, "the server to be killed")
+if "killing it" not in read("stubborn", "err"):
+    fail(f"serve did not say it killed the server: {read('stubborn', 'err')}")
+
+# --- one that never answers is killed after the ready timeout ---------
+gw, port, pidfile = start("silent", STUB_IGNORE_TERM="1", STUB_NO_HEALTH="1", STUB_READY_TIMEOUT="1")
+pid = server_pid(pidfile)
+try:
+    code = gw.wait(timeout=15)
+except subprocess.TimeoutExpired:
+    gw.kill()
+    fail("serve did not give up on a server that never answered")
+if code == 0 or not read("silent", "out").startswith("error other "):
+    fail(f"ready timeout: exit {code}, stdout {read('silent', 'out')!r}")
+wait_for(lambda: not alive(pid), 5, "the silent server to be killed")
+
+# --- a reload that fails keeps serving -------------------------------
+gw, port, pidfile = start("reload")
+wait_for(lambda: read("reload", "out") == "ready\n", 30, "ready")
+(WORK / "reload.fail").touch()
+gw.send_signal(signal.SIGHUP)
+wait_for(lambda: "warning: reload failed" in read("reload", "err"), 10, "the reload warning")
+time.sleep(0.5)
+if gw.poll() is not None:
+    fail(f"serve exited when a reload failed: {read('reload', 'err')}")
+with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=5) as r:
+    if r.status != 200:
+        fail("the server stopped answering after a failed reload")
+(WORK / "reload.fail").unlink()
+gw.send_signal(signal.SIGHUP)
+wait_for(lambda: "reloaded: " in read("reload", "err"), 10, "the next reload")
+gw.send_signal(signal.SIGTERM)
+gw.wait(timeout=15)
+if read("reload", "out") != "ready\n":
+    fail(f"stdout holds more than ready: {read('reload', 'out')!r}")
+
+print("agent-gateway: serve OK")

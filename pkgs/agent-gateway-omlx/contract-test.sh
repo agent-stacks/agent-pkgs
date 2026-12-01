@@ -84,6 +84,10 @@ mkdir -p "$m/broken" && echo '{nope' >"$m/broken/model.json"
 mkdir -p "$m/empty"
 mk both '{"schemaVersion":1,"id":"both","layout":"plain","format":"mlx","entry":"files/","endpoint":{"url":"https://models.example.com/v1","model":"x"}}'
 mk hidden '{"schemaVersion":1,"id":".tiny","layout":"plain","format":"mlx","entry":"files/"}'
+# Fields of the wrong type: model-json skips, not a traceback.
+mk ep-string '{"schemaVersion":1,"id":"ep-string","endpoint":"https://models.example.com/v1"}'
+mk path-number '{"schemaVersion":1,"id":"path-number","layout":"plain","format":"mlx","entry":"files/","files":[{"path":7,"role":"weights"}]}'
+mk config-list '{"schemaVersion":1,"id":"config-list","layout":"plain","format":"mlx","entry":"files/","config":[]}'
 # Named by its id, which any character but '/' and ':' may make up.
 wide='Tiny (Q8) #1 é'
 mk wide '{"schemaVersion":1,"id":"'"$wide"'","layout":"plain","format":"mlx","entry":"files/"}'
@@ -116,7 +120,7 @@ for w in gone short noconfig noweights quant shard; do
   line $w | grep -q "^$w skip weights " || fail "$w: $(line $w)"
 done
 line odd | grep -q '^odd skip layout ' || fail "odd: $(line odd)"
-for w in bad-id broken empty both hidden; do
+for w in bad-id broken empty both hidden ep-string path-number config-list; do
   line $w | grep -q "^$w skip model-json " || fail "$w: $(line $w)"
 done
 grep -qxF "$wide ok" check.out || fail "wide: $(cat check.out)"
@@ -132,13 +136,20 @@ mlxpy=$(sed -n 's/^MLX_PYTHON = "\(.*\)"$/\1/p' "$lib/gateway.py")
 ws=$("$mlxpy" -I -c 'import mlx.core as mx; print(mx.device_info()["max_recommended_working_set_size"])') ||
   fail "oMLX's MLX cannot ask Metal"
 [ "$ws" -gt 0 ] 2>/dev/null || fail "recommended working set: $ws"
-limit=$(python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import gateway; print(gateway.memory_limit())' "$lib")
+limit=$(python3 -I -c 'import sys; sys.path.insert(0, sys.argv[1]); import gateway; print(gateway.ag.metal_memory_limit(gateway.metal_working_set))' "$lib")
 [ "$limit" = "$ws" ] || fail "memory limit $limit is not Metal's $ws"
 echo "agent-gateway-omlx: memory limit $limit (Metal recommended working set)"
 AGENT_GATEWAY_MEMORY_BYTES=1000 "$gw" check "$m/tiny" | grep -q '^tiny skip memory ' || fail "memory"
 AGENT_GATEWAY_PLATFORM=x86_64-linux "$gw" check "$m/tiny" | grep -q '^tiny skip platform ' || fail "platform"
 AGENT_GATEWAY_MACOS_VERSION=14.6 "$gw" check "$m/tiny" | grep -q '^tiny skip host ' || fail "host"
 if "$gw" check 2>/dev/null; then fail "check with no model accepted"; fi
+# A memory override that is not a number is a plain error, for check
+# and for serve.
+if AGENT_GATEWAY_MEMORY_BYTES=lots "$gw" check "$m/tiny" >/dev/null 2>bad.err; then fail "check took a bad memory override"; fi
+grep -q 'AGENT_GATEWAY_MEMORY_BYTES is .lots., not a whole number' bad.err || fail "bad memory override: $(cat bad.err)"
+if grep -q Traceback bad.err; then fail "bad memory override: $(cat bad.err)"; fi
+if AGENT_GATEWAY_MEMORY_BYTES=lots "$gw" serve "$m" >bad.out 2>/dev/null; then fail "serve took a bad memory override"; fi
+grep -q '^error other AGENT_GATEWAY_MEMORY_BYTES' bad.out || fail "bad memory override: $(cat bad.out)"
 
 # --- serve -----------------------------------------------------------
 port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
@@ -200,6 +211,17 @@ for _ in $(seq 100); do
 done
 [ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id] | sort')" = "$(jq -cn --arg w "$wide" '["late","noid","second","tiny","tiny-hf",$w] | sort')" ] ||
   fail "after SIGHUP: $(curl -fsS "$url/v1/models") $(tail -5 serve.err)"
+# A reload that fails warns and keeps serving what it served.
+if [ "$(id -u)" != 0 ]; then
+  chmod 000 "$m2"
+  kill -HUP "$pid"
+  for _ in $(seq 100); do grep -q 'reload failed' serve.err && break; sleep 0.1; done
+  chmod 755 "$m2"
+  grep -q 'warning: reload failed' serve.err || fail "no reload warning: $(tail -5 serve.err)"
+  kill -0 "$pid" 2>/dev/null || fail "serve exited when a reload failed: $(tail -5 serve.err)"
+  [ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id] | sort')" = "$(jq -cn --arg w "$wide" '["late","noid","second","tiny","tiny-hf",$w] | sort')" ] ||
+    fail "after a failed reload: $(curl -fsS "$url/v1/models") $(tail -5 serve.err)"
+fi
 
 # --- a taken address -------------------------------------------------
 if "$gw" serve --listen "127.0.0.1:$port" "$m" >taken.out 2>/dev/null; then fail "served on a taken port"; fi

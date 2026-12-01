@@ -10,6 +10,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -72,8 +73,24 @@ def check_files(d, m, mid):
     weights = ag.check_listed_files(ep.parent, m)
     if weights is None:
         weights = ep.stat().st_size
-    ag.check_memory(weights, ag.memory_fraction_limit())
+    ag.check_memory(weights, ag.metal_memory_limit(metal_working_set))
     return {"id": mid, "entry": ep}
+
+
+# llama-server --list-devices names Metal's device with what ggml-metal
+# reports as its memory: the recommended working set.
+METAL_DEVICE_RE = re.compile(r"^\s*(?:MTL\d*|Metal): .*\((\d+) MiB, \d+ MiB free\)", re.M)
+
+
+def metal_working_set():
+    """Metal's recommended working set in bytes, as llama-server's
+    Metal backend reports it; 0 when it names no Metal device."""
+    try:
+        r = subprocess.run([LLAMA_SERVER, "--list-devices"], capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return 0
+    m = METAL_DEVICE_RE.search(r.stdout) if r.returncode == 0 else None
+    return int(m.group(1)) * 2**20 if m else 0
 
 
 def prepare(state, models, host, server_args):
