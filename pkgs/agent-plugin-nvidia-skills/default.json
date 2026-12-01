@@ -1,11 +1,11 @@
 {
   "name": "nvidia-skills",
-  "version": "1.5.0",
+  "version": "2.0.0",
   "src": {
     "owner": "NVIDIA",
     "repo": "skills",
-    "rev": "8b875955b618bde598eda62c86f35300bd11799a",
-    "hash": "sha256-pynn9Xt+f6YhY9yGVHsb5YSa/88wYVwlXRSbVo7PLkM="
+    "rev": "b3d4dff4fb18e563b35a736b7b8638917f6e1975",
+    "hash": "sha256-DHJ8YVMLnPsfThz543iUztGe4G2Ebgh6iXY7RxtfzcM="
   },
   "sourceUrl": "https://github.com/NVIDIA/skills",
   "manifest": {
@@ -17,6 +17,7 @@
     "description": "Find the right NVIDIA skill for GPU acceleration, CUDA, AI agents, data loading, training, inference, robotics, Physical AI, Omniverse, simulation, and other NVIDIA-powered workflows.",
     "extensions": {
       "com.openai": {
+        "hooks": "./com.openai/hooks/codex-hooks.json",
         "interface": {
           "brandColor": "#76b900",
           "capabilities": [
@@ -33,9 +34,10 @@
           "developerName": "NVIDIA",
           "displayName": "NVIDIA Skills",
           "logo": "./com.openai/assets/nvidia.png",
-          "longDescription": "Find and install the right NVIDIA skill for work across GPU acceleration, CUDA, AI agents, data loading, training, inference, robotics, Physical AI, Omniverse, simulation, and more. The plugin checks NVIDIA's live skills catalog, recommends the best match, and provides an install command and a useful first prompt.",
+          "longDescription": "Find and install the right NVIDIA skill for work across GPU acceleration, CUDA, AI agents, data loading, training, inference, robotics, Physical AI, Omniverse, simulation, and more. The plugin checks NVIDIA's live skills catalog, recommends the best match, and provides an install command and a useful first prompt. It also suggests matching skills as you work, chosen locally with no network call.",
           "privacyPolicyURL": "https://www.nvidia.com/en-us/about-nvidia/privacy-center/",
           "shortDescription": "Find the right NVIDIA skill",
+          "supportURL": "https://github.com/NVIDIA/skills/issues",
           "termsOfServiceURL": "https://developer.nvidia.com/legal/terms",
           "websiteURL": "https://build.nvidia.com/skills/"
         },
@@ -63,19 +65,61 @@
     "license": "Apache-2.0 AND CC-BY-4.0",
     "name": "nvidia-skills",
     "repository": "https://github.com/NVIDIA/skills",
-    "version": "1.5.0"
+    "version": "2.0.0"
   },
   "skills": {
     "nvidia-skill-finder": "plugins/nvidia-skills/skills/nvidia-skill-finder"
   },
-  "requiredRuntimes": [],
+  "requiredRuntimes": [
+    "python3"
+  ],
   "defaultDependencies": [
     "bash",
     "python3",
     "nodejs"
   ],
   "pluginRootPaths": {
-    "com.openai/assets": "plugins/nvidia-skills/assets"
+    "com.anthropic.claude-code/hooks": "plugins/nvidia-skills/hooks",
+    "com.openai/assets": "plugins/nvidia-skills/assets",
+    "com.openai/hooks": "plugins/nvidia-skills/hooks",
+    "scripts": "plugins/nvidia-skills/scripts"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "python3 -B \"${CLAUDE_PLUGIN_ROOT}/scripts/launch.py\" --host claude-code --schema 1 guard",
+            "timeout": 3,
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash|Write|Edit"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "python3 -B \"${CLAUDE_PLUGIN_ROOT}/scripts/launch.py\" --host claude-code --schema 1 session_start",
+            "timeout": 5,
+            "type": "command"
+          }
+        ],
+        "matcher": "startup|clear|resume|compact"
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "command": "python3 -B \"${CLAUDE_PLUGIN_ROOT}/scripts/launch.py\" --host claude-code --schema 1 prompt",
+            "timeout": 5,
+            "type": "command"
+          }
+        ]
+      }
+    ]
   },
   "meta": {
     "description": "Find the right NVIDIA skill for GPU acceleration, CUDA, AI agents, data loading, training, inference, robotics, Physical AI, Omniverse, simulation, and other NVIDIA-powered workflows",
@@ -89,8 +133,168 @@
     ],
     "warnings": [
       {
-        "path": "plugins/nvidia-skills/plugin.json",
+        "path": "plugins/nvidia-skills/hooks/hooks.json",
+        "message": "Claude Code runs this on PreToolUse: python3 -B \"${CLAUDE_PLUGIN_ROOT}/scripts/launch.py\" --host claude-code --schema 1 guard"
+      },
+      {
+        "path": "plugins/nvidia-skills/hooks/hooks.json",
+        "message": "Claude Code runs this on SessionStart: python3 -B \"${CLAUDE_PLUGIN_ROOT}/scripts/launch.py\" --host claude-code --schema 1 session_start"
+      },
+      {
+        "path": "plugins/nvidia-skills/hooks/hooks.json",
+        "message": "Claude Code runs this on UserPromptSubmit: python3 -B \"${CLAUDE_PLUGIN_ROOT}/scripts/launch.py\" --host claude-code --schema 1 prompt"
+      },
+      {
+        "path": "plugins/nvidia-skills/hooks/codex-hooks.json",
+        "message": "Codex runs this on PreToolUse: python3 -B \"${PLUGIN_ROOT}/scripts/launch.py\" --host codex --schema 1 guard"
+      },
+      {
+        "path": "plugins/nvidia-skills/hooks/codex-hooks.json",
+        "message": "Codex runs this on SessionStart: python3 -B \"${PLUGIN_ROOT}/scripts/launch.py\" --host codex --schema 1 session_start"
+      },
+      {
+        "path": "plugins/nvidia-skills/hooks/codex-hooks.json",
+        "message": "Codex runs this on UserPromptSubmit: python3 -B \"${PLUGIN_ROOT}/scripts/launch.py\" --host codex --schema 1 prompt"
+      },
+      {
+        "path": ".claude-plugin/marketplace.json",
         "message": "license \"Apache-2.0 AND CC-BY-4.0\" is not one SPDX identifier or a spelling import recognises, so the package carries no meta.license"
+      },
+      {
+        "path": "plugins/nvidia-skills/scripts/lib/compass/routers/wsp/index.dat",
+        "message": "larger than 1MiB, so it was not read; a ${PLUGIN_ROOT} reference inside it ships nothing, and a script only it runs is not reported"
+      },
+      {
+        "path": "scripts/lib/compass/__init__.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/_vendor/__init__.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/_vendor/storage.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/accel_map.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/adapters/__init__.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/adapters/__main__.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/adapters/base.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/adapters/claude_code.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/adapters/codex.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/adapters/cursor.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/adapters/hermes.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/contract.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/detect.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/directive.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/entry_guard.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/entry_post_tool.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/entry_prompt.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/entry_session_start.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/gate.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/gpu_probe.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/guard.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/hookio.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/index.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/names.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/pins.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/private_dir.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/route.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/router_module.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/routers/embed/embed.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/routers/wsp/router.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/session.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/lib/compass/stage_log.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "scripts/selftest.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       }
     ]
   }
