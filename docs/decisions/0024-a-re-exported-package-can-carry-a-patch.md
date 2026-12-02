@@ -69,18 +69,18 @@ A change every user of the package would want goes upstream instead.
 
 ## Amended 2026-11-23
 
-The patch now carries two env vars:
+The patch now carries one env var. `CODEX_FLOX_PLUGIN_ROOT` names a
+folder laid out as `<marketplace>/<plugin>/`. Codex loads a plugin
+with a folder there from that folder, at version `flox`, instead of
+from `$CODEX_HOME/plugins/cache/`, and never refreshes its cache copy.
+Plugins are still turned on with `-c plugins.<id>.enabled=true`, where
+`<id>` is `<plugin>@<marketplace>`. So `agent-stacks launch` can hand
+codex plugins for one process without writing the cache.
 
-- `CODEX_FLOX_PLUGIN_ROOT` names a folder laid out as
-  `<marketplace>/<plugin>/`. Codex loads a plugin with a folder there
-  from that folder, at version `flox`, instead of from
-  `$CODEX_HOME/plugins/cache/`, and never refreshes its cache copy.
-  Plugins are still turned on with `-c plugins.<id>.enabled=true`,
-  where `<id>` is `<plugin>@<marketplace>`. So `agent-stacks launch`
-  can hand codex plugins for one process without writing the cache.
-- `CODEX_FLOX_SKILL_ROOTS` stays until agent-stacks stops setting it.
-
-`CODEX_FLOX_INSTRUCTIONS_FILE` is dropped: nothing set it.
+`CODEX_FLOX_SKILL_ROOTS`, the env var the context names, is dropped:
+agent-stacks no longer sets it, and hands codex skills inside plugins
+(agent-stacks ADR 0007, amended 2026-11-30). `CODEX_FLOX_INSTRUCTIONS_FILE` is dropped
+too: nothing set it.
 
 Plugin data stays in `$CODEX_HOME/plugins/data`, and codex's own
 install and uninstall still act only on the cache. A plugin folder may
@@ -89,11 +89,16 @@ hook approval carries over between folders when the files are the
 same. Executor capability discovery, off by default, reads only the
 cache.
 
-agent-stacks will tell a patched codex by this variable's name once
-its launch uses it; today it still looks for `CODEX_FLOX_SKILL_ROOTS`.
+agent-stacks tells a patched codex by this env var's name in the
+binary. An agent-stacks from before its launch used the plugin root,
+such as the 0.10.0 release, looks for `CODEX_FLOX_SKILL_ROOTS`
+instead: it reports this codex as unpatched, and the codex gets none
+of the stack's skills. A stack whose harness is this set's codex
+gets, by default, its agent-stacks from the same revision, so the two
+agree.
 
 The plugin root is also asked of codex upstream. If codex adds one,
-the patch drops this part.
+the patch can go.
 
 The codex build now runs a check that a plugin loads from the root and
 not without it. A patch that compiles but stops loading plugins fails

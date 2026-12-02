@@ -228,7 +228,8 @@ stack's plugins into the form that a given harness expects:
 
 - `--plugin-dir` for claude
 - `--skill` for pi
-- a `skills/` directory for codex and opencode
+- a plugin folder and `-c` flags for codex
+- a `skills/` directory for opencode
 - a seeded config for agent-deck
 
 This ensures that the harness can access its skills without the stack

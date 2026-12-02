@@ -338,8 +338,8 @@ their own names, with no prefix, so `claude-code`, `codex` and
 `opencode` are attributes of `agent-pkgs.packages.<system>` directly
 ([ADR 0008](../decisions/0008-re-export-llm-agents-nix.md)). Nothing
 here packages an agent itself. Only `codex` is changed, patched so
-`agent-stacks launch` can pass it skills, and plugins once launch
-uses `CODEX_FLOX_PLUGIN_ROOT`
+`agent-stacks launch` can hand it plugins through
+`CODEX_FLOX_PLUGIN_ROOT`
 ([ADR 0024](../decisions/0024-a-re-exported-package-can-carry-a-patch.md)).
 
 Being packaged is not enough to be a harness, though: a stack's agent
@@ -435,8 +435,8 @@ execs the agent pointed at it. Each adapter does that differently:
 | ------------ | --------------------- |
 | `claude` | `--plugin-dir <staged>/plugins/caveman`, a tree with `.claude-plugin/plugin.json` and `skills/` |
 | `pi` | `--skill <staged>/skills/caveman` |
-| `codex` | staged to `<staged>/skills/caveman`, reached through the environment rather than a flag |
-| `opencode` | staged to `<staged>/skills/caveman`, same shape as codex |
+| `codex` | written as a Codex plugin under `<staged>/codex-plugins/<marketplace>/`, the folder `CODEX_FLOX_PLUGIN_ROOT` names, and turned on with `-c plugins.<id>.enabled=true` |
+| `opencode` | staged to `<staged>/skills/caveman` |
 | `agent-deck` | a seeded `config.toml` whose tool command is `agent-stacks launch claude --`, so it inherits claude's staging |
 
 To see what a stack holds without launching anything, run the

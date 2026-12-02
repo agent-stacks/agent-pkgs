@@ -77,27 +77,3 @@ index 087eae6..15bc532 100644
          self.active_plugin_version(plugin_id)
              .map(|plugin_version| self.plugin_root(plugin_id, &plugin_version))
      }
-diff --git a/ext/skills/src/host_roots.rs b/ext/skills/src/host_roots.rs
-index 940b263..d832c46 100644
---- a/ext/skills/src/host_roots.rs
-+++ b/ext/skills/src/host_roots.rs
-@@ -105,6 +105,19 @@ async fn resolve_skill_roots_with_home_dir<'a>(
-             .into_iter()
-             .map(|root| HostSkillRoot::plugin(root, host)),
-     );
-+    // flox-ai: extra skill roots injected via the CODEX_FLOX_SKILL_ROOTS env
-+    // var (colon-separated absolute paths). Added by the flox downstream
-+    // patch so `agent-stacks launch codex` can surface environment-managed skills
-+    // without mutating ~/.codex or the working tree.
-+    if let Ok(raw) = std::env::var("CODEX_FLOX_SKILL_ROOTS") {
-+        for entry in raw.split(':').filter(|s| !s.is_empty()) {
-+            if let Ok(path) =
-+                AbsolutePathBuf::from_absolute_path_checked(std::path::PathBuf::from(entry))
-+            {
-+                roots.push(HostSkillRoot::host(path, SkillScope::User, host));
-+            }
-+        }
-+    }
-     roots.extend(
-         extra_skill_roots
-             .into_iter()
