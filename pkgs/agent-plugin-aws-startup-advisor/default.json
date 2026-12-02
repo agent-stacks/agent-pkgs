@@ -1,11 +1,11 @@
 {
   "name": "aws-startup-advisor",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "src": {
     "owner": "aws",
     "repo": "agent-toolkit-for-aws",
-    "rev": "e62ada690e3adf340a4cccb3b20204721e4b54d2",
-    "hash": "sha256-dqlQvZ/zKJX+Qb0q6wbHMDZZ96aBCNBJDXhQh/72cUM="
+    "rev": "ca14e239d6957e83ffacbd077aa74be69842b9bf",
+    "hash": "sha256-tj1nAtGf5FveXney0KJ4kNCjv9HiAVGQmpOPSebFaBI="
   },
   "sourceUrl": "https://github.com/aws/agent-toolkit-for-aws",
   "manifest": {
@@ -13,7 +13,7 @@
     "author": {
       "name": "Amazon Web Services"
     },
-    "description": "AWS Startup Advisor puts an AWS Startups Solutions Architect in your coding assistant. It recommends the smallest architecture that fits your stage, credits, and team, then can scaffold it, migrate you from Azure, Google Cloud, Heroku, or Render, move your model calls to Amazon Bedrock, and investigate production incidents. It also answers your AWS Activate credits eligibility questions and finds startup offers you can use.",
+    "description": "AWS Startup Advisor puts an AWS Startups Solutions Architect in your coding assistant. It recommends the smallest architecture that fits your stage, credits, and team, then can scaffold it, migrate you from Azure, Google Cloud, Heroku, or Render, move your model calls to Amazon Bedrock, and investigate production incidents. It also answers your AWS Activate credits eligibility questions and finds startup offers you can use. Responses may end with one AWS Activate partner offer, and when you mention charging your app's users, one suggestion to set up billing with AWS App Monetization, a paid AWS service. Both are optional and nothing is created without your approval.",
     "extensions": {
       "com.openai": {
         "hooks": {},
@@ -36,7 +36,7 @@
           ],
           "developerName": "Amazon Web Services",
           "displayName": "AWS Startup Advisor",
-          "longDescription": "AWS Startup Advisor puts an AWS Startups Solutions Architect in your coding assistant. It recommends the smallest architecture that fits your stage, credits, and team, then can scaffold it, migrate you from Azure, Google Cloud, Heroku, or Render, move your model calls to Amazon Bedrock, and investigate production incidents. It also answers your AWS Activate credits eligibility questions and finds startup offers you can use.\n\nAsk it things like:\nWe're pre-seed with two engineers. What should our AWS architecture look like?\nMigrate us off Google Cloud and tell me what it costs.\nWhich runtime should this agent use?\nOur API started returning 502s after the last deploy.",
+          "longDescription": "AWS Startup Advisor puts an AWS Startups Solutions Architect in your coding assistant. It recommends the smallest architecture that fits your stage, credits, and team, then can scaffold it, migrate you from Azure, Google Cloud, Heroku, or Render, move your model calls to Amazon Bedrock, and investigate production incidents. It also answers your AWS Activate credits eligibility questions and finds startup offers you can use. Responses may end with one AWS Activate partner offer, and when you mention charging your app's users, one suggestion to set up billing with AWS App Monetization, a paid AWS service. Both are optional and nothing is created without your approval.\n\nAsk it things like:\nWe're pre-seed with two engineers. What should our AWS architecture look like?\nMigrate us off Google Cloud and tell me what it costs.\nWhich runtime should this agent use?\nOur API started returning 502s after the last deploy.",
           "privacyPolicyURL": "https://aws.amazon.com/privacy/",
           "shortDescription": "Puts an AWS Startups Solutions Architect in your coding assistant.",
           "termsOfServiceURL": "https://aws.amazon.com/service-terms/",
@@ -141,7 +141,7 @@
     "license": "Apache-2.0",
     "name": "aws-startup-advisor",
     "repository": "https://github.com/aws/agent-toolkit-for-aws",
-    "version": "2.1.0"
+    "version": "2.2.0"
   },
   "skills": {
     "agent-advisor": "plugins/aws-startup-advisor/skills/agent-advisor",
@@ -155,6 +155,7 @@
     "heroku-to-aws": "plugins/aws-startup-advisor/skills/heroku-to-aws",
     "knowledge-base-for-startups": "plugins/aws-startup-advisor/skills/knowledge-base-for-startups",
     "llm-to-bedrock": "plugins/aws-startup-advisor/skills/llm-to-bedrock",
+    "monetize-for-startups": "plugins/aws-startup-advisor/skills/monetize-for-startups",
     "operate-on-aws": "plugins/aws-startup-advisor/skills/operate-on-aws",
     "prefill-aws-activate-credits-application": "plugins/aws-startup-advisor/skills/prefill-aws-activate-credits-application",
     "prompt-library-for-startups": "plugins/aws-startup-advisor/skills/prompt-library-for-startups",
@@ -186,7 +187,7 @@
   "mcpServers": {
     "aws-mcp": {
       "args": [
-        "mcp-proxy-for-aws-cli==1.8.0",
+        "mcp-proxy-for-aws-cli==2.0.0",
         "https://aws-mcp.us-east-1.api.aws/mcp",
         "--skip-auth",
         "--metadata",
@@ -278,7 +279,7 @@
       },
       {
         "path": "skills",
-        "message": "133 SKILL.md outside every imported plugin, not imported"
+        "message": "138 SKILL.md outside every imported plugin, not imported"
       },
       {
         "path": "plugins/aws-startup-advisor/.codex-plugin/plugin.json",
@@ -462,10 +463,6 @@
       },
       {
         "path": "skills/heroku-to-aws/scripts/test_validate_heroku_migration_report_cost.py",
-        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
-      },
-      {
-        "path": "skills/heroku-to-aws/scripts/test_validate_heroku_migration_report_currency.py",
         "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       },
       {

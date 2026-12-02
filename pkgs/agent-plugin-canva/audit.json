@@ -7,14 +7,12 @@
   "plugins": [
     {
       "name": "canva",
-      "dir": "/nix/store/xkcn5mzl4qrd12y65fsa3glp9v3hm03s-agent-plugin-canva-1.1.0/share/agent-plugins/canva",
+      "dir": "/nix/store/w4d2qdnrqa8l6fmpk3j62jlrnqydqsgh-agent-plugin-canva-1.2.0/share/agent-plugins/canva",
       "spec": "1.1.0",
       "score": 73,
       "status": "caution",
       "coverage": {
         "scanned": [
-          "com.openai/.mcp.json",
-          "skills/branded-presentation",
           "skills/canva-agent-guide",
           "skills/canva-autofill",
           "skills/canva-brand-check",
@@ -27,10 +25,8 @@
           "skills/canva-instagram-post",
           "skills/canva-product-ad",
           "skills/canva-resize-for-social-media",
-          "skills/classroom-helper",
-          "skills/design-translation",
-          "skills/generate-deck",
-          "skills/presentation-time-fitting"
+          "skills/canva-social-media-campaign",
+          "skills/canva-thumbnail-maker"
         ],
         "validated": [
           "plugin.json"
@@ -43,36 +39,6 @@
         ]
       },
       "components": [
-        {
-          "path": "com.openai/.mcp.json",
-          "score": 100,
-          "risk": 0,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
-          "findings": [],
-          "suppressed": []
-        },
-        {
-          "path": "skills/branded-presentation",
-          "score": 93,
-          "risk": 7,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
-          "findings": [
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/branded-presentation/SKILL.md",
-              "line": 22
-            }
-          ],
-          "suppressed": []
-        },
         {
           "path": "skills/canva-agent-guide",
           "score": 95,
@@ -232,16 +198,22 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": false,
+          "partial": true,
           "coverage": 100,
-          "exceptions": [],
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/canva-instagram-post/SKILL.md",
+              "line": 35
+            }
+          ],
           "findings": [
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/canva-instagram-post/SKILL.md",
-              "line": 64
+              "line": 41
             }
           ],
           "suppressed": []
@@ -294,87 +266,72 @@
             {
               "reason": "reference_missing",
               "path": "skills/canva-resize-for-social-media/SKILL.md",
-              "line": 81
+              "line": 83
             },
             {
               "reason": "reference_missing",
               "path": "skills/canva-resize-for-social-media/SKILL.md",
-              "line": 82
+              "line": 84
             },
             {
               "reason": "reference_missing",
               "path": "skills/canva-resize-for-social-media/SKILL.md",
-              "line": 101
+              "line": 103
             },
             {
               "reason": "reference_missing",
               "path": "skills/canva-resize-for-social-media/SKILL.md",
-              "line": 102
+              "line": 104
             }
           ],
           "findings": [],
           "suppressed": []
         },
         {
-          "path": "skills/classroom-helper",
-          "score": 93,
-          "risk": 7,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
-          "findings": [
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/classroom-helper/SKILL.md",
-              "line": 24
-            }
-          ],
-          "suppressed": []
-        },
-        {
-          "path": "skills/design-translation",
-          "score": 100,
-          "risk": 0,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
-          "findings": [],
-          "suppressed": []
-        },
-        {
-          "path": "skills/generate-deck",
-          "score": 100,
-          "risk": 0,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
-          "findings": [],
-          "suppressed": []
-        },
-        {
-          "path": "skills/presentation-time-fitting",
-          "score": 100,
-          "risk": 0,
+          "path": "skills/canva-social-media-campaign",
+          "score": 89,
+          "risk": 11,
           "status": "safe",
           "partial": true,
           "coverage": 100,
           "exceptions": [
             {
               "reason": "reference_missing",
-              "path": "skills/presentation-time-fitting/SKILL.md",
-              "line": 15
+              "path": "skills/canva-social-media-campaign/SKILL.md",
+              "line": 7
             },
             {
               "reason": "reference_missing",
-              "path": "skills/presentation-time-fitting/SKILL.md",
-              "line": 21
+              "path": "skills/canva-social-media-campaign/SKILL.md",
+              "line": 66
             }
           ],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/canva-social-media-campaign/SKILL.md",
+              "line": 29
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/canva-social-media-campaign/SKILL.md",
+              "line": 99
+            }
+          ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/canva-thumbnail-maker",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         }
@@ -389,7 +346,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-26T06:39:38Z"
+      "checkedAt": "2026-12-02T02:59:24Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

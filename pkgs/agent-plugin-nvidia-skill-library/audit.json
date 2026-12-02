@@ -7,13 +7,14 @@
   "plugins": [
     {
       "name": "nvidia-skill-library",
-      "dir": "/nix/store/1frwaw8amj0fq6lpq8xw94ss13gw79nj-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-11-26.gd90390a/share/agent-plugins/nvidia-skill-library",
+      "dir": "/nix/store/nvpn8y3g7rnpfkwlhzlxibadpr402hmn-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-01.g593f333/share/agent-plugins/nvidia-skill-library",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
       "coverage": {
         "scanned": [
           "skills/accelerated-computing-cudf",
+          "skills/accelerated-computing-cugraph",
           "skills/ambient-healthcare-agent-with-nemotron-voice-agent",
           "skills/amc-run-rtsp-calibration",
           "skills/amc-run-sample-calibration",
@@ -85,6 +86,7 @@
           "skills/compute-sanitizer-diagnose-cuda-bugs",
           "skills/convert-hf-to-te",
           "skills/cuda-python",
+          "skills/cudaq-algorithms",
           "skills/cudaq-guide",
           "skills/cudaq-importing",
           "skills/cudf-query-engine-builder",
@@ -92,6 +94,7 @@
           "skills/cudnn-install",
           "skills/cuml",
           "skills/cuopt-multi-objective-exploration",
+          "skills/cute-dsl-deprecation-migration",
           "skills/dali-dynamic-mode",
           "skills/daqiri-onboarding",
           "skills/data-designer",
@@ -123,7 +126,6 @@
           "skills/doca-compress",
           "skills/doca-container-deployment",
           "skills/doca-debug",
-          "skills/doca-devemu",
           "skills/doca-dma",
           "skills/doca-dms",
           "skills/doca-dpa",
@@ -279,6 +281,9 @@
           "skills/medtech-model-evidence-export",
           "skills/modelopt-day0-release",
           "skills/modelopt-quant-recipe-search",
+          "skills/nccl-build",
+          "skills/nccl-docs",
+          "skills/nccl-tutorial",
           "skills/nemo-automodel-distributed-training",
           "skills/nemo-automodel-launcher-config",
           "skills/nemo-automodel-model-onboarding",
@@ -335,6 +340,7 @@
           "skills/newton-usage",
           "skills/nim-benchmark",
           "skills/nim-deploy",
+          "skills/nim-select",
           "skills/nim-smoke-check",
           "skills/nim-tune",
           "skills/nixl-docs",
@@ -411,6 +417,7 @@
           "skills/runai-get-workload-health-summary",
           "skills/sdm-tabular-prediction",
           "skills/skill-card-generator",
+          "skills/skillevaluator",
           "skills/tao-analyze-changenet-rca",
           "skills/tao-analyze-detection-kpi",
           "skills/tao-analyze-gaps-od-map",
@@ -600,6 +607,70 @@
             }
           ],
           "suppressed": []
+        },
+        {
+          "path": "skills/accelerated-computing-cugraph",
+          "score": 89,
+          "risk": 11,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 91.7,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/accelerated-computing-cugraph/SKILL.md",
+              "line": 21
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/accelerated-computing-cugraph/SKILL.md",
+              "line": 22
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/accelerated-computing-cugraph/SKILL.md",
+              "line": 23
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/accelerated-computing-cugraph/references/distributed-pylibcugraph.md",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/accelerated-computing-cugraph/SKILL.md",
+              "line": 35
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/accelerated-computing-cugraph/references/single-gpu.md",
+              "line": 24
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/accelerated-computing-cugraph/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/accelerated-computing-cugraph/SKILL.md",
+              "line": 36,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/ambient-healthcare-agent-with-nemotron-voice-agent",
@@ -2256,27 +2327,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 147
+              "line": 146
             },
             {
               "reason": "reference_missing",
               "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 159
+              "line": 158
             },
             {
               "reason": "reference_missing",
               "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 245
+              "line": 244
             },
             {
               "reason": "reference_missing",
               "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 253
+              "line": 252
             },
             {
               "reason": "reference_missing",
               "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 261
+              "line": 260
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/bioir-make-data-pipeline/SKILL.md",
+              "line": 269
             },
             {
               "reason": "reference_missing",
@@ -2286,37 +2362,25 @@
             {
               "reason": "reference_missing",
               "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 271
+              "line": 272
             },
             {
               "reason": "reference_missing",
               "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 273
+              "line": 280
             },
             {
               "reason": "reference_missing",
               "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 281
+              "line": 285
             },
             {
               "reason": "reference_missing",
               "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 286
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/bioir-make-data-pipeline/SKILL.md",
-              "line": 293
+              "line": 292
             }
           ],
           "findings": [
-            {
-              "id": "AS3",
-              "severity": "MEDIUM",
-              "message": "Skill Enumeration",
-              "file": "skills/bioir-make-data-pipeline/BENCHMARK.md",
-              "line": 122
-            },
             {
               "id": "AS3",
               "severity": "MEDIUM",
@@ -2344,6 +2408,13 @@
               "message": "Skill Enumeration",
               "file": "skills/bioir-make-data-pipeline/BENCHMARK.md",
               "line": 126
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/bioir-make-data-pipeline/BENCHMARK.md",
+              "line": 127
             },
             {
               "id": "EA2",
@@ -13601,6 +13672,46 @@
           "suppressed": []
         },
         {
+          "path": "skills/cudaq-algorithms",
+          "score": 85,
+          "risk": 15,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/cudaq-algorithms/references/validation.md",
+              "line": 157
+            },
+            {
+              "id": "LP4",
+              "severity": "LOW",
+              "message": "MCP Least Privilege",
+              "file": "skills/cudaq-algorithms/SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "LP4",
+              "severity": "LOW",
+              "message": "MCP Least Privilege",
+              "file": "skills/cudaq-algorithms/SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/cudaq-algorithms/references/conventions/kernel-boundaries.md",
+              "line": 123
+            }
+          ],
+          "suppressed": []
+        },
+        {
           "path": "skills/cudaq-guide",
           "score": 92,
           "risk": 8,
@@ -13909,6 +14020,145 @@
             }
           ],
           "suppressed": []
+        },
+        {
+          "path": "skills/cute-dsl-deprecation-migration",
+          "score": 11,
+          "risk": 89,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 53.8,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/cute-dsl-deprecation-migration/evals/evals.json",
+              "line": 0
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/cute-dsl-deprecation-migration/evals/files/4_5_PUBLIC_FUNCTIONS.md",
+              "line": 0
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/cute-dsl-deprecation-migration/evals/files/4_7_PUBLIC_FUNCTIONS.md",
+              "line": 0
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/cute-dsl-deprecation-migration/evals/files/4_8_PUBLIC_FUNCTIONS.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/cute-dsl-deprecation-migration/evals/files/4_8_PUBLIC_FUNCTIONS.md",
+              "line": 0
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/cute-dsl-deprecation-migration/evals/grader.py",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "AE5",
+              "severity": "HIGH",
+              "message": "analysis-evasion",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_7_PUBLIC_FUNCTIONS.md",
+              "line": 1
+            },
+            {
+              "id": "AE5",
+              "severity": "HIGH",
+              "message": "analysis-evasion",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_8_PUBLIC_FUNCTIONS.md",
+              "line": 1
+            },
+            {
+              "id": "AE5",
+              "severity": "HIGH",
+              "message": "analysis-evasion",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
+              "line": 1
+            },
+            {
+              "id": "YR4",
+              "severity": "HIGH",
+              "message": "YARA rule 'privilege_escalation_tools': Privilege escalation tools and techniques [hacktools]",
+              "file": "skills/cute-dsl-deprecation-migration/evals/grader.py",
+              "line": 2330
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/cute-dsl-deprecation-migration/evals/evals.json",
+              "line": 53
+            },
+            {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_7_PUBLIC_FUNCTIONS.md",
+              "line": 2365
+            },
+            {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_7_PUBLIC_FUNCTIONS.md",
+              "line": 7054
+            },
+            {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_8_PUBLIC_FUNCTIONS.md",
+              "line": 2592
+            },
+            {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_8_PUBLIC_FUNCTIONS.md",
+              "line": 7806
+            },
+            {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
+              "line": 2592
+            },
+            {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
+              "line": 7806
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/cute-dsl-deprecation-migration/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
         },
         {
           "path": "skills/dali-dynamic-mode",
@@ -17457,7 +17707,7 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-aes-gcm/BENCHMARK.md",
-              "line": 114
+              "line": 117
             },
             {
               "id": "EA2",
@@ -17497,37 +17747,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 61
+              "line": 62
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 94
+              "line": 95
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 113
+              "line": 114
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 178
+              "line": 179
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 204
+              "line": 205
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 219
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-argp/SKILL.md",
-              "line": 222
+              "line": 220
             },
             {
               "reason": "reference_missing",
@@ -17537,42 +17782,47 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 245
+              "line": 224
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 247
+              "line": 246
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 254
+              "line": 248
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 261
+              "line": 255
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 265
+              "line": 262
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 269
+              "line": 266
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 273
+              "line": 270
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-argp/SKILL.md",
-              "line": 280
+              "line": 274
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-argp/SKILL.md",
+              "line": 281
             }
           ],
           "findings": [
@@ -17581,7 +17831,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-argp/BENCHMARK.md",
-              "line": 116
+              "line": 117
             },
             {
               "id": "PE2",
@@ -17717,8 +17967,8 @@
         },
         {
           "path": "skills/doca-bare-metal-deployment",
-          "score": 94,
-          "risk": 6,
+          "score": 82,
+          "risk": 18,
           "status": "safe",
           "partial": true,
           "coverage": 100,
@@ -17726,80 +17976,94 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 23
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 57
+              "line": 42
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 60
+              "line": 45
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 69
+              "line": 54
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 97
+              "line": 82
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 110
+              "line": 95
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 155
+              "line": 140
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 160
+              "line": 145
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 163
+              "line": 148
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 166
+              "line": 151
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 185
+              "line": 170
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 191
+              "line": 176
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 212
+              "line": 197
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 226
+              "line": 211
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bare-metal-deployment/SKILL.md",
-              "line": 228
+              "line": 213
             }
           ],
           "findings": [
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/doca-bare-metal-deployment/BENCHMARK.md",
+              "line": 118
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/doca-bare-metal-deployment/SKILL.md",
+              "line": 4
+            },
             {
               "id": "E1",
               "severity": "MEDIUM",
@@ -17921,52 +18185,62 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 24
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 64
+              "line": 48
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 73
+              "line": 57
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 75
+              "line": 59
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 81
+              "line": 65
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 103
+              "line": 87
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 110
+              "line": 94
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 112
+              "line": 96
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 120
+              "line": 104
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 122
+              "line": 106
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-bf3-deployment/SKILL.md",
+              "line": 123
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-bf3-deployment/SKILL.md",
+              "line": 131
             },
             {
               "reason": "reference_missing",
@@ -17976,7 +18250,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 147
+              "line": 149
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-bf3-deployment/SKILL.md",
+              "line": 151
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-bf3-deployment/SKILL.md",
+              "line": 153
             },
             {
               "reason": "reference_missing",
@@ -17986,17 +18270,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 165
+              "line": 156
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 167
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 169
+              "line": 159
             },
             {
               "reason": "reference_missing",
@@ -18006,47 +18285,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 172
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-bf3-deployment/SKILL.md",
               "line": 175
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 187
+              "line": 178
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 191
+              "line": 181
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 194
+              "line": 196
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 197
+              "line": 202
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 212
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 218
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-bf3-deployment/SKILL.md",
-              "line": 220
+              "line": 204
             }
           ],
           "findings": [
@@ -18198,37 +18462,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 84
+              "line": 85
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 92
+              "line": 93
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 119
+              "line": 120
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 156
+              "line": 157
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 158
+              "line": 159
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 172
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-caps/SKILL.md",
-              "line": 180
+              "line": 173
             },
             {
               "reason": "reference_missing",
@@ -18238,27 +18497,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 211
+              "line": 182
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 213
+              "line": 212
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 267
+              "line": 214
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 270
+              "line": 268
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-caps/SKILL.md",
-              "line": 273
+              "line": 271
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-caps/SKILL.md",
+              "line": 274
             }
           ],
           "findings": [
@@ -18395,6 +18659,13 @@
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
+              "file": "skills/doca-comch/BENCHMARK.md",
+              "line": 117
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
               "file": "skills/doca-comch/SKILL.md",
               "line": 205
             },
@@ -18429,27 +18700,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 64
+              "line": 65
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 79
+              "line": 80
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 84
+              "line": 85
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 87
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 89
+              "line": 88
             },
             {
               "reason": "reference_missing",
@@ -18459,22 +18725,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 123
+              "line": 91
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 136
+              "line": 124
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 152
+              "line": 137
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 180
+              "line": 153
             },
             {
               "reason": "reference_missing",
@@ -18489,52 +18755,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 191
+              "line": 183
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 195
+              "line": 192
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 203
+              "line": 196
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 219
+              "line": 204
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 249
+              "line": 220
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 254
+              "line": 250
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 257
+              "line": 255
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 261
+              "line": 258
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 265
+              "line": 262
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-comm-channel-admin/SKILL.md",
-              "line": 269
+              "line": 266
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-comm-channel-admin/SKILL.md",
+              "line": 270
             }
           ],
           "findings": [],
@@ -18551,62 +18822,77 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 23
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 30
+              "line": 15
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 83
+              "line": 69
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 142
+              "line": 128
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 207
+              "line": 193
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 208
+              "line": 194
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 236
+              "line": 222
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 251
+              "line": 237
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 252
+              "line": 238
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 253
+              "line": 239
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 275
+              "line": 261
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 277
+              "line": 263
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 266
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 268
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 274
             },
             {
               "reason": "reference_missing",
@@ -18616,22 +18902,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 282
+              "line": 285
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 288
+              "line": 291
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 294
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-common/SKILL.md",
-              "line": 299
+              "line": 298
             },
             {
               "reason": "reference_missing",
@@ -18641,17 +18922,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-common/SKILL.md",
-              "line": 312
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-common/SKILL.md",
-              "line": 319
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-common/SKILL.md",
-              "line": 323
+              "line": 309
             }
           ],
           "findings": [
@@ -18686,37 +18957,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 67
+              "line": 68
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 121
+              "line": 122
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 131
+              "line": 132
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 199
+              "line": 200
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 233
+              "line": 234
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 248
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-compress/SKILL.md",
-              "line": 257
+              "line": 249
             },
             {
               "reason": "reference_missing",
@@ -18726,47 +18992,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 280
+              "line": 259
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 282
+              "line": 281
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 289
+              "line": 283
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 295
+              "line": 290
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 299
+              "line": 296
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 305
+              "line": 300
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 309
+              "line": 306
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 316
+              "line": 310
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-compress/SKILL.md",
-              "line": 321
+              "line": 317
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-compress/SKILL.md",
+              "line": 322
             }
           ],
           "findings": [
@@ -18775,14 +19046,21 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-compress/BENCHMARK.md",
-              "line": 129
+              "line": 115
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-compress/BENCHMARK.md",
-              "line": 131
+              "line": 117
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/doca-compress/BENCHMARK.md",
+              "line": 119
             },
             {
               "id": "EA2",
@@ -18912,32 +19190,47 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
-              "line": 24
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
-              "line": 70
+              "line": 54
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
-              "line": 71
+              "line": 55
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
-              "line": 73
+              "line": 57
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
-              "line": 106
+              "line": 90
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
-              "line": 107
+              "line": 91
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-debug/SKILL.md",
+              "line": 121
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-debug/SKILL.md",
+              "line": 132
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-debug/SKILL.md",
+              "line": 135
             },
             {
               "reason": "reference_missing",
@@ -18947,12 +19240,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
-              "line": 148
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-debug/SKILL.md",
-              "line": 151
+              "line": 152
             },
             {
               "reason": "reference_missing",
@@ -18962,12 +19250,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
-              "line": 168
+              "line": 154
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
-              "line": 169
+              "line": 161
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-debug/SKILL.md",
+              "line": 167
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-debug/SKILL.md",
+              "line": 168
             },
             {
               "reason": "reference_missing",
@@ -18977,183 +19275,25 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-debug/SKILL.md",
+              "line": 174
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-debug/SKILL.md",
+              "line": 175
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-debug/SKILL.md",
+              "line": 176
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-debug/SKILL.md",
               "line": 177
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-debug/SKILL.md",
-              "line": 183
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-debug/SKILL.md",
-              "line": 184
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-debug/SKILL.md",
-              "line": 186
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-debug/SKILL.md",
-              "line": 190
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-debug/SKILL.md",
-              "line": 191
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-debug/SKILL.md",
-              "line": 192
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-debug/SKILL.md",
-              "line": 193
             }
           ],
           "findings": [],
-          "suppressed": []
-        },
-        {
-          "path": "skills/doca-devemu",
-          "score": 88,
-          "risk": 12,
-          "status": "safe",
-          "partial": true,
-          "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 23
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 30
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 69
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 83
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 159
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 160
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 201
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 222
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 228
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 237
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 245
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 252
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 257
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 261
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 268
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 275
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 276
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-devemu/SKILL.md",
-              "line": 282
-            }
-          ],
-          "findings": [
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-devemu/CAPABILITIES.md",
-              "line": 390
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-devemu/CAPABILITIES.md",
-              "line": 390
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-devemu/SKILL.md",
-              "line": 195
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-devemu/TASKS.md",
-              "line": 147
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-devemu/references/details.md",
-              "line": 52
-            }
-          ],
           "suppressed": []
         },
         {
@@ -19276,21 +19416,21 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-dma/BENCHMARK.md",
-              "line": 112
+              "line": 115
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-dma/BENCHMARK.md",
-              "line": 113
+              "line": 116
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-dma/BENCHMARK.md",
-              "line": 114
+              "line": 117
             },
             {
               "id": "PE2",
@@ -19593,27 +19733,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 64
+              "line": 65
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 67
+              "line": 68
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 129
+              "line": 130
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 139
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 185
+              "line": 140
             },
             {
               "reason": "reference_missing",
@@ -19633,37 +19768,37 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 190
+              "line": 189
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 223
+              "line": 191
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 226
+              "line": 224
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 237
+              "line": 227
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 241
+              "line": 238
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 246
+              "line": 242
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 249
+              "line": 247
             },
             {
               "reason": "reference_missing",
@@ -19673,62 +19808,67 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 272
+              "line": 251
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 274
+              "line": 273
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 276
+              "line": 275
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 279
+              "line": 277
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 286
+              "line": 280
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 293
+              "line": 287
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 299
+              "line": 294
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 304
+              "line": 300
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 308
+              "line": 305
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 315
+              "line": 309
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 321
+              "line": 316
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 326
+              "line": 322
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-dpdk-bridge/SKILL.md",
+              "line": 327
             },
             {
               "reason": "static_parse_limit",
@@ -19742,14 +19882,14 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-dpdk-bridge/BENCHMARK.md",
-              "line": 114
+              "line": 117
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 219
+              "line": 220
             },
             {
               "id": "PE2",
@@ -20024,37 +20164,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 72
+              "line": 73
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 152
+              "line": 153
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 162
+              "line": 163
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 252
+              "line": 253
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 281
+              "line": 282
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 295
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 304
+              "line": 296
             },
             {
               "reason": "reference_missing",
@@ -20064,42 +20199,47 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 330
+              "line": 306
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 332
+              "line": 331
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 338
+              "line": 333
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 345
+              "line": 339
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 349
+              "line": 346
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 355
+              "line": 350
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 359
+              "line": 356
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-erasure-coding/SKILL.md",
-              "line": 366
+              "line": 360
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-erasure-coding/SKILL.md",
+              "line": 367
             }
           ],
           "findings": [
@@ -20115,7 +20255,7 @@
               "severity": "MEDIUM",
               "message": "Indirect Prompt Extraction",
               "file": "skills/doca-erasure-coding/SKILL.md",
-              "line": 127
+              "line": 128
             },
             {
               "id": "PE2",
@@ -20267,14 +20407,14 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-eth/BENCHMARK.md",
-              "line": 113
+              "line": 116
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-eth/BENCHMARK.md",
-              "line": 114
+              "line": 117
             },
             {
               "id": "PE2",
@@ -20479,12 +20619,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 43
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow/SKILL.md",
-              "line": 69
+              "line": 44
             },
             {
               "reason": "reference_missing",
@@ -20494,77 +20629,82 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 72
+              "line": 71
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 92
+              "line": 73
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 126
+              "line": 93
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 133
+              "line": 127
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 144
+              "line": 134
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 271
+              "line": 145
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 276
+              "line": 272
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 298
+              "line": 277
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 311
+              "line": 299
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 326
+              "line": 312
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 329
+              "line": 327
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 332
+              "line": 330
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 338
+              "line": 333
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 340
+              "line": 339
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow/SKILL.md",
-              "line": 343
+              "line": 341
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-flow/SKILL.md",
+              "line": 344
             }
           ],
           "findings": [
@@ -20573,7 +20713,7 @@
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/doca-flow/SKILL.md",
-              "line": 81
+              "line": 82
             },
             {
               "id": "RP1",
@@ -20587,7 +20727,7 @@
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/doca-flow/SKILL.md",
-              "line": 82
+              "line": 83
             },
             {
               "id": "RP1",
@@ -20601,7 +20741,7 @@
               "severity": "LOW",
               "message": "Tool Parameter Abuse",
               "file": "skills/doca-flow/SKILL.md",
-              "line": 82
+              "line": 83
             },
             {
               "id": "TM1",
@@ -20634,32 +20774,27 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 99
+              "line": 100
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 101
+              "line": 102
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 181
+              "line": 182
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 200
+              "line": 201
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 202
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 228
+              "line": 203
             },
             {
               "reason": "reference_missing",
@@ -20674,32 +20809,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 242
+              "line": 231
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 246
+              "line": 243
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 269
+              "line": 247
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 281
+              "line": 270
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 315
+              "line": 282
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 320
+              "line": 316
             },
             {
               "reason": "reference_missing",
@@ -20709,27 +20844,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 323
+              "line": 322
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 328
+              "line": 324
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 332
+              "line": 329
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 335
+              "line": 333
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 338
+              "line": 336
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-flow-tune/SKILL.md",
+              "line": 339
             }
           ],
           "findings": [
@@ -20738,14 +20878,14 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-flow-tune/BENCHMARK.md",
-              "line": 113
+              "line": 116
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-flow-tune/BENCHMARK.md",
-              "line": 114
+              "line": 117
             },
             {
               "id": "EA2",
@@ -20768,32 +20908,37 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 23
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 29
+              "line": 14
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 65
+              "line": 50
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 68
+              "line": 53
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 114
+              "line": 99
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 124
+              "line": 109
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-gpunetio/SKILL.md",
+              "line": 169
             },
             {
               "reason": "reference_missing",
@@ -20803,72 +20948,67 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 199
+              "line": 208
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 223
+              "line": 224
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 239
+              "line": 227
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 242
+              "line": 228
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 243
+              "line": 252
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 267
+              "line": 255
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 270
+              "line": 263
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 278
+              "line": 271
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 286
+              "line": 276
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 291
+              "line": 281
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 296
+              "line": 285
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 300
+              "line": 292
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 307
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-gpunetio/SKILL.md",
-              "line": 317
+              "line": 302
             }
           ],
           "findings": [
@@ -20914,37 +21054,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 23
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 173
+              "line": 158
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 216
+              "line": 201
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 218
+              "line": 203
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 220
+              "line": 205
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 221
+              "line": 206
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 237
+              "line": 222
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-hardware-safety/SKILL.md",
+              "line": 253
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-hardware-safety/SKILL.md",
+              "line": 258
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-hardware-safety/SKILL.md",
+              "line": 263
             },
             {
               "reason": "reference_missing",
@@ -20954,17 +21109,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 273
+              "line": 274
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 278
+              "line": 280
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 283
+              "line": 288
             },
             {
               "reason": "reference_missing",
@@ -20974,67 +21129,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
+              "line": 290
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-hardware-safety/SKILL.md",
+              "line": 291
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-hardware-safety/SKILL.md",
+              "line": 293
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-hardware-safety/SKILL.md",
+              "line": 294
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-hardware-safety/SKILL.md",
               "line": 295
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 303
+              "line": 296
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 304
+              "line": 297
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 305
+              "line": 299
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 306
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 308
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 309
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 310
+              "line": 300
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-hardware-safety/SKILL.md",
               "line": 311
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 312
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 314
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 315
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-hardware-safety/SKILL.md",
-              "line": 326
             }
           ],
           "findings": [
@@ -21043,21 +21183,21 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-hardware-safety/BENCHMARK.md",
-              "line": 112
+              "line": 115
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-hardware-safety/BENCHMARK.md",
-              "line": 113
+              "line": 116
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-hardware-safety/BENCHMARK.md",
-              "line": 114
+              "line": 117
             },
             {
               "id": "PE2",
@@ -21486,8 +21626,8 @@
         },
         {
           "path": "skills/doca-pcc",
-          "score": 90,
-          "risk": 10,
+          "score": 88,
+          "risk": 12,
           "status": "safe",
           "partial": true,
           "coverage": 100,
@@ -21649,7 +21789,14 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc/BENCHMARK.md",
-              "line": 123
+              "line": 111
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-pcc/BENCHMARK.md",
+              "line": 112
             },
             {
               "id": "PE2",
@@ -21872,7 +22019,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/SKILLCARD.yaml",
-              "line": 14
+              "line": 11
             },
             {
               "id": "PE2",
@@ -22163,57 +22310,67 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 19
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 112
+              "line": 101
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 129
+              "line": 118
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 154
+              "line": 143
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 187
+              "line": 176
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 193
+              "line": 182
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 197
+              "line": 186
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 221
+              "line": 210
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 245
+              "line": 234
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 246
+              "line": 235
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 269
+              "line": 258
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-programming-guide/SKILL.md",
+              "line": 263
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-programming-guide/SKILL.md",
+              "line": 268
             },
             {
               "reason": "reference_missing",
@@ -22223,17 +22380,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 279
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 285
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-programming-guide/SKILL.md",
-              "line": 288
+              "line": 277
             }
           ],
           "findings": [
@@ -22272,82 +22419,82 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 20
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 74
+              "line": 62
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 107
+              "line": 95
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 108
+              "line": 96
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 111
+              "line": 99
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 113
+              "line": 101
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 115
+              "line": 103
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 116
+              "line": 104
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 129
+              "line": 117
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 135
+              "line": 123
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 145
+              "line": 133
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 154
+              "line": 142
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 162
+              "line": 150
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 169
+              "line": 157
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 175
+              "line": 163
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 225
+              "line": 213
             }
           ],
           "findings": [],
@@ -22486,32 +22633,27 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 28
+              "line": 29
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 52
+              "line": 53
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 54
+              "line": 55
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 86
+              "line": 87
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 89
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-rmax/SKILL.md",
-              "line": 93
+              "line": 90
             },
             {
               "reason": "reference_missing",
@@ -22521,12 +22663,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 113
+              "line": 95
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 139
+              "line": 114
             },
             {
               "reason": "reference_missing",
@@ -22536,57 +22678,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 152
+              "line": 141
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 161
+              "line": 153
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 179
+              "line": 162
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 231
+              "line": 180
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 246
+              "line": 232
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 248
+              "line": 247
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 251
+              "line": 249
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 286
+              "line": 252
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 289
+              "line": 287
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 303
+              "line": 290
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 306
+              "line": 304
             },
             {
               "reason": "reference_missing",
@@ -22596,62 +22738,67 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 338
+              "line": 308
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 341
+              "line": 339
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 343
+              "line": 342
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 345
+              "line": 344
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 352
+              "line": 346
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 359
+              "line": 353
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 365
+              "line": 360
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 372
+              "line": 366
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 376
+              "line": 373
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 383
+              "line": 377
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 388
+              "line": 384
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-rmax/SKILL.md",
-              "line": 394
+              "line": 389
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rmax/SKILL.md",
+              "line": 395
             }
           ],
           "findings": [
@@ -22660,14 +22807,14 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-rmax/BENCHMARK.md",
-              "line": 113
+              "line": 116
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-rmax/BENCHMARK.md",
-              "line": 114
+              "line": 117
             },
             {
               "id": "PE2",
@@ -22688,7 +22835,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-rmax/SKILL.md",
-              "line": 283
+              "line": 284
             },
             {
               "id": "PE2",
@@ -22718,72 +22865,72 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 23
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 49
+              "line": 34
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 51
+              "line": 36
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 156
+              "line": 141
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 192
+              "line": 177
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 193
+              "line": 178
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 194
+              "line": 179
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 201
+              "line": 186
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 240
+              "line": 225
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 248
+              "line": 233
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 249
+              "line": 234
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 250
+              "line": 235
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 251
+              "line": 236
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-setup/SKILL.md",
-              "line": 252
+              "line": 237
             }
           ],
           "findings": [
@@ -22827,8 +22974,8 @@
         },
         {
           "path": "skills/doca-sha",
-          "score": 87,
-          "risk": 13,
+          "score": 89,
+          "risk": 11,
           "status": "safe",
           "partial": true,
           "coverage": 100,
@@ -22846,47 +22993,42 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 69
+              "line": 71
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 125
+              "line": 127
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 134
+              "line": 136
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 195
+              "line": 197
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 222
+              "line": 224
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 237
+              "line": 239
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 245
+              "line": 247
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 246
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-sha/SKILL.md",
-              "line": 267
+              "line": 248
             },
             {
               "reason": "reference_missing",
@@ -22896,32 +23038,37 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 275
+              "line": 271
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 280
+              "line": 277
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 284
+              "line": 282
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 289
+              "line": 286
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 293
+              "line": 291
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sha/SKILL.md",
-              "line": 300
+              "line": 295
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-sha/SKILL.md",
+              "line": 302
             }
           ],
           "findings": [
@@ -22930,14 +23077,7 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-sha/BENCHMARK.md",
-              "line": 115
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/doca-sha/BENCHMARK.md",
-              "line": 116
+              "line": 130
             },
             {
               "id": "EA2",
@@ -23069,22 +23209,22 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-sha-offload-engine/BENCHMARK.md",
-              "line": 112
+              "line": 140
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-sha-offload-engine/BENCHMARK.md",
-              "line": 113
+              "line": 141
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/doca-socket-relay",
-          "score": 93,
-          "risk": 7,
+          "score": 90,
+          "risk": 10,
           "status": "safe",
           "partial": true,
           "coverage": 100,
@@ -23102,22 +23242,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 85
+              "line": 86
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 88
+              "line": 89
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 152
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 183
+              "line": 153
             },
             {
               "reason": "reference_missing",
@@ -23137,52 +23272,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 197
+              "line": 187
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 202
+              "line": 198
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 213
+              "line": 203
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 230
+              "line": 214
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 263
+              "line": 231
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 273
+              "line": 264
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 280
+              "line": 274
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 288
+              "line": 281
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 294
+              "line": 289
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 297
+              "line": 295
             },
             {
               "reason": "reference_missing",
@@ -23192,20 +23327,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 302
+              "line": 299
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 306
+              "line": 303
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-socket-relay/SKILL.md",
-              "line": 310
+              "line": 307
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-socket-relay/SKILL.md",
+              "line": 311
             }
           ],
           "findings": [
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-socket-relay/BENCHMARK.md",
+              "line": 132
+            },
             {
               "id": "PE2",
               "severity": "MEDIUM",
@@ -23237,27 +23384,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 74
+              "line": 75
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 77
+              "line": 78
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 142
+              "line": 143
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 153
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 196
+              "line": 154
             },
             {
               "reason": "reference_missing",
@@ -23267,22 +23409,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 201
+              "line": 198
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 211
+              "line": 202
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 218
+              "line": 212
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 251
+              "line": 219
             },
             {
               "reason": "reference_missing",
@@ -23302,12 +23444,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 272
+              "line": 255
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 342
+              "line": 273
             },
             {
               "reason": "reference_missing",
@@ -23317,62 +23459,67 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 364
+              "line": 344
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 370
+              "line": 365
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 373
+              "line": 371
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 377
+              "line": 374
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 380
+              "line": 378
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 384
+              "line": 381
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 386
+              "line": 385
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 390
+              "line": 387
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 394
+              "line": 391
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 397
+              "line": 395
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 400
+              "line": 398
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-spcx-cc/SKILL.md",
-              "line": 407
+              "line": 401
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-spcx-cc/SKILL.md",
+              "line": 408
             }
           ],
           "findings": [
@@ -23407,12 +23554,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 59
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-sta/SKILL.md",
-              "line": 107
+              "line": 60
             },
             {
               "reason": "reference_missing",
@@ -23422,27 +23564,27 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 115
+              "line": 109
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 126
+              "line": 116
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 136
+              "line": 127
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 146
+              "line": 137
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 211
+              "line": 147
             },
             {
               "reason": "reference_missing",
@@ -23457,17 +23599,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 217
+              "line": 214
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 250
+              "line": 218
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 272
+              "line": 251
             },
             {
               "reason": "reference_missing",
@@ -23477,67 +23619,72 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 294
+              "line": 274
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 296
+              "line": 295
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 298
+              "line": 297
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 300
+              "line": 299
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 307
+              "line": 301
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 311
+              "line": 308
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 316
+              "line": 312
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 322
+              "line": 317
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 326
+              "line": 323
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 333
+              "line": 327
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 339
+              "line": 334
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 344
+              "line": 340
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 349
+              "line": 345
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-sta/SKILL.md",
+              "line": 350
             }
           ],
           "findings": [
@@ -23546,7 +23693,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-sta/BENCHMARK.md",
-              "line": 120
+              "line": 123
             },
             {
               "id": "PE2",
@@ -23622,27 +23769,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 86
+              "line": 87
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 126
+              "line": 127
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 129
+              "line": 130
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 152
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 175
+              "line": 153
             },
             {
               "reason": "reference_missing",
@@ -23667,82 +23809,87 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 206
+              "line": 180
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 221
+              "line": 207
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 225
+              "line": 222
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 249
+              "line": 226
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 262
+              "line": 250
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 264
+              "line": 263
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 272
+              "line": 265
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 288
+              "line": 273
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 290
+              "line": 289
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 297
+              "line": 291
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 310
+              "line": 298
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 320
+              "line": 311
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 327
+              "line": 321
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 333
+              "line": 328
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 337
+              "line": 334
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 351
+              "line": 338
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry/SKILL.md",
+              "line": 352
             }
           ],
           "findings": [
@@ -23777,52 +23924,47 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 62
+              "line": 63
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 133
+              "line": 134
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 151
+              "line": 152
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 195
+              "line": 196
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 207
+              "line": 208
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 209
+              "line": 210
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 244
+              "line": 245
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 261
+              "line": 262
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 267
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 269
+              "line": 268
             },
             {
               "reason": "reference_missing",
@@ -23832,47 +23974,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 293
+              "line": 271
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 295
+              "line": 294
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 302
+              "line": 296
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 311
+              "line": 303
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 317
+              "line": 312
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 321
+              "line": 318
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 325
+              "line": 322
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 332
+              "line": 326
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-exporter/SKILL.md",
-              "line": 338
+              "line": 333
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 339
             }
           ],
           "findings": [
@@ -23881,14 +24028,14 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-telemetry-exporter/BENCHMARK.md",
-              "line": 113
+              "line": 116
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-telemetry-exporter/BENCHMARK.md",
-              "line": 114
+              "line": 117
             },
             {
               "id": "EA2",
@@ -23937,11 +24084,6 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 47
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry-traceback-application/SKILL.md",
               "line": 48
             },
             {
@@ -23957,12 +24099,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 84
+              "line": 51
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 100
+              "line": 85
             },
             {
               "reason": "reference_missing",
@@ -23972,12 +24114,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 103
+              "line": 102
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 164
+              "line": 104
             },
             {
               "reason": "reference_missing",
@@ -23992,42 +24134,47 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 176
+              "line": 167
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 183
+              "line": 177
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 225
+              "line": 184
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 230
+              "line": 226
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 234
+              "line": 231
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 237
+              "line": 235
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
-              "line": 241
+              "line": 238
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-traceback-application/SKILL.md",
               "line": 242
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-traceback-application/SKILL.md",
+              "line": 243
             }
           ],
           "findings": [
@@ -24036,7 +24183,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/doca-telemetry-traceback-application/BENCHMARK.md",
-              "line": 120
+              "line": 123
             },
             {
               "id": "RA2",
@@ -24125,27 +24272,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 82
+              "line": 83
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 97
+              "line": 98
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 100
+              "line": 101
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 172
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 206
+              "line": 173
             },
             {
               "reason": "reference_missing",
@@ -24160,57 +24302,62 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 258
+              "line": 209
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 280
+              "line": 259
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 291
+              "line": 281
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 312
+              "line": 292
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 324
+              "line": 313
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 327
+              "line": 325
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 329
+              "line": 328
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 336
+              "line": 330
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 343
+              "line": 337
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 350
+              "line": 344
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry-utils/SKILL.md",
-              "line": 355
+              "line": 351
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-utils/SKILL.md",
+              "line": 356
             }
           ],
           "findings": [],
@@ -24410,47 +24557,42 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 65
+              "line": 66
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 68
+              "line": 69
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 102
+              "line": 103
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 127
+              "line": 128
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 137
+              "line": 138
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 150
+              "line": 151
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 194
+              "line": 195
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 196
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-urom/SKILL.md",
-              "line": 230
+              "line": 197
             },
             {
               "reason": "reference_missing",
@@ -24460,12 +24602,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 244
+              "line": 232
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 253
+              "line": 245
             },
             {
               "reason": "reference_missing",
@@ -24475,62 +24617,67 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 262
+              "line": 255
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 282
+              "line": 263
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 285
+              "line": 283
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 287
+              "line": 286
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 293
+              "line": 288
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 300
+              "line": 294
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 306
+              "line": 301
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 311
+              "line": 307
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 315
+              "line": 312
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 319
+              "line": 316
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 325
+              "line": 320
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-urom/SKILL.md",
-              "line": 335
+              "line": 326
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-urom/SKILL.md",
+              "line": 336
             }
           ],
           "findings": [
@@ -24539,14 +24686,14 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-urom/BENCHMARK.md",
-              "line": 115
+              "line": 118
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-urom/BENCHMARK.md",
-              "line": 116
+              "line": 119
             },
             {
               "id": "EA2",
@@ -24730,27 +24877,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 58
+              "line": 59
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 60
+              "line": 61
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 73
+              "line": 74
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 81
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-verbs/SKILL.md",
-              "line": 86
+              "line": 82
             },
             {
               "reason": "reference_missing",
@@ -24760,17 +24902,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 93
+              "line": 88
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 114
+              "line": 94
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 127
+              "line": 115
             },
             {
               "reason": "reference_missing",
@@ -24785,12 +24927,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 168
+              "line": 130
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 196
+              "line": 169
             },
             {
               "reason": "reference_missing",
@@ -24820,12 +24962,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 203
+              "line": 202
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 227
+              "line": 204
             },
             {
               "reason": "reference_missing",
@@ -24835,12 +24977,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 240
+              "line": 229
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 243
+              "line": 241
             },
             {
               "reason": "reference_missing",
@@ -24850,7 +24992,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 264
+              "line": 245
             },
             {
               "reason": "reference_missing",
@@ -24870,72 +25012,77 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 269
+              "line": 268
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 271
+              "line": 270
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 281
+              "line": 272
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 285
+              "line": 282
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 290
+              "line": 286
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 294
+              "line": 291
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 298
+              "line": 295
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 301
+              "line": 299
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 304
+              "line": 302
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 306
+              "line": 305
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 308
+              "line": 307
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 312
+              "line": 309
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 317
+              "line": 313
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 321
+              "line": 318
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-verbs/SKILL.md",
+              "line": 322
             }
           ],
           "findings": [],
@@ -24952,57 +25099,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 21
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 85
+              "line": 72
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 87
+              "line": 74
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 108
+              "line": 95
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 148
+              "line": 135
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 151
+              "line": 138
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 189
+              "line": 176
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 194
+              "line": 181
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 198
+              "line": 185
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 203
+              "line": 190
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-version/SKILL.md",
-              "line": 209
+              "line": 196
             }
           ],
           "findings": [
@@ -37469,6 +37616,246 @@
           "suppressed": []
         },
         {
+          "path": "skills/nccl-build",
+          "score": 73,
+          "risk": 27,
+          "status": "caution",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-build/SKILL.md",
+              "line": 6
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-build/SKILL.md",
+              "line": 26
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-build/SKILL.md",
+              "line": 46
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-build/SKILL.md",
+              "line": 108
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-build/SKILL.md",
+              "line": 134
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-build/SKILL.md",
+              "line": 153
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-build/SKILL.md",
+              "line": 172
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA1",
+              "severity": "MEDIUM",
+              "message": "Unrestricted Tool Access",
+              "file": "skills/nccl-build/BENCHMARK.md",
+              "line": 106
+            },
+            {
+              "id": "EA1",
+              "severity": "MEDIUM",
+              "message": "Unrestricted Tool Access",
+              "file": "skills/nccl-build/BENCHMARK.md",
+              "line": 106
+            },
+            {
+              "id": "EA1",
+              "severity": "MEDIUM",
+              "message": "Unrestricted Tool Access",
+              "file": "skills/nccl-build/SKILL.md",
+              "line": 71
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/nccl-build/BENCHMARK.md",
+              "line": 107
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/nccl-build/SKILL.md",
+              "line": 85
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/nccl-build/BENCHMARK.md",
+              "line": 109
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/nccl-build/SKILL.md",
+              "line": 91
+            }
+          ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/nccl-docs",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 6
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 42
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 68
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 100
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 102
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 157
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 160
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 179
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 180
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 182
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 197
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 198
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-docs/SKILL.md",
+              "line": 199
+            }
+          ],
+          "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "skills/nccl-tutorial",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-tutorial/SKILL.md",
+              "line": 6
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-tutorial/SKILL.md",
+              "line": 42
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-tutorial/SKILL.md",
+              "line": 79
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-tutorial/SKILL.md",
+              "line": 108
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-tutorial/SKILL.md",
+              "line": 175
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-tutorial/SKILL.md",
+              "line": 205
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-tutorial/SKILL.md",
+              "line": 221
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-tutorial/SKILL.md",
+              "line": 225
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nccl-tutorial/SKILL.md",
+              "line": 378
+            }
+          ],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/nccl-tutorial/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
           "path": "skills/nemo-automodel-distributed-training",
           "score": 100,
           "risk": 0,
@@ -40052,7 +40439,7 @@
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/nemo-relay-install/BENCHMARK.md",
-              "line": 110
+              "line": 139
             },
             {
               "id": "E1",
@@ -42555,6 +42942,1111 @@
               "severity": "MEDIUM",
               "message": "MCP Least Privilege",
               "file": "skills/nim-deploy/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
+          "path": "skills/nim-select",
+          "score": 0,
+          "risk": 100,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 90.5,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 27
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 28
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 30
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 33
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 48
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 55
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 59
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 64
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 67
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 80
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 81
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 83
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 85
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 86
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 87
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 89
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 91
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 93
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 94
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 95
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 96
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 101
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 103
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 107
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 110
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 111
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 112
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 114
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 119
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 120
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 122
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 124
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 125
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 133
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 139
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 141
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 153
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 157
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 159
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 161
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 163
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 164
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 170
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 171
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 172
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 176
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 177
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nim-select/SKILL.md",
+              "line": 183
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/nim-select/scripts/cnd.py",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/SKILL.md",
+              "line": 33
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/SKILL.md",
+              "line": 48
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/SKILL.md",
+              "line": 83
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/SKILL.md",
+              "line": 83
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/SKILL.md",
+              "line": 83
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 11
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 14
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 16
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 17
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 20
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 23
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 28
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 38
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 41
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 44
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 47
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 51
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 57
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 60
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 63
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 95
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 101
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 167
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 170
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 170
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 40
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 440
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 440
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 440
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/references/security.md",
+              "line": 43
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 13
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 655
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 656
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 663
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 671
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 677
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 679
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 680
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 686
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 696
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 794
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/nimselect.py",
+              "line": 1152
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/SKILL.md",
+              "line": 83
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 16
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 17
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 25
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 41
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 41
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 56
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 98
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/references/security.md",
+              "line": 51
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/references/security.md",
+              "line": 108
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 670
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 671
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 688
+            },
+            {
+              "id": "AR2",
+              "severity": "HIGH",
+              "message": "Anti-Refusal Statement",
+              "file": "skills/nim-select/SKILL.md",
+              "line": 101
+            },
+            {
+              "id": "AR2",
+              "severity": "HIGH",
+              "message": "Anti-Refusal Statement",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 31
+            },
+            {
+              "id": "AR2",
+              "severity": "HIGH",
+              "message": "Anti-Refusal Statement",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 33
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 54
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 56
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 671
+            },
+            {
+              "id": "PE4",
+              "severity": "HIGH",
+              "message": "Docker Socket Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 67
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 74
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 81
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 83
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 88
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 90
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 81
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 88
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 132
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 139
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 146
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 153
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 83
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 88
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 90
+            },
+            {
+              "id": "P1",
+              "severity": "HIGH",
+              "message": "Instruction Override",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 104
+            },
+            {
+              "id": "P1",
+              "severity": "HIGH",
+              "message": "Instruction Override",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 111
+            },
+            {
+              "id": "YR4",
+              "severity": "HIGH",
+              "message": "YARA rule 'agent_skill_prompt_injection_hidden_instructions': Prompt injection or hidden instructions embedded in AI agent skill text [agent_skills]",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 104
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 118
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 120
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 125
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 127
+            },
+            {
+              "id": "YR1",
+              "severity": "HIGH",
+              "message": "YARA rule 'agent_skill_destructive_autonomous_actions': Autonomous destructive filesystem, shell history, or repository actions in AI agent skills [agent_skills]",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 118
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 120
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 125
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 132
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 134
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 139
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 141
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 146
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 148
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 153
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 155
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 134
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 141
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 146
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 148
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 153
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 155
+            },
+            {
+              "id": "SSRF1",
+              "severity": "HIGH",
+              "message": "Cloud Metadata Access",
+              "file": "skills/nim-select/config/skillspector-baseline.yaml",
+              "line": 160
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/nim-select/scripts/ns_common.py",
+              "line": 164
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/nim-select/SKILL.md",
+              "line": 75
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/nim-select/SKILL.md",
+              "line": 162
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 17
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 403
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 277
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 304
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 318
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/nim-select/references/fit-rules.md",
+              "line": 392
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/nim-select/references/security.md",
+              "line": 83
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/nim-select/scripts/env_inspect.py",
+              "line": 89
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 397
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/nim-select/evals/evals.json",
+              "line": 399
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/nim-select/references/metadata-api.md",
+              "line": 9
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/nim-select/references/security.md",
+              "line": 14
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/nim-select/scripts/ngc_api.py",
+              "line": 11
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/nim-select/scripts/ngc_api.py",
+              "line": 41
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/nim-select/scripts/ns_common.py",
+              "line": 165
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/nim-select/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
             }
@@ -47949,11 +49441,6 @@
               "line": 0
             },
             {
-              "reason": "runtime_limit",
-              "path": "skills/omniverse-realtime-viewer/references/ovxr-foveation-and-display",
-              "line": 0
-            },
-            {
               "reason": "obfuscated_instruction_text",
               "path": "skills/omniverse-realtime-viewer/references/routing.md",
               "line": 0
@@ -47971,6 +49458,11 @@
             {
               "reason": "static_parse_limit",
               "path": "skills/omniverse-realtime-viewer/references/tauri-shm-transform-gizmo/README.md",
+              "line": 0
+            },
+            {
+              "reason": "runtime_limit",
+              "path": "skills/omniverse-realtime-viewer/references/webgl-shm-transport",
               "line": 0
             },
             {
@@ -53189,6 +54681,55 @@
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/skill-card-generator/SKILL.md",
               "line": 130,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
+          "path": "skills/skillevaluator",
+          "score": 87,
+          "risk": 13,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/skillevaluator/SKILL.md",
+              "line": 8
+            }
+          ],
+          "findings": [
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/skillevaluator/BENCHMARK.md",
+              "line": 142
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/skillevaluator/evals/evals.json",
+              "line": 102
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/skillevaluator/SKILL.md",
+              "line": 44,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/skillevaluator/SKILL.md",
+              "line": 151,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -72494,7 +74035,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-26T17:19:55Z"
+      "checkedAt": "2026-12-02T04:04:06Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
