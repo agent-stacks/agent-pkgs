@@ -798,6 +798,85 @@
               touch $out
             '';
 
+          # A stack's models are links into share/agent-models/, and its
+          # gateway's serve is wrapped as bin/<name>-gateway over them
+          # (ADR 0031). Evaluation refuses a model the gateway cannot
+          # load, a role naming a model the stack does not carry, and
+          # anything in `models` or `gateway` that is not one.
+          stack-models =
+            let
+              lib' = mkLib pkgs;
+              # buildAgentModel over a 145-byte GGUF header kept in this
+              # repository: fetchurl hands back the local file, so
+              # nothing is downloaded.
+              buildLocalModel = pkgs.callPackage ./lib/build-agent-model.nix {
+                agent-stacks = (mkPackages pkgs).agent-stacks;
+                fetchurl = _: ./tests/mk-agent-stack/tiny.gguf;
+              };
+              model = extra: buildLocalModel ({
+                name = "tiny";
+                source = {
+                  hub = "huggingface";
+                  repo = "example/tiny";
+                  revision = "0000000000000000000000000000000000000000";
+                };
+                files = [{
+                  path = "tiny.gguf";
+                  sha256 = "5aa63cb3dbda5050c6b588f9473f310c2ff1578bf60d7659555d42dd9bccbb99";
+                }];
+              } // extra);
+              tiny = model { };
+              # A gateway that prints its arguments, for the systems
+              # this flake builds.
+              gateway = formats: (pkgs.writeShellScriptBin "agent-gateway-fake" ''
+                printf '%s\n' "$@"
+              '').overrideAttrs (old: {
+                passthru = (old.passthru or { }) // {
+                  agentGateway = { inherit formats; platforms = systems; };
+                };
+              });
+              gguf = gateway [ "gguf" ];
+              call = extra: lib'.mkAgentStack ({
+                name = "models-stack";
+                harness = "claude";
+                models = [ tiny ];
+                gateway = gguf;
+                modelRoles = { default = "tiny"; };
+              } // extra);
+              stack = call { };
+              refused = extra: !(builtins.tryEval (call extra).drvPath).success;
+              gateways = mkPackages pkgs;
+            in
+            assert stack.passthru.agentStack.models == [ "tiny" ];
+            # A format the gateway does not load.
+            assert refused { gateway = gateway [ "mlx" ]; };
+            # A model on no platform the gateway runs on.
+            assert refused { models = [ (model { meta.platforms = [ "riscv64-linux" ]; }) ]; };
+            # A role naming a model the stack does not carry.
+            assert refused { modelRoles = { default = "qwen3-8b"; }; };
+            assert refused { models = [ tiny tiny ]; };
+            assert refused { models = [ gguf ]; };
+            assert refused { gateway = pkgs.hello; };
+            assert refused { gateway = "agent-gateway-llama-cpp"; };
+            # The real gateways say what they load.
+            assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.formats == [ "gguf" ];
+            assert gateways.agent-gateway-omlx.passthru.agentGateway.formats == [ "mlx" ];
+            pkgs.runCommand "stack-models" { } ''
+              # Linked, never copied.
+              [ -L ${stack}/share/agent-models/tiny ]
+              [ "$(readlink ${stack}/share/agent-models/tiny)" = \
+                ${tiny}/share/agent-models/tiny ]
+              [ -f ${stack}/share/agent-models/tiny/model.json ]
+              grep -qx "export AGENT_STACKS_GATEWAY=${gguf}/bin/agent-gateway-fake" \
+                ${stack}/bin/models-stack
+              # The launcher never starts the gateway.
+              ! grep -q serve ${stack}/bin/models-stack
+              ${stack}/bin/models-stack-gateway --listen 127.0.0.1:9 > args
+              printf '%s\n' serve ${stack}/share/agent-models --listen 127.0.0.1:9 > want
+              diff want args
+              touch $out
+            '';
+
           # The agent-gateway-* packages' shared serve, with a stub server
           # that does what no real one in their builds can be made to:
           # ignore SIGTERM, never answer, or fail a reload. Run here

@@ -1,7 +1,9 @@
 # mkAgentStack — compose plugins and one harness into a runnable stack.
 #
 #   $out/share/agent-plugins/<plugin>/   the neutral spec layout
+#   $out/share/agent-models/<model>      a link to each model package
 #   $out/bin/<name>                      launcher
+#   $out/bin/<name>-gateway              the gateway's serve, when given
 #
 # A stack runs exactly one agent. Several agents means several stacks
 # installed into one environment. All harness adaptation happens at
@@ -9,6 +11,7 @@
 { lib
 , stdenvNoCC
 , runtimeShell
+, jq
   # The agent-stacks package the launcher runs.
   # agent-pkgs binds pkgs/agent-stacks here; null falls back to PATH
   # resolution, which is what a consumer without the package gets.
@@ -29,6 +32,13 @@
   # declares", in the series it restarted on 2026-11-17), from
   # 0.10.0-331 on, which pkgs/agent-stacks pins.
 , modelRoles ? { }
+  # Model packages built by buildAgentModel, each linked, never
+  # copied, into share/agent-models/<name>/ (ADR 0031).
+, models ? [ ]
+  # An agent-gateway-* package to serve them. bin/<name>-gateway runs
+  # its serve over the stack's models, and the launcher exports its
+  # binary as AGENT_STACKS_GATEWAY; the launcher never starts it.
+, gateway ? null
   # Removed: a stack no longer has an audit output. Accepted here only
   # so that passing it fails with the reason below rather than Nix's
   # "called with unexpected argument".
@@ -103,6 +113,9 @@ let
   + lib.optionalString (checkedModelRoles != { }) ''
     export AGENT_STACKS_MODEL_ROLES=${lib.escapeShellArg modelRolesValue}
   ''
+  + lib.optionalString (checkedGateway != null) ''
+    export AGENT_STACKS_GATEWAY=${lib.escapeShellArg gatewayBin}
+  ''
   + ''
     exec ${agentStacksBin} \
       --dir "${builtins.placeholder "out"}/share" \
@@ -131,10 +144,154 @@ let
         model's name: ${lib.concatStringsSep ", " (lib.attrNames bad)}.
         Each role names a model by a string with no ',', '=' or whitespace.
       ''
+    else if models != [ ] && missingRoles != { } then
+      throw ''
+        mkAgentStack: stack '${name}' has modelRoles naming a model it
+        does not carry: ${lib.concatStringsSep ", "
+          (lib.mapAttrsToList (role: model: "${role} = ${model}") missingRoles)}.
+        The stack's models are: ${lib.concatStringsSep ", " modelNames}.
+        Add the model to `models`, or name one of these.
+      ''
     else modelRoles;
+
+  # A role names a carried model by its directory or by its ID. With
+  # no models, the roles name what the gateway lists, which only
+  # launch can see.
+  missingRoles = lib.filterAttrs
+    (_: model: !(lib.elem model (modelNames ++ modelIds)))
+    modelRoles;
 
   modelRolesValue = lib.concatStringsSep ","
     (lib.mapAttrsToList (role: model: "${role}=${model}") checkedModelRoles);
+
+  modelOf = m:
+    m.passthru.agentModel or (throw ''
+      mkAgentStack: stack '${name}': '${m.pname or m.name or "<unnamed>"}'
+      is not an agent model. Every entry in `models` must come from
+      buildAgentModel.
+    '');
+
+  modelNames = map (m: (modelOf m).name) models;
+  modelIds = map (m: (modelOf m).id) models;
+
+  modelDuplicates = lib.unique
+    (lib.filter (n: lib.count (m: m == n) modelNames > 1) modelNames);
+
+  # The gateway's own name, for messages.
+  gatewayName = gateway.pname or gateway.name or "<unnamed>";
+
+  gatewayInfo =
+    if !lib.isDerivation gateway then
+      throw ''
+        mkAgentStack: stack '${name}' passes a gateway that is not a
+        package. Pass an agent-gateway-* package:
+          gateway = agent-gateway-llama-cpp;
+      ''
+    else
+      gateway.passthru.agentGateway or (throw ''
+        mkAgentStack: stack '${name}': '${gatewayName}' is not an agent
+        gateway: it has no passthru.agentGateway. Pass an
+        agent-gateway-* package, such as agent-gateway-llama-cpp.
+      '');
+
+  # The gateway package's own binary, which launch and doctor run for
+  # describe and status.
+  gatewayBin = lib.getExe gateway;
+
+  # A model's format, where evaluation can tell it: the call's
+  # `format`, else gguf when a file is a .gguf. Safetensors are mlx or
+  # plain safetensors by their config.json, which only the build reads,
+  # so for those the build compares model.json's format instead.
+  formatOf = am:
+    if am.format or null != null then am.format
+    else if lib.any (f: lib.hasSuffix ".gguf" f.path) (am.files or [ ]) then "gguf"
+    else null;
+
+  # A remote model has no files to serve: launch talks to its endpoint,
+  # and the gateway skips it.
+  servedModels = lib.filter (m: !((modelOf m).remote or false)) models;
+
+  # What the gateway's platforms leave a model to run on.
+  sharedPlatforms = m:
+    lib.filter (s: lib.meta.availableOn (lib.systems.elaborate s) m)
+      gatewayInfo.platforms;
+
+  gatewayProblems = lib.concatMap
+    (m:
+      let
+        am = modelOf m;
+        fmt = formatOf am;
+      in
+      lib.optional (fmt != null && !lib.elem fmt gatewayInfo.formats)
+        "model '${am.name}' is ${fmt}, and gateway '${gatewayName}' loads ${
+          lib.concatStringsSep ", " gatewayInfo.formats}"
+      ++ lib.optional (sharedPlatforms m == [ ])
+        "model '${am.name}' runs on none of the platforms gateway '${gatewayName}' runs on (${
+          lib.concatStringsSep ", " gatewayInfo.platforms})")
+    servedModels;
+
+  # The models whose format only their model.json says.
+  buildCheckedModels = lib.filter (m: formatOf (modelOf m) == null) servedModels;
+
+  checkedModels =
+    if !builtins.isList models then
+      throw ''
+        mkAgentStack: stack '${name}' passes models that is not a list.
+          models = [ qwen3-8b ];
+      ''
+    else if modelDuplicates != [ ] then
+      throw ''
+        mkAgentStack: stack '${name}' has duplicate model names: ${
+          lib.concatStringsSep ", " modelDuplicates}.
+        Each model in a stack must have a unique name.
+      ''
+    else models;
+
+  checkedGateway =
+    if gateway == null then null
+    else if gatewayProblems != [ ] then
+      throw ''
+        mkAgentStack: stack '${name}' carries models gateway
+        '${gatewayName}' cannot serve:
+          ${lib.concatStringsSep "\n  " gatewayProblems}
+      ''
+    else builtins.seq gatewayInfo gateway;
+
+  linkModel = m:
+    let am = modelOf m; in
+    ''
+      ln -s "${m}/${am.path}" "$out/share/agent-models/${am.name}"
+    '';
+
+  # A model evaluation could not place: the build reads its format.
+  checkModelFormat = m:
+    let
+      am = modelOf m;
+      formats = lib.concatStringsSep " " gatewayInfo.formats;
+    in
+    ''
+      fmt=$(jq -r '.format // ""' "$out/share/agent-models/${am.name}/model.json")
+      case " ${formats} " in
+        *" $fmt "*) ;;
+        *)
+          echo "mkAgentStack: stack '${name}': model '${am.name}' is $fmt, and gateway '${gatewayName}' loads ${
+            lib.concatStringsSep ", " gatewayInfo.formats}" >&2
+          exit 1
+          ;;
+      esac
+    '';
+
+  # bin/<name>-gateway: the gateway's serve over this stack's models.
+  # Further arguments (--listen, more models directories, -- and the
+  # server's own) pass through.
+  gatewayText = ''
+    #!${runtimeShell}
+    set -eu
+    exec ${lib.escapeShellArg gatewayBin} serve \
+      "${builtins.placeholder "out"}/share/agent-models" "$@"
+  '';
+
+  hasModelsDir = checkedModels != [ ] || checkedGateway != null;
 
   pluginOf = p:
     p.passthru.agentPlugin or (throw ''
@@ -177,7 +334,7 @@ let
   '';
 in
 if args ? audit then throw removedAudit else
-stdenvNoCC.mkDerivation {
+stdenvNoCC.mkDerivation ({
   pname = "agent-stack-${name}";
   version = "0";
 
@@ -204,6 +361,13 @@ stdenvNoCC.mkDerivation {
     mkdir -p "$out/share/agent-plugins" "$out/bin"
     ${lib.concatMapStringsSep "\n" copyPlugin checkedPlugins}
     install -Dm755 "$launcherTextPath" "$out/bin/${name}"
+  '' + lib.optionalString hasModelsDir ''
+    mkdir -p "$out/share/agent-models"
+    ${lib.concatMapStringsSep "\n" linkModel checkedModels}
+  '' + lib.optionalString (checkedGateway != null) ''
+    ${lib.concatMapStringsSep "\n" checkModelFormat buildCheckedModels}
+    install -Dm755 "$gatewayTextPath" "$out/bin/${name}-gateway"
+  '' + ''
 
     runHook postInstall
   '';
@@ -212,6 +376,8 @@ stdenvNoCC.mkDerivation {
     inherit name adapter harness agentStacks;
     plugins = pluginNames;
     modelRoles = checkedModelRoles;
+    models = modelNames;
+    gateway = checkedGateway;
   };
 
   meta = {
@@ -222,4 +388,11 @@ stdenvNoCC.mkDerivation {
     category = "agent-stack";
     platforms = lib.platforms.all;
   };
-}
+} // lib.optionalAttrs (checkedGateway != null) {
+  # Attributes a stack with no gateway does not have, so its
+  # derivation is unchanged.
+  inherit gatewayText;
+  passAsFile = [ "launcherText" "gatewayText" ];
+} // lib.optionalAttrs (checkedGateway != null && buildCheckedModels != [ ]) {
+  nativeBuildInputs = [ jq ];
+})

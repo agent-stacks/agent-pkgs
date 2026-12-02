@@ -27,7 +27,7 @@ PLATFORMS = json.loads("""@platforms@""")
 
 NAME = "agent-gateway-llama-cpp"
 SERVER = "llama-server"
-FORMATS = ["gguf"]
+FORMATS = json.loads("""@formats@""")  # filled in, from passthru.agentGateway
 # What llama-server serves itself, at these paths under /v1.
 PROTOCOLS = ["anthropic-messages", "openai-chat-completions", "open-responses"]
 DEFAULT_PORT = 9931
