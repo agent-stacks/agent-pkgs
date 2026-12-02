@@ -504,20 +504,33 @@ and runs on the fully assembled, substituted tree.
 ## Model packages
 
 A model package is `pkgs/agent-model-<name>/`, a call to
-`buildAgentModel`. Until `agent-stacks import` writes model packages,
-the call is written by hand, in the shape import will record.
+`buildAgentModel`, written by `agent-stacks import`:
 
-Building one needs `agent-stacks assemble-model`, which is in
-agent-stacks 0.10.0-331 and later, the build `pkgs/agent-stacks`
-pins. This set carries no model package yet. One built against an
-older set passes a newer agent-stacks as `agentStacks`:
+```sh
+agent-stacks import hf:Qwen/Qwen3-8B-MLX-4bit --pkgs-dir pkgs
+agent-stacks import hf:Qwen/Qwen3-8B-GGUF --quant Q4_K_M --pkgs-dir pkgs
+```
+
+`hf:<org>/<repo>` names a Hugging Face repository; import pins its
+current commit and records every file the model needs with its
+sha256. A GGUF repository holds one file per quantisation, and
+`--quant` picks the one to package. The name is the organisation
+and repository, lower-cased, then the quantisation: the two above
+write
+`agent-model-qwen-qwen3-8b-mlx-4bit` and
+`agent-model-qwen-qwen3-8b-gguf-q4-k-m`. `hf:` is in the agent-stacks
+build after the one `pkgs/agent-stacks` pins; the pinned build does
+not know it, so until the pin moves, run import from that newer
+build.
+
+As for a plugin, the call is `default.json` and `default.nix` is a
+fixed template that reads it, with the same custom markers.
+`.import` records the input and its flags, `--quant` among them, so
+the hourly replay re-imports the model and moves it to the
+repository's newer commit. The call's keys are `buildAgentModel`'s
+arguments:
 
 ```nix
-{ buildAgentModel ? callPackage ../../lib/build-agent-model.nix { }
-, callPackage
-, agentStacks ? null
-}:
-
 buildAgentModel {
   name = "NAME";                    # share/agent-models/NAME
   # id = "ID";                      # the API ID; NAME by default
@@ -542,6 +555,11 @@ buildAgentModel {
   inherit agentStacks;
 }
 ```
+
+Building one needs `agent-stacks assemble-model`, which is in
+agent-stacks 0.10.0-331 and later, the build `pkgs/agent-stacks`
+pins. A package built against an older set passes a newer
+agent-stacks as `agentStacks`.
 
 Each file is its own fixed-output fetch at the pinned revision, so
 one file at one digest is one store path across packages. The output:

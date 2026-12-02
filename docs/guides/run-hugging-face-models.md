@@ -8,11 +8,66 @@ launch` asks that endpoint which models it serves and hands them to
 the agent.
 
 Nothing here is built into a package: the model stays in your own
-cache, and the agent-stacks spec calls it *borrowed*. A model built into a
-stack, *carried*, is a later step.
+cache, and the agent-stacks spec calls it *borrowed*. A model built
+into a stack is *carried*: [the stack that carries
+one](#a-stack-that-carries-the-model) needs no download step at all.
 
 This guide downloads a model, serves it, and starts Claude Code on
 it.
+
+Claude's desktop app, `claude-code-desktop`, does not use the local
+model: use `claude` in a terminal, or `codex-desktop`.
+
+## A stack that carries the model
+
+`agent-stack-claude-qwen3-8b` is Claude Code with Qwen3 8B and the
+gateway that serves it, built into one package. On a Mac with Apple
+silicon it carries the MLX build of the model, 4-bit, served by
+`agent-gateway-omlx`; on Linux the GGUF build, Q4_K_M, served by
+`agent-gateway-llama-cpp`. Either is about 5 GB, fetched once when
+the package is installed or built, and kept in the Nix store.
+
+Install it with Flox, which takes it from the catalog:
+
+```sh
+flox install agent-stacks/agent-stack-claude-qwen3-8b
+```
+
+or with Nix:
+
+```sh
+nix profile install github:agent-stacks/agent-pkgs#agent-stack-claude-qwen3-8b
+```
+
+Either puts two commands on your `PATH`. Start the gateway and leave
+it running:
+
+```sh
+claude-qwen3-8b-gateway
+```
+
+It prints `ready` once the model is served. Then, in another
+terminal:
+
+```sh
+claude-qwen3-8b
+```
+
+The launcher names the gateway to `agent-stacks launch`, which asks
+it where it listens and starts Claude Code with Qwen3 8B as its
+model. Nothing is downloaded with `hf`, and no URL is passed. Without
+installing anything, `nix build
+github:agent-stacks/agent-pkgs#agent-stack-claude-qwen3-8b` gives the
+same two commands under `./result/bin/`.
+
+The gateway also serves what is in your Hugging Face cache, as in the
+steps below, so a model you downloaded yourself is listed beside the
+carried one. To build a stack of your own that carries another model,
+see `models` and `gateway` in the [mkAgentStack
+reference](../reference/mk-agent-stack.md#models-and-the-gateway).
+
+The rest of this guide is the borrowed path: a model you download
+yourself.
 
 ## Prerequisites
 
