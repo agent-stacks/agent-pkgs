@@ -788,6 +788,39 @@
               touch $out
             '';
 
+          # A stack's agent is any name `agent-stacks launch` takes, and
+          # no other: its agents and its desktop apps
+          # (`supported_names` in agent-stacks'
+          # crates/agent-stacks/src/launch/agent.rs). The launcher hands
+          # the name to launch as it was given.
+          stack-agents =
+            let
+              lib' = mkLib pkgs;
+              call = harness: lib'.mkAgentStack {
+                name = "agent-stack";
+                inherit harness;
+              };
+              agents = [
+                "agent-deck"
+                "claude"
+                "codex"
+                "opencode"
+                "opencode2"
+                "pi"
+                "codex-desktop"
+                "claude-code-desktop"
+              ];
+              refused = h: !(builtins.tryEval (call h).drvPath).success;
+            in
+            assert refused "claude-code";
+            assert refused "opencode3";
+            assert refused "/nix/store/x/bin/claude-desktop";
+            pkgs.runCommand "stack-agents" { } (nixpkgs.lib.concatMapStrings (agent: ''
+              grep -q ' launch ${agent} -- "\$@"$' ${call agent}/bin/agent-stack
+            '') agents + ''
+              touch $out
+            '');
+
           # modelRoles reaches launch as AGENT_STACKS_MODEL_ROLES, which
           # the launcher exports (agent-stacks ADR 0054, "Launch runs
           # each model role on the model the stack declares"); a stack with

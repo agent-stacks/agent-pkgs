@@ -193,11 +193,15 @@ same way but is not reproducible: nothing ties the launcher to a
 particular closure at that location.
 
 The agent is identified by the binary's basename, matched against
-`knownAdapters` in `lib/mk-agent-stack.nix`, which mirrors the agents
-`agent-stacks launch` registers (`launch.RegisteredNames`, listed in
-the agent-stacks repo's `docs/architecture/launch.md`). Adding an agent
-there means adding it here too. There is no table mapping package
-names to agent names.
+`knownAdapters` in `lib/mk-agent-stack.nix`, which mirrors every name
+`agent-stacks launch` takes: its agents (`Agent::ALL`) and its desktop
+apps (`desktop::APPS`), joined by `supported_names` in the agent-stacks
+repo's `crates/agent-stacks/src/launch/agent.rs`. They are
+`agent-deck`, `claude`, `codex`, `opencode`, `opencode2`, `pi`,
+`codex-desktop` and `claude-code-desktop`. A desktop app is named,
+not pinned: `harness = "codex-desktop"`. Adding an agent there means
+adding it here too, and to the flake's `stack-agents` check. There is
+no table mapping package names to agent names.
 
 A package without `meta.mainProgram` is rejected: pass the binary
 path instead. Reading the package's `bin/` during evaluation would
