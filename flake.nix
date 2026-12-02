@@ -539,9 +539,33 @@
                 if [ "$(uname -s)" = Linux ] && grep -q 'Nix daemon' notes; then echo "said the Nix daemon is reachable on Linux"; exit 1; fi
               done
 
+              # agent-stacks ADR 0061: launch names the model gateway. A
+              # remote one's host is allowed; srt cannot open one loopback
+              # port, so on macOS a gateway there turns allowLocalBinding
+              # on, unless the options keep it off, and Linux is told the
+              # agent cannot reach it. Each case is said on stderr.
+              ${srt} --options '{"modelGateway":{"host":"models.example.com","loopback":false,"port":8443}}' -- true > g.json 2>notes
+              jq -e '.network.allowedDomains | index("models.example.com")' g.json
+              jq -e '.network | has("allowLocalBinding") | not' g.json
+              ${srt} --options '{"modelGateway":{"host":"2001:db8::1","loopback":false,"port":80}}' -- true > g6.json 2>/dev/null
+              jq -e '.network.allowedDomains | index("[2001:db8::1]")' g6.json
+              ${srt} --options '{"modelGateway":{"host":"127.0.0.1","loopback":true,"port":18080}}' -- true > l.json 2>notes
+              jq -e '.network.allowedDomains | index("127.0.0.1") | not' l.json
+              if [ "$(uname -s)" = Darwin ]; then
+                jq -e '.network.allowLocalBinding == true' l.json
+                grep -q 'cannot open one loopback port, so allowLocalBinding is on for the model gateway at 127.0.0.1:18080' notes
+                ${srt} --options '{"allowLocalBinding":false,"modelGateway":{"host":"127.0.0.1","loopback":true,"port":18080}}' -- true > lf.json 2>notes
+                jq -e '.network | has("allowLocalBinding") | not' lf.json
+                grep -q 'the agent cannot reach it' notes
+              else
+                grep -q "on this machine's loopback, which srt's sandbox cannot reach on Linux" notes
+              fi
+
               for bad in '[1]' '{"allowedDomains":"x"}' '{"allowedDomains":[1]}' '{"allowedDomains":true}' \
                 '{"enableWeakerNetworkIsolation":"yes"}' '{"enableWeakerNetworkIsolation":[true]}' '{"other":[]}' '{nope' \
-                '{"allowUnixSockets":"/var/run/docker.sock"}' '{"allowLocalBinding":"yes"}'; do
+                '{"allowUnixSockets":"/var/run/docker.sock"}' '{"allowLocalBinding":"yes"}' \
+                '{"modelGateway":"127.0.0.1:1"}' '{"modelGateway":{"host":"h","port":0,"loopback":true}}' \
+                '{"modelGateway":{"host":"h","port":1}}'; do
                 if ${srt} --options "$bad" -- true >/dev/null 2>err; then echo "accepted $bad"; exit 1; fi
                 [ -s err ] || { echo "no reason for $bad"; exit 1; }
               done

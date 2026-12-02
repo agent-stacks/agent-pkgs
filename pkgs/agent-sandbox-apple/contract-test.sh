@@ -252,6 +252,22 @@ has '(.allow | sort) == (["api.anthropic.com", "platform.claude.com", "claude.ai
 has '.startup == ["api.flox.dev", "s3.us-east-1.amazonaws.com", "cache.nixos.org"]'
 grep -q 'github.com' err || fail "allowedDomains not named: $(cat err)"
 
+# agent-stacks ADR 0061: a remote gateway's host name joins the list;
+# one on the Mac's loopback, or named by an address, cannot be reached,
+# which is said.
+dry --options '{"allowedDomains":["github.com"],"modelGateway":{"host":"models.example.com","loopback":false,"port":8443}}' \
+  -- claude >out 2>err || fail "dry run with a remote gateway: $(cat err)"
+has '(.allow | index("models.example.com")) and (.allow | index("github.com"))'
+if grep -q 'model gateway' err; then fail "named a reachable gateway: $(cat err)"; fi
+dry --options '{"modelGateway":{"host":"127.0.0.1","loopback":true,"port":8080}}' -- claude >out 2>err ||
+  fail "dry run with a loopback gateway: $(cat err)"
+has '.allow | index("127.0.0.1") | not'
+grep -q "model gateway at 127.0.0.1:8080 is on this Mac's loopback" err || fail "loopback gateway not named: $(cat err)"
+dry --options '{"modelGateway":{"host":"10.0.0.5","loopback":false,"port":8080}}' -- claude >out 2>err ||
+  fail "dry run with a gateway named by an address: $(cat err)"
+has '.allow | index("10.0.0.5") | not'
+grep -q 'proxy reaches host names only' err || fail "address gateway not named: $(cat err)"
+
 # claude.ai connectors: off by default, and then Claude is told so.
 has '.env | index("ENABLE_CLAUDEAI_MCP_SERVERS")'
 has '.allow | index("mcp-proxy.anthropic.com") | not'
@@ -342,6 +358,7 @@ refuse() { # <what> <message pattern> <command...>
 }
 
 refuse "unknown key" nope dry --options '{"nope":1}' -- claude
+refuse "a modelGateway that is not an object" modelGateway dry --options '{"modelGateway":"127.0.0.1:1"}' -- claude
 refuse "the old writableGitHooks" writableGitHooks dry --options '{"writableGitHooks":true}' -- claude
 refuse "a non-boolean claudeConnectors" claudeConnectors dry --options '{"claudeConnectors":"yes"}' -- claude
 refuse "cpus as a string" cpus dry --options '{"cpus":"4"}' -- claude

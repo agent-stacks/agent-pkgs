@@ -23,6 +23,13 @@
 #   - the caller's options: lists added to the above, and switches that
 #     are off unless true. A switch weakens the sandbox, so each one
 #     that is on is named on stderr at every launch.
+#   - modelGateway, which agent-stacks launch sets when it hands the
+#     agent a model gateway (agent-stacks ADR 0061). A remote gateway's
+#     host joins allowedDomains. srt cannot open one port on loopback:
+#     on macOS a gateway there turns allowLocalBinding on, which opens
+#     all of loopback, unless the options set it to false; on Linux the
+#     agent has a loopback of its own and cannot reach the machine's at
+#     all. Either way it is said on stderr at every launch.
 #
 # Found by James Bayer's tests (agent-stacks-sandbox-lab) and recorded in
 # spec proposal 0001, appendix A. AGENT_SANDBOX_SRT_DRY_RUN=1 prints the
@@ -107,7 +114,7 @@ in
 
     jq -e 'type == "object"' >/dev/null 2>&1 <<<"$opts" ||
       die "options must be a JSON object, got: $opts"
-    known=$(jq -cn --argjson l "$lists" --argjson s "$switches" '$l + $s')
+    known=$(jq -cn --argjson l "$lists" --argjson s "$switches" '$l + $s + ["modelGateway"]')
     unknown=$(jq -r --argjson k "$known" 'keys - $k | join(", ")' <<<"$opts")
     [ -z "$unknown" ] || die "unknown option: $unknown (srt takes $(jq -r 'join(", ")' <<<"$known"))"
     bad=$(jq -r --argjson l "$lists" '[to_entries[] | select(.key | IN($l[]))
@@ -116,6 +123,26 @@ in
     bad=$(jq -r --argjson s "$switches" '[to_entries[] | select(.key | IN($s[]))
       | select((.value | type) != "boolean") | .key] | join(", ")' <<<"$opts")
     [ -z "$bad" ] || die "option $bad must be true or false"
+    # modelGateway is agent-stacks launch's own (agent-stacks ADR 0061):
+    # where the model gateway the agent is handed listens.
+    jq -e '(has("modelGateway") | not) or (.modelGateway | type == "object"
+      and (.host | type == "string" and length > 0)
+      and (.port | type == "number" and . == floor and . >= 1 and . <= 65535)
+      and (.loopback | type == "boolean"))' >/dev/null <<<"$opts" ||
+      die "option modelGateway must be {\"host\": <string>, \"port\": <1-65535>, \"loopback\": <true or false>}, as agent-stacks launch writes it"
+    # srt has no rule for one loopback port, so a gateway on loopback
+    # needs all of it on macOS. Linux has none to give.
+    gw_loop=$(jq -r 'if .modelGateway.loopback == true then "\(.modelGateway.host):\(.modelGateway.port)" else "" end' <<<"$opts")
+    if [ -n "$gw_loop" ] && [ "$(uname -s)" = Darwin ]; then
+      if jq -e '.allowLocalBinding == false' >/dev/null <<<"$opts"; then
+        echo "agent-sandbox-srt: the model gateway at $gw_loop is on loopback, which allowLocalBinding false keeps closed: the agent cannot reach it" >&2
+      else
+        echo "agent-sandbox-srt: srt cannot open one loopback port, so allowLocalBinding is on for the model gateway at $gw_loop" >&2
+        opts=$(jq -c '.allowLocalBinding = true' <<<"$opts")
+      fi
+    elif [ -n "$gw_loop" ]; then
+      echo "agent-sandbox-srt: the model gateway at $gw_loop is on this machine's loopback, which srt's sandbox cannot reach on Linux: the agent cannot reach it; agent-sandbox-nono can open its port" >&2
+    fi
 
     # Every host the staged plugins' MCP servers reach.
     mcp_hosts="[]"
@@ -164,7 +191,9 @@ in
     settings=$(mktemp "''${TMPDIR:-/tmp}/agent-sandbox-srt.XXXXXX")
     jq -n --argjson o "$opts" --argjson mcp "$mcp_hosts" --argjson darwin "$darwin" --arg bwrap "$bwrap" '{
       network: ({
-        allowedDomains: (["api.anthropic.com", "platform.claude.com"] + $mcp + ($o.allowedDomains // []) | unique),
+        allowedDomains: (["api.anthropic.com", "platform.claude.com"] + $mcp + ($o.allowedDomains // [])
+          + (if $o.modelGateway.loopback == false then
+               [$o.modelGateway.host | if test(":") then "[\(.)]" else . end] else [] end) | unique),
         deniedDomains: []
       } + (if $darwin then {allowMachLookup: ["com.apple.pasteboard.1"]} else {} end)),
       filesystem: {

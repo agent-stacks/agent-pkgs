@@ -16,6 +16,11 @@
 #   - forwardLogin, forwardFloxhubToken (false): pass the Claude login,
 #     or the FloxHub token, into the pod;
 #   - ttl (4h): when the cluster deletes a Sandbox left behind.
+#   - modelGateway, which agent-stacks launch sets when it hands the
+#     agent a model gateway (agent-stacks ADR 0061). The pod's network
+#     is the cluster's, so a remote gateway needs nothing; one on this
+#     machine's loopback is out of the pod's reach, which is said on
+#     stderr.
 #
 # When the environment has flox-agent, the agent runs through
 # `flox-agent launch`, which gives it the stack's plugins.
@@ -47,7 +52,7 @@
       exit 2
     }
     kubectl=''${AGENT_SANDBOX_K8S_KUBECTL:-${lib.getExe kubectl}}
-    keys='["environment", "context", "namespace", "copyWorkspace", "copyWorkspaceBack", "forwardLogin", "forwardFloxhubToken", "ttl"]'
+    keys='["environment", "context", "namespace", "copyWorkspace", "copyWorkspaceBack", "forwardLogin", "forwardFloxhubToken", "ttl", "modelGateway"]'
 
     opts="{}"
     while [ $# -gt 0 ]; do
@@ -76,11 +81,21 @@
       die "options must be a JSON object, got: $opts"
     unknown=$(jq -r --argjson k "$keys" 'keys - $k | join(", ")' <<<"$opts")
     [ -z "$unknown" ] || die "unknown option: $unknown (k8s takes $(jq -r 'join(", ")' <<<"$keys"))"
-    bad=$(jq -r 'to_entries[] | select(
+    bad=$(jq -r 'to_entries[] | select(.key != "modelGateway") | select(
         if (.key | IN("copyWorkspace", "copyWorkspaceBack", "forwardLogin", "forwardFloxhubToken"))
         then (.value | type) != "boolean"
         else (.value | type) != "string" or .value == "" end) | .key' <<<"$opts")
     [ -z "$bad" ] || die "option $(head -n1 <<<"$bad") has the wrong type (see the options in agent-sandbox-k8s's header)"
+    # modelGateway is agent-stacks launch's own (agent-stacks ADR 0061):
+    # where the model gateway the agent is handed listens.
+    jq -e '(has("modelGateway") | not) or (.modelGateway | type == "object"
+      and (.host | type == "string" and length > 0)
+      and (.port | type == "number" and . == floor and . >= 1 and . <= 65535)
+      and (.loopback | type == "boolean"))' >/dev/null <<<"$opts" ||
+      die "option modelGateway must be {\"host\": <string>, \"port\": <1-65535>, \"loopback\": <true or false>}, as agent-stacks launch writes it"
+    if jq -e '.modelGateway.loopback == true' >/dev/null <<<"$opts"; then
+      echo "agent-sandbox-k8s: the model gateway at $(jq -r '.modelGateway | "\(.host):\(.port)"' <<<"$opts") is on this machine's loopback, which the pod cannot reach: the agent cannot reach it" >&2
+    fi
     opts=$(jq -c '{namespace: "agent-sandbox", copyWorkspace: true, copyWorkspaceBack: false,
       forwardLogin: false, forwardFloxhubToken: false, ttl: "4h"} + .' <<<"$opts")
     jq -e '.ttl | test("^[0-9]+[smhd]$")' >/dev/null <<<"$opts" ||
