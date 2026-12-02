@@ -227,9 +227,9 @@ On `127.0.0.1` with no browser origin allowed, no API key is needed.
 llama-server started with its defaults warns `no API key is set and
 CORS allows all origins`; started by the gateway it does not, as its
 CORS is closed. llama-server takes a key as `agent-gateway-llama-cpp
-serve -- --api-key <key>`, but launch sends the model none (Claude
-Code gets an empty key, opencode a placeholder), so an agent it
-starts is then refused.
+serve -- --api-key <key>`, but launch hands an agent no real key
+(at most the placeholder `agent-stacks`, and codex none), so an
+agent it starts is then refused.
 
 To give oMLX an API key, set `OMLX_API_KEY` in the environment of
 `serve` and of every `status` call, launch's included. Passing it as
@@ -279,6 +279,11 @@ one the agent starts with. Launch hides a model whose context window
 is too small for the agent, and warns about one that is tight; the
 rules are in agent-stacks'
 [model gateway reference](https://github.com/agent-stacks/agent-stacks-cli/blob/main/docs/reference/model-gateway.md).
+
+The other agents take the same flags: `codex`, `opencode`,
+`opencode2`, `pi` and `agent-deck`, and the `codex-desktop` app.
+Each talks the protocols that reference lists, and launch stops when
+the gateway speaks none of them.
 
 ## Models in a folder of your own
 
