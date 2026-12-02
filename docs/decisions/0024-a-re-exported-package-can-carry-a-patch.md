@@ -69,18 +69,18 @@ A change every user of the package would want goes upstream instead.
 
 ## Amended 2026-11-23
 
-The patch now carries one env var. `CODEX_FLOX_PLUGIN_ROOT` names a
-folder laid out as `<marketplace>/<plugin>/`. Codex loads a plugin
-with a folder there from that folder, at version `flox`, instead of
-from `$CODEX_HOME/plugins/cache/`, and never refreshes its cache copy.
-Plugins are still turned on with `-c plugins.<id>.enabled=true`, where
-`<id>` is `<plugin>@<marketplace>`. So `agent-stacks launch` can hand
-codex plugins for one process without writing the cache.
+The patch now carries two env vars:
 
-`CODEX_FLOX_SKILL_ROOTS`, the env var the context names, is dropped:
-agent-stacks no longer sets it, and hands codex skills inside plugins
-(agent-stacks ADR 0007, amended 2026-11-30).
-`CODEX_FLOX_INSTRUCTIONS_FILE` is dropped too: nothing set it.
+- `CODEX_FLOX_PLUGIN_ROOT` names a folder laid out as
+  `<marketplace>/<plugin>/`. Codex loads a plugin with a folder there
+  from that folder, at version `flox`, instead of from
+  `$CODEX_HOME/plugins/cache/`, and never refreshes its cache copy.
+  Plugins are still turned on with `-c plugins.<id>.enabled=true`,
+  where `<id>` is `<plugin>@<marketplace>`. So `agent-stacks launch`
+  can hand codex plugins for one process without writing the cache.
+- `CODEX_FLOX_SKILL_ROOTS` stays until agent-stacks stops setting it.
+
+`CODEX_FLOX_INSTRUCTIONS_FILE` is dropped: nothing set it.
 
 Plugin data stays in `$CODEX_HOME/plugins/data`, and codex's own
 install and uninstall still act only on the cache. A plugin folder may
@@ -89,13 +89,8 @@ hook approval carries over between folders when the files are the
 same. Executor capability discovery, off by default, reads only the
 cache.
 
-agent-stacks tells a patched codex by this env var's name in the
-binary. An agent-stacks from before its launch used the plugin root,
-such as the 0.10.0 release, looks for `CODEX_FLOX_SKILL_ROOTS`
-instead: it reports this codex as unpatched, and the codex gets none
-of the stack's skills. A stack whose harness is this set's codex
-gets, by default, its agent-stacks from the same revision, so the two
-agree.
+agent-stacks will tell a patched codex by this variable's name once
+its launch uses it; today it still looks for `CODEX_FLOX_SKILL_ROOTS`.
 
 The plugin root is also asked of codex upstream. If codex adds one,
 the patch drops this part.
@@ -118,6 +113,27 @@ command.
 The codex build's check also runs the command, and fails when it
 prints no instructions, so a codex bump that moves them is caught by
 Hydra's build.
+
+## Amended 2026-12-02
+
+The patch drops `CODEX_FLOX_SKILL_ROOTS`, the env var the context
+names. The agent-stacks this set pins no longer sets it, and hands
+codex skills inside plugins through `CODEX_FLOX_PLUGIN_ROOT`
+(agent-stacks ADR 0007, amended 2026-11-30). The patch now carries
+that one env var and the `codex debug base-instructions` command.
+The upstream option above now means a per-process plugin folder: if
+codex adds one, the plugin-root part of the patch can go.
+
+agent-stacks tells a patched codex by finding the name
+`CODEX_FLOX_PLUGIN_ROOT` in its binary. An older agent-stacks, such as
+the 0.10.0 release, looks for `CODEX_FLOX_SKILL_ROOTS` instead, so it
+reports this codex as unpatched and codex gets no skills from it. A
+stack built with this set runs this set's agent-stacks by default, so
+the two match.
+
+The codex build's check now also loads a plugin's skill from the root,
+and fails if the skill loads without it, since plugins are now the
+only way agent-stacks hands codex skills.
 
 ---
 

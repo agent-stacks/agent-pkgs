@@ -337,7 +337,7 @@ rebuilds them against the nixpkgs it pins and re-exports them under
 their own names, with no prefix, so `claude-code`, `codex` and
 `opencode` are attributes of `agent-pkgs.packages.<system>` directly
 ([ADR 0008](../decisions/0008-re-export-llm-agents-nix.md)). Nothing
-here packages an agent itself. Only `codex` is changed, patched so
+here packages an agent itself. Only `codex` is patched, so
 `agent-stacks launch` can hand it plugins through
 `CODEX_FLOX_PLUGIN_ROOT`
 ([ADR 0024](../decisions/0024-a-re-exported-package-can-carry-a-patch.md)).
@@ -435,7 +435,7 @@ execs the agent pointed at it. Each adapter does that differently:
 | ------------ | --------------------- |
 | `claude` | `--plugin-dir <staged>/plugins/caveman`, a tree with `.claude-plugin/plugin.json` and `skills/` |
 | `pi` | `--skill <staged>/skills/caveman` |
-| `codex` | written as the Codex plugin `<staged>/codex-plugins/<marketplace>/caveman`, in the folder `CODEX_FLOX_PLUGIN_ROOT` names, and turned on with `-c plugins.caveman@<marketplace>.enabled=true` unless the user's Codex config turns it off |
+| `codex` | written as a codex plugin to `<staged>/codex-plugins/<marketplace>/caveman`, under the folder `CODEX_FLOX_PLUGIN_ROOT` names, and turned on with `-c plugins.caveman@<marketplace>.enabled=true` unless the user's codex config turns it off |
 | `opencode` | staged to `<staged>/skills/caveman` |
 | `agent-deck` | a seeded `config.toml` whose tool command is `agent-stacks launch claude --`, so it inherits claude's staging |
 

@@ -2,10 +2,11 @@
 # llm-agents.nix's shared-nixpkgs overlay. ADR 0024.
 final: prev: {
   llm-agents = prev.llm-agents // {
-    # Adds the env var agent-stacks passes plugins through
-    # (agent-stacks ADR 0007, ADR 0024 here), and `codex debug
-    # base-instructions`, which prints the instructions agent-stacks
-    # puts in the model catalog it hands codex for a model gateway.
+    # Adds CODEX_FLOX_PLUGIN_ROOT, the env var agent-stacks passes
+    # plugins through (agent-stacks ADR 0007, ADR 0024 here), and
+    # `codex debug base-instructions`, which prints the instructions
+    # agent-stacks puts in the model catalog it hands codex for a model
+    # gateway.
     #
     # builtins.path gives the patch its own store path. A plain path sits
     # inside this flake's source, so every commit would rebuild codex.
@@ -19,19 +20,24 @@ final: prev: {
 
       # A patch that still applies and compiles can stop working after a
       # codex bump. Fail the build if codex no longer loads a plugin's
-      # MCP server from CODEX_FLOX_PLUGIN_ROOT, or loads it without one.
+      # MCP server or skill from CODEX_FLOX_PLUGIN_ROOT, or loads them
+      # without one. Plugins are the only way agent-stacks hands codex
+      # skills.
       postInstallCheck = (old.postInstallCheck or "") + ''
         plugin_root=$(mktemp -d)
         probe=$plugin_root/flox-check/probe
         mkdir -p $probe/.codex-plugin
         echo '{"name":"probe","version":"1.0.0"}' > $probe/.codex-plugin/plugin.json
         echo '{"mcpServers":{"flox-probe":{"command":"true"}}}' > $probe/.mcp.json
-        servers() {
+        mkdir -p $probe/skills/probe-skill
+        printf -- '---\nname: probe-skill\ndescription: Flox probe.\n---\n' \
+          > $probe/skills/probe-skill/SKILL.md
+        probe_codex() {
           HOME=$(mktemp -d) CODEX_HOME=$(mktemp -d) \
-            $out/bin/codex -c plugins.probe@flox-check.enabled=true mcp list < /dev/null
+            $out/bin/codex -c plugins.probe@flox-check.enabled=true "$@" < /dev/null
         }
-        with_root=$(CODEX_FLOX_PLUGIN_ROOT=$plugin_root servers)
-        without_root=$(servers)
+        with_root=$(CODEX_FLOX_PLUGIN_ROOT=$plugin_root probe_codex mcp list)
+        without_root=$(probe_codex mcp list)
         if [[ $with_root != *flox-probe* ]]; then
           echo "codex did not load a plugin from CODEX_FLOX_PLUGIN_ROOT:" >&2
           echo "$with_root" >&2
@@ -39,6 +45,16 @@ final: prev: {
         fi
         if [[ $without_root == *flox-probe* ]]; then
           echo "codex loaded a plugin with CODEX_FLOX_PLUGIN_ROOT unset" >&2
+          exit 1
+        fi
+        skills_with=$(CODEX_FLOX_PLUGIN_ROOT=$plugin_root probe_codex debug prompt-input)
+        skills_without=$(probe_codex debug prompt-input)
+        if [[ $skills_with != *probe:probe-skill* ]]; then
+          echo "codex did not load a plugin's skill from CODEX_FLOX_PLUGIN_ROOT" >&2
+          exit 1
+        fi
+        if [[ $skills_without == *probe:probe-skill* ]]; then
+          echo "codex loaded a plugin's skill with CODEX_FLOX_PLUGIN_ROOT unset" >&2
           exit 1
         fi
         instructions=$(HOME=$(mktemp -d) CODEX_HOME=$(mktemp -d) \
