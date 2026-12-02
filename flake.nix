@@ -766,7 +766,7 @@
             '';
 
           # modelRoles reaches launch as AGENT_STACKS_MODEL_ROLES, which
-          # the launcher exports (agent-stacks ADR 0052, "Launch runs
+          # the launcher exports (agent-stacks ADR 0054, "Launch runs
           # each model role on the model the stack declares"); a stack with
           # none exports nothing, and a role or model that cannot be
           # written into the variable fails evaluation.
