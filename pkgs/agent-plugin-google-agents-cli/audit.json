@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "google-agents-cli",
-      "dir": "/nix/store/m3lgqvqhchabfxd579a7fl6knk97cjmr-agent-plugin-google-agents-cli-1.16.0/share/agent-plugins/google-agents-cli",
+      "dir": "/nix/store/a52scl9xd2q3hq15vabkqvhfg86n8rd2-agent-plugin-google-agents-cli-1.17.0/share/agent-plugins/google-agents-cli",
       "spec": "1.1.0",
-      "score": 8,
+      "score": 25,
       "status": "do not install",
       "coverage": {
         "scanned": [
@@ -29,12 +29,32 @@
       "components": [
         {
           "path": "skills/google-agents-cli-adk-code",
-          "score": 8,
-          "risk": 92,
+          "score": 49,
+          "risk": 51,
           "status": "do not install",
           "partial": true,
-          "coverage": 85.7,
+          "coverage": 86.7,
           "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-adk-code/SKILL.md",
+              "line": 27
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-adk-code/SKILL.md",
+              "line": 28
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-adk-code/SKILL.md",
+              "line": 33
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/google-agents-cli-adk-code/references/adk-deploy.md",
+              "line": 0
+            },
             {
               "reason": "static_parse_limit",
               "path": "skills/google-agents-cli-adk-code/references/adk-python-workflows.md",
@@ -43,60 +63,53 @@
           ],
           "findings": [
             {
-              "id": "SC2",
+              "id": "P2",
               "severity": "HIGH",
-              "message": "External Script Fetching",
-              "file": "skills/google-agents-cli-adk-code/SKILL.md",
-              "line": 65
+              "message": "Hidden Instructions",
+              "file": "skills/google-agents-cli-adk-code/references/adk-deploy.md",
+              "line": 19
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "skills/google-agents-cli-adk-code/references/adk-go.md",
-              "line": 33
+              "file": "skills/google-agents-cli-adk-code/references/adk-java.md",
+              "line": 21
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "skills/google-agents-cli-adk-code/references/adk-python.md",
-              "line": 22
+              "file": "skills/google-agents-cli-adk-code/references/adk-java.md",
+              "line": 129
             },
             {
-              "id": "P3",
+              "id": "PE3",
               "severity": "HIGH",
-              "message": "Exfiltration Commands",
-              "file": "skills/google-agents-cli-adk-code/references/adk-python-live.md",
-              "line": 272
+              "message": "Credential Access",
+              "file": "skills/google-agents-cli-adk-code/references/adk-kotlin.md",
+              "line": 18
             },
             {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/google-agents-cli-adk-code/references/adk-python-live.md",
-              "line": 150
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/google-agents-cli-adk-code/references/adk-typescript.md",
+              "line": 13
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/google-agents-cli-adk-code/references/adk-typescript.md",
+              "line": 21
             },
             {
               "id": "EA4",
               "severity": "MEDIUM",
               "message": "Unbounded Resource Access",
               "file": "skills/google-agents-cli-adk-code/references/adk-python-workflows.md",
-              "line": 44
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/google-agents-cli-adk-code/references/adk-python.md",
-              "line": 514
-            },
-            {
-              "id": "EA3",
-              "severity": "LOW",
-              "message": "Scope Creep",
-              "file": "skills/google-agents-cli-adk-code/references/adk-python-live.md",
-              "line": 488
+              "line": 29
             }
           ],
           "suppressed": [
@@ -105,239 +118,155 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/google-agents-cli-adk-code/SKILL.md",
-              "line": 60,
+              "line": 21,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-adk-code/SKILL.md",
+              "line": 47,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-adk-code/SKILL.md",
+              "line": 52,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/google-agents-cli-deploy",
-          "score": 23,
-          "risk": 77,
+          "score": 25,
+          "risk": 75,
           "status": "do not install",
           "partial": true,
-          "coverage": 55.6,
+          "coverage": 100,
           "exceptions": [
             {
-              "reason": "obfuscated_instruction_text",
+              "reason": "reference_missing",
               "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 0
+              "line": 21
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 66
+              "line": 23
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 68
+              "line": 61
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 70
+              "line": 78
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 117
+              "line": 91
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 136
+              "line": 104
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 138
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 139
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 156
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 187
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 195
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 207
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 223
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 226
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 232
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 239
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 247
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 248
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 249
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 285
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 290
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 365
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 366
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/google-agents-cli-deploy/references/cloud-run.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/google-agents-cli-deploy/references/terraform-patterns.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/google-agents-cli-deploy/references/testing-deployed-agents.md",
-              "line": 0
+              "line": 114
             }
           ],
           "findings": [
             {
-              "id": "TM1",
+              "id": "P2",
               "severity": "HIGH",
-              "message": "Tool Parameter Abuse",
+              "message": "Hidden Instructions",
               "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 144
+              "line": 60
             },
             {
-              "id": "TM1",
+              "id": "P2",
               "severity": "HIGH",
-              "message": "Tool Parameter Abuse",
+              "message": "Hidden Instructions",
               "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 150
+              "line": 92
             },
             {
-              "id": "PE3",
+              "id": "P2",
               "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 270
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/google-agents-cli-deploy/references/cmek.md",
-              "line": 31
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/google-agents-cli-deploy/references/cmek.md",
+              "message": "Hidden Instructions",
+              "file": "skills/google-agents-cli-deploy/references/agent-runtime.md",
               "line": 42
             },
             {
-              "id": "PE3",
+              "id": "P2",
               "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/google-agents-cli-deploy/references/cmek.md",
-              "line": 57
+              "message": "Hidden Instructions",
+              "file": "skills/google-agents-cli-deploy/references/cicd.md",
+              "line": 8
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/google-agents-cli-deploy/references/cmek.md",
-              "line": 84
+              "line": 38
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/google-agents-cli-deploy/references/cmek.md",
-              "line": 85
+              "line": 49
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/google-agents-cli-deploy/references/cmek.md",
+              "line": 66
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 144
+              "line": 46
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 150
-            },
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/google-agents-cli-deploy/references/gke.md",
-              "line": 70
-            },
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/google-agents-cli-deploy/references/testing-deployed-agents.md",
               "line": 82
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/google-agents-cli-deploy/references/cicd.md",
+              "line": 28
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/google-agents-cli-deploy/references/terraform.md",
+              "line": 23
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/google-agents-cli-deploy/references/agent-runtime.md",
+              "line": 42
             }
           ],
           "suppressed": [
@@ -346,207 +275,121 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 33,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 36,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 39,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 138,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 185,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 307,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 346,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-deploy/SKILL.md",
-              "line": 362,
+              "line": 23,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/google-agents-cli-eval",
-          "score": 78,
-          "risk": 22,
+          "score": 53,
+          "risk": 47,
           "status": "caution",
           "partial": true,
-          "coverage": 100,
+          "coverage": 75,
           "exceptions": [
             {
-              "reason": "reference_missing",
+              "reason": "static_parse_limit",
               "path": "skills/google-agents-cli-eval/SKILL.md",
-              "line": 27
+              "line": 0
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-eval/SKILL.md",
-              "line": 49
+              "line": 23
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-eval/SKILL.md",
-              "line": 141
+              "line": 30
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-eval/SKILL.md",
-              "line": 145
+              "line": 39
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-eval/SKILL.md",
-              "line": 157
+              "line": 43
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-eval/SKILL.md",
-              "line": 164
+              "line": 68
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-eval/SKILL.md",
-              "line": 183
+              "line": 101
             },
             {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-eval/SKILL.md",
-              "line": 191
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-eval/SKILL.md",
-              "line": 233
+              "reason": "static_parse_limit",
+              "path": "skills/google-agents-cli-eval/references/metrics-guide.md",
+              "line": 0
             }
           ],
           "findings": [
             {
-              "id": "EA5",
+              "id": "P6",
               "severity": "HIGH",
-              "message": "External Model or Provider Selection",
-              "file": "skills/google-agents-cli-eval/references/user-simulation.md",
-              "line": 31
+              "message": "Direct Prompt Extraction",
+              "file": "skills/google-agents-cli-eval/references/build-eval.md",
+              "line": 23
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/google-agents-cli-eval/references/hillclimb.md",
+              "line": 28
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/google-agents-cli-eval/references/hillclimb.md",
+              "line": 76
             }
           ],
-          "suppressed": []
-        },
-        {
-          "path": "skills/google-agents-cli-observability",
-          "score": 100,
-          "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 60,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-observability/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-observability/SKILL.md",
-              "line": 87
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-observability/SKILL.md",
-              "line": 148
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-observability/SKILL.md",
-              "line": 150
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-observability/SKILL.md",
-              "line": 151
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/google-agents-cli-observability/references/cloud-trace-and-logging.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/google-agents-cli-observability/references/feedback-mechanism.md",
-              "line": 0
-            }
-          ],
-          "findings": [],
           "suppressed": [
             {
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-observability/SKILL.md",
-              "line": 25,
+              "file": "skills/google-agents-cli-eval/SKILL.md",
+              "line": 23,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-observability/SKILL.md",
-              "line": 42,
+              "file": "skills/google-agents-cli-eval/SKILL.md",
+              "line": 30,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-observability/SKILL.md",
-              "line": 45,
+              "file": "skills/google-agents-cli-eval/SKILL.md",
+              "line": 41,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
-              "file": "skills/google-agents-cli-observability/SKILL.md",
+              "file": "skills/google-agents-cli-eval/SKILL.md",
+              "line": 54,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-eval/SKILL.md",
               "line": 87,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
@@ -554,8 +397,146 @@
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-eval/SKILL.md",
+              "line": 88,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
+          "path": "skills/google-agents-cli-observability",
+          "score": 56,
+          "risk": 44,
+          "status": "caution",
+          "partial": true,
+          "coverage": 85.7,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 22
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 24
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 44
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 46
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 70
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 76
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 80
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 82
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 88
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/google-agents-cli-observability/references/setup.md",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
               "file": "skills/google-agents-cli-observability/SKILL.md",
-              "line": 116,
+              "line": 71
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/google-agents-cli-observability/references/quality-loop.md",
+              "line": 21
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/google-agents-cli-observability/references/setup.md",
+              "line": 26
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/google-agents-cli-observability/references/setup.md",
+              "line": 99
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 69
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/google-agents-cli-observability/references/setup.md",
+              "line": 125
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 22,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 24,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 32,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-observability/SKILL.md",
+              "line": 80,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -564,19 +545,14 @@
           "path": "skills/google-agents-cli-publish",
           "score": 100,
           "risk": 0,
-          "status": "incomplete",
+          "status": "safe",
           "partial": true,
-          "coverage": 0,
+          "coverage": 100,
           "exceptions": [
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/google-agents-cli-publish/SKILL.md",
-              "line": 0
-            },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-publish/SKILL.md",
-              "line": 27
+              "line": 22
             },
             {
               "reason": "reference_missing",
@@ -586,221 +562,97 @@
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-publish/SKILL.md",
-              "line": 57
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-publish/SKILL.md",
-              "line": 122
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-publish/SKILL.md",
-              "line": 133
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-publish/SKILL.md",
-              "line": 143
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-publish/SKILL.md",
-              "line": 165
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-publish/SKILL.md",
-              "line": 199
-            }
-          ],
-          "findings": [],
-          "suppressed": []
-        },
-        {
-          "path": "skills/google-agents-cli-scaffold",
-          "score": 53,
-          "risk": 47,
-          "status": "caution",
-          "partial": true,
-          "coverage": 50,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-scaffold/SKILL.md",
               "line": 43
             },
             {
               "reason": "reference_missing",
+              "path": "skills/google-agents-cli-publish/SKILL.md",
+              "line": 45
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-publish/SKILL.md",
+              "line": 81
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-publish/SKILL.md",
+              "line": 90
+            }
+          ],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-publish/SKILL.md",
+              "line": 22,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
+          "path": "skills/google-agents-cli-scaffold",
+          "score": 83,
+          "risk": 17,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
               "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 78
+              "line": 23
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 104
+              "line": 27
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 119
+              "line": 29
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 152
+              "line": 34
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 155
+              "line": 35
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 158
+              "line": 36
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 197
+              "line": 39
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 199
+              "line": 40
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 200
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 207
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 242
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 262
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 0
+              "line": 48
             }
           ],
           "findings": [
             {
-              "id": "TM1",
+              "id": "P2",
               "severity": "HIGH",
-              "message": "Tool Parameter Abuse",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 19
-            },
-            {
-              "id": "TM1",
-              "severity": "HIGH",
-              "message": "Tool Parameter Abuse",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 64
-            },
-            {
-              "id": "AS3",
-              "severity": "MEDIUM",
-              "message": "Skill Enumeration",
+              "message": "Hidden Instructions",
               "file": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 104
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 114
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 21
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 66
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 114
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 21
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 66
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 123
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 237
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 19
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 64
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 21
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/google-agents-cli-scaffold/references/flags.md",
-              "line": 66
+              "line": 35
             }
           ],
           "suppressed": [
@@ -809,15 +661,15 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/google-agents-cli-scaffold/SKILL.md",
-              "line": 85,
+              "line": 21,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/google-agents-cli-workflow",
-          "score": 51,
-          "risk": 49,
+          "score": 75,
+          "risk": 25,
           "status": "caution",
           "partial": true,
           "coverage": 100,
@@ -825,7 +677,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 41
+              "line": 30
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/google-agents-cli-workflow/SKILL.md",
+              "line": 38
             },
             {
               "reason": "reference_missing",
@@ -835,124 +692,75 @@
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 73
+              "line": 43
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 88
+              "line": 48
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 89
+              "line": 70
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 92
+              "line": 72
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 96
+              "line": 80
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 113
+              "line": 82
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 118
+              "line": 86
             },
             {
               "reason": "reference_missing",
               "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 120
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 123
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 145
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 159
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 172
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 222
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 317
+              "line": 87
             }
           ],
           "findings": [
             {
-              "id": "TM1",
+              "id": "P2",
               "severity": "HIGH",
-              "message": "Tool Parameter Abuse",
+              "message": "Hidden Instructions",
               "file": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 335
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 24
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 37
-            },
-            {
-              "id": "TM3",
-              "severity": "MEDIUM",
-              "message": "Unsafe Defaults",
-              "file": "skills/google-agents-cli-workflow/SKILL.md",
-              "line": 335
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/google-agents-cli-workflow/references/extension.md",
-              "line": 106
+              "line": 43
             },
             {
               "id": "EA1",
               "severity": "MEDIUM",
               "message": "Unrestricted Tool Access",
               "file": "skills/google-agents-cli-workflow/references/extension.md",
-              "line": 118
+              "line": 91
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/google-agents-cli-workflow/SKILL.md",
+              "line": 22,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         }
       ]
     }
   ],
-  "score": 8,
+  "score": 25,
   "status": "do not install",
   "tool": {
     "name": "skillspector",
@@ -960,7 +768,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-24T21:00:06Z"
+      "checkedAt": "2026-12-02T15:20:35Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
