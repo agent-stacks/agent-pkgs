@@ -143,6 +143,9 @@ run its `describe` and `status` (agent-stacks
 `docs/reference/model-gateway.md`). The launcher never starts the
 gateway: start `bin/<name>-gateway` first, in another terminal or as
 a service. When nothing answers, launch stops and names it.
+Launch looks for the gateway at the port its `describe` names, so a
+gateway started with `--listen` at another address is found only
+when `AGENT_STACKS_MODEL_URL` names that address too.
 
 Either argument works alone. `models` with no `gateway` links the
 models for a gateway the environment runs some other way, and a
