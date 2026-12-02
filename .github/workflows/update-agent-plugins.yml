@@ -86,9 +86,11 @@ jobs:
           # A package's call file: default.json since agent-stacks ADR
           # 0086, else the source.json of one no such binary has replayed
           # yet. Each package once, by the importer's own precedence.
+          # Model packages too: their input is hf:<org>/<repo>, which a
+          # replay moves to the repository's newer commit.
           call_files() {
             local d
-            for d in pkgs/agent-plugin-*/; do
+            for d in pkgs/agent-plugin-*/ pkgs/agent-model-*/; do
               d="${d%/}"
               if [ -f "$d/default.json" ]; then echo "$d/default.json"
               elif [ -f "$d/source.json" ]; then echo "$d/source.json"
@@ -181,7 +183,8 @@ jobs:
       # winning.
       #
       # Every import also rewrites pkgs/agent-stacks and
-      # lib/build-agent-plugin.nix for the binary that ran it (agent-stacks
+      # lib/build-agent-plugin.nix (a model's, lib/build-agent-model.nix)
+      # for the binary that ran it (agent-stacks
       # ADR 0082). Run as the pinned binary, that rewrite is the files as
       # they are; any other binary would rewrite them identically in every
       # shard, and the second shard's patch would be refused. They are
