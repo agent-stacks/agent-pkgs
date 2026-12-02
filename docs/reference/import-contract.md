@@ -594,3 +594,12 @@ package has no `meta.license` and `passthru.agentModel.unresolvedLicense`
 holds the name. A `meta.license` that is not a string is dropped.
 Every rule of the call and of `model.json` is in agent-stacks-cli's
 `docs/reference/build-agent-model.md`.
+
+`meta.platforms` is every platform by default. An MLX model loads
+only on Apple silicon, so
+`pkgs/agent-model-qwen-qwen3-8b-mlx-4bit` sets
+`args = { meta.platforms = [ "aarch64-darwin" ]; };` in its custom
+block, which a replay keeps, and Hydra on Linux neither fetches nor
+publishes it. The builder `pkgs/agent-stacks` pins does not yet do
+this for an `mlx` call; a later one does (agent-stacks ADR 0060),
+and the custom block is then redundant but harmless.

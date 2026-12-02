@@ -540,15 +540,17 @@
               done
 
               # agent-stacks ADR 0061: launch names the model gateway. A
-              # remote one's host is allowed; srt cannot open one loopback
-              # port, so on macOS a gateway there turns allowLocalBinding
-              # on, unless the options keep it off, and Linux is told the
-              # agent cannot reach it. Each case is said on stderr.
+              # remote one's host is allowed on its port only; srt
+              # cannot open one loopback port, so on macOS a gateway
+              # there turns allowLocalBinding on, unless the options keep
+              # it off, and Linux is told the agent cannot reach it. Each
+              # case is said on stderr.
               ${srt} --options '{"modelGateway":{"host":"models.example.com","loopback":false,"port":8443}}' -- true > g.json 2>notes
-              jq -e '.network.allowedDomains | index("models.example.com")' g.json
+              jq -e '.network.allowedDomains | index("models.example.com:8443")' g.json
+              jq -e '.network.allowedDomains | index("models.example.com") | not' g.json
               jq -e '.network | has("allowLocalBinding") | not' g.json
               ${srt} --options '{"modelGateway":{"host":"2001:db8::1","loopback":false,"port":80}}' -- true > g6.json 2>/dev/null
-              jq -e '.network.allowedDomains | index("[2001:db8::1]")' g6.json
+              jq -e '.network.allowedDomains | index("[2001:db8::1]:80")' g6.json
               ${srt} --options '{"modelGateway":{"host":"127.0.0.1","loopback":true,"port":18080}}' -- true > l.json 2>notes
               jq -e '.network.allowedDomains | index("127.0.0.1") | not' l.json
               if [ "$(uname -s)" = Darwin ]; then
@@ -851,7 +853,11 @@
             pkgs.runCommand "stack-model-roles" { } ''
               grep -qx "export AGENT_STACKS_MODEL_ROLES='default=qwen3-8b,haiku=qwen3-0.6b'" \
                 ${stack}/bin/roles-stack
-              ! grep -q AGENT_STACKS_MODEL_ROLES ${none}/bin/roles-stack
+              # `! grep` cannot fail a script under set -e.
+              if grep -q AGENT_STACKS_MODEL_ROLES ${none}/bin/roles-stack; then
+                echo "a stack with no modelRoles exports AGENT_STACKS_MODEL_ROLES"
+                exit 1
+              fi
               touch $out
             '';
 
@@ -912,6 +918,10 @@
             # A role naming a model the stack does not carry.
             assert refused { modelRoles = { default = "qwen3-8b"; }; };
             assert refused { models = [ tiny tiny ]; };
+            # One package, not a list: refused by mkAgentStack's own
+            # message, which tryEval catches, and not by Nix's type
+            # error, which it would not.
+            assert refused { models = tiny; };
             assert refused { models = [ gguf ]; };
             assert refused { gateway = pkgs.hello; };
             assert refused { gateway = "agent-gateway-llama-cpp"; };
@@ -927,7 +937,10 @@
               grep -qx "export AGENT_STACKS_GATEWAY=${gguf}/bin/agent-gateway-fake" \
                 ${stack}/bin/models-stack
               # The launcher never starts the gateway.
-              ! grep -q serve ${stack}/bin/models-stack
+              if grep -q serve ${stack}/bin/models-stack; then
+                echo "the launcher starts the gateway"
+                exit 1
+              fi
               ${stack}/bin/models-stack-gateway --listen 127.0.0.1:9 > args
               printf '%s\n' serve ${stack}/share/agent-models --listen 127.0.0.1:9 > want
               diff want args

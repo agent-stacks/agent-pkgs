@@ -86,3 +86,11 @@ arguments, and asserts each refusal.
   build, not at evaluation.
 - `-` A gateway from elsewhere needs `passthru.agentGateway` to be
   accepted.
+
+## Amended 2026-12-03
+
+A stack with a `gateway` and no `models`, one that runs on borrowed
+models, sends its agent to that gateway only with an agent-stacks
+build that makes `AGENT_STACKS_GATEWAY` a model source. With an older
+build, only `AGENT_STACKS_MODEL_URL` or a model flag does. The
+decision is unchanged.
