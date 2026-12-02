@@ -19,6 +19,12 @@
 #     the staged plugins' MCP servers (CLAUDE_CODE_PLUGIN_DIRS) and the
 #     listed ones;
 #   - allowWrite and denyRead add folders to write or hide;
+#   - modelGateway, which agent-stacks launch sets when it hands the
+#     agent a model gateway (agent-stacks ADR 0061): a gateway on
+#     loopback gets its one port opened (nono's open_port: connect and
+#     listen, on that port only); a remote one's host joins the allowed
+#     hosts when allowedDomains is given, and needs nothing while the
+#     network is open;
 #   - it refuses to start at / or ~, where the project folder would be
 #     everything.
 #
@@ -49,7 +55,7 @@ in
       exit 2
     }
     nono=${lib.getExe nono}
-    keys='["allowedDomains", "allowWrite", "denyRead"]'
+    keys='["allowedDomains", "allowWrite", "denyRead", "modelGateway"]'
 
     opts="{}"
     while [ $# -gt 0 ]; do
@@ -83,8 +89,16 @@ in
       die "options must be a JSON object, got: $opts"
     unknown=$(jq -r --argjson k "$keys" 'keys - $k | join(", ")' <<<"$opts")
     [ -z "$unknown" ] || die "unknown option: $unknown (nono takes $(jq -r 'join(", ")' <<<"$keys"))"
-    bad=$(jq -r 'to_entries[] | select((.value | type) != "array" or any(.value[]; type != "string")) | .key' <<<"$opts")
+    bad=$(jq -r 'to_entries[] | select(.key != "modelGateway")
+      | select((.value | type) != "array" or any(.value[]; type != "string")) | .key' <<<"$opts")
     [ -z "$bad" ] || die "option $bad must be a list of strings"
+    # modelGateway is agent-stacks launch's own (agent-stacks ADR 0061):
+    # where the model gateway the agent is handed listens.
+    jq -e '(has("modelGateway") | not) or (.modelGateway | type == "object"
+      and (.host | type == "string" and length > 0)
+      and (.port | type == "number" and . == floor and . >= 1 and . <= 65535)
+      and (.loopback | type == "boolean"))' >/dev/null <<<"$opts" ||
+      die "option modelGateway must be {\"host\": <string>, \"port\": <1-65535>, \"loopback\": <true or false>}, as agent-stacks launch writes it"
 
     # Every host the staged plugins' MCP servers reach.
     mcp_hosts="[]"
@@ -137,8 +151,10 @@ in
         bypass_protection: [{ path: "$HOME/Library/Keychains", when: "macos" }]
       } + (if $o.denyRead then { deny: $o.denyRead } else {} end)),
       network: ({ block: false } + (if $o.allowedDomains then
-        { allow_domain: (["api.anthropic.com", "platform.claude.com"] + $mcp + $o.allowedDomains | unique) }
-        else {} end)),
+        { allow_domain: (["api.anthropic.com", "platform.claude.com"] + $mcp + $o.allowedDomains
+          + (if $o.modelGateway.loopback == false then [$o.modelGateway.host] else [] end) | unique) }
+        else {} end)
+        + (if $o.modelGateway.loopback then { open_port: [$o.modelGateway.port] } else {} end)),
       workdir: { access: "readwrite" },
       open_urls: {
         allow_origins: ["https://claude.ai", "https://claude.com", "https://api.anthropic.com", "https://platform.claude.com"],
@@ -147,6 +163,9 @@ in
       allow_launch_services: true
     }' >"$profile"
 
+    if jq -e '.modelGateway.loopback == true' >/dev/null <<<"$opts"; then
+      echo "agent-sandbox-nono: loopback port $(jq -r .modelGateway.port <<<"$opts") is open for the model gateway" >&2
+    fi
     name=''${1##*/}
     # mktemp inside needs a TMPDIR it can write to. On Linux /tmp itself
     # is not writable inside, and a TMPDIR from outside (/tmp, a nix-shell

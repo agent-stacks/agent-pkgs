@@ -51,7 +51,26 @@ nono profile validate o.json
 jq -e '.network.allow_domain | index("example.com") and index("api.anthropic.com") and index("platform.claude.com") and index("app.openseo.so")' o.json
 jq -e '.network.allow_domain | length == 4' o.json
 jq -e '(.filesystem.allow | index("/data")) and (.filesystem.deny | index("~/.aws"))' o.json
-for bad in '[1]' '{"allowedDomains":"x"}' '{"allowedDomains":[1]}' '{"other":[]}' '{nope'; do
+# agent-stacks ADR 0061: a model gateway on loopback gets its one port
+# open, and nothing else; a remote one's host is allowed once hosts are
+# restricted, and needs nothing while the network is open.
+"$sandbox" --options '{"modelGateway":{"host":"127.0.0.1","loopback":true,"port":18080}}' -- true > g.json 2>notes
+nono profile validate g.json
+jq -e '.network.open_port == [18080] and .network.block == false and .network.allow_domain == null' g.json
+grep -q 'loopback port 18080 is open for the model gateway' notes
+"$sandbox" --options '{"allowedDomains":["example.com"],"modelGateway":{"host":"localhost","loopback":true,"port":18080}}' -- true > g.json 2>/dev/null
+nono profile validate g.json
+jq -e '.network.open_port == [18080] and (.network.allow_domain | index("localhost") | not)' g.json
+"$sandbox" --options '{"allowedDomains":["example.com"],"modelGateway":{"host":"models.example.net","loopback":false,"port":443}}' -- true > g.json 2>notes
+nono profile validate g.json
+jq -e '(.network.allow_domain | index("models.example.net")) and (.network | has("open_port") | not)' g.json
+if grep -q 'model gateway' notes; then echo "named a loopback port for a remote gateway"; exit 1; fi
+"$sandbox" --options '{"modelGateway":{"host":"models.example.net","loopback":false,"port":443}}' -- true > g.json 2>/dev/null
+jq -e '.network.allow_domain == null and (.network | has("open_port") | not)' g.json
+jq -es 'all(.[]; .network | has("open_port") | not)' p.json o.json
+for bad in '[1]' '{"allowedDomains":"x"}' '{"allowedDomains":[1]}' '{"other":[]}' '{nope' \
+  '{"modelGateway":[]}' '{"modelGateway":{"host":"","port":1,"loopback":true}}' \
+  '{"modelGateway":{"host":"h","port":70000,"loopback":true}}' '{"modelGateway":{"host":"h","port":1,"loopback":"yes"}}'; do
   if "$sandbox" --options "$bad" -- true >/dev/null 2>err; then echo "accepted $bad"; exit 1; fi
   [ -s err ] || { echo "no reason for $bad"; exit 1; }
 done

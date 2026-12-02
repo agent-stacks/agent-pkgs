@@ -24,12 +24,23 @@ AGENT_SANDBOX_K8S_DRY_RUN=1 "$k8s" --options "$env_opt" -- claude --version >out
 
 for bad in '[1]' '{nope' '{"other":1}' '{"copyWorkspace":"yes"}' '{"ttl":5}' \
   '{"environment":""}' '{"ttl":"4 hours"}' \
-  '{"environment":"garbas/claude-sandbox","copyWorkspace":false,"copyWorkspaceBack":true}'; do
+  '{"environment":"garbas/claude-sandbox","copyWorkspace":false,"copyWorkspaceBack":true}' \
+  '{"environment":"garbas/claude-sandbox","modelGateway":{"host":"h","port":1}}'; do
   if AGENT_SANDBOX_K8S_DRY_RUN=1 "$k8s" --options "$bad" -- true >/dev/null 2>err; then
     fail "accepted $bad"
   fi
   [ -s err ] || fail "no reason for $bad"
 done
+# agent-stacks ADR 0061: the pod cannot reach this machine's loopback,
+# which is said; a remote gateway needs nothing.
+AGENT_SANDBOX_K8S_DRY_RUN=1 "$k8s" \
+  --options '{"environment":"garbas/claude-sandbox","modelGateway":{"host":"127.0.0.1","loopback":true,"port":8080}}' \
+  -- claude --version >out 2>err || fail "dry run with a loopback gateway: $(cat err)"
+grep -q "model gateway at 127.0.0.1:8080 is on this machine's loopback" err || fail "loopback gateway not named: $(cat err)"
+AGENT_SANDBOX_K8S_DRY_RUN=1 "$k8s" \
+  --options '{"environment":"garbas/claude-sandbox","modelGateway":{"host":"models.example.com","loopback":false,"port":443}}' \
+  -- claude --version >out 2>err || fail "dry run with a remote gateway: $(cat err)"
+if grep -q 'model gateway' err; then fail "named a reachable gateway: $(cat err)"; fi
 if AGENT_SANDBOX_K8S_DRY_RUN=1 "$k8s" --options "$env_opt" echo no-separator >/dev/null 2>&1; then
   fail "ran without --"
 fi
