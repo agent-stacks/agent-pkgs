@@ -40,6 +40,9 @@ let
   };
   # Where this set publishes it; llama-cpp itself builds for more.
   platforms = [ "aarch64-darwin" "x86_64-linux" "aarch64-linux" ];
+  # What llama-server loads. describe reports it, and mkAgentStack
+  # checks a stack's models against it (ADR 0031).
+  formats = [ "gguf" ];
 in
 stdenvNoCC.mkDerivation {
   pname = "agent-gateway-llama-cpp";
@@ -55,7 +58,8 @@ stdenvNoCC.mkDerivation {
     substitute ${./gateway.py} $out/libexec/agent-gateway-llama-cpp/gateway.py \
       --replace-fail '@llamaServer@' '${lib.getExe' llama-cpp "llama-server"}' \
       --replace-fail '@version@' '${llama-cpp.version}' \
-      --replace-fail '@platforms@' '${builtins.toJSON platforms}'
+      --replace-fail '@platforms@' '${builtins.toJSON platforms}' \
+      --replace-fail '@formats@' '${builtins.toJSON formats}'
     # The contract, shared with the other agent-gateway-* packages.
     cp ${../../lib/agent-gateway/agent_gateway.py} $out/libexec/agent-gateway-llama-cpp/agent_gateway.py
     cat >$out/bin/agent-gateway-llama-cpp <<EOF
@@ -77,7 +81,11 @@ stdenvNoCC.mkDerivation {
   # The contract test talks to llama-server on loopback.
   __darwinAllowLocalNetworking = true;
 
-  passthru = { inherit llama-cpp; };
+  passthru = {
+    inherit llama-cpp;
+    # What a stack reads at evaluation, without building the gateway.
+    agentGateway = { inherit formats platforms; };
+  };
 
   meta = {
     description = "Model gateway that serves GGUF models with llama.cpp's llama-server";

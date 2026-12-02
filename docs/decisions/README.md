@@ -59,3 +59,4 @@ on one of those links to it rather than restating it.
 | [0028](0028-the-call-file-is-default-json.md) | The call file is default.json, and imports pass --pkgs-dir |
 | [0029](0029-the-audit-leaves-out-what-a-reviewed-baseline-lists.md) | The audit leaves out what a reviewed baseline lists |
 | [0030](0030-a-servers-dependencies-are-their-own-package.md) | A server's dependencies are their own package |
+| [0031](0031-a-stack-links-its-models-and-wraps-its-gateway.md) | A stack links its models and wraps its gateway |
