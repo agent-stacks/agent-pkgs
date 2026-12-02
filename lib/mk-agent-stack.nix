@@ -26,8 +26,8 @@
   # `sonnet`, `haiku`, `subagent`) to a model's name. agent-stacks
   # launch reads it from AGENT_STACKS_MODEL_ROLES (agent-stacks ADR
   # 0054, "Launch runs each model role on the model the stack
-  # declares", in the series it restarted on 2026-11-17), from the
-  # release after 0.10.0; the 0.10.0-126 pkgs/agent-stacks ignores it.
+  # declares", in the series it restarted on 2026-11-17), from
+  # 0.10.0-331 on, which pkgs/agent-stacks pins.
 , modelRoles ? { }
   # Removed: a stack no longer has an audit output. Accepted here only
   # so that passing it fails with the reason below rather than Nix's

@@ -209,9 +209,8 @@
         # takes the same package: its bare binary writes each model's
         # model.json and checks it (agent-stacks ADR 0051, "A model
         # package links each file and writes model.json at build").
-        # Both need the agent-stacks release after 0.10.0: the pinned
-        # 0.10.0-126 neither writes the file nor has assemble-model, so
-        # the copy here is from a newer build and no package calls it.
+        # Both need agent-stacks 0.10.0-331 or later, which the pin is;
+        # no package calls it yet.
         buildAgentModel = pkgs.callPackage ./lib/build-agent-model.nix {
           agent-stacks = (mkPackages pkgs).agent-stacks;
         };

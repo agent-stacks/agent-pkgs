@@ -25,10 +25,10 @@ it.
 
 - For `agent-gateway-omlx`: a Mac with Apple silicon and macOS 15 or
   later. `agent-gateway-llama-cpp` runs on macOS and Linux.
-- `agent-stacks` from the release after 0.10.0, for step 3. Launch
-  finds a model gateway from that release on; the 0.10.0-126 build
-  this set pins as `.#agent-stacks` has no `--model-url` and does not
-  read `AGENT_STACKS_MODEL_URL` or `AGENT_STACKS_GATEWAY`.
+- `agent-stacks` 0.10.0-331 or later, for step 3: the build this set
+  pins as `.#agent-stacks` is one. Launch finds a model gateway from
+  that build on; older ones have no `--model-url` and do not read
+  `AGENT_STACKS_MODEL_URL` or `AGENT_STACKS_GATEWAY`.
 
 ## 1. Download a model
 

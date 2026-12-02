@@ -83,11 +83,11 @@ runs each model role on the model the stack declares*, in the series
 agent-stacks restarted on 2026-11-17). With no gateway the roles are
 not read. A stack without `modelRoles` exports nothing.
 
-Reading the roles needs the agent-stacks release after 0.10.0. The
-0.10.0-126 build this set pins as `pkgs/agent-stacks`, which a stack
-runs by default, has no model gateway support and ignores
-`AGENT_STACKS_MODEL_ROLES`; pass a newer one as `agentStacks` or with
-`AGENT_STACKS_BIN` until the pin moves.
+Reading the roles needs agent-stacks 0.10.0-331 or later. The build
+this set pins as `pkgs/agent-stacks`, which a stack runs by default,
+is one; an older one passed as `agentStacks` or with
+`AGENT_STACKS_BIN` has no model gateway support and ignores
+`AGENT_STACKS_MODEL_ROLES`.
 
 Evaluation checks only that each role and model is a string that can
 be written into that value: no `,`, `=` or whitespace, and not empty.
