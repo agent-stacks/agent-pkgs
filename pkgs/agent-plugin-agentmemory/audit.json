@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "agentmemory",
-      "dir": "/nix/store/gri2jzwfvczj0fsfas1qw20s5hwvbny1-agent-plugin-agentmemory-0.9.33/share/agent-plugins/agentmemory",
+      "dir": "/nix/store/7ivq5rv598zrbhjg2ihxzx19c3352jnb-agent-plugin-agentmemory-0.9.34/share/agent-plugins/agentmemory",
       "spec": "1.1.0",
       "score": 18,
       "status": "do not install",
@@ -382,9 +382,9 @@
         },
         {
           "path": "skills/agentmemory-config",
-          "score": 68,
-          "risk": 32,
-          "status": "caution",
+          "score": 40,
+          "risk": 60,
+          "status": "do not install",
           "partial": true,
           "coverage": 100,
           "exceptions": [
@@ -411,8 +411,36 @@
               "id": "P2",
               "severity": "HIGH",
               "message": "Hidden Instructions",
+              "file": "skills/agentmemory-config/REFERENCE.md",
+              "line": 103
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/agentmemory-config/REFERENCE.md",
+              "line": 159
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/agentmemory-config/REFERENCE.md",
+              "line": 165
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
               "file": "skills/agentmemory-config/TROUBLESHOOTING.md",
               "line": 1
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/agentmemory-config/REFERENCE.md",
+              "line": 176
             },
             {
               "id": "RA2",
@@ -468,9 +496,15 @@
           "score": 68,
           "risk": 32,
           "status": "caution",
-          "partial": false,
+          "partial": true,
           "coverage": 100,
-          "exceptions": [],
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/agentmemory-mcp-tools/SKILL.md",
+              "line": 11
+            }
+          ],
           "findings": [
             {
               "id": "P2",
@@ -498,8 +532,8 @@
         },
         {
           "path": "skills/agentmemory-rest-api",
-          "score": 62,
-          "risk": 38,
+          "score": 58,
+          "risk": 42,
           "status": "caution",
           "partial": true,
           "coverage": 66.7,
@@ -508,11 +542,6 @@
               "reason": "obfuscated_instruction_text",
               "path": "skills/agentmemory-rest-api/REFERENCE.md",
               "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agentmemory-rest-api/SKILL.md",
-              "line": 49
             }
           ],
           "findings": [
@@ -522,6 +551,13 @@
               "message": "Hidden Instructions",
               "file": "skills/agentmemory-rest-api/REFERENCE.md",
               "line": 5
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/agentmemory-rest-api/REFERENCE.md",
+              "line": 162
             },
             {
               "id": "P2",
@@ -869,7 +905,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-25T16:03:46Z"
+      "checkedAt": "2026-11-29T23:32:13Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

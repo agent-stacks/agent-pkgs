@@ -599,6 +599,15 @@
                 touch $out
               '';
 
+          agent-sandbox-apple-contract =
+            let apple = "${(mkPackages pkgs).agent-sandbox-apple}/bin/agent-sandbox-apple"; in
+            pkgs.runCommand "agent-sandbox-apple-contract"
+              { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.gnugrep pkgs.jq pkgs.git ]; }
+              ''
+                bash ${./pkgs/agent-sandbox-apple/contract-test.sh} ${apple}
+                touch $out
+              '';
+
           # A plugin built the way a generated source.json calls the
           # builder: src as a pin rather than a derivation, an import
           # record that only reaches passthru, and skills as plain
@@ -757,7 +766,7 @@
             '';
 
           # modelRoles reaches launch as AGENT_STACKS_MODEL_ROLES, which
-          # the launcher exports (agent-stacks ADR 0052, "Launch runs
+          # the launcher exports (agent-stacks ADR 0054, "Launch runs
           # each model role on the model the stack declares"); a stack with
           # none exports nothing, and a role or model that cannot be
           # written into the variable fails evaluation.

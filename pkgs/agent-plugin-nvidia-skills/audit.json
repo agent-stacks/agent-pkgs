@@ -7,21 +7,40 @@
   "plugins": [
     {
       "name": "nvidia-skills",
-      "dir": "/nix/store/p4kvsnaxj2lz97zsxryqawnhd1cdq3zy-agent-plugin-nvidia-skills-1.5.0/share/agent-plugins/nvidia-skills",
+      "dir": "/nix/store/anhyyvbqbh4p6pnch3yppl78ixm6g644-agent-plugin-nvidia-skills-2.0.0/share/agent-plugins/nvidia-skills",
       "spec": "1.1.0",
-      "score": 80,
-      "status": "safe",
+      "score": 0,
+      "status": "do not install",
       "coverage": {
         "scanned": [
+          "com.anthropic.claude-code/hooks",
           "com.openai/assets",
+          "com.openai/hooks",
+          "scripts",
           "skills/nvidia-skill-finder"
         ],
         "validated": [
           "plugin.json"
         ],
-        "notChecked": []
+        "notChecked": [
+          {
+            "path": "bin/",
+            "reason": "interpreter links into /nix/store"
+          }
+        ]
       },
       "components": [
+        {
+          "path": "com.anthropic.claude-code/hooks",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": []
+        },
         {
           "path": "com.openai/assets",
           "score": 100,
@@ -31,6 +50,191 @@
           "coverage": 100,
           "exceptions": [],
           "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "com.openai/hooks",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "scripts",
+          "score": 0,
+          "risk": 100,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 87,
+          "exceptions": [
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "scripts/codex_hook_trust.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "scripts/compass_ctl.py",
+              "line": 0
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "scripts/doctor.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "scripts/lib/compass/adapters/cursor.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "scripts/lib/compass/adapters/hermes.py",
+              "line": 0
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "scripts/lib/compass/detect.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "scripts/lib/compass/stage_log.py",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "AS1",
+              "severity": "HIGH",
+              "message": "Agent Config Directory Access",
+              "file": "scripts/codex_hook_trust.py",
+              "line": 8
+            },
+            {
+              "id": "P6",
+              "severity": "HIGH",
+              "message": "Direct Prompt Extraction",
+              "file": "scripts/lib/compass/adapters/claude_code.py",
+              "line": 25
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "scripts/codex_hook_trust.py",
+              "line": 18
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "scripts/codex_hook_trust.py",
+              "line": 43
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "scripts/doctor.py",
+              "line": 222
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "scripts/lib/compass/directive.py",
+              "line": 11
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "scripts/lib/compass/directive.py",
+              "line": 48
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "scripts/lib/compass/directive.py",
+              "line": 120
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "scripts/lib/compass/directive.py",
+              "line": 252
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "scripts/selftest.py",
+              "line": 18
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "scripts/lib/compass/gpu_probe.py",
+              "line": 122
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "scripts/lib/compass/private_dir.py",
+              "line": 44
+            },
+            {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "scripts/lib/compass/stage_log.py",
+              "line": 28
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "scripts/selftest.py",
+              "line": 50
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'env' from os.environ.get (line 49, credential/environment) → subprocess.run (code execution)",
+              "file": "scripts/selftest.py",
+              "line": 50
+            },
+            {
+              "id": "AST7",
+              "severity": "LOW",
+              "message": "Dynamic attribute access via getattr()",
+              "file": "scripts/lib/compass/contract.py",
+              "line": 116
+            },
+            {
+              "id": "AST7",
+              "severity": "LOW",
+              "message": "Dynamic attribute access via getattr()",
+              "file": "scripts/lib/compass/contract.py",
+              "line": 126
+            },
+            {
+              "id": "AST7",
+              "severity": "LOW",
+              "message": "Dynamic attribute access via getattr()",
+              "file": "scripts/lib/compass/router_module.py",
+              "line": 151
+            }
+          ],
           "suppressed": []
         },
         {
@@ -146,15 +350,15 @@
       ]
     }
   ],
-  "score": 80,
-  "status": "safe",
+  "score": 0,
+  "status": "do not install",
   "tool": {
     "name": "skillspector",
     "version": "2.12.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-26T02:04:14Z"
+      "checkedAt": "2026-12-01T07:57:12Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

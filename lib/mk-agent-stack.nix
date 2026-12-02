@@ -25,7 +25,7 @@
   # agent's own role names (`default`, and claude's `fable`, `opus`,
   # `sonnet`, `haiku`, `subagent`) to a model's name. agent-stacks
   # launch reads it from AGENT_STACKS_MODEL_ROLES (agent-stacks ADR
-  # 0052, "Launch runs each model role on the model the stack
+  # 0054, "Launch runs each model role on the model the stack
   # declares", in the series it restarted on 2026-11-17), from the
   # release after 0.10.0; the 0.10.0-126 pkgs/agent-stacks ignores it.
 , modelRoles ? { }
@@ -112,7 +112,7 @@ let
   # A role and a model name are each written into one
   # `<role>=<model>,…` value, so neither may hold the separators,
   # whitespace, or nothing. Which roles the agent has, and whether the
-  # model is served, launch decides (agent-stacks ADR 0052, "Launch
+  # model is served, launch decides (agent-stacks ADR 0054, "Launch
   # runs each model role on the model the stack declares").
   checkedModelRoles =
     let

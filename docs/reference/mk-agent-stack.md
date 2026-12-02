@@ -78,7 +78,7 @@ does the rest when it finds a model gateway: it sets each role's
 model in the agent's own settings, sets every role left out to the
 default, warns about a role the agent does not have, and stops when a
 role names a model the gateway does not serve (agent-stacks
-`docs/reference/model-gateway.md`, and agent-stacks ADR 0052, *Launch
+`docs/reference/model-gateway.md`, and agent-stacks ADR 0054, *Launch
 runs each model role on the model the stack declares*, in the series
 agent-stacks restarted on 2026-11-17). With no gateway the roles are
 not read. A stack without `modelRoles` exports nothing.
