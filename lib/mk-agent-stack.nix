@@ -46,8 +46,20 @@
 }@args:
 
 let
-  # Mirrors the adapter registry in agent-stacks internal/launch.
-  knownAdapters = [ "agent-deck" "claude" "codex" "opencode" "pi" ];
+  # Every name `agent-stacks launch` takes, exactly: its agents, then
+  # its desktop apps (`supported_names` in agent-stacks'
+  # crates/agent-stacks/src/launch/agent.rs). The flake's stack-agents
+  # check holds the same list.
+  knownAdapters = [
+    "agent-deck"
+    "claude"
+    "codex"
+    "opencode"
+    "opencode2"
+    "pi"
+    "codex-desktop"
+    "claude-code-desktop"
+  ];
 
   # Resolve the harness to an adapter name plus, when the harness was
   # pinned, the bin directory to prepend to PATH. meta.mainProgram is
