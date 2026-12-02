@@ -79,8 +79,8 @@ codex plugins for one process without writing the cache.
 
 `CODEX_FLOX_SKILL_ROOTS`, the env var the context names, is dropped:
 agent-stacks no longer sets it, and hands codex skills inside plugins
-(agent-stacks ADR 0007, amended 2026-11-30). `CODEX_FLOX_INSTRUCTIONS_FILE` is dropped
-too: nothing set it.
+(agent-stacks ADR 0007, amended 2026-11-30).
+`CODEX_FLOX_INSTRUCTIONS_FILE` is dropped too: nothing set it.
 
 Plugin data stays in `$CODEX_HOME/plugins/data`, and codex's own
 install and uninstall still act only on the cache. A plugin folder may
@@ -98,12 +98,26 @@ gets, by default, its agent-stacks from the same revision, so the two
 agree.
 
 The plugin root is also asked of codex upstream. If codex adds one,
-the patch can go.
+the patch drops this part.
 
 The codex build now runs a check that a plugin loads from the root and
 not without it. A patch that compiles but stops loading plugins fails
 Hydra's build instead of being caught by nothing. The other
 consequences above still hold.
+
+## Amended 2026-11-30
+
+The patch also adds a hidden `codex debug base-instructions` command,
+which prints the instructions codex gives a model it does not know.
+They are only in codex's binary (`models-manager/prompt.md`, included
+at build), and codex refuses a model catalog entry without
+instructions. `agent-stacks launch` hands codex a catalog of a local
+model gateway's models, and fills each entry's instructions from this
+command.
+
+The codex build's check also runs the command, and fails when it
+prints no instructions, so a codex bump that moves them is caught by
+Hydra's build.
 
 ---
 

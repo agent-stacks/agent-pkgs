@@ -21,6 +21,14 @@
 , plugins ? [ ]
   # Override the agent-stacks CLI this stack runs.
 , agentStacks ? defaultAgentStacks
+  # The model the agent uses for each of its roles, by role: the
+  # agent's own role names (`default`, and claude's `fable`, `opus`,
+  # `sonnet`, `haiku`, `subagent`) to a model's name. agent-stacks
+  # launch reads it from AGENT_STACKS_MODEL_ROLES (agent-stacks ADR
+  # 0054, "Launch runs each model role on the model the stack
+  # declares", in the series it restarted on 2026-11-17), from
+  # 0.10.0-331 on, which pkgs/agent-stacks pins.
+, modelRoles ? { }
   # Removed: a stack no longer has an audit output. Accepted here only
   # so that passing it fails with the reason below rather than Nix's
   # "called with unexpected argument".
@@ -92,11 +100,41 @@ let
   + lib.optionalString (harnessInfo.pinDir != null) ''
     export PATH="${harnessInfo.pinDir}:$PATH"
   ''
+  + lib.optionalString (checkedModelRoles != { }) ''
+    export AGENT_STACKS_MODEL_ROLES=${lib.escapeShellArg modelRolesValue}
+  ''
   + ''
     exec ${agentStacksBin} \
       --dir "${builtins.placeholder "out"}/share" \
       launch ${adapter} -- "$@"
   '';
+
+  # A role and a model name are each written into one
+  # `<role>=<model>,…` value, so neither may hold the separators,
+  # whitespace, or nothing. Which roles the agent has, and whether the
+  # model is served, launch decides (agent-stacks ADR 0054, "Launch
+  # runs each model role on the model the stack declares").
+  checkedModelRoles =
+    let
+      ok = v: builtins.isString v && builtins.match "[^,=[:space:]]+" v != null;
+      bad = lib.filterAttrs (role: model: !(ok role && ok model)) modelRoles;
+    in
+    if !builtins.isAttrs modelRoles then
+      throw ''
+        mkAgentStack: stack '${name}' passes modelRoles that is not an
+        attribute set. Name each role's model:
+          modelRoles = { default = "qwen3-8b"; haiku = "qwen3-0.6b"; };
+      ''
+    else if bad != { } then
+      throw ''
+        mkAgentStack: stack '${name}' has modelRoles that are not a
+        model's name: ${lib.concatStringsSep ", " (lib.attrNames bad)}.
+        Each role names a model by a string with no ',', '=' or whitespace.
+      ''
+    else modelRoles;
+
+  modelRolesValue = lib.concatStringsSep ","
+    (lib.mapAttrsToList (role: model: "${role}=${model}") checkedModelRoles);
 
   pluginOf = p:
     p.passthru.agentPlugin or (throw ''
@@ -173,6 +211,7 @@ stdenvNoCC.mkDerivation {
   passthru.agentStack = {
     inherit name adapter harness agentStacks;
     plugins = pluginNames;
+    modelRoles = checkedModelRoles;
   };
 
   meta = {

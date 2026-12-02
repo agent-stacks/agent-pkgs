@@ -77,3 +77,33 @@ index 087eae6..15bc532 100644
          self.active_plugin_version(plugin_id)
              .map(|plugin_version| self.plugin_root(plugin_id, &plugin_version))
      }
+diff --git a/cli/src/main.rs b/cli/src/main.rs
+index 0e01eab9..4aac16c7 100644
+--- a/cli/src/main.rs
++++ b/cli/src/main.rs
+@@ -279,6 +279,15 @@ enum DebugSubcommand {
+     /// Internal: reset local memory state for a fresh start.
+     #[clap(hide = true)]
+     ClearMemories,
++
++    // flox-ai: prints the instructions Codex gives a model it does not
++    // know, so `agent-stacks launch codex` can put them in the model
++    // catalog it hands Codex for a local model gateway. A catalog entry
++    // must carry its instructions, and these are only in the binary.
++    // Added by the flox downstream patch.
++    /// Print the base instructions Codex uses for a model it does not know.
++    #[clap(hide = true)]
++    BaseInstructions,
+ }
+ 
+ #[derive(Debug, Parser)]
+@@ -1928,6 +1937,9 @@ async fn dispatch_cli(
+                 )?;
+                 run_debug_clear_memories_command(&root_config_overrides).await?;
+             }
++            DebugSubcommand::BaseInstructions => {
++                print!("{}", codex_models_manager::model_info::BASE_INSTRUCTIONS);
++            }
+         },
+         Some(Subcommand::Execpolicy(ExecpolicyCommand { sub })) => match sub {
+             ExecpolicySubcommand::Check(cmd) => {

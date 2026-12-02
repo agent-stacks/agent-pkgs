@@ -3,7 +3,9 @@
 final: prev: {
   llm-agents = prev.llm-agents // {
     # Adds the env var agent-stacks passes plugins through
-    # (agent-stacks ADR 0007, ADR 0024 here).
+    # (agent-stacks ADR 0007, ADR 0024 here), and `codex debug
+    # base-instructions`, which prints the instructions agent-stacks
+    # puts in the model catalog it hands codex for a model gateway.
     #
     # builtins.path gives the patch its own store path. A plain path sits
     # inside this flake's source, so every commit would rebuild codex.
@@ -37,6 +39,13 @@ final: prev: {
         fi
         if [[ $without_root == *flox-probe* ]]; then
           echo "codex loaded a plugin with CODEX_FLOX_PLUGIN_ROOT unset" >&2
+          exit 1
+        fi
+        instructions=$(HOME=$(mktemp -d) CODEX_HOME=$(mktemp -d) \
+          $out/bin/codex debug base-instructions < /dev/null)
+        if [[ $instructions != "You are "* ]]; then
+          echo "codex debug base-instructions printed no instructions:" >&2
+          echo "$instructions" | head -5 >&2
           exit 1
         fi
       '';

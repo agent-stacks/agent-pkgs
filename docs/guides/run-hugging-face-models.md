@@ -1,0 +1,318 @@
+# Run an agent on a model you downloaded
+
+The quickest way to give an agent a local model is to download it
+yourself with the Hugging Face CLI and point a model gateway at it.
+The gateway reads the models where `hf download` puts them, the
+Hugging Face cache, and serves them at one endpoint. `agent-stacks
+launch` asks that endpoint which models it serves and hands them to
+the agent.
+
+Nothing here is built into a package: the model stays in your own
+cache, and the agent-stacks spec calls it *borrowed*. A model built into a
+stack, *carried*, is a later step.
+
+This guide downloads a model, serves it, and starts Claude Code on
+it.
+
+## Prerequisites
+
+- Nix with flakes enabled, as in the [README](../../README.md#prerequisites).
+- The Hugging Face CLI, `hf`. Any install works; with Nix:
+
+  ```sh
+  nix shell nixpkgs#python3Packages.huggingface-hub
+  ```
+
+- For `agent-gateway-omlx`: a Mac with Apple silicon and macOS 15 or
+  later. `agent-gateway-llama-cpp` runs on macOS and Linux.
+- `agent-stacks` 0.10.0-331 or later, for step 3: the build this set
+  pins as `.#agent-stacks` is one. Launch finds a model gateway from
+  that build on; older ones have no `--model-url` and do not read
+  `AGENT_STACKS_MODEL_URL` or `AGENT_STACKS_GATEWAY`.
+
+## 1. Download a model
+
+Pick the format your gateway serves:
+
+| Gateway | Format | Example repository |
+| ------- | ------ | ------------------ |
+| `agent-gateway-llama-cpp` | GGUF | `Qwen/Qwen3-8B-GGUF` |
+| `agent-gateway-omlx` | MLX | `mlx-community/Qwen3-8B-4bit` |
+
+A GGUF repository usually holds one file per quantisation. Name the
+one you want, or `hf download` fetches all of them:
+
+```sh
+hf download Qwen/Qwen3-8B-GGUF Qwen3-8B-Q4_K_M.gguf
+```
+
+An MLX repository is one model, so download all of it:
+
+```sh
+hf download mlx-community/Qwen3-8B-4bit
+```
+
+Either is about 5 GB.
+
+### How big a model the agent needs
+
+Claude Code sends about 10,000 tokens of its own instructions and
+tool definitions before any work, and asks for long answers. Launch
+does not offer it a model with a context window under 32,000 tokens,
+and warns about one under 64,000. Below roughly 7B parameters a model
+also loses track of a prompt that size: it starts, then answers with
+pieces of the system prompt instead of the request.
+
+| Use | Model | Download | Context window |
+| --- | ----- | -------- | -------------- |
+| Claude Code, smallest that works | Qwen3 8B, 4-bit | about 5 GB | 40,960 |
+| Claude Code, with room (32 GB Mac or more) | Qwen3-Coder 30B-A3B, 4-bit | about 17 GB | 262,144 |
+| Does the gateway start? | Qwen2.5 0.5B or Qwen3 0.6B | under 1 GB | 32,768 to 40,960 |
+
+The second is `unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF` (file
+`Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf`) or
+`mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit`. The tiny models
+are for checking that the gateway serves and launch finds it, not for
+work. Agents with a smaller prompt cope better with small models: pi
+sends about 1,700 tokens and opencode about 8,000, against Claude
+Code's 10,000 and its tools. The figures are in agent-stacks'
+[model gateway reference](https://github.com/agent-stacks/agent-stacks-cli/blob/main/docs/reference/model-gateway.md#what-the-agent-needs).
+
+Both land in the Hugging Face cache: `HF_HUB_CACHE` when it is set,
+else `HF_HOME/hub`, else `~/.cache/huggingface/hub`.
+
+A gated repository, such as Meta's or Google's, needs you to accept
+its terms on its page and download with your token: `hf auth login`,
+or `HF_TOKEN` in the environment. Only the download needs the token.
+The gateway reads the files from the cache and never needs it.
+
+## 2. Start the gateway
+
+Install the gateway into your profile, so that its command is on your
+`PATH` in every shell, where `agent-stacks launch` finds it too:
+
+```sh
+nix profile install github:agent-stacks/agent-pkgs#agent-gateway-llama-cpp
+```
+
+With no models directory named, `serve` serves what is in the cache:
+
+```sh
+agent-gateway-llama-cpp serve
+```
+
+It prints `ready` once the server takes requests, and its log names
+the cache it reads:
+
+```text
+agent-gateway-llama-cpp: serving 0 model(s) from no models directory; borrowed models from the Hugging Face cache at /Users/you/.cache/huggingface/hub too
+ready
+```
+
+The "0 model(s)" are the carried ones; borrowed models are listed by
+the server itself. With a Flox environment active, the gateway looks
+for carried models in its `share/agent-models`, as a stack keeps
+them. An environment that is not a stack has none, and the log says
+so in passing:
+
+```text
+agent-gateway-llama-cpp: no carried models (/Users/you/.flox/run/…/share/agent-models does not exist)
+```
+
+A models directory you name, on the command line or in
+`AGENT_STACKS_MODELS_DIR`, that does not exist is a warning instead.
+
+Ask the gateway what it serves:
+
+```sh
+curl -s http://127.0.0.1:9931/v1/models | jq -r '.data[].id'
+```
+
+```text
+Qwen/Qwen3-8B-GGUF:Q4_K_M
+```
+
+`agent-gateway-omlx` is the same, at port 8000:
+
+```sh
+nix profile install github:agent-stacks/agent-pkgs#agent-gateway-omlx
+agent-gateway-omlx serve
+curl -s http://127.0.0.1:8000/v1/models | jq -r '.data[].id'
+```
+
+```text
+mlx-community--Qwen3-8B-4bit
+```
+
+Leave the gateway running in its own terminal. A model you download
+while it runs is listed once you send it `SIGHUP`
+(`kill -HUP <pid>`), or after a restart.
+
+### Browsers and API keys
+
+Both gateways listen on `127.0.0.1` only, and allow no browser
+origin: a web page open in your browser cannot call the model. Both
+servers would allow every origin by default; the gateways close that.
+llama-server refuses a request whose `Origin` is not its own, and
+oMLX answers without `Access-Control-Allow-Origin`, so the browser
+blocks it. Agents are not browsers, send no `Origin`, and are not
+affected.
+
+To let a browser client in, name its origins:
+
+```sh
+agent-gateway-llama-cpp serve -- --cors-origins https://chat.example.com
+AGENT_GATEWAY_OMLX_CORS_ORIGINS=https://chat.example.com agent-gateway-omlx serve
+```
+
+llama-server also reads `LLAMA_ARG_CORS_ORIGINS`. oMLX has no flag or
+variable for it, so the gateway's own variable sets it.
+
+On `127.0.0.1` with no browser origin allowed, no API key is needed.
+llama-server started with its defaults warns `no API key is set and
+CORS allows all origins`; started by the gateway it does not, as its
+CORS is closed. llama-server takes a key as `agent-gateway-llama-cpp
+serve -- --api-key <key>`, but launch sends the model none (Claude
+Code gets an empty key, opencode a placeholder), so an agent it
+starts is then refused.
+
+To give oMLX an API key, set `OMLX_API_KEY` in the environment of
+`serve` and of every `status` call, launch's included. Passing it as
+`agent-gateway-omlx serve -- --api-key <key>` is not supported:
+`status` reads the key only from `OMLX_API_KEY`, and fails without
+it.
+
+## 3. Launch an agent
+
+Tell `agent-stacks launch` where the gateway is:
+
+```sh
+agent-stacks launch --model-url http://127.0.0.1:9931/v1 claude
+```
+
+or set `AGENT_STACKS_MODEL_URL=http://127.0.0.1:9931/v1` once in
+your shell. Launch says which models it found and marks each one
+borrowed, and warns that 40,960 tokens is in Claude Code's warning
+band:
+
+```text
+note: model gateway http://127.0.0.1:9931/v1 (from --model-url), claude talks anthropic-messages: Qwen/Qwen3-8B-GGUF:Q4_K_M (borrowed)
+warning: model may not suit claude: Qwen/Qwen3-8B-GGUF:Q4_K_M: 40,960-token context; Claude Code works in it, but with 64,000 or more it compacts less often
+```
+
+To have it say where in the cache each one is, name the gateway's
+command in `AGENT_STACKS_GATEWAY`; launch finds it on `PATH`, where
+step 2 installed it. Launch then asks the gateway's `status`, which
+reports each borrowed model's `path`: the file llama.cpp loads, or
+the snapshot directory oMLX loads:
+
+```sh
+AGENT_STACKS_GATEWAY=agent-gateway-llama-cpp \
+  agent-stacks launch --model-url http://127.0.0.1:9931/v1 claude
+```
+
+```text
+note: model gateway http://127.0.0.1:9931/v1 (from --model-url), claude talks anthropic-messages: Qwen/Qwen3-8B-GGUF:Q4_K_M (borrowed from /Users/you/.cache/huggingface/hub/models--Qwen--Qwen3-8B-GGUF/snapshots/…/Qwen3-8B-Q4_K_M.gguf)
+```
+
+For a model llama.cpp has not loaded yet, `status` looks the file up
+in the cache it sees itself, so run it with the same `HF_HUB_CACHE`
+or `LLAMA_CACHE` as `serve`; without the file there, it names no path.
+
+With several models in the cache, `--default-model <id>` picks the
+one the agent starts with. Launch hides a model whose context window
+is too small for the agent, and warns about one that is tight; the
+rules are in agent-stacks'
+[model gateway reference](https://github.com/agent-stacks/agent-stacks-cli/blob/main/docs/reference/model-gateway.md).
+
+## Models in a folder of your own
+
+To keep models somewhere other than the default cache, download them
+into a cache of their own and point the gateway at it with the same
+variable the Hugging Face tools use:
+
+```sh
+hf download --cache-dir /models/hf Qwen/Qwen3-8B-GGUF Qwen3-8B-Q4_K_M.gguf
+HF_HUB_CACHE=/models/hf agent-gateway-llama-cpp serve
+```
+
+Exporting `HF_HUB_CACHE=/models/hf` for both commands does the same,
+and `HF_HOME` moves the whole Hugging Face directory, with the cache
+in its `hub/`. A gateway reads one cache: that one, in place of the
+default.
+
+The folder must be a Hugging Face cache, which is what `--cache-dir`
+and `HF_HUB_CACHE` write. `hf download --local-dir` writes plain
+files with no cache around them, and no gateway reads those.
+
+`agent-gateway-llama-cpp` reads `LLAMA_CACHE` before `HF_HUB_CACHE`,
+as llama.cpp does. If you set it for llama.cpp before, unset it or
+point it at the same folder.
+
+## Which models each gateway lists
+
+The two gateways can share one cache. Each lists only what its server
+loads:
+
+| Gateway | Lists | Model ID |
+| ------- | ----- | -------- |
+| `agent-gateway-llama-cpp` | Every `.gguf` whose name ends in a `-` or `.` part, taken as its quantisation (`-Q4_K_M`, `-f16`), one entry each; a split model by its first part; no `mmproj` files | `<owner>/<repo>:<QUANT>`, such as `Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M` |
+| `agent-gateway-omlx` | Every repository with a `config.json` and `model*.safetensors` that is MLX: its weights say so in their metadata, or its name is under `mlx-community/` or has `mlx` as a word | `<owner>--<repo>`, such as `mlx-community--Qwen3-0.6B-4bit` |
+
+So a GGUF repository with two quantisations downloaded is two models,
+`…:Q4_K_M` and `…:Q8_0`; the repository without a quantisation is
+not a model ID. A GGUF named with no `-` or `.` part, such as
+`model.gguf`, is not listed. oMLX would see GGUF repositories too,
+and runs them only through an engine that is not packaged, so
+`agent-gateway-omlx` hands oMLX the cache's other repositories alone:
+a GGUF can be neither listed nor oMLX's default model. llama.cpp
+passes over MLX repositories itself. A plain Hugging Face model in
+safetensors, such as
+`Qwen/Qwen3-0.6B`, is not listed by either; download its MLX
+conversion instead.
+
+Each gateway reads the snapshot the repository's `refs/main` names,
+which is what `hf download` updates. A model downloaded with
+`--revision <commit>` alone has no such ref: llama.cpp skips it, and
+oMLX takes the newest snapshot.
+
+## The network
+
+`agent-gateway-omlx` loads borrowed models from the cache and asks the
+Hub nothing. `agent-gateway-llama-cpp` asks the Hub for the
+repository's latest commit each time it loads a model, with
+`HF_TOKEN` if it is set, and fetches the model's files at that
+commit into the cache when the cache lacks them. When the Hub
+refuses, as it does for a gated repository without a token, or
+cannot be reached, it loads what the cache holds. To keep it off
+the network, pass llama.cpp's `--offline`:
+
+```sh
+agent-gateway-llama-cpp serve -- --offline
+```
+
+## Where oMLX keeps its files
+
+oMLX keeps its settings, logs and the like under a base folder,
+`~/.omlx` on its own. `agent-gateway-omlx` gives it a fresh one in
+the temporary folder each run, with `HOME` there too, and deletes it
+on exit. Your `~/.omlx` is never read or written. oMLX's log says
+`Published ~/.omlx/bin/omlx-cluster-python`; that `~` is the
+temporary `HOME`, not yours.
+
+Its paged SSD cache, which keeps the attention state of prompts it
+has seen so that a repeated prefix is not computed again, is the one
+thing kept between runs: in
+`$XDG_CACHE_HOME/agent-gateway-omlx/ssd-cache`, by default
+`~/.cache/agent-gateway-omlx/ssd-cache`. oMLX on its own would let
+it grow to half the free disk. The gateway caps it at 16 GB, or a
+tenth of the free disk when that is less: an agent's prompt with a
+7B to 8B model is 1 to 5 GB of cache, so that keeps a few. oMLX
+evicts the oldest entries at the cap. To change either, use oMLX's
+own variables or flags:
+
+```sh
+OMLX_SSD_CACHE_MAX_SIZE=64GB agent-gateway-omlx serve
+agent-gateway-omlx serve -- --paged-ssd-cache-dir /Volumes/fast/omlx-cache
+agent-gateway-omlx serve -- --no-cache
+```
