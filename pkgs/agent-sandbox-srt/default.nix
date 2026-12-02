@@ -24,8 +24,9 @@
 #     are off unless true. A switch weakens the sandbox, so each one
 #     that is on is named on stderr at every launch.
 #   - modelGateway, which agent-stacks launch sets when it hands the
-#     agent a model gateway (agent-stacks ADR 0061). A remote gateway's
-#     host joins allowedDomains. srt cannot open one port on loopback:
+#     agent a model gateway (agent-stacks ADR 0061). A remote gateway
+#     joins allowedDomains as host:port, so only its port on that host
+#     is open. srt cannot open one port on loopback:
 #     on macOS a gateway there turns allowLocalBinding on, which opens
 #     all of loopback, unless the options set it to false; on Linux the
 #     agent has a loopback of its own and cannot reach the machine's at
@@ -193,7 +194,8 @@ in
       network: ({
         allowedDomains: (["api.anthropic.com", "platform.claude.com"] + $mcp + ($o.allowedDomains // [])
           + (if $o.modelGateway.loopback == false then
-               [$o.modelGateway.host | if test(":") then "[\(.)]" else . end] else [] end) | unique),
+               [$o.modelGateway | (.host | if test(":") then "[\(.)]" else . end) + ":\(.port)"]
+             else [] end) | unique),
         deniedDomains: []
       } + (if $darwin then {allowMachLookup: ["com.apple.pasteboard.1"]} else {} end)),
       filesystem: {

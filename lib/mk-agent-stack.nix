@@ -183,8 +183,18 @@ let
       buildAgentModel.
     '');
 
-  modelNames = map (m: (modelOf m).name) models;
-  modelIds = map (m: (modelOf m).id) models;
+  # `models`, refused when it is not a list before anything reads it,
+  # so a single package gets this message rather than Nix's own.
+  modelList =
+    if !builtins.isList models then
+      throw ''
+        mkAgentStack: stack '${name}' passes models that is not a list.
+          models = [ qwen3-8b ];
+      ''
+    else models;
+
+  modelNames = map (m: (modelOf m).name) modelList;
+  modelIds = map (m: (modelOf m).id) modelList;
 
   modelDuplicates = lib.unique
     (lib.filter (n: lib.count (m: m == n) modelNames > 1) modelNames);
@@ -221,7 +231,7 @@ let
 
   # A remote model has no files to serve: launch talks to its endpoint,
   # and the gateway skips it.
-  servedModels = lib.filter (m: !((modelOf m).remote or false)) models;
+  servedModels = lib.filter (m: !((modelOf m).remote or false)) modelList;
 
   # What the gateway's platforms leave a model to run on.
   sharedPlatforms = m:
@@ -246,18 +256,13 @@ let
   buildCheckedModels = lib.filter (m: formatOf (modelOf m) == null) servedModels;
 
   checkedModels =
-    if !builtins.isList models then
-      throw ''
-        mkAgentStack: stack '${name}' passes models that is not a list.
-          models = [ qwen3-8b ];
-      ''
-    else if modelDuplicates != [ ] then
+    if modelDuplicates != [ ] then
       throw ''
         mkAgentStack: stack '${name}' has duplicate model names: ${
           lib.concatStringsSep ", " modelDuplicates}.
         Each model in a stack must have a unique name.
       ''
-    else models;
+    else modelList;
 
   checkedGateway =
     if gateway == null then null
@@ -275,19 +280,26 @@ let
       ln -s "${m}/${am.path}" "$out/share/agent-models/${am.name}"
     '';
 
-  # A model evaluation could not place: the build reads its format.
+  # A model evaluation could not place: the build reads its format,
+  # and refuses it with the evaluation's message.
   checkModelFormat = m:
     let
       am = modelOf m;
       formats = lib.concatStringsSep " " gatewayInfo.formats;
+      loads = "gateway '${gatewayName}' loads ${
+        lib.concatStringsSep ", " gatewayInfo.formats}";
     in
     ''
       fmt=$(jq -r '.format // ""' "$out/share/agent-models/${am.name}/model.json")
       case " ${formats} " in
         *" $fmt "*) ;;
         *)
-          echo "mkAgentStack: stack '${name}': model '${am.name}' is $fmt, and gateway '${gatewayName}' loads ${
-            lib.concatStringsSep ", " gatewayInfo.formats}" >&2
+          if [ -n "$fmt" ]; then is="is $fmt"; else is="has no format"; fi
+          {
+            echo "mkAgentStack: stack '${name}' carries models gateway"
+            echo "'${gatewayName}' cannot serve:"
+            echo "  model '${am.name}' $is, and ${loads}"
+          } >&2
           exit 1
           ;;
       esac

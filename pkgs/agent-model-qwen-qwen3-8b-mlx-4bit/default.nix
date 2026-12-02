@@ -10,7 +10,10 @@
 let
   call = builtins.fromJSON (builtins.readFile ./default.json);
   # BEGIN custom — kept as it is when this file is regenerated
-  args = { };
+  # MLX loads on Apple silicon only (oMLX), so no other system fetches
+  # these weights. Kept here until the pinned builder gives an mlx
+  # call this itself (agent-stacks ADR 0060).
+  args = { meta.platforms = [ "aarch64-darwin" ]; };
   hooks = old: { };
   # END custom — anything outside these markers is overwritten
 in

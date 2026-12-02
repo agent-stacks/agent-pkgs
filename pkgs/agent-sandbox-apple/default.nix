@@ -80,7 +80,8 @@
 #   - cpus (4), memory ("4G"): the VM's size.
 #   - modelGateway, which agent-stacks launch sets when it hands the
 #     agent a model gateway (agent-stacks ADR 0061). A remote gateway
-#     named by its host name joins the allow-list. One on the Mac's
+#     named by its host name joins the allow-list, on every port, as
+#     the proxy's list holds host names and no ports. One on the Mac's
 #     loopback, or named by an address, is out of the VM's reach, as
 #     the proxy reaches host names only and no private address, and
 #     that is said on stderr.

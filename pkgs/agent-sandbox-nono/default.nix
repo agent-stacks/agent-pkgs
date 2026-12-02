@@ -24,7 +24,9 @@
 #     loopback gets its one port opened (nono's open_port: connect and
 #     listen, on that port only); a remote one's host joins the allowed
 #     hosts when allowedDomains is given, and needs nothing while the
-#     network is open;
+#     network is open. The host is open on every port: nono 0.82 takes
+#     a host:port entry but does not hold it to that port (example.com:8443
+#     lets 443 and 80 through), so the port is not written;
 #   - it refuses to start at / or ~, where the project folder would be
 #     everything.
 #

@@ -81,7 +81,10 @@ arguments, and asserts each refusal.
 - `+` The role check the reference deferred is done.
 - `-` A stack with `models` cannot also name a borrowed model, one the
   gateway finds in the Hugging Face cache, in `modelRoles`. A stack
-  that runs on borrowed models carries no `models`.
+  that runs on borrowed models carries no `models`. Launch sends its
+  agent to the gateway from the agent-stacks build that makes
+  `AGENT_STACKS_GATEWAY` a model source; before it, only
+  `AGENT_STACKS_MODEL_URL` or a model flag does.
 - `-` A safetensors model without `format` in its call is checked at
   build, not at evaluation.
 - `-` A gateway from elsewhere needs `passthru.agentGateway` to be
