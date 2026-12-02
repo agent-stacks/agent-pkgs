@@ -22,7 +22,9 @@ final: prev: {
       # codex bump. Fail the build if codex no longer loads a plugin's
       # MCP server or skill from CODEX_FLOX_PLUGIN_ROOT, or loads them
       # without one. Plugins are the only way agent-stacks hands codex
-      # skills.
+      # skills. Forced on, so the check doesn't rest on upstream's
+      # recipe running install checks.
+      doInstallCheck = true;
       postInstallCheck = (old.postInstallCheck or "") + ''
         plugin_root=$(mktemp -d)
         probe=$plugin_root/flox-check/probe
@@ -32,6 +34,13 @@ final: prev: {
         mkdir -p $probe/skills/probe-skill
         printf -- '---\nname: probe-skill\ndescription: Flox probe.\n---\n' \
           > $probe/skills/probe-skill/SKILL.md
+        # The skills in the prompt, one `- <name> (<file>)` a line, for a
+        # failure message: the whole prompt is tens of kilobytes.
+        skill_names() {
+          grep -o -- '- [A-Za-z0-9_.:-]*: [^\\]*(file: [^)]*)' <<<"$1" \
+            | sed -E 's/^- ([^ ]*): .*\(file: ([^)]*)\)$/- \1 (\2)/' \
+            | head -20 >&2
+        }
         probe_codex() {
           HOME=$(mktemp -d) CODEX_HOME=$(mktemp -d) \
             $out/bin/codex -c plugins.probe@flox-check.enabled=true "$@" < /dev/null
@@ -50,11 +59,13 @@ final: prev: {
         skills_with=$(CODEX_FLOX_PLUGIN_ROOT=$plugin_root probe_codex debug prompt-input)
         skills_without=$(probe_codex debug prompt-input)
         if [[ $skills_with != *probe:probe-skill* ]]; then
-          echo "codex did not load a plugin's skill from CODEX_FLOX_PLUGIN_ROOT" >&2
+          echo "codex did not list probe:probe-skill with CODEX_FLOX_PLUGIN_ROOT set. Skills it listed:" >&2
+          skill_names "$skills_with"
           exit 1
         fi
         if [[ $skills_without == *probe:probe-skill* ]]; then
-          echo "codex loaded a plugin's skill with CODEX_FLOX_PLUGIN_ROOT unset" >&2
+          echo "codex listed probe:probe-skill with CODEX_FLOX_PLUGIN_ROOT unset. Skills it listed:" >&2
+          skill_names "$skills_without"
           exit 1
         fi
         instructions=$(HOME=$(mktemp -d) CODEX_HOME=$(mktemp -d) \
