@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "emil",
-      "dir": "/nix/store/mhlicq4jhg8sqnwjzjp10lfi2kn4hrgw-agent-plugin-emil-0.0.0-unstable.2026-11-29.gcdc447a/share/agent-plugins/emil",
+      "dir": "/nix/store/hmh8ijwyf42vm0lbpcp7f2r575w3hn2z-agent-plugin-emil-0.0.0-unstable.2026-12-02.gf2a50de/share/agent-plugins/emil",
       "spec": "1.1.0",
       "score": 34,
       "status": "do not install",
@@ -24,6 +24,7 @@
           "skills/choreograph",
           "skills/emil-design-eng",
           "skills/find-animation-opportunities",
+          "skills/fix-layout-shift",
           "skills/gestures",
           "skills/improve-animations",
           "skills/learn-taste",
@@ -406,6 +407,77 @@
           "suppressed": []
         },
         {
+          "path": "skills/fix-layout-shift",
+          "score": 52,
+          "risk": 48,
+          "status": "caution",
+          "partial": true,
+          "coverage": 75,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/fix-layout-shift/SKILL.md",
+              "line": 57
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/fix-layout-shift/SKILL.md",
+              "line": 116
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/fix-layout-shift/SKILL.md",
+              "line": 117
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/fix-layout-shift/scripts/shifts.cjs",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "P1",
+              "severity": "HIGH",
+              "message": "Instruction Override",
+              "file": "skills/fix-layout-shift/SKILL.md",
+              "line": 36
+            },
+            {
+              "id": "AR2",
+              "severity": "HIGH",
+              "message": "Anti-Refusal Statement",
+              "file": "skills/fix-layout-shift/SKILL.md",
+              "line": 143
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/fix-layout-shift/SKILL.md",
+              "line": 51
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/fix-layout-shift/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/fix-layout-shift/SKILL.md",
+              "line": 51,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
           "path": "skills/gestures",
           "score": 100,
           "risk": 0,
@@ -730,7 +802,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-29T18:34:34Z"
+      "checkedAt": "2026-12-02T17:47:59Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
