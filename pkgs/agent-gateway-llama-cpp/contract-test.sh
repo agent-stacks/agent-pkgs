@@ -170,6 +170,22 @@ curl -fsS "$url/v1/responses" -H 'content-type: application/json' \
   fail "responses: $(tail -20 serve.err)"
 jq -e '.object == "response"' resp.json >/dev/null || fail "responses: $(cat resp.json)"
 
+# --- no browser origin -------------------------------------------------
+# A web page in a browser sends its Origin: it gets no
+# Access-Control-Allow-Origin, and llama-server refuses the request.
+# Agents send none and are served, as above.
+for path in /v1/models /v1/chat/completions; do
+  code=$(curl -sS -o cors.body -D cors.headers -w '%{http_code}' -H 'Origin: https://evil.example' \
+    -H 'content-type: application/json' "$url$path" \
+    -d '{"model":"tiny","messages":[{"role":"user","content":"hi"}],"max_tokens":1}')
+  if grep -qi '^access-control-allow-origin' cors.headers; then fail "CORS: $path allows $(grep -i '^access-control-allow-origin' cors.headers)"; fi
+  case $code in 2*) fail "CORS: $path served a cross-origin request ($code)" ;; esac
+done
+curl -sS -o /dev/null -D cors.headers -X OPTIONS -H 'Origin: https://evil.example' \
+  -H 'Access-Control-Request-Method: POST' "$url/v1/chat/completions"
+if grep -qi '^access-control-allow-origin' cors.headers; then fail "CORS preflight: $(cat cors.headers)"; fi
+if grep -q 'CORS allows all origins' serve.err; then fail "llama-server allows every origin: $(grep CORS serve.err)"; fi
+
 # --- status ----------------------------------------------------------
 "$gw" status --url "$url/v1" >status.json
 jq -e '.models | length == 5' status.json >/dev/null || fail "status: $(cat status.json)"
@@ -245,7 +261,10 @@ cached models--o--stories-mlx config.json "$root/config.json"
 cached models--o--stories-mlx model.safetensors "$gguf"
 port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
 url=http://127.0.0.1:$port
-env -u LLAMA_CACHE -u HF_TOKEN HF_HUB_CACHE="$hub" HF_ENDPOINT=http://127.0.0.1:1 \
+# In a Flox environment that is not a stack: it carries no models,
+# which is said quietly.
+mkdir -p "$root/plain-env"
+env -u LLAMA_CACHE -u HF_TOKEN HF_HUB_CACHE="$hub" HF_ENDPOINT=http://127.0.0.1:1 FLOX_ENV="$root/plain-env" \
   "$gw" serve --listen "127.0.0.1:$port" -- --device none -c 512 >borrowed.out 2>borrowed.err &
 pid=$!
 trap stop EXIT
@@ -257,6 +276,9 @@ done
 [ "$(cat borrowed.out)" = ready ] || fail "serve with borrowed models did not print ready: $(cat borrowed.out) $(tail -20 borrowed.err)"
 grep -qF "borrowed models from the Hugging Face cache at $hub too" borrowed.err ||
   fail "serve did not name the Hugging Face cache: $(head -5 borrowed.err)"
+grep -qF "no carried models ($root/plain-env/share/agent-models does not exist)" borrowed.err ||
+  fail "serve did not say the environment carries no models: $(head -5 borrowed.err)"
+if grep -q 'warning: no models directory' borrowed.err; then fail "warned about a Flox environment with no models"; fi
 [ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')" = '["o/stories-GGUF:F32"]' ] ||
   fail "borrowed: served $(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')"
 curl -fsS "$url/v1/chat/completions" -H 'content-type: application/json' \

@@ -12,14 +12,21 @@
 # AGENT_STACKS_MODELS_DIR, else $FLOX_ENV/share/agent-models) into a
 # per-run model directory under its model.json id, and runs
 # `omlx serve --model-dir` over it: every model at one endpoint,
-# loaded when a request names it. Borrowed MLX models in the Hugging
-# Face cache are served as oMLX serves them. SIGHUP re-reads the
-# models directories and reloads oMLX's list.
+# loaded when a request names it. Borrowed models are the Hugging
+# Face cache's repositories, less the GGUF ones oMLX cannot run,
+# linked into a second model directory: oMLX does not scan the cache
+# itself, so a GGUF can be neither listed nor its default model.
+# SIGHUP re-reads the models directories and the cache, and reloads
+# oMLX's list.
 #
 # oMLX keeps its settings, logs and caches under a base path, and
 # writes CLI flags into its settings.json. The gateway gives it a
 # per-run one, and runs it with HOME there too, so the user's ~/.omlx
 # (and the ~/.omlx/bin shim oMLX publishes) is never read or written.
+# The paged SSD cache alone outlives a run, in
+# $XDG_CACHE_HOME/agent-gateway-omlx/ssd-cache, capped at 16 GB or a
+# tenth of the free disk. oMLX's CORS allows no browser origin unless
+# AGENT_GATEWAY_OMLX_CORS_ORIGINS names some.
 #
 # An API key is set with OMLX_API_KEY in the environment of both
 # `serve` and `status`, never as `serve -- --api-key <key>`: oMLX reads

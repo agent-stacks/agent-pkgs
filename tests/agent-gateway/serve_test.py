@@ -111,15 +111,16 @@ def alive(pid):
     return True
 
 
-def start(name, **env):
+def start(name, dirs=(), **env):
     port = free_port()
     pidfile = WORK / f"{name}.pid"
     out = open(WORK / f"{name}.out", "w")
     err = open(WORK / f"{name}.err", "w")
-    e = dict(os.environ, STUB_PIDFILE=str(pidfile), STUB_FAIL_FLAG=str(WORK / f"{name}.fail"), **env)
+    e = dict(os.environ, STUB_PIDFILE=str(pidfile), STUB_FAIL_FLAG=str(WORK / f"{name}.fail"))
     e.pop("AGENT_STACKS_MODELS_DIR", None)
     e.pop("FLOX_ENV", None)
-    gw = subprocess.Popen([sys.executable, "-I", str(BACKEND), "serve", "--listen", f"127.0.0.1:{port}"],
+    e.update(env)
+    gw = subprocess.Popen([sys.executable, "-I", str(BACKEND), "serve", "--listen", f"127.0.0.1:{port}", *dirs],
                           stdout=out, stderr=err, env=e)
     STARTED.append(gw.pid)
     return gw, port, pidfile
@@ -190,5 +191,26 @@ gw.send_signal(signal.SIGTERM)
 gw.wait(timeout=15)
 if read("reload", "out") != "ready\n":
     fail(f"stdout holds more than ready: {read('reload', 'out')!r}")
+
+# --- a Flox environment that is not a stack carries no models ---------
+# Its share/agent-models is derived, not named, so its absence is said
+# quietly; a models dir named and missing is a warning.
+plain_env = WORK / "plain-env"
+plain_env.mkdir()
+gw, port, pidfile = start("plain-env", FLOX_ENV=str(plain_env))
+wait_for(lambda: read("plain-env", "out") == "ready\n", 30, "ready")
+err = read("plain-env", "err")
+if f"no carried models ({plain_env}/share/agent-models does not exist)" not in err or "warning" in err:
+    fail(f"a Flox environment with no carried models: {err}")
+gw.send_signal(signal.SIGTERM)
+gw.wait(timeout=15)
+for name, how in (("named-dir", {"dirs": [str(WORK / "nowhere")]}),
+                  ("env-dir", {"AGENT_STACKS_MODELS_DIR": str(WORK / "nowhere")})):
+    gw, port, pidfile = start(name, FLOX_ENV=str(plain_env), **how)
+    wait_for(lambda: read(name, "out") == "ready\n", 30, "ready")
+    if f"warning: no models directory at {WORK / 'nowhere'}" not in read(name, "err"):
+        fail(f"{name}: a missing models dir named explicitly: {read(name, 'err')}")
+    gw.send_signal(signal.SIGTERM)
+    gw.wait(timeout=15)
 
 print("agent-gateway: serve OK")

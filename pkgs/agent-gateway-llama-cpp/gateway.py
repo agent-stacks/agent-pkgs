@@ -129,10 +129,24 @@ def prepare(state, models, host, server_args):
     tmp.replace(state / "models.ini")
 
 
+def cors_args(server_args):
+    """No browser origin may call the model: llama-server allows every
+    origin by default, and echoes it back with credentials, so any web
+    page could. Its "localhost" value refuses a cross-origin request
+    and still lets its own web UI in. Agents send no Origin and need no
+    CORS. A user who wants a browser client names the origins with
+    `-- --cors-origins <origins>` or LLAMA_ARG_CORS_ORIGINS, which this
+    then leaves alone."""
+    named = any(a == "--cors-origins" or a.startswith("--cors-origins=") for a in server_args)
+    if named or os.environ.get("LLAMA_ARG_CORS_ORIGINS"):
+        return []
+    return ["--cors-origins", "localhost"]
+
+
 def command(state, host, port, server_args):
     # Router mode over the preset: every model at one endpoint.
     return [LLAMA_SERVER, "--models-preset", str(state / "models.ini"),
-            "--host", host, "--port", str(port)] + server_args, None
+            "--host", host, "--port", str(port)] + cors_args(server_args) + server_args, None
 
 
 def reload(base, state, server_args):
