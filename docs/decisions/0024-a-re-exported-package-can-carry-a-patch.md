@@ -116,24 +116,47 @@ Hydra's build.
 
 ## Amended 2026-12-02
 
-The patch drops `CODEX_FLOX_SKILL_ROOTS`, the env var the context
-names. The agent-stacks this set pins no longer sets it, and hands
-codex skills inside plugins through `CODEX_FLOX_PLUGIN_ROOT`
-(agent-stacks ADR 0007, amended 2026-11-30). The patch now carries
-that one env var and the `codex debug base-instructions` command.
-The upstream option above now means a per-process plugin folder: if
-codex adds one, the plugin-root part of the patch can go.
+This section replaces these lines above:
 
-agent-stacks tells a patched codex by finding the name
-`CODEX_FLOX_PLUGIN_ROOT` in its binary. An older agent-stacks, such as
-the 0.10.0 release, looks for `CODEX_FLOX_SKILL_ROOTS` instead, so it
-reports this codex as unpatched and codex gets no skills from it. A
-stack built with this set runs this set's agent-stacks by default, so
-the two match.
+- in the Context, that agent-stacks passes skills to codex in
+  `CODEX_FLOX_SKILL_ROOTS`, which agent-stacks ADR 0007 adds: it now
+  passes plugins in `CODEX_FLOX_PLUGIN_ROOT`;
+- the Upstream option's extra skill roots, which now means a
+  per-process plugin folder;
+- in the 2026-11-23 section, "two env vars", the line that keeps
+  `CODEX_FLOX_SKILL_ROOTS`, and the sentence that agent-stacks still
+  looks for it.
+
+The patch drops `CODEX_FLOX_SKILL_ROOTS`. The agent-stacks this set
+pins no longer sets it: it hands codex skills inside plugins through
+`CODEX_FLOX_PLUGIN_ROOT`, and tells a patched codex by that name
+(agent-stacks ADR 0007, amended 2026-11-30). The patch now carries
+that one env var and the `codex debug base-instructions` command. If
+codex adds a per-process plugin folder, the plugin-root part of the
+patch can go.
+
+Two kinds of user lose skills:
+
+- An agent-stacks from before the plugin root, such as the 0.10.0
+  release, looks for `CODEX_FLOX_SKILL_ROOTS`. It reports this codex
+  as unpatched and gives it no skills. Use the agent-stacks this set
+  pins, or a later one; a fresh install of `agent-stacks/agent-stacks`
+  from the catalog is one. A stack built with this set's
+  `mkAgentStack` runs this set's agent-stacks by default. When its
+  harness is this set's codex, the two come from one revision and
+  match. When the harness is a name, codex comes from the consumer's
+  PATH, and launch warns if that codex does not read the plugin root.
+- Anything that sets `CODEX_FLOX_SKILL_ROOTS` itself and runs codex
+  directly gets no skills, and no message. Run codex through
+  `agent-stacks launch codex` instead, with `agent-stacks/agent-stacks`
+  and the skills' package, such as `agent-stacks/agent-plugin-flox`,
+  installed in the environment. Codex then lists that package's skills
+  as `<plugin>:<skill>`, such as `flox:floxify`.
 
 The codex build's check now also loads a plugin's skill from the root,
 and fails if the skill loads without it, since plugins are now the
-only way agent-stacks hands codex skills.
+only way agent-stacks hands codex skills. The build turns install
+checks on itself rather than relying on upstream's recipe.
 
 ---
 

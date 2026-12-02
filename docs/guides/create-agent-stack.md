@@ -433,9 +433,9 @@ execs the agent pointed at it. Each adapter does that differently:
 
 | Agent | How the skills arrive |
 | ------------ | --------------------- |
-| `claude` | `--plugin-dir <staged>/plugins/caveman`, a tree with `.claude-plugin/plugin.json` and `skills/` |
+| `claude` | `<staged>/plugins/caveman`, a tree with `.claude-plugin/plugin.json` and `skills/`, named in `CLAUDE_CODE_PLUGIN_DIRS` |
 | `pi` | `--skill <staged>/skills/caveman` |
-| `codex` | written as a codex plugin to `<staged>/codex-plugins/<marketplace>/caveman`, under the folder `CODEX_FLOX_PLUGIN_ROOT` names, and turned on with `-c plugins.caveman@<marketplace>.enabled=true` unless the user's codex config turns it off |
+| `codex` | written as a codex plugin to `<staged>/codex-plugins/<marketplace>/caveman`, under the folder `CODEX_FLOX_PLUGIN_ROOT` names, and turned on with `-c plugins.caveman@<marketplace>.enabled=true`. Launch leaves the flag out, and says so, when the user's config, a managed config or the user's own `-c` flags turn the plugin off or replace the whole plugins table. It writes nothing when the user's config turns on another plugin named caveman, which wins. |
 | `opencode` | staged to `<staged>/skills/caveman` |
 | `agent-deck` | a seeded `config.toml` whose tool command is `agent-stacks launch claude --`, so it inherits claude's staging |
 

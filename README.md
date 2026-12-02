@@ -226,7 +226,7 @@ shells out to (like `ffmpeg`), and any packages in a dependency manifest.
 launcher. The launcher runs `agent-stacks launch`, which coerces the
 stack's plugins into the form that a given harness expects:
 
-- `--plugin-dir` for claude
+- `CLAUDE_CODE_PLUGIN_DIRS` for claude
 - `--skill` for pi
 - a plugin folder and `-c` flags for codex
 - a `skills/` directory for opencode
