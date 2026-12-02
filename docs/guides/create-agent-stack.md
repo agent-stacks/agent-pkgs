@@ -435,7 +435,7 @@ execs the agent pointed at it. Each adapter does that differently:
 | ------------ | --------------------- |
 | `claude` | `--plugin-dir <staged>/plugins/caveman`, a tree with `.claude-plugin/plugin.json` and `skills/` |
 | `pi` | `--skill <staged>/skills/caveman` |
-| `codex` | written as a Codex plugin under `<staged>/codex-plugins/<marketplace>/`, the folder `CODEX_FLOX_PLUGIN_ROOT` names, and turned on with `-c plugins.<id>.enabled=true` |
+| `codex` | written as the Codex plugin `<staged>/codex-plugins/<marketplace>/caveman`, in the folder `CODEX_FLOX_PLUGIN_ROOT` names, and turned on with `-c plugins.caveman@<marketplace>.enabled=true` unless the user's Codex config turns it off |
 | `opencode` | staged to `<staged>/skills/caveman` |
 | `agent-deck` | a seeded `config.toml` whose tool command is `agent-stacks launch claude --`, so it inherits claude's staging |
 
