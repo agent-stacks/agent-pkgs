@@ -323,11 +323,20 @@ def cmd_check(args):
             print(f"{e.name} skip {e.code} {e.message}", flush=True)
 
 
-def scan(dirs):
-    """Every model in the models dirs this gateway can serve, by ID."""
+def scan(dirs, derived=False):
+    """Every model in the models dirs this gateway can serve, by ID.
+
+    derived: the dirs were not named but derived from FLOX_ENV, the
+    convention for a stack's carried models. Any Flox environment is
+    one, a stack or not, so one with no such folder carries no models,
+    and that is said quietly. A dir named on the command line or in
+    AGENT_STACKS_MODELS_DIR that is missing is a warning."""
     kept = {}
     for md in dirs:
         md = Path(md)
+        if not md.exists() and derived:
+            log(f"no carried models ({md} does not exist)")
+            continue
         if not md.is_dir():
             log(f"warning: no models directory at {md}")
             continue
@@ -385,11 +394,13 @@ def cmd_serve(args):
         else:
             dirs.append(a)
         i += 1
+    derived = False
     if not dirs:
         if os.environ.get("AGENT_STACKS_MODELS_DIR"):
             dirs = [p for p in os.environ["AGENT_STACKS_MODELS_DIR"].split(":") if p]
         elif os.environ.get("FLOX_ENV"):
             dirs = [str(Path(os.environ["FLOX_ENV"]) / "share" / "agent-models")]
+            derived = True
 
     try:
         host, port = parse_listen(listen)
@@ -406,13 +417,13 @@ def cmd_serve(args):
 
     state = Path(tempfile.mkdtemp(prefix=f"{B.NAME}."))
     try:
-        serve(state, dirs, host, port, server_args)
+        serve(state, dirs, host, port, server_args, derived)
     finally:
         shutil.rmtree(state, ignore_errors=True)
 
 
-def serve(state, dirs, host, port, server_args):
-    models = scan(dirs)
+def serve(state, dirs, host, port, server_args, derived=False):
+    models = scan(dirs, derived)
     B.prepare(state, models, host, server_args)
     log(f"serving {len(models)} model(s) from {', '.join(dirs) or 'no models directory'}"
         f"{': ' + ', '.join(models) if models else ''}; borrowed models from {borrowed_from()} too")
@@ -454,7 +465,7 @@ def serve(state, dirs, host, port, server_args):
                 # A reload that fails leaves the server serving what it
                 # served before (proposal 0002, section 7).
                 try:
-                    fresh = scan(dirs)
+                    fresh = scan(dirs, derived)
                     B.prepare(state, fresh, host, server_args)
                     B.reload(base, state, server_args)
                     models = fresh

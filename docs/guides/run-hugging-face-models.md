@@ -84,7 +84,19 @@ ready
 ```
 
 The "0 model(s)" are the carried ones; borrowed models are listed by
-the server itself. Ask it what it serves:
+the server itself. With a Flox environment active, the gateway looks
+for carried models in its `share/agent-models`, as a stack keeps
+them. An environment that is not a stack has none, and the log says
+so in passing:
+
+```text
+agent-gateway-llama-cpp: no carried models (/Users/you/.flox/run/…/share/agent-models does not exist)
+```
+
+A models directory you name, on the command line or in
+`AGENT_STACKS_MODELS_DIR`, that does not exist is a warning instead.
+
+Ask the gateway what it serves:
 
 ```sh
 curl -s http://127.0.0.1:9931/v1/models | jq -r '.data[].id'
