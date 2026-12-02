@@ -14,7 +14,9 @@
 # llama-server in router mode over it: every model at one endpoint,
 # loaded when a request names it. Borrowed models in the Hugging Face
 # cache are served as llama-server serves them. SIGHUP re-reads the
-# models directories and reloads the router's list.
+# models directories and reloads the router's list. llama-server runs
+# with --cors-origins localhost, so no web page can call the model,
+# unless the server arguments or LLAMA_ARG_CORS_ORIGINS name origins.
 #
 # The llama-server is nixpkgs' llama-cpp, as this flake pins it: Metal
 # on macOS. The build runs the contract on the built command against
