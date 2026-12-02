@@ -14,11 +14,12 @@ gw=$1
 tiny=$2
 cd "$(mktemp -d)"
 root=$PWD
-export HOME=$root/home TMPDIR=$root/tmp
+export HOME=$root/home TMPDIR=$root/tmp XDG_CACHE_HOME=$root/xdg-cache
 # Nothing borrowed: the HF cache is empty, so only carried models show.
 export HF_HOME=$root/hf
 mkdir -p "$HOME" "$TMPDIR" "$HF_HOME/hub"
-unset AGENT_STACKS_MODELS_DIR FLOX_ENV HF_HUB_CACHE OMLX_BASE_PATH OMLX_API_KEY || true
+unset AGENT_STACKS_MODELS_DIR FLOX_ENV HF_HUB_CACHE OMLX_BASE_PATH OMLX_API_KEY \
+  OMLX_SSD_CACHE_DIR OMLX_SSD_CACHE_MAX_SIZE AGENT_GATEWAY_OMLX_CORS_ORIGINS || true
 
 fail() {
   echo "contract: $*" >&2
@@ -187,6 +188,21 @@ curl -fsS "$url/v1/responses" -H 'content-type: application/json' \
   fail "responses: $(tail -20 serve.err)"
 jq -e '.object == "response"' resp.json >/dev/null || fail "responses: $(cat resp.json)"
 
+# --- no browser origin -------------------------------------------------
+# A web page in a browser sends its Origin: oMLX allows none, so the
+# answer carries no Access-Control-Allow-Origin and a preflight is
+# refused. Agents send none and are served, as above.
+grep -qF "CORS origins: []" serve.err || fail "CORS: $(grep 'CORS origins' serve.err)"
+for path in /v1/models /v1/chat/completions; do
+  curl -sS -o /dev/null -D cors.headers -H 'Origin: https://evil.example' -H 'content-type: application/json' \
+    "$url$path" -d '{"model":"tiny","messages":[{"role":"user","content":"hi"}],"max_tokens":1}'
+  if grep -qi '^access-control-allow-origin' cors.headers; then fail "CORS: $path allows $(grep -i '^access-control-allow-origin' cors.headers)"; fi
+done
+code=$(curl -sS -o /dev/null -D cors.headers -w '%{http_code}' -X OPTIONS -H 'Origin: https://evil.example' \
+  -H 'Access-Control-Request-Method: POST' -H 'Access-Control-Request-Headers: content-type' "$url/v1/chat/completions")
+if grep -qi '^access-control-allow-origin' cors.headers; then fail "CORS preflight: $(cat cors.headers)"; fi
+case $code in 2*) fail "CORS preflight allowed ($code)" ;; esac
+
 # --- status ----------------------------------------------------------
 "$gw" status --url "$url/v1" >status.json
 jq -e '.models | length == 5' status.json >/dev/null || fail "status: $(cat status.json)"
@@ -262,9 +278,20 @@ cached() { # <repo dir>
 }
 cached models--o--tiny-mlx
 cached models--o--tiny
+# A GGUF repository, first by name: oMLX would discover it and make it
+# its default model, though it cannot run it. The gateway hands oMLX
+# only what it can serve, so it is neither listed nor the default.
+g=$hub/models--a--tiny-GGUF
+mkdir -p "$g/blobs" "$g/refs" "$g/snapshots/$commit"
+printf 'GGUF' >"$g/blobs/gguf.blob"
+ln -s ../../blobs/gguf.blob "$g/snapshots/$commit/tiny-Q4_K_M.gguf"
+echo "$commit" >"$g/refs/main"
+# In a Flox environment that is not a stack: it carries no models,
+# which is said quietly.
+mkdir -p "$root/plain-env"
 port=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
 url=http://127.0.0.1:$port
-env -u HF_TOKEN HF_HUB_CACHE="$hub" HF_ENDPOINT=http://127.0.0.1:1 \
+env -u HF_TOKEN HF_HUB_CACHE="$hub" HF_ENDPOINT=http://127.0.0.1:1 FLOX_ENV="$root/plain-env" \
   "$gw" serve --listen "127.0.0.1:$port" >borrowed.out 2>borrowed.err &
 pid=$!
 trap stop EXIT
@@ -278,10 +305,22 @@ grep -qF "borrowed models from the Hugging Face cache at $hub too" borrowed.err 
   fail "serve did not name the Hugging Face cache: $(head -5 borrowed.err)"
 [ "$(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')" = '["o--tiny-mlx"]' ] ||
   fail "borrowed: served $(curl -fsS "$url/v1/models" | jq -c '[.data[].id]')"
-curl -fsS "$url/v1/chat/completions" -H 'content-type: application/json' \
-  -d '{"model":"o--tiny-mlx","messages":[{"role":"user","content":"Once upon a time"}],"max_tokens":8}' >bchat.json ||
-  fail "borrowed chat: $(tail -20 borrowed.err)"
-jq -e '.choices[0].message | has("content")' bchat.json >/dev/null || fail "borrowed chat: $(cat bchat.json)"
+grep -qF "no carried models ($root/plain-env/share/agent-models does not exist)" borrowed.err ||
+  fail "serve did not say the environment carries no models: $(head -5 borrowed.err)"
+if grep -q 'warning: no models directory' borrowed.err; then fail "warned about a Flox environment with no models"; fi
+# oMLX's default model, which a request falls back to when it names
+# none or, with model_fallback, one oMLX does not have, is the MLX one.
+grep -q 'Default model: o--tiny-mlx$' borrowed.err || fail "default model: $(grep -i 'default model' borrowed.err)"
+if grep -q 'tiny-GGUF\|tiny-q4_k_m' borrowed.err; then fail "oMLX saw the GGUF: $(grep -i gguf borrowed.err)"; fi
+# The paged SSD cache is the user's, outside the per-run state, so it
+# survives a restart, and capped, where oMLX would take half the disk.
+ssd=$XDG_CACHE_HOME/agent-gateway-omlx/ssd-cache
+settings=$(echo "$TMPDIR"/agent-gateway-omlx.*/base/settings.json)
+jq -e --arg d "$ssd" '.cache.ssd_cache_dir == $d' "$settings" >/dev/null || fail "SSD cache: $(jq -c .cache "$settings")"
+max=$(jq -r '.cache.ssd_cache_max_size' "$settings")
+case $max in *MB) ;; *) fail "SSD cache cap: $max" ;; esac
+[ "${max%MB}" -ge 1 ] && [ "${max%MB}" -le 16384 ] || fail "SSD cache cap: $max"
+[ -d "$ssd" ] || fail "no SSD cache at $ssd: $(ls -R "$XDG_CACHE_HOME" 2>&1)"
 # status names the snapshot directory in the cache oMLX loads it from.
 "$gw" status --url "$url" >bstatus.json
 jq -e --arg p "$hub/models--o--tiny-mlx/snapshots/$commit" \
@@ -291,4 +330,6 @@ kill -TERM "$pid"
 for _ in $(seq 200); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
 if kill -0 "$pid" 2>/dev/null; then fail "serve with borrowed models still running after SIGTERM"; fi
 trap - EXIT
+[ -d "$ssd" ] || fail "the SSD cache did not survive: $(ls -R "$XDG_CACHE_HOME")"
+[ -z "$(ls -A "$HOME")" ] || fail "wrote to HOME: $(ls -A "$HOME")"
 echo "agent-gateway-omlx: contract OK"

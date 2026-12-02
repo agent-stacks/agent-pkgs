@@ -137,16 +137,112 @@ def api_key(server_args):
     return os.environ.get("OMLX_API_KEY") or None
 
 
+# The paged SSD cache (oMLX's KV prefix cache) is capped at the smaller
+# of these. oMLX's own default, "auto", is half the free disk: hundreds
+# of GB on a laptop. A prompt the size of an agent's, 10-30k tokens, is
+# 1-5 GB of KV for a 7-8B model, so 16 GB keeps a few of them.
+SSD_CACHE_MAX = 16 * 2**30
+SSD_CACHE_FREE_FRACTION = 0.1
+
+
+def user_cache():
+    """$XDG_CACHE_HOME, else ~/.cache, of the user running the gateway
+    (oMLX itself runs with another HOME)."""
+    return Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache")
+
+
+def ssd_cache_dir():
+    """Where oMLX keeps its paged SSD cache: per user, so that it
+    survives a restart and a prompt seen before is not prefilled again."""
+    return user_cache() / NAME / "ssd-cache"
+
+
+def ssd_cache_max(d):
+    """The SSD cache's cap: SSD_CACHE_MAX, or a tenth of the free space
+    where it lives when that is less."""
+    p = d
+    while not p.exists() and p.parent != p:
+        p = p.parent
+    try:
+        free = shutil.disk_usage(p).free
+    except OSError:
+        free = SSD_CACHE_MAX
+    return f"{max(min(SSD_CACHE_MAX, int(free * SSD_CACHE_FREE_FRACTION)) // 2**20, 1)}MB"
+
+
+def cors_origins():
+    """The browser origins oMLX allows: none, unless
+    AGENT_GATEWAY_OMLX_CORS_ORIGINS names some (comma-separated). oMLX
+    allows every origin by default, so any web page could call the
+    model; agents send no Origin and need no CORS. oMLX reads its CORS
+    origins from settings.json alone, with no flag or variable."""
+    v = os.environ.get("AGENT_GATEWAY_OMLX_CORS_ORIGINS", "")
+    return [o.strip() for o in v.split(",") if o.strip()]
+
+
+def hf_snapshot_of(repo):
+    """The snapshot of a Hugging Face cache repository directory oMLX
+    would load: the one refs/main (or refs/master) names, else the
+    newest. None when there is none."""
+    for ref in ("main", "master"):
+        try:
+            snap = repo / "snapshots" / (repo / "refs" / ref).read_text().strip()
+        except (OSError, ValueError):
+            continue
+        if snap.is_dir():
+            return snap
+    try:
+        snaps = [p for p in (repo / "snapshots").iterdir() if p.is_dir()]
+    except OSError:
+        return None
+    return max(snaps, key=lambda p: p.stat().st_mtime) if snaps else None
+
+
+def is_gguf_snapshot(snap):
+    """A snapshot oMLX would take for GGUF models, which it serves only
+    through an engine that is not packaged: .gguf files at its top or
+    one folder down, and no .safetensors at its top, as oMLX tells."""
+    try:
+        if any(snap.glob("*.safetensors")):
+            return False
+        return any(snap.glob("*.gguf")) or any(snap.glob("*/*.gguf"))
+    except OSError:
+        return False
+
+
+def link_borrowed(borrowed):
+    """borrowed: one link per repository in the Hugging Face cache oMLX
+    may serve, named as in the cache, so that oMLX takes each for a
+    cache entry and names it as it would. GGUF repositories are left
+    out: oMLX would list them only in its admin pages, yet make one its
+    default model, which a request naming no model then lands on."""
+    if borrowed.exists():
+        shutil.rmtree(borrowed)
+    borrowed.mkdir()
+    cache = ag.hf_cache()
+    try:
+        repos = sorted(p for p in cache.iterdir() if p.name.startswith("models--") and p.is_dir())
+    except OSError:
+        return
+    for repo in repos:
+        snap = hf_snapshot_of(repo)
+        if snap is not None and not is_gguf_snapshot(snap):
+            (borrowed / repo.name).symlink_to(repo.absolute(), target_is_directory=True)
+
+
 def prepare(state, models, host, server_args):
     """state/models: one link per model, named by its ID, to its model
-    directory; oMLX names a model by its directory. state/base: oMLX's
-    base path. state/home: the HOME it runs with."""
+    directory; oMLX names a model by its directory. state/borrowed: the
+    Hugging Face cache's MLX repositories, which oMLX is pointed at in
+    place of scanning the cache itself. state/base: oMLX's base path.
+    state/home: the HOME it runs with."""
     links = state / "models"
     if links.exists():
         shutil.rmtree(links)
     links.mkdir()
     for mid, m in models.items():
         (links / mid).symlink_to(m["entry"].absolute(), target_is_directory=True)
+    link_borrowed(state / "borrowed")
     (state / "home").mkdir(exist_ok=True)
     base = state / "base"
     if not base.exists():
@@ -155,7 +251,17 @@ def prepare(state, models, host, server_args):
         # through without one, as oMLX's own setting does; with a key
         # (required off loopback) the gateway sends it.
         skip = ag.is_loopback(host) and not api_key(server_args)
-        (base / "settings.json").write_text(json.dumps({"version": "1.0", "auth": {"skip_api_key_verification": skip}}))
+        cache = ssd_cache_dir()
+        # Read before oMLX's variables (OMLX_SSD_CACHE_DIR,
+        # OMLX_SSD_CACHE_MAX_SIZE) and flags (--paged-ssd-cache-dir,
+        # --paged-ssd-cache-max-size, --no-cache), which beat it.
+        (base / "settings.json").write_text(json.dumps({
+            "version": "1.0",
+            "auth": {"skip_api_key_verification": skip},
+            "server": {"cors_origins": cors_origins()},
+            "huggingface": {"hf_cache_enabled": False},
+            "cache": {"ssd_cache_dir": str(cache), "ssd_cache_max_size": ssd_cache_max(cache)},
+        }))
 
 
 def command(state, host, port, server_args):
@@ -165,13 +271,13 @@ def command(state, host, port, server_args):
     if not env.get("HF_HUB_CACHE") and env.get("HUGGINGFACE_HUB_CACHE"):
         env["HF_HUB_CACHE"] = env["HUGGINGFACE_HUB_CACHE"]
     if not env.get("HF_HOME"):
-        cache = env.get("XDG_CACHE_HOME") or str(Path.home() / ".cache")
-        env["HF_HOME"] = str(Path(cache) / "huggingface")
+        env["HF_HOME"] = str(user_cache() / "huggingface")
     env["HOME"] = str(state / "home")
     # The gateway decides these; oMLX would let them override it.
-    for k in ("OMLX_BASE_PATH", "OMLX_MODEL_DIR", "OMLX_HOST", "OMLX_PORT"):
+    for k in ("OMLX_BASE_PATH", "OMLX_MODEL_DIR", "OMLX_HOST", "OMLX_PORT", "OMLX_HF_CACHE_ENABLED"):
         env.pop(k, None)
-    return [OMLX, "serve", "--model-dir", str(state / "models"), "--base-path", str(state / "base"),
+    model_dirs = f"{state / 'models'},{state / 'borrowed'}"
+    return [OMLX, "serve", "--model-dir", model_dirs, "--base-path", str(state / "base"),
             "--host", host, "--port", str(port)] + server_args, env
 
 
@@ -186,6 +292,22 @@ def reload(base, state, server_args):
         body = json.load(r)
     if body.get("success") is False:
         raise ValueError(body.get("message") or body)
+
+
+def through_repo_link(path):
+    """path with the gateway's link to a Hugging Face cache repository
+    (state/borrowed/models--<owner>--<repo>) replaced by where it
+    points, the repository in the cache."""
+    if not path:
+        return path
+    p = Path(path)
+    for i, part in enumerate(p.parts):
+        if part.startswith("models--") and i and p.parts[i - 1] == "borrowed":
+            repo = Path(*p.parts[:i + 1])
+            if repo.is_symlink():
+                return str(Path(os.readlink(repo)).joinpath(*p.parts[i + 1:]))
+            break
+    return path
 
 
 def status(base):
@@ -207,8 +329,9 @@ def status(base):
             "contextLength": s.get("max_context_window") or s.get("model_context_length"),
         })
         # A borrowed model is loaded from its snapshot in the Hugging
-        # Face cache; a carried one from the gateway's link to it.
-        path = ag.in_hf_snapshot(s.get("model_path"))
+        # Face cache, through the gateway's link to its repository; a
+        # carried one from the gateway's link to it.
+        path = ag.in_hf_snapshot(through_repo_link(s.get("model_path")))
         if path:
             out[-1]["path"] = path
     return out
