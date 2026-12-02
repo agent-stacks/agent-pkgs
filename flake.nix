@@ -40,10 +40,10 @@
       flake = false;
     };
 
-    # What pkgs/skillspector is built with: uv2nix turns that uv.lock
-    # into a Python package set, pyproject-nix builds that set, and
-    # pyproject-build-systems supplies the build backends the sdists
-    # in it need. Libraries evaluated, not packages built, so all three
+    # What pkgs/skillspector and pkgs/omlx are built with: uv2nix
+    # turns a uv.lock into a Python package set, pyproject-nix builds
+    # that set, and pyproject-build-systems supplies the build
+    # backends the sdists in it need. Libraries evaluated, not packages built, so all three
     # follow our nixpkgs as their READMEs recommend. The hourly
     # flake.lock update leaves them alone: they shape the SkillSpector
     # build the audit's score depends on, so they move only in a
@@ -205,6 +205,15 @@
         buildAgentPlugin = pkgs.callPackage ./lib/build-agent-plugin.nix {
           agent-stacks = (mkPackages pkgs).agent-stacks;
         };
+        # lib/build-agent-model.nix is written by import beside it, and
+        # takes the same package: its bare binary writes each model's
+        # model.json and checks it (agent-stacks ADR 0051, "A model
+        # package links each file and writes model.json at build").
+        # Both need agent-stacks 0.10.0-331 or later, which the pin is;
+        # no package calls it yet.
+        buildAgentModel = pkgs.callPackage ./lib/build-agent-model.nix {
+          agent-stacks = (mkPackages pkgs).agent-stacks;
+        };
         mkAgentStack = pkgs.callPackage ./lib/mk-agent-stack.nix {
           # Every stack runs the agent-stacks CLI from this set. Taken from
           # mkPackages rather than callPackage'd a second time, so the
@@ -223,11 +232,12 @@
         let
           lib' = mkLib pkgs;
           # SkillSpector's source and the uv2nix inputs are in scope for
-          # pkgs/skillspector, which takes them as arguments; nothing
-          # else in pkgs/ names them. llmAgentsPkgsFor is in scope for
+          # pkgs/skillspector, which takes them as arguments, and the
+          # uv2nix inputs for pkgs/omlx; nothing else in pkgs/ names
+          # them. llmAgentsPkgsFor is in scope for
           # pkgs/agent-sandbox-nono, which runs llm-agents.nix's nono.
           scope = {
-            inherit (lib') buildAgentPlugin mkAgentStack;
+            inherit (lib') buildAgentPlugin buildAgentModel mkAgentStack;
             inherit skillspector-src pyproject-nix uv2nix pyproject-build-systems llmAgentsPkgsFor;
           } // built;
           built = nixpkgs.lib.genAttrs (pluginDirs pkgs) (name:
@@ -242,7 +252,12 @@
       # on every plugin build.
       mkAllPackages = pkgs:
         let
-          built = mkPackages pkgs;
+          # A package of pkgs/ that cannot run on this system is left out
+          # of it, as the re-export below drops its foreign-platform
+          # packages: omlx needs MLX and Metal, so is aarch64-darwin only.
+          built = nixpkgs.lib.filterAttrs
+            (_: p: nixpkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform p)
+            (mkPackages pkgs);
           llmAgents = llmAgentsFor pkgs.stdenv.hostPlatform.system;
           # This set owns the name: a package written here is what the
           # catalog serves, and the re-export is shadowed. Warned about
@@ -748,6 +763,53 @@
               [ -x ${stack}/bin/no-audit-stack ]
               touch $out
             '';
+
+          # modelRoles reaches launch as AGENT_STACKS_MODEL_ROLES, which
+          # the launcher exports (agent-stacks ADR 0054, "Launch runs
+          # each model role on the model the stack declares"); a stack with
+          # none exports nothing, and a role or model that cannot be
+          # written into the variable fails evaluation.
+          stack-model-roles =
+            let
+              lib' = mkLib pkgs;
+              call = modelRoles: lib'.mkAgentStack {
+                name = "roles-stack";
+                harness = "claude";
+                inherit modelRoles;
+              };
+              stack = call { default = "qwen3-8b"; haiku = "qwen3-0.6b"; };
+              none = call { };
+              refused = r: !(builtins.tryEval (call r).drvPath).success;
+            in
+            assert stack.passthru.agentStack.modelRoles.haiku == "qwen3-0.6b";
+            assert refused { haiku = "a,b"; };
+            assert refused { "hai ku" = "a"; };
+            # Any whitespace, not only a space, tab or newline.
+            assert refused { haiku = "a\rb"; };
+            assert refused { haiku = builtins.fromJSON ''"a\u000bb"''; };
+            assert refused { haiku = builtins.fromJSON ''"a\u000cb"''; };
+            assert refused { haiku = ""; };
+            assert refused { haiku = 1; };
+            assert refused [ "haiku" ];
+            pkgs.runCommand "stack-model-roles" { } ''
+              grep -qx "export AGENT_STACKS_MODEL_ROLES='default=qwen3-8b,haiku=qwen3-0.6b'" \
+                ${stack}/bin/roles-stack
+              ! grep -q AGENT_STACKS_MODEL_ROLES ${none}/bin/roles-stack
+              touch $out
+            '';
+
+          # The agent-gateway-* packages' shared serve, with a stub server
+          # that does what no real one in their builds can be made to:
+          # ignore SIGTERM, never answer, or fail a reload. Run here
+          # because the packages' own contract tests build only where
+          # their server does.
+          agent-gateway-serve = pkgs.runCommand "agent-gateway-serve" {
+            nativeBuildInputs = [ pkgs.python3 ];
+            __darwinAllowLocalNetworking = true;
+          } ''
+            python3 -I ${./tests/agent-gateway/serve_test.py} ${./lib/agent-gateway}
+            touch $out
+          '';
 
           # The reference tells readers to attach postAssemble with
           # overrideAttrs. This is the check that sentence promises:

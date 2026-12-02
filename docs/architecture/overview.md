@@ -54,13 +54,15 @@ package. `mkPackages` builds them with `pkgs.newScope` over a
 self-referential scope, not plain `callPackage` — no central list,
 and a package in `pkgs/` may take another package in `pkgs/` as an
 argument, which is how a stack names its plugins. `flake.nix` also
-exposes `lib.buildAgentPlugin` and `lib.mkAgentStack` per system, and
-`checks` covering every package in `pkgs/` plus assertions on the
-builder itself, such as `runtime-candidates`.
+exposes `lib.buildAgentPlugin`, `lib.buildAgentModel` and
+`lib.mkAgentStack` per system, and `checks` covering every package in
+`pkgs/` plus assertions on the builder itself, such as
+`runtime-candidates`.
 
 Not everything in `pkgs/` is a plugin. `agent-stacks`, the
-`agent-sandbox-*` launchers and `skillspector`, the scanner
-`agent-stacks audit` runs, are discovered the same way. `skillspector`
+`agent-sandbox-*` launchers, the `agent-gateway-*` model gateways
+and `skillspector`, the scanner `agent-stacks audit` runs, are
+discovered the same way. `skillspector`
 is built with uv2nix from the `uv.lock` upstream ships at the release
 tag the `skillspector-src` input names. The uv2nix libraries are
 flake inputs (`pyproject-nix`, `uv2nix`, `pyproject-build-systems`)
@@ -74,6 +76,18 @@ stacks run the bare binary, its `passthru.unwrapped`.
 from the commit `agent-plugin-impeccable` pins, which ships it so the
 skill never downloads one
 ([ADR 0025](../decisions/0025-a-skills-own-engine-is-built-from-the-skills-source.md)).
+`omlx` is the oMLX inference server, headless, which serves a local
+MLX model to an agent over the OpenAI and Anthropic APIs. MLX runs
+on Metal, so it is built for aarch64-darwin only. It is built with
+the same uv2nix inputs as `skillspector`, from a `uv.lock` kept next
+to it that locks oMLX at a release tag with its `mcp`, `grammar` and
+`audio` extras, on the prebuilt mlx wheels from PyPI. Its
+`upgrade.sh` moves the tag and regenerates the lock, by hand and in a
+reviewed pull request.
+
+A package in `pkgs/` whose `meta.platforms` excludes a system is left
+out of that system's `packages` and `hydraJobs.packages`, as the
+re-export below is filtered.
 
 `packages` is wider than `pkgs/`. Every agent CLI packaged by
 `numtide/llm-agents.nix` is re-exported into it, rebuilt against the
@@ -87,7 +101,9 @@ and warns. The re-exported packages are not in `checks`, only in
 An overlay, `overlays/llm-agents.nix`, patches the llm-agents set
 before it is re-exported. Today that is only codex, so
 `agent-stacks launch` can pass it skills, and plugins once launch
-uses `CODEX_FLOX_PLUGIN_ROOT`
+uses `CODEX_FLOX_PLUGIN_ROOT`, and read the instructions codex gives
+a model it does not know with `codex debug base-instructions`, for
+the model catalog it hands codex for a local model gateway
 ([decisions/0024](../decisions/0024-a-re-exported-package-can-carry-a-patch.md)).
 
 Spec conformance is not a separate check. `buildAgentPlugin` runs
