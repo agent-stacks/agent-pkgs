@@ -337,9 +337,10 @@ rebuilds them against the nixpkgs it pins and re-exports them under
 their own names, with no prefix, so `claude-code`, `codex` and
 `opencode` are attributes of `agent-pkgs.packages.<system>` directly
 ([ADR 0008](../decisions/0008-re-export-llm-agents-nix.md)). Nothing
-here packages an agent itself. Only `codex` is patched, so
-`agent-stacks launch` can hand it plugins through
-`CODEX_FLOX_PLUGIN_ROOT`
+here packages an agent itself. Only `codex` is patched, for two
+things `agent-stacks launch` needs: it can hand codex plugins through
+`CODEX_FLOX_PLUGIN_ROOT`, and read the instructions it puts in a model
+gateway's catalog with `codex debug base-instructions`
 ([ADR 0024](../decisions/0024-a-re-exported-package-can-carry-a-patch.md)).
 
 Being packaged is not enough to be a harness, though: a stack's agent
@@ -435,7 +436,7 @@ execs the agent pointed at it. Each adapter does that differently:
 | ------------ | --------------------- |
 | `claude` | `<staged>/plugins/caveman`, a tree with `.claude-plugin/plugin.json` and `skills/`, named in `CLAUDE_CODE_PLUGIN_DIRS` |
 | `pi` | `--skill <staged>/skills/caveman` |
-| `codex` | written as a codex plugin to `<staged>/codex-plugins/<marketplace>/caveman`, under the folder `CODEX_FLOX_PLUGIN_ROOT` names, and turned on with `-c plugins.caveman@<marketplace>.enabled=true`. Launch leaves the flag out, and says so, when the user's config, a managed config or the user's own `-c` flags turn the plugin off or replace the whole plugins table. It writes nothing when the user's config turns on another plugin named caveman, which wins. |
+| `codex` | written as a codex plugin to `<staged>/codex-plugins/<marketplace>/caveman`, under the folder `CODEX_FLOX_PLUGIN_ROOT` names, and turned on with `-c plugins.caveman@<marketplace>.enabled=true`; launch can leave it off, and says so ([when](https://github.com/agent-stacks/agent-stacks-cli/blob/main/docs/architecture/launch.md#codex)) |
 | `opencode` | staged to `<staged>/skills/caveman` |
 | `agent-deck` | a seeded `config.toml` whose tool command is `agent-stacks launch claude --`, so it inherits claude's staging |
 
