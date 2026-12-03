@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "mengto-skills",
-      "dir": "/nix/store/9v8icnhi9saw8nbr4qhilci8mxsa6g54-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-02.g5521c16/share/agent-plugins/mengto-skills",
+      "dir": "/nix/store/05ar9pzmi87l0mb4y568g26bpjbbl0lq-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-03.gd84065d/share/agent-plugins/mengto-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -161,6 +161,7 @@
           "skills/illustration-vintage-emblem",
           "skills/image-first-grid-layout",
           "skills/image-to-3d-character",
+          "skills/image-to-code",
           "skills/image-to-rigged-character",
           "skills/implement-fog-of-war",
           "skills/interactive-topography",
@@ -205,6 +206,7 @@
           "skills/reveal-hover-effect",
           "skills/reveal-ink-on-hover",
           "skills/ride-particles-and-clouds",
+          "skills/rig-modular-characters",
           "skills/room-short-9x16",
           "skills/scroll-fisheye-dolly-zoom",
           "skills/scroll-mesh-survey",
@@ -218,6 +220,7 @@
           "skills/shaders-cursor-ripples",
           "skills/ship-web-games",
           "skills/short-release",
+          "skills/short-twin-camera",
           "skills/site-3d-game-structures",
           "skills/skeuomorphic-ui",
           "skills/solar-duotone-bold",
@@ -7845,6 +7848,17 @@
           ]
         },
         {
+          "path": "skills/image-to-code",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": []
+        },
+        {
           "path": "skills/image-to-rigged-character",
           "score": 100,
           "risk": 0,
@@ -9750,6 +9764,23 @@
           "suppressed": []
         },
         {
+          "path": "skills/rig-modular-characters",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/rig-modular-characters/SKILL.md",
+              "line": 53
+            }
+          ],
+          "findings": [],
+          "suppressed": []
+        },
+        {
           "path": "skills/room-short-9x16",
           "score": 91,
           "risk": 9,
@@ -10202,6 +10233,130 @@
           "suppressed": []
         },
         {
+          "path": "skills/short-twin-camera",
+          "score": 64,
+          "risk": 36,
+          "status": "caution",
+          "partial": true,
+          "coverage": 66.7,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/short-twin-camera/SKILL.md",
+              "line": 14
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/short-twin-camera/SKILL.md",
+              "line": 16
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/short-twin-camera/SKILL.md",
+              "line": 41
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/short-twin-camera/SKILL.md",
+              "line": 48
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/short-twin-camera/SKILL.md",
+              "line": 49
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/short-twin-camera/SKILL.md",
+              "line": 50
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/short-twin-camera/SKILL.md",
+              "line": 51
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/short-twin-camera/SKILL.md",
+              "line": 70
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/short-twin-camera/SKILL.md",
+              "line": 75
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/short-twin-camera/scripts/twin_batch.mjs",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/short-twin-camera/SKILL.md",
+              "line": 65
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/short-twin-camera/SKILL.md",
+              "line": 67
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/short-twin-camera/scripts/half.py",
+              "line": 37
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/short-twin-camera/scripts/half.py",
+              "line": 112
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/short-twin-camera/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/short-twin-camera/SKILL.md",
+              "line": 59,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/short-twin-camera/SKILL.md",
+              "line": 65,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/short-twin-camera/SKILL.md",
+              "line": 67,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
           "path": "skills/site-3d-game-structures",
           "score": 100,
           "risk": 0,
@@ -10319,47 +10474,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 87
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 88
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 89
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 90
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 91
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 92
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 93
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 94
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 95
+              "line": 26
             },
             {
               "reason": "reference_missing",
@@ -10379,27 +10494,47 @@
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 118
+              "line": 99
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 120
+              "line": 100
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 121
+              "line": 101
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 122
+              "line": 102
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 123
+              "line": 103
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 104
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 105
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 106
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 107
             },
             {
               "reason": "reference_missing",
@@ -10414,92 +10549,162 @@
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 133
+              "line": 131
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 140
+              "line": 132
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 144
+              "line": 134
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 145
+              "line": 141
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 147
+              "line": 146
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 159
+              "line": 150
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 191
+              "line": 154
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 230
+              "line": 155
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 231
+              "line": 157
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 232
+              "line": 160
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 233
+              "line": 162
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 234
+              "line": 166
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 235
+              "line": 167
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 236
+              "line": 169
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 237
+              "line": 182
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 238
+              "line": 190
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 241
+              "line": 228
             },
             {
               "reason": "reference_missing",
               "path": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 242
+              "line": 252
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 269
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 270
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 271
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 272
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 273
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 274
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 275
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 276
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 277
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 278
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 279
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 281
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 282
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/sponsored-tutorial-film/SKILL.md",
+              "line": 283
             },
             {
               "reason": "obfuscated_instruction_text",
@@ -10513,7 +10718,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/sponsored-tutorial-film/references/checks-and-render.md",
-              "line": 63
+              "line": 105
             },
             {
               "id": "AS3",
@@ -10529,7 +10734,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 74,
+              "line": 83,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -10537,7 +10742,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 100,
+              "line": 109,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -10545,7 +10750,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/sponsored-tutorial-film/SKILL.md",
-              "line": 255,
+              "line": 298,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -11747,7 +11952,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-02T13:42:21Z"
+      "checkedAt": "2026-12-03T02:51:28Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

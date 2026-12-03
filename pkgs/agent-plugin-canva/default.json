@@ -4,8 +4,8 @@
   "src": {
     "owner": "canva-sdks",
     "repo": "canva-skills",
-    "rev": "217eb4380921faa13790cb39714f3f0dcbb0a8b5",
-    "hash": "sha256-SHe2wvcTCETZ6ref8oInc3HkSvTzlE/mCthbx9eAFL4="
+    "rev": "1a38799a1a736fdee7452f512ac7d85bbf21bd75",
+    "hash": "sha256-zY/+8cA+wxhMcDvDeG3p+MgqGGwBlbJQdNLdqzOs9Qw="
   },
   "sourceUrl": "https://github.com/canva-sdks/canva-skills",
   "manifest": {
@@ -14,6 +14,49 @@
       "name": "Canva"
     },
     "description": "Create, edit, review, resize, and brand-check Canva designs with the Canva MCP server.",
+    "extensions": {
+      "com.openai": {
+        "interface": {
+          "capabilities": [
+            "Interactive",
+            "Read",
+            "Write"
+          ],
+          "defaultPrompt": [
+            "Resize this Canva design for Instagram and LinkedIn",
+            "Review this Canva design and suggest improvements",
+            "Check this Canva design against my brand kit",
+            "Help me pick the right Canva tool or skill for my task"
+          ],
+          "developerName": "Canva",
+          "displayName": "Canva",
+          "longDescription": "Use Canva in Codex to create, resize, review, brand-check, and edit Canva designs with the Canva MCP server.",
+          "privacyPolicyURL": "https://www.canva.com/policies/privacy-policy/",
+          "shortDescription": "Create and manage Canva designs",
+          "termsOfServiceURL": "https://www.canva.com/policies/terms-of-use/",
+          "websiteURL": "https://www.canva.com/developers/"
+        },
+        "mcpServers": "./com.openai/.mcp.json",
+        "skills": [
+          "./skills/canva-agent-guide",
+          "./skills/canva-autofill",
+          "./skills/canva-brand-check",
+          "./skills/canva-bulk-create",
+          "./skills/canva-cli",
+          "./skills/canva-create-flyer",
+          "./skills/canva-design-feedback",
+          "./skills/canva-edit-design",
+          "./skills/canva-implement-feedback",
+          "./skills/canva-instagram-post",
+          "./skills/canva-product-ad",
+          "./skills/canva-resize-for-social-media",
+          "./skills/canva-social-media-campaign",
+          "./skills/canva-template-autofill-setup",
+          "./skills/canva-thumbnail-maker"
+        ]
+      }
+    },
+    "homepage": "https://www.canva.com/developers/",
     "keywords": [
       "canva",
       "design",
@@ -27,9 +70,11 @@
       "marketing"
     ],
     "name": "canva",
+    "repository": "https://github.com/canva-sdks/canva-skills",
     "version": "1.2.0"
   },
   "skills": {
+    "branded-presentation": "plugins/canva/inactive-skills/branded-presentation",
     "canva-agent-guide": "plugins/canva/skills/canva-agent-guide",
     "canva-autofill": "plugins/canva/skills/canva-autofill",
     "canva-brand-check": "plugins/canva/skills/canva-brand-check",
@@ -39,11 +84,16 @@
     "canva-design-feedback": "plugins/canva/skills/canva-design-feedback",
     "canva-edit-design": "plugins/canva/skills/canva-edit-design",
     "canva-implement-feedback": "plugins/canva/skills/canva-implement-feedback",
-    "canva-instagram-post": "plugins/canva/claude-skills/canva-instagram-post",
+    "canva-instagram-post": "plugins/canva/skills/canva-instagram-post",
     "canva-product-ad": "plugins/canva/skills/canva-product-ad",
     "canva-resize-for-social-media": "plugins/canva/skills/canva-resize-for-social-media",
     "canva-social-media-campaign": "plugins/canva/skills/canva-social-media-campaign",
-    "canva-thumbnail-maker": "plugins/canva/skills/canva-thumbnail-maker"
+    "canva-template-autofill-setup": "plugins/canva/skills/canva-template-autofill-setup",
+    "canva-thumbnail-maker": "plugins/canva/skills/canva-thumbnail-maker",
+    "classroom-helper": "plugins/canva/inactive-skills/classroom-helper",
+    "design-translation": "plugins/canva/inactive-skills/design-translation",
+    "generate-deck": "plugins/canva/inactive-skills/generate-deck",
+    "presentation-time-fitting": "plugins/canva/inactive-skills/presentation-time-fitting"
   },
   "requiredRuntimes": [],
   "defaultDependencies": [
@@ -51,6 +101,9 @@
     "python3",
     "nodejs"
   ],
+  "pluginRootPaths": {
+    "com.openai/.mcp.json": "plugins/canva/.mcp.json"
+  },
   "mcpServers": {
     "canva": {
       "type": "streamable-http",
@@ -68,20 +121,36 @@
     ],
     "warnings": [
       {
-        "path": "plugins/canva/inactive-skills",
-        "message": "5 SKILL.md not listed by .claude-plugin/plugin.json skills, not imported"
+        "path": "plugins/canva/.cursor/skills",
+        "message": "symlink to plugins/canva/skills, followed"
       },
       {
-        "path": "plugins/canva/skills/canva-instagram-post/SKILL.md",
-        "message": "not listed by .claude-plugin/plugin.json skills, not imported; --plugin plugins/canva/skills/canva-instagram-post=NAME imports it"
+        "path": "plugins/canva/inactive-skills/branded-presentation/SKILL.md/name",
+        "message": "skill name \"canva-branded-presentation\" must match directory name \"branded-presentation\""
+      },
+      {
+        "path": "plugins/canva/inactive-skills/classroom-helper/SKILL.md/name",
+        "message": "skill name \"canva-classroom-helper\" must match directory name \"classroom-helper\""
+      },
+      {
+        "path": "plugins/canva/inactive-skills/design-translation/SKILL.md/name",
+        "message": "skill name \"canva-translate-design\" must match directory name \"design-translation\""
+      },
+      {
+        "path": "plugins/canva/inactive-skills/generate-deck/SKILL.md/name",
+        "message": "skill name \"canva-branded-presentation\" is also declared by the skill in directory \"branded-presentation\""
+      },
+      {
+        "path": "plugins/canva/inactive-skills/generate-deck/SKILL.md/name",
+        "message": "skill name \"canva-branded-presentation\" must match directory name \"generate-deck\""
+      },
+      {
+        "path": "plugins/canva/inactive-skills/presentation-time-fitting/SKILL.md/name",
+        "message": "skill name \"canva-presentation-time-fitting\" must match directory name \"presentation-time-fitting\""
       },
       {
         "path": "plugins/canva/skills/canva-product-ad/SKILL.md/description",
         "message": "exceeds 1024 character limit (1138 chars)"
-      },
-      {
-        "path": "plugins/canva/plugin.json",
-        "message": "plugin \"canva\" is imported from the repository root, where .claude-plugin/marketplace.json lists it, not imported"
       }
     ]
   }
