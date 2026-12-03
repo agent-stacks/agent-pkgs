@@ -140,18 +140,21 @@ Two kinds of user lose skills:
 - An agent-stacks from before the plugin root, such as the 0.10.0
   release, looks for `CODEX_FLOX_SKILL_ROOTS`. It reports this codex
   as unpatched and gives it no skills. Use the agent-stacks this set
-  pins, or a later one; a fresh install of `agent-stacks/agent-stacks`
-  from the catalog is one. A stack built with this set's
+  pins, or a later one; a fresh install of `flox/flox-agent` or
+  `agent-stacks/agent-stacks` from the catalog is one. A stack built with this set's
   `mkAgentStack` runs this set's agent-stacks by default. When its
   harness is this set's codex, the two come from one revision and
   match. When the harness is a name, codex comes from the consumer's
   PATH, and launch warns if that codex does not read the plugin root.
 - Anything that sets `CODEX_FLOX_SKILL_ROOTS` itself and runs codex
-  directly gets no skills, and no message. Run codex through
-  `agent-stacks launch codex` instead, with `agent-stacks/agent-stacks`
-  and the skills' package, such as `agent-stacks/agent-plugin-flox`,
-  installed in the environment. Codex then lists that package's skills
-  as `<plugin>:<skill>`, such as `flox:floxify`.
+  directly gets no skills, and no message. Run codex through launch
+  instead, with the skills' package, such as
+  `agent-stacks/agent-plugin-flox`, installed in the environment. Flox
+  points users at `flox/flox-agent`, started as
+  `flox-agent launch codex`. `agent-stacks/agent-stacks`, started as
+  `agent-stacks launch codex`, is the same program under another name
+  (agent-stacks ADR 0001) and works the same way. Codex then lists
+  that package's skills as `<plugin>:<skill>`, such as `flox:floxify`.
 
 The codex build's check now also loads a plugin's skill from the root,
 and fails if the skill loads without it, since plugins are now the
