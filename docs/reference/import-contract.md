@@ -547,7 +547,8 @@ buildAgentModel {
     { path = "FILE.gguf"; sha256 = "HEX"; }
   ];
   # format, entry: only when the files cannot tell them.
-  # gated = true: the fetch reads HF_TOKEN from its environment.
+  # gated = true: the repository is gated or private, so the fetch
+  # reads HF_TOKEN from its environment.
   # endpoint, config: a remote model, with no files.
   # import = { ... };               # the import that wrote the call,
   #                                 # recorded in passthru only
