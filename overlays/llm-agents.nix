@@ -23,7 +23,10 @@ final: prev: {
       # MCP server or skill from CODEX_FLOX_PLUGIN_ROOT, or loads them
       # without one. Plugins are the only way agent-stacks hands codex
       # skills. Forced on, so the check doesn't rest on upstream's
-      # recipe running install checks.
+      # recipe running install checks. That also runs upstream's own
+      # install checks (its versionCheckHook today) even if upstream
+      # turns them off, so one that breaks on a codex bump fails this
+      # build until the overlay changes.
       doInstallCheck = true;
       postInstallCheck = (old.postInstallCheck or "") + ''
         plugin_root=$(mktemp -d)
@@ -35,15 +38,35 @@ final: prev: {
         printf -- '---\nname: probe-skill\ndescription: Flox probe.\n---\n' \
           > $probe/skills/probe-skill/SKILL.md
         # The skills in the prompt, one `- <name> (<file>)` a line, for a
-        # failure message: the whole prompt is tens of kilobytes.
+        # failure message: the whole prompt is tens of kilobytes. When
+        # none match, codex's format has likely changed, so print the
+        # start of what it printed instead.
         skill_names() {
-          grep -o -- '- [A-Za-z0-9_.:-]*: [^\\]*(file: [^)]*)' <<<"$1" \
+          local found
+          found=$(grep -o -- '- [^ ]*: [^\\]*(file: [^)]*)' <<<"$1" \
             | sed -E 's/^- ([^ ]*): .*\(file: ([^)]*)\)$/- \1 (\2)/' \
-            | head -20 >&2
+            | head -20) || true
+          if [[ -n $found ]]; then
+            echo "$found" >&2
+          else
+            echo "(no skill entries found; codex's output may have changed format. Its first 2000 bytes:)" >&2
+            head -c 2000 <<<"$1" >&2
+            echo >&2
+          fi
+        }
+        # Each codex run gets 60 seconds, so one that hangs, such as on
+        # the network, fails the build instead of stalling it.
+        run_codex() {
+          local rc=0
+          HOME=$(mktemp -d) CODEX_HOME=$(mktemp -d) \
+            timeout 60 $out/bin/codex "$@" < /dev/null || rc=$?
+          if (( rc != 0 )); then
+            echo "codex $* failed, or ran past 60 seconds (exit $rc)" >&2
+            return $rc
+          fi
         }
         probe_codex() {
-          HOME=$(mktemp -d) CODEX_HOME=$(mktemp -d) \
-            $out/bin/codex -c plugins.probe@flox-check.enabled=true "$@" < /dev/null
+          run_codex -c plugins.probe@flox-check.enabled=true "$@"
         }
         with_root=$(CODEX_FLOX_PLUGIN_ROOT=$plugin_root probe_codex mcp list)
         without_root=$(probe_codex mcp list)
@@ -68,8 +91,7 @@ final: prev: {
           skill_names "$skills_without"
           exit 1
         fi
-        instructions=$(HOME=$(mktemp -d) CODEX_HOME=$(mktemp -d) \
-          $out/bin/codex debug base-instructions < /dev/null)
+        instructions=$(run_codex debug base-instructions)
         if [[ $instructions != "You are "* ]]; then
           echo "codex debug base-instructions printed no instructions:" >&2
           echo "$instructions" | head -5 >&2

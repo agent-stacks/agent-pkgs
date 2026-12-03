@@ -947,6 +947,24 @@
               ''
             );
 
+          # The codex patch no longer reads CODEX_FLOX_SKILL_ROOTS
+          # (ADR 0024), and PR CI never builds codex. Fail if a later
+          # rebase of the patch brings back code that reads it. Only the
+          # quoted name counts, as code reading the variable needs it,
+          # so a comment that mentions the variable is not a failure.
+          codex-patch-drops-skill-roots =
+            let
+              patch = builtins.readFile ./overlays/codex-flox-fragments.patch;
+              reads = nixpkgs.lib.hasInfix ''"CODEX_FLOX_SKILL_ROOTS"'' patch;
+            in
+            pkgs.runCommand "codex-patch-drops-skill-roots" { } (
+              if !reads then "touch $out"
+              else ''
+                echo "overlays/codex-flox-fragments.patch reads CODEX_FLOX_SKILL_ROOTS again; ADR 0024 dropped it" >&2
+                exit 1
+              ''
+            );
+
         };
     in
     {
