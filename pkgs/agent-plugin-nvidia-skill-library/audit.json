@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "nvidia-skill-library",
-      "dir": "/nix/store/lpqqjh2jq72zkncc9n5k6ycfp9islk29-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-02.gb68e4f9/share/agent-plugins/nvidia-skill-library",
+      "dir": "/nix/store/sg0xyawh5j5d2h0amk5h8r0zx3wylcv0-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-03.g64080b8/share/agent-plugins/nvidia-skill-library",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -95,6 +95,7 @@
           "skills/cudnn-compile-and-serialize",
           "skills/cudnn-install",
           "skills/cuml",
+          "skills/cuopt-mip-algorithm-discovery",
           "skills/cuopt-multi-objective-exploration",
           "skills/cute-dsl-deprecation-migration",
           "skills/dali-dynamic-mode",
@@ -14276,6 +14277,81 @@
               "severity": "MEDIUM",
               "message": "MCP Least Privilege",
               "file": "skills/cuml/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
+          "path": "skills/cuopt-mip-algorithm-discovery",
+          "score": 57,
+          "risk": 43,
+          "status": "caution",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/cuopt-mip-algorithm-discovery/SKILL.md",
+              "line": 3
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/cuopt-mip-algorithm-discovery/SKILL.md",
+              "line": 47
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/cuopt-mip-algorithm-discovery/SKILL.md",
+              "line": 72
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/cuopt-mip-algorithm-discovery/SKILL.md",
+              "line": 120
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/cuopt-mip-algorithm-discovery/SKILL.md",
+              "line": 161
+            }
+          ],
+          "findings": [
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/cuopt-mip-algorithm-discovery/assets/dashboard.html",
+              "line": 2
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/cuopt-mip-algorithm-discovery/assets/dashboard.html",
+              "line": 2
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/cuopt-mip-algorithm-discovery/scripts/evaluate.py",
+              "line": 164
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'env' from os.environ.get (line 113, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/cuopt-mip-algorithm-discovery/scripts/evaluate.py",
+              "line": 164
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/cuopt-mip-algorithm-discovery/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
             }
@@ -49750,11 +49826,6 @@
               "line": 0
             },
             {
-              "reason": "runtime_limit",
-              "path": "skills/omniverse-realtime-viewer/references/ovxr-frame-loop-and-readback",
-              "line": 0
-            },
-            {
               "reason": "obfuscated_instruction_text",
               "path": "skills/omniverse-realtime-viewer/references/routing.md",
               "line": 0
@@ -49772,6 +49843,11 @@
             {
               "reason": "static_parse_limit",
               "path": "skills/omniverse-realtime-viewer/references/tauri-shm-transform-gizmo/README.md",
+              "line": 0
+            },
+            {
+              "reason": "runtime_limit",
+              "path": "skills/omniverse-realtime-viewer/references/viewer-input-routing",
               "line": 0
             },
             {
@@ -74519,7 +74595,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-03T04:45:11Z"
+      "checkedAt": "2026-12-03T21:10:56Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
