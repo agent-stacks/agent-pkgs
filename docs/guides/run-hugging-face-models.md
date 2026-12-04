@@ -351,6 +351,30 @@ the network, pass llama.cpp's `--offline`:
 agent-gateway-llama-cpp serve -- --offline
 ```
 
+## In a sandbox
+
+With `--sandbox`, launch tells the sandbox where the gateway listens,
+and the sandbox opens it for the agent. How much it opens depends on
+the sandbox, when the gateway is on this machine:
+
+| Sandbox | macOS | Linux |
+| ------- | ----- | ----- |
+| `agent-sandbox-nono` | The gateway's port | The gateway's port |
+| `agent-sandbox-srt` | All of loopback | Nothing |
+
+srt has no rule for one loopback port. On macOS it turns
+`allowLocalBinding` on, which lets the agent reach every service on
+this machine, and says so on stderr at every launch; on Linux the agent
+cannot reach the gateway at all. When the agent should reach the
+gateway and no other service on this machine, use nono:
+
+```sh
+agent-stacks launch --sandbox nono --model-url http://127.0.0.1:9931/v1 claude
+```
+
+A gateway on another machine is opened on its host alone in either:
+srt holds it to its port, nono opens that host on every port.
+
 ## Where oMLX keeps its files
 
 oMLX keeps its settings, logs and the like under a base folder,
