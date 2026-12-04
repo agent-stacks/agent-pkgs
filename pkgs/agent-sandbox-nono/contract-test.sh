@@ -67,6 +67,22 @@ jq -e '(.network.allow_domain | index("models.example.net")) and (.network | has
 if grep -q 'model gateway' notes; then echo "named a loopback port for a remote gateway"; exit 1; fi
 "$sandbox" --options '{"modelGateway":{"host":"models.example.net","loopback":false,"port":443}}' -- true > g.json 2>/dev/null
 jq -e '.network.allow_domain == null and (.network | has("open_port") | not)' g.json
+# A gateway said to be remote on a host that is this machine opens its
+# port only, as one on loopback does: as an allowed host, 0.0.0.0 would
+# reach every service listening here.
+for h in 0.0.0.0 0 :: '[::]' localhost LOCALHOST. api.localhost 127.0.0.2 ::1 '[::1]' \
+  0:0:0:0:0:0:0:1 ::ffff:127.0.0.1 ::ffff:0.0.0.0 ::ffff:7f00:1; do
+  for hosts in '' '"allowedDomains":["example.com"],'; do
+    "$sandbox" --options "{$hosts\"modelGateway\":{\"host\":\"$h\",\"loopback\":false,\"port\":8000}}" -- true > g.json 2>notes
+    nono profile validate g.json
+    jq -e --arg h "$h" '.network.open_port == [8000] and ((.network.allow_domain // []) | index($h) | not)' g.json >/dev/null ||
+      { echo "opened $h as a remote host"; cat g.json; exit 1; }
+    grep -qF "host $h is this machine, so only its port is opened" notes || { echo "no reason for $h"; cat notes; exit 1; }
+  done
+done
+# A name that only starts like one is someone else's host.
+"$sandbox" --options '{"allowedDomains":["example.com"],"modelGateway":{"host":"127.0.0.1.example.net","loopback":false,"port":443}}' -- true > g.json 2>/dev/null
+jq -e '(.network.allow_domain | index("127.0.0.1.example.net")) and (.network | has("open_port") | not)' g.json
 jq -es 'all(.[]; .network | has("open_port") | not)' p.json o.json
 for bad in '[1]' '{"allowedDomains":"x"}' '{"allowedDomains":[1]}' '{"other":[]}' '{nope' \
   '{"modelGateway":[]}' '{"modelGateway":{"host":"","port":1,"loopback":true}}' \
