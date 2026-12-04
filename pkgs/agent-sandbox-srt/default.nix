@@ -26,7 +26,11 @@
 #   - modelGateway, which agent-stacks launch sets when it hands the
 #     agent a model gateway (agent-stacks ADR 0061). A remote gateway
 #     joins allowedDomains as host:port, so only its port on that host
-#     is open. srt cannot open one port on loopback:
+#     is open, even when the host is this machine (0.0.0.0, localhost):
+#     srt's proxy dials only that port, which is narrower than the
+#     loopback case, so such a host stays on this path rather than
+#     being handled as loopback the way agent-sandbox-nono must.
+#     srt cannot open one port on loopback:
 #     on macOS a gateway there turns allowLocalBinding on, which opens
 #     all of loopback, unless the options set it to false; on Linux the
 #     agent has a loopback of its own and cannot reach the machine's at

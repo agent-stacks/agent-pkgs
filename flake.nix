@@ -551,6 +551,13 @@
               jq -e '.network | has("allowLocalBinding") | not' g.json
               ${srt} --options '{"modelGateway":{"host":"2001:db8::1","loopback":false,"port":80}}' -- true > g6.json 2>/dev/null
               jq -e '.network.allowedDomains | index("[2001:db8::1]:80")' g6.json
+              # A host that is this machine, said to be remote, stays
+              # held to its port by srt's proxy; loopback stays closed.
+              ${srt} --options '{"modelGateway":{"host":"0.0.0.0","loopback":false,"port":8000}}' -- true > g0.json 2>/dev/null
+              jq -e '.network.allowedDomains | index("0.0.0.0:8000") and (index("0.0.0.0") | not)' g0.json
+              jq -e '.network | has("allowLocalBinding") | not' g0.json
+              ${srt} --options '{"modelGateway":{"host":"::","loopback":false,"port":8000}}' -- true > g0.json 2>/dev/null
+              jq -e '.network.allowedDomains | index("[::]:8000")' g0.json
               ${srt} --options '{"modelGateway":{"host":"127.0.0.1","loopback":true,"port":18080}}' -- true > l.json 2>notes
               jq -e '.network.allowedDomains | index("127.0.0.1") | not' l.json
               if [ "$(uname -s)" = Darwin ]; then
