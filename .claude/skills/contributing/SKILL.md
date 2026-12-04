@@ -56,11 +56,14 @@ when a plugin is installed, and a relative path would not resolve there.
 
    An upstream that declares several plugins writes several packages in one
    run. **They land together or not at all.** The replay job reads
-   `.import.input` from every `pkgs/agent-plugin-*/default.json` and re-imports
-   that whole upstream, so a sibling left behind is regenerated within the
-   hour by any one of the packages you did commit. If it does not build, the
-   scheduled run goes red against a repository nobody touched. When one plugin
-   of a set is blocked, hold the whole set back and report it.
+   `.import.input` from every `pkgs/agent-plugin-*/default.json` and
+   `pkgs/agent-model-*/default.json` and re-imports that whole upstream (a
+   model's `hf:` input only once the pinned `pkgs/agent-stacks` can import
+   it; until then the job skips it with a notice), so a sibling left behind
+   is regenerated within the hour by any one of the packages you did commit.
+   If it does not build, the scheduled run goes red against a repository
+   nobody touched. When one plugin of a set is blocked, hold the whole set
+   back and report it.
 
    Commit as `feat(pkgs): add <upstream> plugin`, which is what all but a
    handful of the packages on main were merged as. The guide's step 6 shows

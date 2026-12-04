@@ -41,6 +41,17 @@ no per-harness trees, because `agent-stacks launch` adapts plugins to
 the agent just in time; how that staging works is described in the
 agent-stacks repo, `docs/architecture/launch.md`.
 
+A stack can also carry models and name a model gateway
+([ADR 0031][adr-0031]).
+Each model, a `buildAgentModel` package, is linked into
+`share/agent-models/<name>`, and a `gateway`, an `agent-gateway-*`
+package, gives the stack `bin/<name>-gateway`, its `serve` over those
+models. The launcher exports the gateway's binary as
+`AGENT_STACKS_GATEWAY` and never starts it. Evaluation refuses a model
+the gateway cannot load.
+
+[adr-0031]: ../decisions/0031-a-stack-links-its-models-and-wraps-its-gateway.md
+
 Auditing is not part of a stack
 ([ADR 0021](../decisions/0021-a-stack-has-no-audit-output.md)). A
 built stack is audited with the CLI, `agent-stacks audit ./result`
@@ -84,6 +95,17 @@ to it that locks oMLX at a release tag with its `mcp`, `grammar` and
 `audio` extras, on the prebuilt mlx wheels from PyPI. Its
 `upgrade.sh` moves the tag and regenerates the lock, by hand and in a
 reviewed pull request.
+
+`agent-model-*` packages are models, written by
+`agent-stacks import hf:<org>/<repo>` like a plugin is, as a
+`default.json` call to `buildAgentModel` with the same custom markers
+([import contract](../reference/import-contract.md), "Model
+packages"). The hourly replay re-imports them with the plugins, to
+the repository's newer commit, once the pinned `agent-stacks` can
+import `hf:`; until then it skips them and says so.
+`agent-stack-claude-qwen3-8b` is a stack written by hand: Claude Code
+on Qwen3 8B, the MLX model and `agent-gateway-omlx` on aarch64-darwin
+and the GGUF one and `agent-gateway-llama-cpp` elsewhere.
 
 A package in `pkgs/` whose `meta.platforms` excludes a system is left
 out of that system's `packages` and `hydraJobs.packages`, as the

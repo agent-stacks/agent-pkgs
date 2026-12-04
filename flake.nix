@@ -209,8 +209,8 @@
         # takes the same package: its bare binary writes each model's
         # model.json and checks it (agent-stacks ADR 0051, "A model
         # package links each file and writes model.json at build").
-        # Both need agent-stacks 0.10.0-331 or later, which the pin is;
-        # no package calls it yet.
+        # Both need agent-stacks 0.10.0-331 or later, which the pin is.
+        # The agent-model-* packages call it.
         buildAgentModel = pkgs.callPackage ./lib/build-agent-model.nix {
           agent-stacks = (mkPackages pkgs).agent-stacks;
         };
@@ -539,9 +539,42 @@
                 if [ "$(uname -s)" = Linux ] && grep -q 'Nix daemon' notes; then echo "said the Nix daemon is reachable on Linux"; exit 1; fi
               done
 
+              # agent-stacks ADR 0061: launch names the model gateway. A
+              # remote one's host is allowed on its port only; srt
+              # cannot open one loopback port, so on macOS a gateway
+              # there turns allowLocalBinding on, unless the options keep
+              # it off, and Linux is told the agent cannot reach it. Each
+              # case is said on stderr.
+              ${srt} --options '{"modelGateway":{"host":"models.example.com","loopback":false,"port":8443}}' -- true > g.json 2>notes
+              jq -e '.network.allowedDomains | index("models.example.com:8443")' g.json
+              jq -e '.network.allowedDomains | index("models.example.com") | not' g.json
+              jq -e '.network | has("allowLocalBinding") | not' g.json
+              ${srt} --options '{"modelGateway":{"host":"2001:db8::1","loopback":false,"port":80}}' -- true > g6.json 2>/dev/null
+              jq -e '.network.allowedDomains | index("[2001:db8::1]:80")' g6.json
+              # A host that is this machine, said to be remote, stays
+              # held to its port by srt's proxy; loopback stays closed.
+              ${srt} --options '{"modelGateway":{"host":"0.0.0.0","loopback":false,"port":8000}}' -- true > g0.json 2>/dev/null
+              jq -e '.network.allowedDomains | index("0.0.0.0:8000") and (index("0.0.0.0") | not)' g0.json
+              jq -e '.network | has("allowLocalBinding") | not' g0.json
+              ${srt} --options '{"modelGateway":{"host":"::","loopback":false,"port":8000}}' -- true > g0.json 2>/dev/null
+              jq -e '.network.allowedDomains | index("[::]:8000")' g0.json
+              ${srt} --options '{"modelGateway":{"host":"127.0.0.1","loopback":true,"port":18080}}' -- true > l.json 2>notes
+              jq -e '.network.allowedDomains | index("127.0.0.1") | not' l.json
+              if [ "$(uname -s)" = Darwin ]; then
+                jq -e '.network.allowLocalBinding == true' l.json
+                grep -q 'cannot open one loopback port, so allowLocalBinding is on for the model gateway at 127.0.0.1:18080' notes
+                ${srt} --options '{"allowLocalBinding":false,"modelGateway":{"host":"127.0.0.1","loopback":true,"port":18080}}' -- true > lf.json 2>notes
+                jq -e '.network | has("allowLocalBinding") | not' lf.json
+                grep -q 'the agent cannot reach it' notes
+              else
+                grep -q "on this machine's loopback, which srt's sandbox cannot reach on Linux" notes
+              fi
+
               for bad in '[1]' '{"allowedDomains":"x"}' '{"allowedDomains":[1]}' '{"allowedDomains":true}' \
                 '{"enableWeakerNetworkIsolation":"yes"}' '{"enableWeakerNetworkIsolation":[true]}' '{"other":[]}' '{nope' \
-                '{"allowUnixSockets":"/var/run/docker.sock"}' '{"allowLocalBinding":"yes"}'; do
+                '{"allowUnixSockets":"/var/run/docker.sock"}' '{"allowLocalBinding":"yes"}' \
+                '{"modelGateway":"127.0.0.1:1"}' '{"modelGateway":{"host":"h","port":0,"loopback":true}}' \
+                '{"modelGateway":{"host":"h","port":1}}'; do
                 if ${srt} --options "$bad" -- true >/dev/null 2>err; then echo "accepted $bad"; exit 1; fi
                 [ -s err ] || { echo "no reason for $bad"; exit 1; }
               done
@@ -764,6 +797,39 @@
               touch $out
             '';
 
+          # A stack's agent is any name `agent-stacks launch` takes, and
+          # no other: its agents and its desktop apps
+          # (`supported_names` in agent-stacks'
+          # crates/agent-stacks/src/launch/agent.rs). The launcher hands
+          # the name to launch as it was given.
+          stack-agents =
+            let
+              lib' = mkLib pkgs;
+              call = harness: lib'.mkAgentStack {
+                name = "agent-stack";
+                inherit harness;
+              };
+              agents = [
+                "agent-deck"
+                "claude"
+                "codex"
+                "opencode"
+                "opencode2"
+                "pi"
+                "codex-desktop"
+                "claude-code-desktop"
+              ];
+              refused = h: !(builtins.tryEval (call h).drvPath).success;
+            in
+            assert refused "claude-code";
+            assert refused "opencode3";
+            assert refused "/nix/store/x/bin/claude-desktop";
+            pkgs.runCommand "stack-agents" { } (nixpkgs.lib.concatMapStrings (agent: ''
+              grep -q ' launch ${agent} -- "\$@"$' ${call agent}/bin/agent-stack
+            '') agents + ''
+              touch $out
+            '');
+
           # modelRoles reaches launch as AGENT_STACKS_MODEL_ROLES, which
           # the launcher exports (agent-stacks ADR 0054, "Launch runs
           # each model role on the model the stack declares"); a stack with
@@ -794,7 +860,97 @@
             pkgs.runCommand "stack-model-roles" { } ''
               grep -qx "export AGENT_STACKS_MODEL_ROLES='default=qwen3-8b,haiku=qwen3-0.6b'" \
                 ${stack}/bin/roles-stack
-              ! grep -q AGENT_STACKS_MODEL_ROLES ${none}/bin/roles-stack
+              # `! grep` cannot fail a script under set -e.
+              if grep -q AGENT_STACKS_MODEL_ROLES ${none}/bin/roles-stack; then
+                echo "a stack with no modelRoles exports AGENT_STACKS_MODEL_ROLES"
+                exit 1
+              fi
+              touch $out
+            '';
+
+          # A stack's models are links into share/agent-models/, and its
+          # gateway's serve is wrapped as bin/<name>-gateway over them
+          # (ADR 0031). Evaluation refuses a model the gateway cannot
+          # load, a role naming a model the stack does not carry, and
+          # anything in `models` or `gateway` that is not one.
+          stack-models =
+            let
+              lib' = mkLib pkgs;
+              # buildAgentModel over a 145-byte GGUF header kept in this
+              # repository: fetchurl hands back the local file, so
+              # nothing is downloaded.
+              buildLocalModel = pkgs.callPackage ./lib/build-agent-model.nix {
+                agent-stacks = (mkPackages pkgs).agent-stacks;
+                fetchurl = _: ./tests/mk-agent-stack/tiny.gguf;
+              };
+              model = extra: buildLocalModel ({
+                name = "tiny";
+                source = {
+                  hub = "huggingface";
+                  repo = "example/tiny";
+                  revision = "0000000000000000000000000000000000000000";
+                };
+                files = [{
+                  path = "tiny.gguf";
+                  sha256 = "5aa63cb3dbda5050c6b588f9473f310c2ff1578bf60d7659555d42dd9bccbb99";
+                }];
+              } // extra);
+              tiny = model { };
+              # A gateway that prints its arguments, for the systems
+              # this flake builds.
+              gateway = formats: (pkgs.writeShellScriptBin "agent-gateway-fake" ''
+                printf '%s\n' "$@"
+              '').overrideAttrs (old: {
+                passthru = (old.passthru or { }) // {
+                  agentGateway = { inherit formats; platforms = systems; };
+                };
+              });
+              gguf = gateway [ "gguf" ];
+              call = extra: lib'.mkAgentStack ({
+                name = "models-stack";
+                harness = "claude";
+                models = [ tiny ];
+                gateway = gguf;
+                modelRoles = { default = "tiny"; };
+              } // extra);
+              stack = call { };
+              refused = extra: !(builtins.tryEval (call extra).drvPath).success;
+              gateways = mkPackages pkgs;
+            in
+            assert stack.passthru.agentStack.models == [ "tiny" ];
+            # A format the gateway does not load.
+            assert refused { gateway = gateway [ "mlx" ]; };
+            # A model on no platform the gateway runs on.
+            assert refused { models = [ (model { meta.platforms = [ "riscv64-linux" ]; }) ]; };
+            # A role naming a model the stack does not carry.
+            assert refused { modelRoles = { default = "qwen3-8b"; }; };
+            assert refused { models = [ tiny tiny ]; };
+            # One package, not a list: refused by mkAgentStack's own
+            # message, which tryEval catches, and not by Nix's type
+            # error, which it would not.
+            assert refused { models = tiny; };
+            assert refused { models = [ gguf ]; };
+            assert refused { gateway = pkgs.hello; };
+            assert refused { gateway = "agent-gateway-llama-cpp"; };
+            # The real gateways say what they load.
+            assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.formats == [ "gguf" ];
+            assert gateways.agent-gateway-omlx.passthru.agentGateway.formats == [ "mlx" ];
+            pkgs.runCommand "stack-models" { } ''
+              # Linked, never copied.
+              [ -L ${stack}/share/agent-models/tiny ]
+              [ "$(readlink ${stack}/share/agent-models/tiny)" = \
+                ${tiny}/share/agent-models/tiny ]
+              [ -f ${stack}/share/agent-models/tiny/model.json ]
+              grep -qx "export AGENT_STACKS_GATEWAY=${gguf}/bin/agent-gateway-fake" \
+                ${stack}/bin/models-stack
+              # The launcher never starts the gateway.
+              if grep -q serve ${stack}/bin/models-stack; then
+                echo "the launcher starts the gateway"
+                exit 1
+              fi
+              ${stack}/bin/models-stack-gateway --listen 127.0.0.1:9 > args
+              printf '%s\n' serve ${stack}/share/agent-models --listen 127.0.0.1:9 > want
+              diff want args
               touch $out
             '';
 

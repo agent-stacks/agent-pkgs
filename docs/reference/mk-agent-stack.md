@@ -25,6 +25,8 @@ repo, `docs/architecture/launch.md`.
 | `plugins` | `[ ]` | Packages built by `buildAgentPlugin`. |
 | `agentStacks` | this set's | The agent-stacks package the launcher runs. |
 | `modelRoles` | `{ }` | The model the agent uses for each of its roles. See below. |
+| `models` | `[ ]` | Packages built by `buildAgentModel`. See [Models and the gateway](#models-and-the-gateway). |
+| `gateway` | `null` | An `agent-gateway-*` package that serves them. |
 
 `audit` is no longer an argument. Passing it fails evaluation with a
 message saying it was removed; see [Auditing a
@@ -89,10 +91,94 @@ is one; an older one passed as `agentStacks` or with
 `AGENT_STACKS_BIN` has no model gateway support and ignores
 `AGENT_STACKS_MODEL_ROLES`.
 
-Evaluation checks only that each role and model is a string that can
-be written into that value: no `,`, `=` or whitespace, and not empty.
-Whether a role names one of the stack's models is checked once the
-stack takes `models`.
+Evaluation checks that each role and model is a string that can be
+written into that value: no `,`, `=` or whitespace, and not empty.
+When the stack carries `models`, each role must also name one of
+them, by its name or its ID. A stack with no `models` can name any
+model, since only launch sees what the gateway lists.
+
+## Models and the gateway
+
+A stack can carry the models its agent runs on, and name the gateway
+that serves them ([ADR 0031][adr-0031]):
+
+[adr-0031]: ../decisions/0031-a-stack-links-its-models-and-wraps-its-gateway.md
+
+```nix
+mkAgentStack {
+  name = "my-stack";
+  harness = claude-code;
+  models = [ qwen3-8b qwen3-0-6b ];
+  gateway = agent-gateway-llama-cpp;
+  modelRoles = {
+    default = "qwen3-8b";
+    haiku = "qwen3-0.6b";
+  };
+}
+```
+
+`models` are packages built by `buildAgentModel`. Each is linked,
+not copied, as `share/agent-models/<name>`, pointing at the model
+package's own directory, so a model is in the store once however many
+stacks carry it.
+
+`gateway` is an `agent-gateway-*` package: `agent-gateway-llama-cpp`
+for GGUF models, `agent-gateway-omlx` for MLX ones on Apple silicon.
+With one, the stack gains `bin/<name>-gateway`, which runs the
+gateway's `serve` over the stack's `share/agent-models/`. Its
+arguments pass through:
+
+```sh
+./result/bin/my-stack-gateway                       # 127.0.0.1:<default port>
+./result/bin/my-stack-gateway --listen 127.0.0.1:9000
+./result/bin/my-stack-gateway -- --ctx-size 16384   # to the server
+```
+
+The gateway still serves borrowed models from the Hugging Face cache
+beside the stack's own, as its `serve` always does.
+
+The launcher exports `AGENT_STACKS_GATEWAY`, the gateway package's
+own binary, so `agent-stacks launch` and `agent-stacks doctor` can
+run its `describe` and `status` (agent-stacks
+`docs/reference/model-gateway.md`). The launcher never starts the
+gateway: start `bin/<name>-gateway` first, in another terminal or as
+a service. When nothing answers, launch stops and names it.
+Launch looks for the gateway at the port its `describe` names, so a
+gateway started with `--listen` at another address is found only
+when `AGENT_STACKS_MODEL_URL` names that address too.
+
+Either argument works alone. `models` with no `gateway` links the
+models for a gateway the environment runs some other way, and a
+`gateway` with no `models` serves borrowed models only. Launch sends
+the agent to that gateway only with an agent-stacks build that makes
+`AGENT_STACKS_GATEWAY` a model source; with an older one, the agent
+uses the gateway only when `AGENT_STACKS_MODEL_URL` or a model flag
+names it too, and otherwise runs on its hosted models.
+
+Evaluation checks each model against the gateway's
+`passthru.agentGateway`, its `formats` and `platforms`:
+
+- the model's format must be one the gateway loads. The format is the
+  model call's `format`, or `gguf` when one of its files is a `.gguf`.
+  Safetensors weights are `mlx` or plain `safetensors` by their
+  `config.json`, which evaluation does not read; for such a model the
+  stack's build reads the format from `model.json` instead, and fails
+  with the same message.
+- the model's `meta.platforms` must include one of the gateway's.
+
+A remote model, one with an `endpoint` and no files, is linked but
+not checked: launch talks to its endpoint, and the gateway skips it.
+
+The message names the stack, the model and the gateway:
+
+```text
+error: mkAgentStack: stack 'my-stack' carries models gateway
+'agent-gateway-omlx' cannot serve:
+  model 'qwen3-8b' is gguf, and gateway 'agent-gateway-omlx' loads mlx
+```
+
+With neither argument the stack is the same derivation as before
+they existed.
 
 ## The harness
 
@@ -111,11 +197,15 @@ same way but is not reproducible: nothing ties the launcher to a
 particular closure at that location.
 
 The agent is identified by the binary's basename, matched against
-`knownAdapters` in `lib/mk-agent-stack.nix`, which mirrors the agents
-`agent-stacks launch` registers (`launch.RegisteredNames`, listed in
-the agent-stacks repo's `docs/architecture/launch.md`). Adding an agent
-there means adding it here too. There is no table mapping package
-names to agent names.
+`knownAdapters` in `lib/mk-agent-stack.nix`, which mirrors every name
+`agent-stacks launch` takes: its agents (`Agent::ALL`) and its desktop
+apps (`desktop::APPS`), joined by `supported_names` in the agent-stacks
+repo's `crates/agent-stacks/src/launch/agent.rs`. They are
+`agent-deck`, `claude`, `codex`, `opencode`, `opencode2`, `pi`,
+`codex-desktop` and `claude-code-desktop`. A desktop app is named,
+not pinned: `harness = "codex-desktop"`. Adding an agent there means
+adding it here too, and to the flake's `stack-agents` check. There is
+no table mapping package names to agent names.
 
 A package without `meta.mainProgram` is rejected: pass the binary
 path instead. Reading the package's `bin/` during evaluation would
@@ -159,7 +249,7 @@ Two limits are deliberate:
 
 | Output | Contents |
 | ------- | -------- |
-| `out` | `share/agent-plugins/<plugin>/` for each plugin, plus `bin/<name>`. |
+| `out` | `share/agent-plugins/<plugin>/` for each plugin, plus `bin/<name>`. With models, `share/agent-models/<model>` links; with a gateway, `bin/<name>-gateway`. |
 
 The stack carries no per-harness directories. Adapting plugins to
 whatever the agent expects happens at launch, in `agent-stacks launch`,
@@ -206,6 +296,12 @@ An invalid stack never builds:
 - an `audit` argument, which was removed
 - `modelRoles` that is not an attribute set, or a role or model in it
   that is not a string, is empty, or holds `,`, `=` or whitespace
+- with `models`, a role naming a model the stack does not carry
+- a `models` entry that did not come from `buildAgentModel`, or two
+  models with the same name
+- a `gateway` that is not a package with `passthru.agentGateway`
+- with a `gateway`, a model in a format it does not load, or on none
+  of its platforms
 
 ## Passthru
 
@@ -217,6 +313,8 @@ passthru.agentStack = {
   agentStacks; # the agent-stacks package the scripts run, or null
   plugins;     # the plugin names in the stack
   modelRoles;  # the model each role names, as given; { } for none
+  models;      # the model names in the stack; [ ] for none
+  gateway;     # the gateway package, or null
 };
 ```
 

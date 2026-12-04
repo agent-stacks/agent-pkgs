@@ -351,8 +351,12 @@ currently means one of the following:
 | `claude-code` | `claude` |
 | `codex` | `codex` |
 | `opencode` | `opencode` |
+| `opencode2` | `opencode2` |
 | `pi` | `pi` |
 | `agent-deck` | `agent-deck` |
+
+A stack can also open in a desktop app, named rather than pinned:
+`harness = "codex-desktop"` or `harness = "claude-code-desktop"`.
 
 The adapter is the basename of the package's `meta.mainProgram`, which
 is why `claude-code` resolves to `claude`. Any other agent fails to
@@ -360,7 +364,7 @@ evaluate. For example, naming `gemini-cli` gives this error:
 
 ```text
 error: mkAgentStack: 'gemini' is not an agent agent-stacks
-can launch. Known agents: agent-deck, claude, codex, opencode, pi
+can launch. Known agents: agent-deck, claude, codex, opencode, opencode2, pi, codex-desktop, claude-code-desktop
 ```
 
 **The plugins are packaged here**, under `pkgs/`, one directory per

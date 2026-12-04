@@ -82,6 +82,9 @@ let
   mlxPython = omlx.venv;
 
   inherit (omlx.meta) platforms;
+  # What oMLX loads. describe reports it, and mkAgentStack checks a
+  # stack's models against it (ADR 0031).
+  formats = [ "mlx" ];
 in
 stdenvNoCC.mkDerivation {
   pname = "agent-gateway-omlx";
@@ -98,7 +101,8 @@ stdenvNoCC.mkDerivation {
       --replace-fail '@omlx@' '${lib.getExe omlx}' \
       --replace-fail '@mlxPython@' '${lib.getExe mlxPython}' \
       --replace-fail '@version@' '${omlx.version}' \
-      --replace-fail '@platforms@' '${builtins.toJSON platforms}'
+      --replace-fail '@platforms@' '${builtins.toJSON platforms}' \
+      --replace-fail '@formats@' '${builtins.toJSON formats}'
     # The contract, shared with the other agent-gateway-* packages.
     cp ${../../lib/agent-gateway/agent_gateway.py} $out/libexec/agent-gateway-omlx/agent_gateway.py
     cat >$out/bin/agent-gateway-omlx <<EOF
@@ -120,7 +124,11 @@ stdenvNoCC.mkDerivation {
   # The contract test talks to oMLX on loopback.
   __darwinAllowLocalNetworking = true;
 
-  passthru = { inherit omlx tinyQwen3; };
+  passthru = {
+    inherit omlx tinyQwen3;
+    # What a stack reads at evaluation, without building the gateway.
+    agentGateway = { inherit formats platforms; };
+  };
 
   meta = {
     description = "Model gateway that serves MLX models with oMLX";

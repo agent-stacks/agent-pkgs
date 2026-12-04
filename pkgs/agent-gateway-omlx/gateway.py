@@ -26,7 +26,7 @@ PLATFORMS = json.loads("""@platforms@""")
 NAME = "agent-gateway-omlx"
 SERVER = "oMLX"
 # oMLX's GGUF support is a separate engine (Splash) that is not packaged.
-FORMATS = ["mlx"]
+FORMATS = json.loads("""@formats@""")  # filled in, from passthru.agentGateway
 # What oMLX serves itself, at these paths under /v1.
 PROTOCOLS = ["anthropic-messages", "openai-chat-completions", "open-responses"]
 DEFAULT_PORT = 8000

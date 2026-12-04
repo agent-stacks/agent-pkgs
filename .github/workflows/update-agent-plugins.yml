@@ -86,9 +86,12 @@ jobs:
           # A package's call file: default.json since agent-stacks ADR
           # 0086, else the source.json of one no such binary has replayed
           # yet. Each package once, by the importer's own precedence.
+          # Model packages too: their input is hf:<org>/<repo>, which a
+          # replay moves to the repository's newer commit, once the
+          # pinned binary can import it (the replay step checks).
           call_files() {
             local d
-            for d in pkgs/agent-plugin-*/; do
+            for d in pkgs/agent-plugin-*/ pkgs/agent-model-*/; do
               d="${d%/}"
               if [ -f "$d/default.json" ]; then echo "$d/default.json"
               elif [ -f "$d/source.json" ]; then echo "$d/source.json"
@@ -167,7 +170,20 @@ jobs:
           read -ra inputs <<< "$INPUTS"
           # So prepare can name them if this shard's patch is refused.
           printf '%s\n' "${inputs[@]}" > out/inputs.txt
+          # A model package's input is hf:<org>/<repo>, which only an
+          # agent-stacks build with agent-stacks ADR 0060 imports. Asked
+          # of the pinned binary's own help rather than its version, so
+          # the model packages join the replay on the pin bump that
+          # brings it, and until then are skipped, not failed.
+          # Captured first: grep -q leaving early would fail the pipe.
+          help=$(nix run .#agent-stacks -- import --help)
+          hf=no
+          if grep -q 'hf:' <<< "$help"; then hf=yes; fi
           for input in "${inputs[@]}"; do
+            if [ "$hf" = no ] && [[ "$input" == hf:* ]]; then
+              echo "::notice::skipped $input: the pinned agent-stacks cannot import hf: inputs"
+              continue
+            fi
             echo "::group::$input"
             if ! nix run .#agent-stacks -- import "$input" --replay --pkgs-dir pkgs; then
               echo "$input" >> out/failed.txt
@@ -181,7 +197,8 @@ jobs:
       # winning.
       #
       # Every import also rewrites pkgs/agent-stacks and
-      # lib/build-agent-plugin.nix for the binary that ran it (agent-stacks
+      # lib/build-agent-plugin.nix (a model's, lib/build-agent-model.nix)
+      # for the binary that ran it (agent-stacks
       # ADR 0082). Run as the pinned binary, that rewrite is the files as
       # they are; any other binary would rewrite them identically in every
       # shard, and the second shard's patch would be refused. They are

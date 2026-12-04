@@ -6,9 +6,11 @@
 #   agent-sandbox-<name> [--options '<json>'] -- <command> [args]
 #
 # It validates its options, says it is not sandboxing, and execs the
-# command unchanged. Its one option, `msg`, replaces that message; any
-# other key is an error, so the error path is exercised too. srt and
-# nono follow this shape (AI-1015, AI-1014).
+# command unchanged. Its one option, `msg`, replaces that message;
+# `modelGateway`, which agent-stacks launch sets when it hands the agent
+# a model gateway (agent-stacks ADR 0061), is accepted and changes
+# nothing, as nothing is closed; any other key is an error, so the
+# error path is exercised too. srt and nono follow this shape.
 {
   lib,
   writeShellApplication,
@@ -51,8 +53,15 @@
     if [ -n "$opts" ]; then
       jq -e 'type == "object"' >/dev/null 2>&1 <<<"$opts" ||
         die "options must be a JSON object, got: $opts"
-      unknown=$(jq -r 'keys - ["msg"] | join(", ")' <<<"$opts")
-      [ -z "$unknown" ] || die "unknown option: $unknown (the no-op takes only \"msg\")"
+      unknown=$(jq -r 'keys - ["msg", "modelGateway"] | join(", ")' <<<"$opts")
+      [ -z "$unknown" ] || die "unknown option: $unknown (the no-op takes only \"msg\" and \"modelGateway\")"
+      # modelGateway is agent-stacks launch's own (agent-stacks ADR 0061):
+      # where the model gateway the agent is handed listens.
+      jq -e '(has("modelGateway") | not) or (.modelGateway | type == "object"
+        and (.host | type == "string" and length > 0)
+        and (.port | type == "number" and . == floor and . >= 1 and . <= 65535)
+        and (.loopback | type == "boolean"))' >/dev/null <<<"$opts" ||
+        die "option modelGateway must be {\"host\": <string>, \"port\": <1-65535>, \"loopback\": <true or false>}, as agent-stacks launch writes it"
       if jq -e 'has("msg")' >/dev/null <<<"$opts"; then
         jq -e '.msg | type == "string"' >/dev/null <<<"$opts" || die "\"msg\" must be a string"
         msg=$(jq -r '.msg' <<<"$opts")

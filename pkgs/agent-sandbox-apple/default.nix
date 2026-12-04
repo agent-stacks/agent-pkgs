@@ -78,6 +78,13 @@
 #     claude is started with
 #     ENABLE_CLAUDEAI_MCP_SERVERS=false;
 #   - cpus (4), memory ("4G"): the VM's size.
+#   - modelGateway, which agent-stacks launch sets when it hands the
+#     agent a model gateway (agent-stacks ADR 0061). A remote gateway
+#     named by its host name joins the allow-list, on every port, as
+#     the proxy's list holds host names and no ports. One on the Mac's
+#     loopback, or named by an address, is out of the VM's reach, as
+#     the proxy reaches host names only and no private address, and
+#     that is said on stderr.
 #
 # A secret goes in by name (`container run -e NAME`), never on a command
 # line, and the agent can read it.
@@ -219,7 +226,7 @@ in
 
     jq -e 'type == "object"' >/dev/null 2>&1 <<<"$opts" ||
       die "options must be a JSON object, got: $opts"
-    known=$(jq -cn --argjson l "$lists" --argjson s "$switches" '$l + $s + ["cpus", "memory"]')
+    known=$(jq -cn --argjson l "$lists" --argjson s "$switches" '$l + $s + ["cpus", "memory", "modelGateway"]')
     unknown=$(jq -r --argjson k "$known" 'keys - $k | join(", ")' <<<"$opts")
     [ -z "$unknown" ] || die "unknown option: $unknown (apple takes $(jq -r 'join(", ")' <<<"$known"))"
     bad=$(jq -r --argjson l "$lists" '[to_entries[] | select(.key | IN($l[]))
@@ -233,6 +240,20 @@ in
       die "option cpus must be a whole number of CPUs, such as 4"
     jq -e 'if has("memory") then .memory else "4G" end | type == "string" and test("^[0-9]+[KMGTPkmgtp]?$")' >/dev/null <<<"$opts" ||
       die "option memory must be a size, such as 4G or 8192M"
+    # modelGateway is agent-stacks launch's own (agent-stacks ADR 0061):
+    # where the model gateway the agent is handed listens.
+    jq -e '(has("modelGateway") | not) or (.modelGateway | type == "object"
+      and (.host | type == "string" and length > 0)
+      and (.port | type == "number" and . == floor and . >= 1 and . <= 65535)
+      and (.loopback | type == "boolean"))' >/dev/null <<<"$opts" ||
+      die "option modelGateway must be {\"host\": <string>, \"port\": <1-65535>, \"loopback\": <true or false>}, as agent-stacks launch writes it"
+    # The VM reaches nothing on the Mac, and the proxy no address.
+    gw=$(jq -r '.modelGateway // empty | "\(.host):\(.port)"' <<<"$opts")
+    if [ -n "$gw" ] && jq -e '.modelGateway.loopback' >/dev/null <<<"$opts"; then
+      echo "agent-sandbox-apple: the model gateway at $gw is on this Mac's loopback, which the VM cannot reach: the agent cannot reach it" >&2
+    elif [ -n "$gw" ] && jq -e '.modelGateway.host | test("^[0-9.]+$") or test(":")' >/dev/null <<<"$opts"; then
+      echo "agent-sandbox-apple: the model gateway at $gw is named by an address, and the proxy reaches host names only: the agent cannot reach it" >&2
+    fi
     opts=$(jq -c '{allowedDomains: [], allowRead: [], allowWrite: [], writableGit: false,
       forwardLogin: false, forwardFloxhubToken: false, claudeConnectors: false,
       cpus: 4, memory: "4G"} + .' <<<"$opts")
@@ -787,7 +808,9 @@ in
     allow=$(jq -c --arg agent "$agent" '["api.anthropic.com", "platform.claude.com", "claude.ai",
       "console.anthropic.com"]
       + (if .claudeConnectors and $agent == "claude" then ["mcp-proxy.anthropic.com"] else [] end)
-      + .allowedDomains | unique' <<<"$opts")
+      + .allowedDomains
+      + ((.modelGateway // {} | select(.loopback == false and (.host | test("^[0-9.]+$") or test(":") | not))
+          | [.host]) // []) | unique' <<<"$opts")
     # Open only until the agent starts: S3 is every bucket in the region.
     startup='["api.flox.dev", "s3.us-east-1.amazonaws.com", "cache.nixos.org"]'
     domains=$(jq -r '.allowedDomains | join(", ")' <<<"$opts")
