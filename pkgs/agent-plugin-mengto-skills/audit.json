@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "mengto-skills",
-      "dir": "/nix/store/hysxxw3l48jbblrz3ak5p6y72yfkjybj-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-04.g30809c8/share/agent-plugins/mengto-skills",
+      "dir": "/nix/store/7h9xiwp9zqyjccvy9xdpgxvh7jwhn1gk-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-04.g1369770/share/agent-plugins/mengto-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -101,6 +101,7 @@
           "skills/corner-lasers",
           "skills/create-ai-avatar",
           "skills/create-game-vfx",
+          "skills/create-photo-grid-ripples",
           "skills/css-alpha-masking",
           "skills/css-border-gradient",
           "skills/daily-ui-inspiration-capture",
@@ -179,6 +180,7 @@
           "skills/light-a-threejs-workspace",
           "skills/light-mode-paper-technical",
           "skills/light-photorealistic-threejs-sets",
+          "skills/light-threejs-backgrounds",
           "skills/lightning-energy-skill-vfx",
           "skills/liquid-metal-border",
           "skills/long-video-to-short",
@@ -199,6 +201,7 @@
           "skills/optimize-threejs-games",
           "skills/optimize-web-animations",
           "skills/orange-clean-paper-saas",
+          "skills/paint-ink-on-scroll",
           "skills/painted-product-showcase",
           "skills/paper-cinder-transition",
           "skills/perching-butterfly",
@@ -214,6 +217,7 @@
           "skills/refract-liquid-glass",
           "skills/release-threeui-demo",
           "skills/relight-painted-surfaces",
+          "skills/relight-windblown-portraits",
           "skills/render-eyewear-and-lens-distortion",
           "skills/reveal-hover-effect",
           "skills/reveal-ink-on-hover",
@@ -3591,6 +3595,63 @@
           "exceptions": [],
           "findings": [],
           "suppressed": []
+        },
+        {
+          "path": "skills/create-photo-grid-ripples",
+          "score": 97,
+          "risk": 3,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 75,
+          "exceptions": [
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/create-photo-grid-ripples/demo/assets/three.core.min.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/create-photo-grid-ripples/demo/assets/three.core.min.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/create-photo-grid-ripples/demo/assets/three.module.min.js",
+              "line": 0
+            },
+            {
+              "reason": "opaque_content",
+              "path": "skills/create-photo-grid-ripples/demo/preview.jpg",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/create-photo-grid-ripples/demo/assets/THREE-LICENSE.txt",
+              "line": 16
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/create-photo-grid-ripples/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/create-photo-grid-ripples/SKILL.md",
+              "line": 32,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/css-alpha-masking",
@@ -8258,6 +8319,73 @@
           "suppressed": []
         },
         {
+          "path": "skills/light-threejs-backgrounds",
+          "score": 97,
+          "risk": 3,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 77.3,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/light-threejs-backgrounds/demo/assets/addons/utils/BufferGeometryUtils.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/light-threejs-backgrounds/demo/assets/district-materials.js",
+              "line": 0
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/light-threejs-backgrounds/demo/assets/three.core.min.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/light-threejs-backgrounds/demo/assets/three.core.min.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/light-threejs-backgrounds/demo/assets/three.module.min.js",
+              "line": 0
+            },
+            {
+              "reason": "opaque_content",
+              "path": "skills/light-threejs-backgrounds/demo/preview.jpg",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/light-threejs-backgrounds/demo/assets/THREE-LICENSE.txt",
+              "line": 16
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/light-threejs-backgrounds/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/light-threejs-backgrounds/SKILL.md",
+              "line": 32,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
           "path": "skills/lightning-energy-skill-vfx",
           "score": 77,
           "risk": 23,
@@ -9387,6 +9515,32 @@
           "suppressed": []
         },
         {
+          "path": "skills/paint-ink-on-scroll",
+          "score": 100,
+          "risk": 0,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 85.7,
+          "exceptions": [
+            {
+              "reason": "opaque_content",
+              "path": "skills/paint-ink-on-scroll/demo/preview.jpg",
+              "line": 0
+            }
+          ],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/paint-ink-on-scroll/SKILL.md",
+              "line": 31,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
           "path": "skills/painted-product-showcase",
           "score": 78,
           "risk": 22,
@@ -10202,6 +10356,68 @@
               "file": "skills/relight-painted-surfaces/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
+          "path": "skills/relight-windblown-portraits",
+          "score": 97,
+          "risk": 3,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 72.7,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/relight-windblown-portraits/SKILL.md",
+              "line": 12
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/relight-windblown-portraits/demo/assets/three.core.min.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/relight-windblown-portraits/demo/assets/three.core.min.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/relight-windblown-portraits/demo/assets/three.module.min.js",
+              "line": 0
+            },
+            {
+              "reason": "opaque_content",
+              "path": "skills/relight-windblown-portraits/demo/preview.jpg",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/relight-windblown-portraits/demo/assets/THREE-LICENSE.txt",
+              "line": 16
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/relight-windblown-portraits/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/relight-windblown-portraits/SKILL.md",
+              "line": 37,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -12489,7 +12705,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-04T12:46:52Z"
+      "checkedAt": "2026-12-04T19:53:11Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
