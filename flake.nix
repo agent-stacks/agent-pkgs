@@ -165,16 +165,15 @@
             && !(p.meta.broken or false);
 
           # Exceptions only; everything else is an agent-tool. meta is
-          # stripped before the derivation is built, so overrideAttrs
-          # here changes no store path and rebuilds nothing.
+          # read from the package's attributes and never reaches the
+          # derivation, so setting it here changes no store path and
+          # rebuilds nothing. It is set on the attribute set, not with
+          # overrideAttrs: a wrapper such as hermes-agent refuses
+          # overrideAttrs and points at the package it wraps.
           categories = import ./mappings/agent-categories.nix;
           withCategory = name: p:
             let category = categories.${name} or "agent-tool"; in
-            if p ? overrideAttrs
-            then p.overrideAttrs (old: {
-              meta = (old.meta or { }) // { inherit category; };
-            })
-            else p;
+            p // { meta = (p.meta or { }) // { inherit category; }; };
         in
         nixpkgs.lib.mapAttrs withCategory
           (nixpkgs.lib.filterAttrs keep pkgs.llm-agents);
