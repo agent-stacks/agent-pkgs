@@ -1,11 +1,11 @@
 {
   "name": "security-guidance",
-  "version": "2.0.22",
+  "version": "2.0.23",
   "src": {
     "owner": "anthropics",
     "repo": "claude-plugins-official",
-    "rev": "48f690aaa6388514b36f28fd241e12d7b13f33c9",
-    "hash": "sha256-QR71Jpn9IjKw91t2qrwTrUAqGWQVEod+V9VSMhKLKpI="
+    "rev": "0222014ee4c005916dd3662a736fa3d0409b89ab",
+    "hash": "sha256-jAEvJ2Y//KgihkgK2KyQvvUqFBhuwa3VrRlS4cV/T7I="
   },
   "sourceUrl": "https://github.com/anthropics/claude-plugins-official",
   "manifest": {
@@ -17,7 +17,7 @@
     "description": "Security review for Claude-generated code. Pattern-based warnings on edits, LLM-powered diff review on Stop, and an agentic commit reviewer that catches injection, XSS, SSRF, hardcoded secrets, and 25+ other vulnerability classes.",
     "homepage": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance",
     "name": "security-guidance",
-    "version": "2.0.22"
+    "version": "2.0.23"
   },
   "skills": {},
   "requiredRuntimes": [
@@ -129,6 +129,7 @@
         "hooks": [
           {
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/sg-python.sh\" \"${CLAUDE_PLUGIN_ROOT}/hooks/security_reminder_hook.py\"",
+            "holdsTools": true,
             "type": "command"
           }
         ]
@@ -187,6 +188,10 @@
       },
       {
         "path": "com.anthropic.claude-code/hooks/_base.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "com.anthropic.claude-code/hooks/crypto_patterns.py",
         "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       },
       {
