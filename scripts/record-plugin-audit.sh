@@ -26,7 +26,9 @@
 # finding. ADR 0029.
 # AUDIT_OSV_RETRY_DELAYS is how long to wait, in seconds, before each
 # retry of an audit that found api.osv.dev unreachable (default
-# "10 30 60": three retries; empty for none). See below.
+# "10 30 60": three retries; empty for none). AUDIT_OSV_DOWN_FILE, if
+# set, is a file this script creates when it gives up on api.osv.dev;
+# while it exists, later calls try once and do not wait. See below.
 #
 # What is written, each with an `agentStacks.version` field naming the
 # CLI that audited (`agent-stacks --version`):
@@ -125,8 +127,15 @@ fi
 # each wait in AUDIT_OSV_RETRY_DELAYS, in seconds (default "10 30 60";
 # empty for no retry). The probe comes first, so a retry costs the
 # wait and nothing more. Still unreachable after the last one, it is
-# the run's fault as before.
+# the run's fault as before. A shard audits its packages one after
+# another, so once one has waited through every retry, the rest try
+# once (AUDIT_OSV_DOWN_FILE): an outage costs a shard the waits once,
+# not once per package.
 read -ra osv_delays <<< "${AUDIT_OSV_RETRY_DELAYS-10 30 60}"
+osv_down="${AUDIT_OSV_DOWN_FILE:-}"
+if [ -n "$osv_down" ] && [ -e "$osv_down" ]; then
+  osv_delays=()
+fi
 attempt=0
 while :; do
   rc=0
@@ -138,6 +147,10 @@ while :; do
     sleep "${osv_delays[$attempt]}"
     attempt=$((attempt + 1))
     continue
+  fi
+  if [ "$rc" = 3 ] && [ -n "$osv_down" ] \
+    && grep -qx 'ERROR: cannot audit [^:]*: api\.osv\.dev is unreachable' "$work/err.txt"; then
+    : > "$osv_down"
   fi
   break
 done

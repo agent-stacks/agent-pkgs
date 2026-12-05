@@ -299,6 +299,9 @@ jobs:
         if: ${{ steps.cli.outputs.skip == 'false' }}
         env:
           PACKAGES: ${{ matrix.packages }}
+          # Once one package gives up on api.osv.dev, the rest of the
+          # shard does not wait through the retries again.
+          AUDIT_OSV_DOWN_FILE: ${{ runner.temp }}/osv-down
         run: |
           set -uo pipefail
           mkdir -p out

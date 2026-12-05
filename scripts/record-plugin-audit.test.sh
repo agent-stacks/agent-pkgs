@@ -52,7 +52,7 @@ dest="$root/pkgs/agent-plugin-demo/audit.json"
 run_case() {
   case_name="$1"; shift
   rm -f "$root/count" "$root/sleeps"
-  out=$(cd "$root" && env -u AGENT_STACKS_BIN -u SKILLSPECTOR_BIN -u AUDIT_OSV_RETRY_DELAYS \
+  out=$(cd "$root" && env -u AGENT_STACKS_BIN -u SKILLSPECTOR_BIN -u AUDIT_OSV_RETRY_DELAYS -u AUDIT_OSV_DOWN_FILE \
     PATH="$root/bin:$PATH" STUB_COUNT="$root/count" "$@" \
     bash "$script" agent-plugin-demo built pkgs 2>&1)
   rc=$?
@@ -121,6 +121,22 @@ run_case "AUDIT_OSV_RETRY_DELAYS empty: no retry" STUB_OSV_DOWN=1 AUDIT_OSV_RETR
 [ "$rc" = 2 ] || fail "exit $rc, want 2"
 [ "$(cat "$root/count")" = 1 ] || fail "audited $(cat "$root/count") time(s), want 1"
 [ ! -e "$root/sleeps" ] || fail "waited: $(cat "$root/sleeps")"
+
+# Once one package of a shard gives up on osv.dev, the next tries once.
+rm -f "$root/osv-down"
+run_case "osv.dev given up: marked" STUB_OSV_DOWN=99 AUDIT_OSV_DOWN_FILE="$root/osv-down"
+[ "$rc" = 2 ] || fail "exit $rc, want 2"
+[ "$(cat "$root/count")" = 4 ] || fail "audited $(cat "$root/count") time(s), want 4"
+[ -e "$root/osv-down" ] || fail "no mark left"
+run_case "osv.dev marked down: one try, no wait" STUB_OSV_DOWN=99 AUDIT_OSV_DOWN_FILE="$root/osv-down"
+[ "$rc" = 2 ] || fail "exit $rc, want 2"
+[ "$(cat "$root/count")" = 1 ] || fail "audited $(cat "$root/count") time(s), want 1"
+[ ! -e "$root/sleeps" ] || fail "waited: $(cat "$root/sleeps")"
+rm -f "$root/osv-down"
+run_case "another fault leaves no mark" STUB_EXIT=3 AUDIT_OSV_DOWN_FILE="$root/osv-down" \
+  STUB_ERR="ERROR: cannot audit ./result: skillspector is not on PATH"
+[ "$rc" = 2 ] || fail "exit $rc, want 2"
+[ ! -e "$root/osv-down" ] || fail "marked osv.dev down"
 
 run_case "interrupted" STUB_EXIT=130 STUB_ERR="ERROR: cannot audit ./result: interrupted"
 [ "$rc" = 2 ] || fail "exit $rc, want 2"
