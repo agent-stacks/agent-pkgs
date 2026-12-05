@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "nvidia-bionemo",
-      "dir": "/nix/store/zzddy79185gy9k5vzsr8gdd3r0n5a8l6-agent-plugin-nvidia-bionemo-0.2.6/share/agent-plugins/nvidia-bionemo",
+      "dir": "/nix/store/46ydzy8zqswqpmfip477pyf06ganppkn-agent-plugin-nvidia-bionemo-0.2.8/share/agent-plugins/nvidia-bionemo",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -1687,37 +1687,37 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 94.4,
+          "coverage": 94.6,
           "exceptions": [
             {
               "reason": "reference_missing",
               "path": "skills/complexa-binder-design/SKILL.md",
-              "line": 75
+              "line": 70
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-binder-design/SKILL.md",
-              "line": 163
+              "line": 158
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-binder-design/SKILL.md",
-              "line": 177
+              "line": 172
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-binder-design/SKILL.md",
-              "line": 193
+              "line": 188
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-binder-design/SKILL.md",
-              "line": 210
+              "line": 205
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-binder-design/SKILL.md",
-              "line": 211
+              "line": 206
             },
             {
               "reason": "static_parse_limit",
@@ -1732,18 +1732,32 @@
           ],
           "findings": [
             {
+              "id": "P5",
+              "severity": "CRITICAL",
+              "message": "Harmful Content Injection",
+              "file": "skills/complexa-binder-design/vendor/ipsae/ipsae.py",
+              "line": 907
+            },
+            {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-binder-design/references/complexa-cli.md",
-              "line": 14
+              "line": 15
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-binder-design/references/setup.md",
-              "line": 25
+              "line": 26
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/complexa-binder-design/scripts/boltz2_refold.py",
+              "line": 1
             },
             {
               "id": "PE3",
@@ -1792,19 +1806,12 @@
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/complexa-binder-design/references/setup.md",
-              "line": 23
+              "line": 24
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
-              "file": "skills/complexa-binder-design/references/setup.md",
-              "line": 105
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
               "file": "skills/complexa-binder-design/references/setup.md",
               "line": 106
             },
@@ -1813,7 +1820,14 @@
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/complexa-binder-design/references/setup.md",
-              "line": 114
+              "line": 107
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/complexa-binder-design/references/setup.md",
+              "line": 115
             },
             {
               "id": "AE4",
@@ -1891,6 +1905,13 @@
               "message": "subprocess module call",
               "file": "skills/complexa-binder-design/scripts/validate_binders.py",
               "line": 221
+            },
+            {
+              "id": "AST10",
+              "severity": "MEDIUM",
+              "message": "Insecure deserialization: numpy.load(allow_pickle=True)",
+              "file": "skills/complexa-binder-design/vendor/ipsae/ipsae.py",
+              "line": 432
             }
           ],
           "suppressed": [
@@ -1899,7 +1920,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/complexa-binder-design/SKILL.md",
-              "line": 144,
+              "line": 139,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -1907,7 +1928,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/complexa-binder-design/SKILL.md",
-              "line": 191,
+              "line": 186,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -1915,18 +1936,18 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/complexa-binder-design/SKILL.md",
-              "line": 192,
+              "line": 187,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/complexa-design",
-          "score": 85,
-          "risk": 15,
-          "status": "incomplete",
+          "score": 25,
+          "risk": 75,
+          "status": "do not install",
           "partial": true,
-          "coverage": 83.3,
+          "coverage": 70,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -1936,137 +1957,162 @@
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 45
+              "line": 55
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 48
+              "line": 56
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 74
+              "line": 59
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 80
+              "line": 64
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 81
+              "line": 65
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 88
+              "line": 66
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 102
+              "line": 85
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 112
+              "line": 91
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 118
+              "line": 92
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 119
+              "line": 99
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 120
+              "line": 113
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 121
+              "line": 123
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 140
+              "line": 129
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 141
+              "line": 130
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 159
+              "line": 131
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 172
+              "line": 132
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 179
+              "line": 151
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 193
+              "line": 152
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 220
+              "line": 170
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 224
+              "line": 183
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 227
+              "line": 190
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 266
+              "line": 204
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 268
+              "line": 231
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 270
+              "line": 235
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 291
+              "line": 238
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 310
+              "line": 277
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-design/SKILL.md",
-              "line": 320
+              "line": 279
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-design/SKILL.md",
+              "line": 281
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-design/SKILL.md",
+              "line": 302
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-design/SKILL.md",
+              "line": 331
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/complexa-design/scripts/preflight.sh",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/complexa-design/scripts/write_manifest.py",
+              "line": 0
             }
           ],
           "findings": [
@@ -2076,17 +2122,61 @@
               "message": "Credential Access",
               "file": "skills/complexa-design/SKILL.md",
               "line": 16
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/complexa-design/scripts/preflight.sh",
+              "line": 10
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/complexa-design/scripts/preflight.sh",
+              "line": 1
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/complexa-design/scripts/preflight.sh",
+              "line": 41
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/complexa-design/scripts/write_manifest.py",
+              "line": 1
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/complexa-design/scripts/write_manifest.py",
+              "line": 71
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/complexa-design/SKILL.md",
+              "line": 23,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/complexa-evaluate-pdbs",
-          "score": 100,
-          "risk": 0,
-          "status": "incomplete",
+          "score": 26,
+          "risk": 74,
+          "status": "do not install",
           "partial": true,
-          "coverage": 75,
+          "coverage": 62.5,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -2096,47 +2186,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 43
+              "line": 53
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 46
+              "line": 54
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 48
+              "line": 57
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 64
+              "line": 59
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 79
+              "line": 62
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 80
+              "line": 63
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 81
+              "line": 76
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 82
+              "line": 91
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 87
+              "line": 92
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-evaluate-pdbs/SKILL.md",
+              "line": 93
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-evaluate-pdbs/SKILL.md",
+              "line": 94
             },
             {
               "reason": "reference_missing",
@@ -2146,27 +2246,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 114
+              "line": 111
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 123
+              "line": 126
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 132
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 137
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 138
+              "line": 135
             },
             {
               "reason": "reference_missing",
@@ -2176,60 +2266,115 @@
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 172
+              "line": 149
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 186
+              "line": 150
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 188
+              "line": 156
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 190
+              "line": 184
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 217
+              "line": 198
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 222
+              "line": 200
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-evaluate-pdbs/SKILL.md",
-              "line": 223
+              "line": 202
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-evaluate-pdbs/SKILL.md",
+              "line": 234
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-evaluate-pdbs/SKILL.md",
+              "line": 235
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/complexa-evaluate-pdbs/scripts/preflight.sh",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/complexa-evaluate-pdbs/scripts/write_manifest.py",
+              "line": 0
             }
           ],
-          "findings": [],
-          "suppressed": []
+          "findings": [
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/complexa-evaluate-pdbs/scripts/preflight.sh",
+              "line": 1
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/complexa-evaluate-pdbs/scripts/preflight.sh",
+              "line": 10
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/complexa-evaluate-pdbs/scripts/preflight.sh",
+              "line": 41
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/complexa-evaluate-pdbs/scripts/write_manifest.py",
+              "line": 1
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/complexa-evaluate-pdbs/scripts/write_manifest.py",
+              "line": 71
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/complexa-evaluate-pdbs/SKILL.md",
+              "line": 15,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/complexa-setup",
-          "score": 59,
-          "risk": 41,
-          "status": "caution",
+          "score": 13,
+          "risk": 87,
+          "status": "do not install",
           "partial": true,
-          "coverage": 80,
+          "coverage": 55.6,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/complexa-setup/SKILL.md",
-              "line": 31
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/complexa-setup/SKILL.md",
-              "line": 33
-            },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
@@ -2238,7 +2383,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 42
+              "line": 43
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-setup/SKILL.md",
+              "line": 51
             },
             {
               "reason": "reference_missing",
@@ -2248,81 +2398,101 @@
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 55
+              "line": 62
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 57
+              "line": 63
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 71
+              "line": 66
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 79
+              "line": 68
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 156
+              "line": 82
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 168
+              "line": 90
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 169
+              "line": 167
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 170
+              "line": 179
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 235
+              "line": 180
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 236
+              "line": 181
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 239
+              "line": 247
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 240
+              "line": 248
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 268
+              "line": 249
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 278
+              "line": 252
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-setup/SKILL.md",
-              "line": 280
+              "line": 290
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-setup/SKILL.md",
+              "line": 292
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/complexa-setup/evals/evals.json",
+              "line": 0
             },
             {
               "reason": "static_parse_limit",
               "path": "skills/complexa-setup/reference/env_keys.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/complexa-setup/scripts/preflight.sh",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/complexa-setup/scripts/write_manifest.py",
               "line": 0
             }
           ],
@@ -2345,78 +2515,78 @@
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "skills/complexa-setup/SKILL.md",
-              "line": 34
+              "file": "skills/complexa-setup/scripts/preflight.sh",
+              "line": 41
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 100
+              "line": 44
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 115
+              "line": 111
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 124
+              "line": 126
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 124
+              "line": 135
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 125
+              "line": 135
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 128
+              "line": 136
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 224
+              "line": 139
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 224
+              "line": 235
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 238
+              "line": 235
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 253
+              "line": 265
             },
             {
               "id": "PE3",
@@ -2468,6 +2638,27 @@
               "line": 39
             },
             {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/complexa-setup/scripts/preflight.sh",
+              "line": 10
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/complexa-setup/scripts/preflight.sh",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/complexa-setup/scripts/write_manifest.py",
+              "line": 1
+            },
+            {
               "id": "AE4",
               "severity": "MEDIUM",
               "message": "analysis-evasion",
@@ -2480,6 +2671,13 @@
               "message": "MCP Rug Pull",
               "file": "skills/complexa-setup/reference/env_keys.md",
               "line": 119
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/complexa-setup/scripts/write_manifest.py",
+              "line": 71
             }
           ],
           "suppressed": [
@@ -2488,7 +2686,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 142,
+              "line": 22,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -2496,48 +2694,51 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/complexa-setup/SKILL.md",
-              "line": 285,
+              "line": 153,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/complexa-setup/SKILL.md",
+              "line": 297,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/complexa-sweep",
-          "score": 54,
-          "risk": 46,
-          "status": "caution",
+          "score": 0,
+          "risk": 100,
+          "status": "do not install",
           "partial": true,
-          "coverage": 100,
+          "coverage": 84.6,
           "exceptions": [
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 9
+              "line": 19
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 11
+              "line": 21
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 17
+              "line": 27
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 20
+              "line": 30
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 26
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/complexa-sweep/SKILL.md",
-              "line": 29
+              "line": 36
             },
             {
               "reason": "reference_missing",
@@ -2547,67 +2748,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 51
+              "line": 40
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 52
+              "line": 62
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 53
+              "line": 63
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 54
+              "line": 64
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 60
+              "line": 65
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 74
+              "line": 71
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 88
+              "line": 85
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 90
+              "line": 99
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 104
+              "line": 101
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 106
+              "line": 115
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 140
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/complexa-sweep/SKILL.md",
-              "line": 143
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/complexa-sweep/SKILL.md",
-              "line": 144
+              "line": 117
             },
             {
               "reason": "reference_missing",
@@ -2617,32 +2808,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 169
+              "line": 154
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 177
+              "line": 155
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 178
+              "line": 162
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 179
+              "line": 180
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 181
+              "line": 188
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 184
+              "line": 189
             },
             {
               "reason": "reference_missing",
@@ -2657,27 +2848,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 194
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/complexa-sweep/SKILL.md",
               "line": 195
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 207
+              "line": 201
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
-              "line": 210
+              "line": 203
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-sweep/SKILL.md",
+              "line": 205
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-sweep/SKILL.md",
+              "line": 206
             },
             {
               "reason": "reference_missing",
               "path": "skills/complexa-sweep/SKILL.md",
               "line": 218
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-sweep/SKILL.md",
+              "line": 221
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/complexa-sweep/SKILL.md",
+              "line": 229
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/complexa-sweep/scripts/preflight.sh",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/complexa-sweep/scripts/write_manifest.py",
+              "line": 0
             }
           ],
           "findings": [
@@ -2696,14 +2912,51 @@
               "line": 3
             },
             {
-              "id": "AS3",
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/complexa-sweep/scripts/preflight.sh",
+              "line": 1
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/complexa-sweep/scripts/preflight.sh",
+              "line": 10
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/complexa-sweep/scripts/preflight.sh",
+              "line": 41
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/complexa-sweep/scripts/write_manifest.py",
+              "line": 1
+            },
+            {
+              "id": "AST4",
               "severity": "MEDIUM",
-              "message": "Skill Enumeration",
-              "file": "skills/complexa-sweep/SKILL.md",
-              "line": 37
+              "message": "subprocess module call",
+              "file": "skills/complexa-sweep/scripts/write_manifest.py",
+              "line": 71
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/complexa-sweep/SKILL.md",
+              "line": 10,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/complexa-target",
@@ -2832,11 +3085,6 @@
               "reason": "reference_missing",
               "path": "skills/complexa-target/SKILL.md",
               "line": 212
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/complexa-target/SKILL.md",
-              "line": 214
             },
             {
               "reason": "reference_missing",
@@ -4855,8 +5103,8 @@
         },
         {
           "path": "skills/msa-search-nim",
-          "score": 38,
-          "risk": 62,
+          "score": 13,
+          "risk": 87,
           "status": "do not install",
           "partial": true,
           "coverage": 100,
@@ -4957,6 +5205,13 @@
               "message": "Credential Access",
               "file": "skills/msa-search-nim/references/api.md",
               "line": 134
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/msa-search-nim/scripts/hosted_search.py",
+              "line": 1
             },
             {
               "id": "RP1",
@@ -5441,9 +5696,9 @@
         },
         {
           "path": "skills/protein-binder-design",
-          "score": 71,
-          "risk": 29,
-          "status": "caution",
+          "score": 47,
+          "risk": 53,
+          "status": "do not install",
           "partial": true,
           "coverage": 100,
           "exceptions": [
@@ -5454,6 +5709,13 @@
             }
           ],
           "findings": [
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/protein-binder-design/SKILL.md",
+              "line": 1
+            },
             {
               "id": "RP1",
               "severity": "MEDIUM",
@@ -5843,7 +6105,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-03T02:01:53Z"
+      "checkedAt": "2026-12-05T04:52:39Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
