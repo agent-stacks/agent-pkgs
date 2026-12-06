@@ -1,5 +1,7 @@
 # Patches packages of the llm-agents set. Compose it after
-# llm-agents.nix's shared-nixpkgs overlay. ADR 0024.
+# llm-agents.nix's shared-nixpkgs overlay. ADR 0024, and ADR 0033 for
+# pi.
+{ llm-agents, pi-src }:
 final: prev: {
   llm-agents = prev.llm-agents // {
     # Adds the env vars agent-stacks passes skills and plugins through
@@ -50,5 +52,18 @@ final: prev: {
         fi
       '';
     });
+
+    # pi built from its git tag with agent-stacks' patches, in place of
+    # upstream's build from the npm tarball, whose code is a minified
+    # bundle no patch can target. ADR 0033.
+    #
+    # bun is the one llm-agents.nix pins for its own bun-compiled
+    # packages: `bun build --compile` copies it into the binary, and
+    # that set pins it because some bun releases emit a broken one.
+    pi = final.callPackage ./pi/package.nix {
+      src = pi-src;
+      inherit (llm-agents.inputs.nixpkgs.legacyPackages.${final.stdenv.hostPlatform.system}) bun;
+      inherit (prev.llm-agents) formatelf versionCheckHomeHook;
+    };
   };
 }

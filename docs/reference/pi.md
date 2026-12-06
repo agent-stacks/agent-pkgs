@@ -1,0 +1,42 @@
+# The patched pi
+
+The `pi` this set publishes is agent-stacks' build of pi: pi at a
+release tag, built from its source with a few patches that let
+`agent-stacks launch pi` hand it a stack for one process. Why it is
+built this way is in
+[ADR 0033](../decisions/0033-pi-is-built-from-its-git-tag-with-agent-stacks-patches.md).
+
+## Where it is
+
+| Path | What |
+| ---- | ---- |
+| `flake.nix`, input `pi-src` | pi's source at the pinned release tag |
+| `overlays/pi/package.nix` | the build, the patch list and the patch level |
+| `overlays/pi/*.patch` | one patch per change |
+| `overlays/llm-agents.nix` | puts it in the llm-agents set as `pi` |
+
+The output is laid out as llm-agents.nix's `pi` is: the Bun binary
+and its assets under `libexec/pi/`, and `bin/pi`, a wrapper that sets
+`PI_PACKAGE_DIR`, `PI_SKIP_VERSION_CHECK=1` and `PI_TELEMETRY=0` and
+puts fd and ripgrep on `PATH`.
+
+## Version
+
+`pi --version` prints `<version>+agentstacks.<N>`, for example
+`1.7.0+agentstacks.1`. `<version>` is the tag's. `<N>` is
+`patchLevel` in `package.nix`: it starts at 1 for each tag and is
+raised by one whenever the patches change and the tag does not.
+agent-stacks reads the suffix to know this build's flags are there.
+The derivation's `version` is the same string.
+
+`pi --help` opens with a line saying it is agent-stacks' build.
+
+## Patches
+
+| File | What it changes |
+| ---- | --------------- |
+| `help-names-the-build.patch` | `pi --help` names this build |
+
+The build's install check runs each patch's behaviour against the
+built binary, with a throwaway `HOME`, so a patch that still applies
+and compiles but no longer works fails the build.
