@@ -45,6 +45,7 @@ let
     "mcp-config.patch"
     "cli-resources-first.patch"
     "collisions-printed.patch"
+    "resources-command.patch"
   ];
 
   nodejs = nodejs_22;
@@ -234,6 +235,19 @@ stdenv.mkDerivation {
         exit 1
       fi
     done
+
+    # resources-command.patch: pi resources --json lists the stack's
+    # skill and server, with what each shadows, without a model.
+    report=$($out/bin/pi resources --json --offline \
+      --skill $HOME/stack/dupskill --mcp-config $HOME/stack.json < /dev/null 2> /dev/null)
+    if ! jq -e --arg skill $HOME/stack/dupskill/SKILL.md '
+        (.skills[] | select(.name == "dupskill") | .path == $skill and (.shadows | length) == 1)
+        and (.mcp.servers[] | select(.name == "probe") | .scope == "cli" and .shadows[0].scope == "global")' \
+        <<< "$report" > /dev/null; then
+      echo "pi resources --json did not list the stack's skill and server:" >&2
+      echo "$report" >&2
+      exit 1
+    fi
   '';
 
   passthru = {

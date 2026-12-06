@@ -1,0 +1,372 @@
+diff --git a/packages/coding-agent/src/cli/args.ts b/packages/coding-agent/src/cli/args.ts
+index 99bde69c9..cffc5ed91 100644
+--- a/packages/coding-agent/src/cli/args.ts
++++ b/packages/coding-agent/src/cli/args.ts
+@@ -21,6 +21,8 @@ export interface Args {
+ 	resume?: boolean;
+ 	help?: boolean;
+ 	version?: boolean;
++	/** `pi resources --json`: print what would load and exit. Set by main, not by parseArgs. */
++	resources?: boolean;
+ 	mode?: Mode;
+ 	name?: string;
+ 	noSession?: boolean;
+@@ -359,6 +361,7 @@ ${chalk.bold("Commands:")}
+   ${APP_NAME} config [-l]               Open TUI to enable/disable package resources (Tab switches scope)
+   ${APP_NAME} auth <command>            Log in or out, print credentials, or check provider readiness
+   ${APP_NAME} mcp <command>             Manage MCP servers
++  ${APP_NAME} resources --json [options] Print as JSON what a run with these options would load, and exit
+   ${APP_NAME} <command> --help          Show help for install/remove/uninstall/update/list/config/auth/mcp
+ 
+ ${chalk.bold("Options:")}
+diff --git a/packages/coding-agent/src/core/resources-report.ts b/packages/coding-agent/src/core/resources-report.ts
+new file mode 100644
+index 000000000..5b0285b21
+--- /dev/null
++++ b/packages/coding-agent/src/core/resources-report.ts
+@@ -0,0 +1,174 @@
++/**
++ * `pi resources --json`: what a run with the same flags would load, without starting a session.
++ *
++ * Every skill, prompt template, theme, extension, and MCP server is listed with where it comes from
++ * (its source and scope) and the same-named entries it shadows. Nothing calls a model and no MCP
++ * server is started, so it needs no login. Tools that wrap pi read it to report what a run loads and
++ * what hides what.
++ */
++
++import { getCliMcpConfigPaths, loadMcpConfig } from "../extensions/mcp/config.ts";
++import type { ResourceCollision, ResourceDiagnostic } from "./diagnostics.ts";
++import type { ResourceLoader } from "./resource-loader.ts";
++import type { SettingsManager } from "./settings-manager.ts";
++import type { SourceInfo } from "./source-info.ts";
++
++const MCP_EXTENSION_PATH = "builtin:mcp";
++
++export interface ReportedSource {
++	path: string;
++	source: string;
++	scope: string;
++	origin: string;
++}
++
++export interface ReportedResource extends ReportedSource {
++	name: string;
++	/** Files of the same name that are skipped because this one loads. */
++	shadows: Array<{ path: string }>;
++}
++
++export interface ReportedExtension extends ReportedSource {
++	/** Built into pi, such as `builtin:mcp`. */
++	builtin: boolean;
++	commands: string[];
++	tools: string[];
++	flags: string[];
++}
++
++export interface ReportedMcpServer {
++	name: string;
++	/** The config file that defines it. */
++	source: string;
++	scope: string;
++	enabled: boolean;
++	exposure: string;
++	transport: string;
++	/** Same-named servers of lower-ranked config files that are skipped. */
++	shadows: Array<{ source: string; scope: string }>;
++}
++
++export interface ResourcesReport {
++	version: string;
++	cwd: string;
++	projectTrusted: boolean;
++	skills: ReportedResource[];
++	prompts: ReportedResource[];
++	themes: ReportedResource[];
++	extensions: ReportedExtension[];
++	mcp: {
++		/** Whether the built-in MCP extension loads; without it no server connects. */
++		loaded: boolean;
++		configs: string[];
++		servers: ReportedMcpServer[];
++	};
++	/** Problems found while loading: missing paths, invalid files, extension load failures. */
++	errors: Array<{ type: string; message: string; path?: string }>;
++}
++
++function reportSource(path: string, info: SourceInfo | undefined): ReportedSource {
++	return {
++		path: info?.path ?? path,
++		source: info?.source ?? "local",
++		scope: info?.scope ?? "temporary",
++		origin: info?.origin ?? "top-level",
++	};
++}
++
++function shadowsOf(path: string, collisions: ResourceCollision[]): Array<{ path: string }> {
++	return collisions.filter((collision) => collision.winnerPath === path).map(({ loserPath }) => ({ path: loserPath }));
++}
++
++function problems(diagnostics: ResourceDiagnostic[]): ResourcesReport["errors"] {
++	return diagnostics
++		.filter((diagnostic) => diagnostic.type !== "collision")
++		.map(({ type, message, path }) => ({ type, message, ...(path ? { path } : {}) }));
++}
++
++function collisionsOf(diagnostics: ResourceDiagnostic[]): ResourceCollision[] {
++	return diagnostics.flatMap((diagnostic) =>
++		diagnostic.type === "collision" && diagnostic.collision ? [diagnostic.collision] : [],
++	);
++}
++
++export function buildResourcesReport(options: {
++	version: string;
++	loader: ResourceLoader;
++	settingsManager: SettingsManager;
++	agentDir: string;
++	cwd: string;
++}): ResourcesReport {
++	const { loader } = options;
++	const skills = loader.getSkills();
++	const prompts = loader.getPrompts();
++	const themes = loader.getThemes();
++	const extensions = loader.getExtensions();
++	const skillCollisions = collisionsOf(skills.diagnostics);
++	const promptCollisions = collisionsOf(prompts.diagnostics);
++	const themeCollisions = collisionsOf(themes.diagnostics);
++
++	const projectTrusted = options.settingsManager.isProjectTrusted();
++	const mcpLoaded = extensions.extensions.some((extension) => extension.path === MCP_EXTENSION_PATH);
++	const mcpConfig = mcpLoaded
++		? loadMcpConfig({ agentDir: options.agentDir, cwd: options.cwd, projectTrusted })
++		: undefined;
++
++	return {
++		version: options.version,
++		cwd: options.cwd,
++		projectTrusted,
++		skills: skills.skills.map((skill) => ({
++			name: skill.name,
++			...reportSource(skill.filePath, skill.sourceInfo),
++			path: skill.filePath,
++			shadows: shadowsOf(skill.filePath, skillCollisions),
++		})),
++		prompts: prompts.prompts.map((prompt) => ({
++			name: prompt.name,
++			...reportSource(prompt.filePath, prompt.sourceInfo),
++			path: prompt.filePath,
++			shadows: shadowsOf(prompt.filePath, promptCollisions),
++		})),
++		themes: themes.themes.flatMap((theme) =>
++			theme.name && theme.sourcePath
++				? [
++						{
++							name: theme.name,
++							...reportSource(theme.sourcePath, theme.sourceInfo),
++							path: theme.sourcePath,
++							shadows: shadowsOf(theme.sourcePath, themeCollisions),
++						},
++					]
++				: [],
++		),
++		extensions: extensions.extensions.map((extension) => ({
++			...reportSource(extension.path, extension.sourceInfo),
++			path: extension.path,
++			builtin: extension.path.startsWith("builtin:"),
++			commands: [...extension.commands.keys()],
++			tools: [...extension.tools.keys()],
++			flags: [...extension.flags.keys()],
++		})),
++		mcp: {
++			loaded: mcpLoaded,
++			configs: getCliMcpConfigPaths(),
++			servers: (mcpConfig?.servers ?? []).map((entry) => ({
++				name: entry.name,
++				source: entry.source,
++				scope: entry.scope ?? "global",
++				enabled: entry.config.enabled !== false,
++				exposure: entry.config.exposure ?? "codemode",
++				transport: "url" in entry.config ? entry.config.url : entry.config.command,
++				shadows: entry.shadows ?? [],
++			})),
++		},
++		errors: [
++			...problems(skills.diagnostics),
++			...problems(prompts.diagnostics),
++			...problems(themes.diagnostics),
++			...extensions.errors.map(({ path, error }) => ({ type: "error", message: error, path })),
++			...(extensions.warnings ?? []).map(({ path, warning }) => ({ type: "warning", message: warning, path })),
++			...(mcpConfig?.errors ?? []).map((message) => ({ type: "error", message: `mcp: ${message}` })),
++		],
++	};
++}
+diff --git a/packages/coding-agent/src/main.ts b/packages/coding-agent/src/main.ts
+index ea5c665cb..3af8d3b7a 100644
+--- a/packages/coding-agent/src/main.ts
++++ b/packages/coding-agent/src/main.ts
+@@ -55,6 +55,7 @@ import { ModelRuntime } from "./core/model-runtime.ts";
+ import { restoreStdout, takeOverStdout } from "./core/output-guard.ts";
+ import type { ProgressEvent } from "./core/package-manager.ts";
+ import { type AppMode, resolveProjectTrusted } from "./core/project-trust.ts";
++import { buildResourcesReport } from "./core/resources-report.ts";
+ import type { CreateAgentSessionOptions } from "./core/sdk.ts";
+ import {
+ 	formatMissingSessionCwdPrompt,
+@@ -127,6 +128,7 @@ function toPrintOutputMode(appMode: AppMode): Exclude<Mode, "rpc"> {
+ }
+ 
+ function isPlainRuntimeMetadataCommand(parsed: Args): boolean {
++	if (parsed.resources) return true;
+ 	return !parsed.print && parsed.mode === undefined && (parsed.help === true || parsed.listModels !== undefined);
+ }
+ 
+@@ -405,7 +407,7 @@ export async function createSessionManager(
+ 	sessionDir: string | undefined,
+ 	settingsManager: SettingsManager,
+ ): Promise<SessionManager> {
+-	if (parsed.noSession || parsed.help || parsed.listModels !== undefined) {
++	if (parsed.noSession || parsed.help || parsed.resources || parsed.listModels !== undefined) {
+ 		return SessionManager.inMemory(cwd, parsed.sessionId !== undefined ? { id: parsed.sessionId } : undefined);
+ 	}
+ 
+@@ -677,7 +679,11 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+ 		return;
+ 	}
+ 
+-	const parsed = parseArgs(args);
++	// `pi resources --json [options]` takes the options of a normal run. Without --json, `pi resources`
++	// stays a prompt, as it was.
++	const resourcesCommand = args[0] === "resources" && args.includes("--json");
++	const parsed = parseArgs(resourcesCommand ? args.slice(1).filter((arg) => arg !== "--json") : args);
++	parsed.resources = resourcesCommand || undefined;
+ 	if (parsed.diagnostics.length > 0) {
+ 		for (const d of parsed.diagnostics) {
+ 			const color = d.type === "error" ? chalk.red : chalk.yellow;
+@@ -731,7 +737,13 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+ 
+ 	// Experimental first-time setup: analytics opt-in.
+ 	// Runs before any runtime services are created so the chosen settings apply everywhere.
+-	if (appMode === "interactive" && !parsed.help && parsed.listModels === undefined && shouldRunFirstTimeSetup()) {
++	if (
++		appMode === "interactive" &&
++		!parsed.help &&
++		!parsed.resources &&
++		parsed.listModels === undefined &&
++		shouldRunFirstTimeSetup()
++	) {
+ 		await showFirstTimeSetup(startupSettingsManager);
+ 		time("firstTimeSetup");
+ 	}
+@@ -792,7 +804,8 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+ 		parsed.projectTrustOverride === undefined && !hasTrustRequiringProjectResources(sessionCwd)
+ 			? sessionCwd
+ 			: undefined;
+-	const trustPromptMode: AppMode = parsed.help || parsed.listModels !== undefined ? "print" : appMode;
++	const trustPromptMode: AppMode =
++		parsed.help || parsed.resources || parsed.listModels !== undefined ? "print" : appMode;
+ 	const projectTrustByCwd = new Map<string, boolean>();
+ 
+ 	// --mcp-config names servers explicitly, so it loads built-in MCP the way `-e builtin:mcp` does,
+@@ -988,6 +1001,19 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+ 		process.exit(0);
+ 	}
+ 
++	if (parsed.resources) {
++		writeDiagnosticsToStderr(startupDiagnostics);
++		const report = buildResourcesReport({
++			version: VERSION,
++			loader: resourceLoader,
++			settingsManager,
++			agentDir,
++			cwd: session.sessionManager.getCwd(),
++		});
++		console.log(JSON.stringify(report, null, 2));
++		process.exit(0);
++	}
++
+ 	if (parsed.listModels !== undefined) {
+ 		writeDiagnosticsToStderr(startupDiagnostics);
+ 		const searchPattern = typeof parsed.listModels === "string" ? parsed.listModels : undefined;
+diff --git a/packages/coding-agent/test/agentstacks-resources-report.test.ts b/packages/coding-agent/test/agentstacks-resources-report.test.ts
+new file mode 100644
+index 000000000..e0a38a5ae
+--- /dev/null
++++ b/packages/coding-agent/test/agentstacks-resources-report.test.ts
+@@ -0,0 +1,78 @@
++import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import { DefaultResourceLoader } from "../src/core/resource-loader.ts";
++import { buildResourcesReport } from "../src/core/resources-report.ts";
++import { SettingsManager } from "../src/core/settings-manager.ts";
++import { setCliMcpConfigPaths } from "../src/extensions/mcp/config.ts";
++import mcpExtension from "../src/extensions/mcp/index.ts";
++
++describe("pi resources --json", () => {
++	let tempDir: string;
++	let agentDir: string;
++	let cwd: string;
++
++	beforeEach(() => {
++		tempDir = mkdtempSync(join(tmpdir(), "pi-resources-report-"));
++		agentDir = join(tempDir, "agent");
++		cwd = join(tempDir, "project");
++		mkdirSync(cwd, { recursive: true });
++		for (const dir of [join(agentDir, "skills", "dupskill"), join(tempDir, "stack", "skills", "dupskill")]) {
++			mkdirSync(dir, { recursive: true });
++			writeFileSync(join(dir, "SKILL.md"), "---\nname: dupskill\ndescription: probe\n---\nprobe\n");
++		}
++		mkdirSync(join(tempDir, "pkg", "extensions"), { recursive: true });
++		writeFileSync(
++			join(tempDir, "pkg", "extensions", "probe.js"),
++			'export default function (pi) { pi.registerCommand("probe-cmd", { description: "probe", handler: async () => {} }); }\n',
++		);
++		writeFileSync(join(agentDir, "mcp.json"), JSON.stringify({ mcpServers: { probe: { command: "user" } } }));
++		writeFileSync(join(tempDir, "stack.json"), JSON.stringify({ mcpServers: { probe: { command: "stack" } } }));
++		setCliMcpConfigPaths([join(tempDir, "stack.json")]);
++	});
++
++	afterEach(() => {
++		setCliMcpConfigPaths([]);
++		rmSync(tempDir, { recursive: true, force: true });
++	});
++
++	it("lists skills, extensions and MCP servers with source, scope and what they shadow", async () => {
++		const settingsManager = SettingsManager.create(cwd, agentDir);
++		const loader = new DefaultResourceLoader({
++			cwd,
++			agentDir,
++			settingsManager,
++			additionalSkillPaths: [join(tempDir, "stack", "skills", "dupskill")],
++			additionalExtensionPaths: [join(tempDir, "pkg"), "builtin:mcp"],
++			extensionFactories: [{ name: "mcp", factory: mcpExtension, builtin: true }],
++		});
++		await loader.reload();
++
++		const report = buildResourcesReport({ version: "test", loader, settingsManager, agentDir, cwd });
++
++		expect(report.skills).toEqual([
++			expect.objectContaining({
++				name: "dupskill",
++				path: join(tempDir, "stack", "skills", "dupskill", "SKILL.md"),
++				shadows: [{ path: join(agentDir, "skills", "dupskill", "SKILL.md") }],
++			}),
++		]);
++		const probe = report.extensions.find((extension) => extension.commands.includes("probe-cmd"));
++		expect(probe).toMatchObject({ source: "cli", scope: "temporary", builtin: false });
++		expect(report.extensions.find((extension) => extension.path === "builtin:mcp")?.builtin).toBe(true);
++		expect(report.mcp.loaded).toBe(true);
++		expect(report.mcp.servers).toEqual([
++			{
++				name: "probe",
++				source: join(tempDir, "stack.json"),
++				scope: "cli",
++				enabled: true,
++				exposure: "codemode",
++				transport: "stack",
++				shadows: [{ source: join(agentDir, "mcp.json"), scope: "global" }],
++			},
++		]);
++		expect(report.errors).toEqual([]);
++	});
++});

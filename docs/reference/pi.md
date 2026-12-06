@@ -39,6 +39,7 @@ The derivation's `version` is the same string.
 | `mcp-config.patch` | adds `--mcp-config <file>` |
 | `cli-resources-first.patch` | `--skill`, `--prompt-template` and `--theme` rank first |
 | `collisions-printed.patch` | name clashes are reported at startup |
+| `resources-command.patch` | adds `pi resources --json` |
 
 The build's install check runs each patch's behaviour against the
 built binary, with a throwaway `HOME`, so a patch that still applies
@@ -100,3 +101,76 @@ the one that loses is reported once at startup:
 MCP clashes are reported only when the built-in MCP extension loads,
 since otherwise no server connects. The lines are for people;
 `agent-stacks` reads clashes from `pi resources --json`.
+
+### `pi resources --json`
+
+`pi resources --json [options]` takes the options of a normal run
+(`--skill`, `--prompt-template`, `--theme`, `-e`, `--mcp-config`,
+`-ne`, `--no-mcp`, `--approve` and the rest), loads what that run
+would load, prints it as JSON on stdout and exits 0. It starts no
+session, connects no MCP server and calls no model, so it needs no
+login. Extensions do load, so their factories run, as with
+`pi --help -e <path>`. Warnings go to stderr. Without `--json`,
+`pi resources` is a prompt, as upstream reads it.
+
+```json
+{
+  "version": "1.7.0+agentstacks.1",
+  "cwd": "/path/to/project",
+  "projectTrusted": true,
+  "skills": [
+    {
+      "name": "dupskill",
+      "path": "/stack/skills/dupskill/SKILL.md",
+      "source": "local",
+      "scope": "temporary",
+      "origin": "top-level",
+      "shadows": [{ "path": "/home/u/.pi/agent/skills/dupskill/SKILL.md" }]
+    }
+  ],
+  "prompts": [],
+  "themes": [],
+  "extensions": [
+    {
+      "path": "/stack/dev.pi/extensions/x.js",
+      "source": "cli",
+      "scope": "temporary",
+      "origin": "top-level",
+      "builtin": false,
+      "commands": ["x"],
+      "tools": [],
+      "flags": []
+    }
+  ],
+  "mcp": {
+    "loaded": true,
+    "configs": ["/launch/pi/mcp.json"],
+    "servers": [
+      {
+        "name": "probe",
+        "source": "/launch/pi/mcp.json",
+        "scope": "cli",
+        "enabled": true,
+        "exposure": "codemode",
+        "transport": "node",
+        "shadows": [{ "source": "/home/u/.pi/agent/mcp.json", "scope": "global" }]
+      }
+    ]
+  },
+  "errors": []
+}
+```
+
+- `skills`, `prompts` and `themes` hold what loads, each with pi's
+  source info (`source`, `scope`, `origin`) and the files of the same
+  name it shadows.
+- `extensions` holds every extension that loads, the built-in ones
+  (`builtin: true`, path `builtin:<name>`) among them, and packages the
+  user installed through pi's settings.
+- `mcp.loaded` says whether the built-in MCP extension loads; when it
+  does not, `servers` is empty, since none would connect. `servers`
+  are those of the `mcp.json` files and `--mcp-config`, not those an
+  extension registers at run time. `transport` is the command or URL,
+  without arguments, headers or environment.
+- `errors` holds problems found while loading: missing paths, invalid
+  files, extensions that failed to load, MCP config errors.
