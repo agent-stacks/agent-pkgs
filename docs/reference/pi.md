@@ -36,7 +36,33 @@ The derivation's `version` is the same string.
 | File | What it changes |
 | ---- | --------------- |
 | `help-names-the-build.patch` | `pi --help` names this build |
+| `mcp-config.patch` | adds `--mcp-config <file>` |
 
 The build's install check runs each patch's behaviour against the
 built binary, with a throwaway `HOME`, so a patch that still applies
 and compiles but no longer works fails the build.
+
+## Flags
+
+These are what `agent-stacks launch pi` relies on. Each one changes
+nothing unless it is given.
+
+### `--mcp-config <file>`
+
+Repeatable. The file has the `mcpServers` shape of `mcp.json`.
+
+- Its servers form the `cli` scope, which ranks above the user's
+  `mcp.json` and the project's `.pi/mcp.json`. A server of the same
+  name there is shadowed and recorded as a collision. Between two
+  `--mcp-config` files, the first to name a server wins.
+- It loads pi's built-in MCP extension even with `-ne` on the command
+  line or `"-builtin:mcp"` in the settings. Only `--no-mcp` turns it
+  off.
+- It is read whether or not the project is trusted.
+- A file that does not exist is a config error, reported as other
+  `mcp.json` errors are.
+- `/mcp` changes to a `cli` server last for the session. pi never
+  writes the file.
+- `pi mcp list`, `login` and `logout` take it too, and label its
+  servers `cli`. `pi mcp list` shows what each one shadows; `--json`
+  adds `shadows`. `add` and `remove` refuse it.

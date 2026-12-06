@@ -1,0 +1,473 @@
+diff --git a/packages/coding-agent/src/cli/args.ts b/packages/coding-agent/src/cli/args.ts
+index 62112849f..99bde69c9 100644
+--- a/packages/coding-agent/src/cli/args.ts
++++ b/packages/coding-agent/src/cli/args.ts
+@@ -36,6 +36,7 @@ export interface Args {
+ 	extensions?: string[];
+ 	noExtensions?: boolean;
+ 	noMcp?: boolean;
++	mcpConfigs?: string[];
+ 	print?: boolean;
+ 	export?: string;
+ 	noSkills?: boolean;
+@@ -92,6 +93,7 @@ const RESUME_FLAGS = new Set([
+ 	"--no-extensions",
+ 	"-ne",
+ 	"--no-mcp",
++	"--mcp-config",
+ 	"--skill",
+ 	"--no-skills",
+ 	"-ns",
+@@ -234,6 +236,15 @@ export function parseArgs(args: string[]): Args {
+ 			result.noExtensions = true;
+ 		} else if (arg === "--no-mcp") {
+ 			result.noMcp = true;
++		} else if (arg === "--mcp-config") {
++			const path = args[i + 1];
++			if (path === undefined || path.startsWith("-")) {
++				result.diagnostics.push({ type: "error", message: "--mcp-config requires a file" });
++				continue;
++			}
++			i++;
++			result.mcpConfigs = result.mcpConfigs ?? [];
++			result.mcpConfigs.push(path);
+ 		} else if (arg === "--skill" && i + 1 < args.length) {
+ 			result.skills = result.skills ?? [];
+ 			result.skills.push(args[++i]);
+@@ -380,6 +391,9 @@ ${chalk.bold("Options:")}
+   --extension, -e <path>         Load an extension file or builtin:<name> (can be used multiple times)
+   --no-extensions, -ne           Disable extension discovery and built-in extensions (explicit -e paths still work)
+   --no-mcp                       Disable built-in MCP support: no servers connect and no MCP tools
++  --mcp-config <file>            Load MCP servers from an mcp.json-shaped file (can be used multiple times)
++                                 Its servers win over same-named ones in mcp.json, and it loads
++                                 built-in MCP even with -ne or "-builtin:mcp"; only --no-mcp stops it
+   --skill <path>                 Load a skill file or directory (can be used multiple times)
+   --no-skills, -ns               Disable skills discovery and loading
+   --prompt-template <path>       Load a prompt template file or directory (can be used multiple times)
+diff --git a/packages/coding-agent/src/extensions/mcp/cli.ts b/packages/coding-agent/src/extensions/mcp/cli.ts
+index c55bc8002..37208e7ed 100644
+--- a/packages/coding-agent/src/extensions/mcp/cli.ts
++++ b/packages/coding-agent/src/extensions/mcp/cli.ts
+@@ -6,7 +6,7 @@
+  */
+ 
+ import { existsSync } from "node:fs";
+-import { join } from "node:path";
++import { join, resolve } from "node:path";
+ import chalk from "chalk";
+ import { APP_NAME, CONFIG_DIR_NAME } from "../../config.ts";
+ import { validateMcpServerConfig } from "../../core/mcp-servers.ts";
+@@ -20,6 +20,7 @@ import {
+ 	type LoadedMcpConfig,
+ 	loadMcpConfig,
+ 	type McpServerEntry,
++	type McpShadowedEntry,
+ 	removeMcpServerConfig,
+ } from "./config.ts";
+ import {
+@@ -35,12 +36,13 @@ const HELP = `${chalk.bold("Usage:")}
+   ${APP_NAME} mcp add <server> [options] -- <command> [args...]
+   ${APP_NAME} mcp add <server> [options] --url <url>
+   ${APP_NAME} mcp remove <server> [-l]
+-  ${APP_NAME} mcp list [--json]
+-  ${APP_NAME} mcp login <server> [-l] [--timeout <seconds>]
+-  ${APP_NAME} mcp logout <server> [-l]
++  ${APP_NAME} mcp list [--json] [--mcp-config <file>...]
++  ${APP_NAME} mcp login <server> [-l] [--timeout <seconds>] [--mcp-config <file>...]
++  ${APP_NAME} mcp logout <server> [-l] [--mcp-config <file>...]
+ 
+ Configure and check MCP servers and sign in to OAuth servers without starting a session.
+ Reads ~/${CONFIG_DIR_NAME}/agent/mcp.json and, in trusted projects, ${CONFIG_DIR_NAME}/mcp.json.
++With --mcp-config, also the given files, in the cli scope, whose servers win over the others.
+ 
+ Commands:
+   add <server>            Add or replace a server in mcp.json
+@@ -72,6 +74,8 @@ Options for add:
+   --description <text>    What the server offers, shown in the system prompt
+ 
+ Other options:
++  --mcp-config <file>     Also read this mcp.json-shaped file, as a run with --mcp-config does
++                          (repeatable; not for add and remove)
+   --json                  Print the list as JSON
+   --timeout <seconds>     Time limit for the whole sign-in (default: 300)`;
+ 
+@@ -99,6 +103,8 @@ interface ServerReport {
+ 	source: string;
+ 	/** Project `mcp.json` that overrides `enabled`, `exposure`, or `toolExposure` of this global server. */
+ 	override?: string;
++	/** Same-named entries this server hides. */
++	shadows?: McpShadowedEntry[];
+ 	enabled: boolean;
+ 	exposure: string;
+ 	transport: string;
+@@ -231,14 +237,29 @@ export async function runMcpCommand(args: string[], options: McpCommandOptions):
+ 		return 0;
+ 	}
+ 
++	const cliConfigs: string[] = [];
++	for (let index = rest.indexOf("--mcp-config"); index !== -1; index = rest.indexOf("--mcp-config")) {
++		const value = rest[index + 1];
++		if (value === undefined || value.startsWith("-")) {
++			error(`--mcp-config needs a file.\n${HELP_HINT}`);
++			return 1;
++		}
++		cliConfigs.push(resolve(options.cwd, value));
++		rest.splice(index, 2);
++	}
++
+ 	const projectConfig = join(options.cwd, CONFIG_DIR_NAME, "mcp.json");
+ 	if (command === "add" || command === "remove") {
++		if (cliConfigs.length > 0) {
++			error(`--mcp-config is not for ${command}: ${command} changes mcp.json.\n${HELP_HINT}`);
++			return 1;
++		}
+ 		return command === "add"
+ 			? add(rest, projectConfig, options, log, error)
+ 			: remove(rest, projectConfig, options, log, error);
+ 	}
+ 	const projectTrusted = new ProjectTrustStore(options.agentDir).get(options.cwd) === true;
+-	const loaded = loadMcpConfig({ agentDir: options.agentDir, cwd: options.cwd, projectTrusted });
++	const loaded = loadMcpConfig({ agentDir: options.agentDir, cwd: options.cwd, projectTrusted, cliConfigs });
+ 	const untrustedNote =
+ 		!projectTrusted && existsSync(projectConfig)
+ 			? `${projectConfig} is ignored because the project is not trusted. Start ${APP_NAME} in the project to trust it.`
+@@ -524,6 +545,7 @@ async function list(
+ 				scope: entry.scope ?? "global",
+ 				source: entry.source,
+ 				...(entry.override ? { override: entry.override } : {}),
++				...(entry.shadows ? { shadows: entry.shadows } : {}),
+ 				enabled: entry.config.enabled !== false,
+ 				exposure: entry.config.exposure ?? "codemode",
+ 				transport: describeTransport(entry),
+@@ -576,6 +598,7 @@ async function list(
+ 		log(`${report.name}: ${state} (${report.exposure}, ${report.scope})`);
+ 		log(`  ${report.transport}`);
+ 		if (report.override) log(`  project override: ${report.override}`);
++		for (const shadowed of report.shadows ?? []) log(`  shadows: ${shadowed.source} (${shadowed.scope})`);
+ 		if (report.state === "needs-auth") {
+ 			log(
+ 				report.authProvider
+diff --git a/packages/coding-agent/src/extensions/mcp/config.ts b/packages/coding-agent/src/extensions/mcp/config.ts
+index 8e8553c23..7e0b98930 100644
+--- a/packages/coding-agent/src/extensions/mcp/config.ts
++++ b/packages/coding-agent/src/extensions/mcp/config.ts
+@@ -27,10 +27,15 @@
+  *
+  * The top-level `autoEnableCodemode` (default true) activates the codemode tool when a server
+  * with `codemode` exposure connects. A project value overrides the global one.
++ *
++ * `--mcp-config <file>` adds files in the same shape for one process, the `cli` scope. Their servers
++ * rank above the global and the project `mcp.json`: a server of the same name there is shadowed and
++ * reported as a collision. Among the files, the first to name a server wins. They are read whether or
++ * not the project is trusted, since whoever started pi chose them.
+  */
+ 
+ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+-import { dirname, join } from "node:path";
++import { dirname, join, resolve } from "node:path";
+ import { isMcpServerOverride, mcpNamespace } from "@earendil-works/pi-mcp";
+ import { CONFIG_DIR_NAME } from "../../config.ts";
+ import { type McpExposure, type McpServerConfig, validateMcpServerConfig } from "../../core/mcp-servers.ts";
+@@ -51,12 +56,28 @@ export interface McpServerEntry {
+ 	/** Config file that defined the entry, or the path of the extension that registered it. */
+ 	source: string;
+ 	/**
+-	 * The global or the project `mcp.json`, or `extension` for servers registered with
+-	 * `pi.registerMcpServer()`. Changes to extension servers are not saved.
++	 * The global or the project `mcp.json`, `cli` for a `--mcp-config` file, or `extension` for servers
++	 * registered with `pi.registerMcpServer()`. Changes to cli and extension servers are not saved.
+ 	 */
+-	scope?: "global" | "project" | "extension";
++	scope?: McpServerScope;
+ 	/** Project `mcp.json` with an override of this global server's `enabled`, `exposure`, or `toolExposure`. */
+ 	override?: string;
++	/** Entries of the same name this one hides, from lower-ranked files. */
++	shadows?: McpShadowedEntry[];
++}
++
++export type McpServerScope = "global" | "project" | "cli" | "extension";
++
++export interface McpShadowedEntry {
++	source: string;
++	scope: McpServerScope;
++}
++
++/** A server name defined in more than one place, and the entry that won. */
++export interface McpServerCollision {
++	name: string;
++	winner: McpShadowedEntry;
++	loser: McpShadowedEntry;
+ }
+ 
+ export interface LoadedMcpConfig {
+@@ -64,10 +85,23 @@ export interface LoadedMcpConfig {
+ 	/** Activate the codemode tool when `codemode` servers connect. Default: true. */
+ 	autoEnableCodemode?: boolean;
+ 	errors: string[];
++	/** Servers shadowed by a same-named server from a higher-ranked file. */
++	collisions?: McpServerCollision[];
+ 	/** The project `mcp.json` when the project is trusted, where `/mcp` saves project overrides. */
+ 	projectConfig?: string;
+ }
+ 
++let cliConfigPaths: string[] = [];
++
++/** The `--mcp-config` files of this process, read by every later `loadMcpConfig()` call. */
++export function setCliMcpConfigPaths(paths: readonly string[] | undefined): void {
++	cliConfigPaths = (paths ?? []).map((path) => resolve(path));
++}
++
++export function getCliMcpConfigPaths(): string[] {
++	return [...cliConfigPaths];
++}
++
+ const OVERRIDE_KEYS = ["enabled", "exposure", "toolExposure"];
+ 
+ function isRecord(value: unknown): value is Record<string, unknown> {
+@@ -78,11 +112,39 @@ interface McpConfigState {
+ 	servers: Map<string, McpServerEntry>;
+ 	autoEnableCodemode?: boolean;
+ 	errors: string[];
++	collisions: McpServerCollision[];
+ }
+ 
+-function readConfigFile(path: string, scope: "global" | "project", state: McpConfigState): void {
++function shadowedBy(entry: McpServerEntry): McpShadowedEntry {
++	return { source: entry.source, scope: entry.scope ?? "global" };
++}
++
++/** Add a `cli` entry: it replaces global and project entries of the same name; the first cli file wins. */
++function addCliServer(entry: McpServerEntry, state: McpConfigState): void {
++	const { servers, collisions } = state;
++	const winner = shadowedBy(entry);
++	const shadows: McpShadowedEntry[] = [];
++	for (const [name, existing] of servers) {
++		if (mcpNamespace(name) !== mcpNamespace(entry.name)) continue;
++		if (existing.scope === "cli") {
++			collisions.push({ name: entry.name, winner: shadowedBy(existing), loser: winner });
++			existing.shadows = [...(existing.shadows ?? []), winner];
++			return;
++		}
++		const loser = shadowedBy(existing);
++		collisions.push({ name: entry.name, winner, loser });
++		shadows.push(loser);
++		servers.delete(name);
++	}
++	servers.set(entry.name, shadows.length > 0 ? { ...entry, shadows } : entry);
++}
++
++function readConfigFile(path: string, scope: "global" | "project" | "cli", state: McpConfigState): void {
+ 	const { servers, errors } = state;
+-	if (!existsSync(path)) return;
++	if (!existsSync(path)) {
++		if (scope === "cli") errors.push(`${path}: --mcp-config file does not exist`);
++		return;
++	}
+ 	let parsed: unknown;
+ 	try {
+ 		parsed = JSON.parse(stripBom(readFileSync(path, "utf8")));
+@@ -116,6 +178,10 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+ 			errors.push(`${path}: ${config}`);
+ 			continue;
+ 		}
++		if (scope === "cli") {
++			addCliServer({ name, config, source: path, scope }, state);
++			continue;
++		}
+ 		// Names that differ only in `-` and `_` would share a namespace.
+ 		const clash = [...servers.keys()].find((other) => other !== name && mcpNamespace(other) === mcpNamespace(name));
+ 		if (clash) {
+@@ -131,18 +197,26 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+ }
+ 
+ /**
+- * Load global and (when trusted) project MCP configuration. Disabled servers are included with
+- * `enabled: false`, so they can be enabled again.
++ * Load global and (when trusted) project MCP configuration, then the `--mcp-config` files, which
++ * rank above both. Disabled servers are included with `enabled: false`, so they can be enabled again.
++ * `cliConfigs` defaults to the files given to this process.
+  */
+-export function loadMcpConfig(options: { agentDir: string; cwd: string; projectTrusted: boolean }): LoadedMcpConfig {
+-	const state: McpConfigState = { servers: new Map(), errors: [] };
++export function loadMcpConfig(options: {
++	agentDir: string;
++	cwd: string;
++	projectTrusted: boolean;
++	cliConfigs?: readonly string[];
++}): LoadedMcpConfig {
++	const state: McpConfigState = { servers: new Map(), errors: [], collisions: [] };
+ 	readConfigFile(join(options.agentDir, "mcp.json"), "global", state);
+ 	const projectConfig = options.projectTrusted ? join(options.cwd, CONFIG_DIR_NAME, "mcp.json") : undefined;
+ 	if (projectConfig) readConfigFile(projectConfig, "project", state);
++	for (const path of options.cliConfigs ?? cliConfigPaths) readConfigFile(resolve(options.cwd, path), "cli", state);
+ 	return {
+ 		servers: [...state.servers.values()],
+ 		...(state.autoEnableCodemode === undefined ? {} : { autoEnableCodemode: state.autoEnableCodemode }),
+ 		errors: state.errors,
++		collisions: state.collisions,
+ 		...(projectConfig ? { projectConfig } : {}),
+ 	};
+ }
+diff --git a/packages/coding-agent/src/extensions/mcp/index.ts b/packages/coding-agent/src/extensions/mcp/index.ts
+index d3ef248b4..01f0a0bbc 100644
+--- a/packages/coding-agent/src/extensions/mcp/index.ts
++++ b/packages/coding-agent/src/extensions/mcp/index.ts
+@@ -659,7 +659,8 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
+ 		const saveConfig = (server: McpServer, patch: McpServerConfigPatch, inProject = false): string | undefined => {
+ 			const override = inProject ? projectConfig : server.entry.override;
+ 			const entry = override ? { ...server.entry, override } : server.entry;
+-			if (entry.scope !== "extension") {
++			// A --mcp-config file belongs to whoever started pi; changes to its servers last this session.
++			if (entry.scope !== "extension" && entry.scope !== "cli") {
+ 				try {
+ 					updateConfig(entry, patch);
+ 				} catch (error) {
+@@ -818,7 +819,7 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
+ 			}
+ 			const { entry, connection } = server;
+ 			const saved =
+-				entry.scope === "extension"
++				entry.scope === "extension" || entry.scope === "cli"
+ 					? "for this session"
+ 					: entry.override
+ 						? "saved to the project mcp.json"
+@@ -901,7 +902,9 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
+ 				details:
+ 					server.entry.scope === "extension"
+ 						? `Applies to this session; the server is registered by ${server.entry.source}.`
+-						: `Saved to ${server.entry.override ?? server.entry.source}.`,
++						: server.entry.scope === "cli"
++							? `Applies to this session; the server is from --mcp-config ${server.entry.source}.`
++							: `Saved to ${server.entry.override ?? server.entry.source}.`,
+ 				items: (Object.keys(EXPOSURE_DESCRIPTIONS) as (keyof typeof EXPOSURE_DESCRIPTIONS)[]).map((exposure) => ({
+ 					value: exposure,
+ 					label: `${exposure === current ? "✓ " : "  "}${exposure}`,
+diff --git a/packages/coding-agent/src/main.ts b/packages/coding-agent/src/main.ts
+index dbd72f52b..1671ef356 100644
+--- a/packages/coding-agent/src/main.ts
++++ b/packages/coding-agent/src/main.ts
+@@ -68,6 +68,7 @@ import { printTimings, resetTimings, time } from "./core/timings.ts";
+ import { hasTrustRequiringProjectResources, ProjectTrustStore } from "./core/trust-manager.ts";
+ import { builtInExtensions } from "./extensions/index.ts";
+ import { loadMcpCommand } from "./extensions/mcp/cli.lazy.ts";
++import { setCliMcpConfigPaths } from "./extensions/mcp/config.ts";
+ import { runMigrations, showDeprecationWarnings } from "./migrations.ts";
+ import { writeDiagnosticsToStderr } from "./modes/diagnostics-stderr.ts";
+ import { InteractiveMode, runPrintMode, runRpcMode } from "./modes/index.ts";
+@@ -793,7 +794,14 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+ 	const trustPromptMode: AppMode = parsed.help || parsed.listModels !== undefined ? "print" : appMode;
+ 	const projectTrustByCwd = new Map<string, boolean>();
+ 
+-	const resolvedExtensionPaths = resolveCliPaths(cwd, parsed.extensions);
++	// --mcp-config names servers explicitly, so it loads built-in MCP the way `-e builtin:mcp` does,
++	// past -ne and a "-builtin:mcp" setting. Only --no-mcp turns it off.
++	const resolvedMcpConfigPaths = resolveCliPaths(cwd, parsed.mcpConfigs);
++	setCliMcpConfigPaths(resolvedMcpConfigPaths);
++	const resolvedExtensionPaths =
++		resolvedMcpConfigPaths && !parsed.noMcp
++			? [...(resolveCliPaths(cwd, parsed.extensions) ?? []), "builtin:mcp"]
++			: resolveCliPaths(cwd, parsed.extensions);
+ 	const resolvedSkillPaths = resolveCliPaths(cwd, parsed.skills);
+ 	const resolvedPromptTemplatePaths = resolveCliPaths(cwd, parsed.promptTemplates);
+ 	const resolvedThemePaths = resolveCliPaths(cwd, parsed.themes);
+diff --git a/packages/coding-agent/test/agentstacks-mcp-config.test.ts b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
+new file mode 100644
+index 000000000..90b46d481
+--- /dev/null
++++ b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
+@@ -0,0 +1,95 @@
++import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join, resolve } from "node:path";
++import { afterEach, describe, expect, it } from "vitest";
++import { parseArgs } from "../src/cli/args.ts";
++import { runMcpCommand } from "../src/extensions/mcp/cli.ts";
++import { loadMcpConfig } from "../src/extensions/mcp/config.ts";
++
++const FIXTURE = resolve(import.meta.dirname, "../../mcp/test/fixtures/stdio-server.mjs");
++
++describe("--mcp-config", () => {
++	const dirs: string[] = [];
++
++	afterEach(() => {
++		while (dirs.length > 0) rmSync(dirs.pop() ?? "", { recursive: true, force: true });
++	});
++
++	function setup() {
++		const root = mkdtempSync(join(tmpdir(), "pi-mcp-config-"));
++		dirs.push(root);
++		const agentDir = join(root, "agent");
++		const cwd = join(root, "project");
++		mkdirSync(join(cwd, ".pi"), { recursive: true });
++		mkdirSync(agentDir, { recursive: true });
++		const write = (path: string, servers: Record<string, unknown>) => {
++			writeFileSync(path, JSON.stringify({ mcpServers: servers }));
++			return path;
++		};
++		return { root, agentDir, cwd, write };
++	}
++
++	it("parses repeated --mcp-config and keeps it for resumed sessions", () => {
++		const parsed = parseArgs(["--mcp-config", "a.json", "--mcp-config", "b.json"]);
++		expect(parsed.mcpConfigs).toEqual(["a.json", "b.json"]);
++		expect(parsed.resumeFlags).toEqual(["--mcp-config", "a.json", "--mcp-config", "b.json"]);
++		expect(parseArgs(["--mcp-config"]).diagnostics).toEqual([
++			{ type: "error", message: "--mcp-config requires a file" },
++		]);
++	});
++
++	it("ranks cli servers above global and project ones and reports what they shadow", () => {
++		const { root, agentDir, cwd, write } = setup();
++		write(join(agentDir, "mcp.json"), { probe: { command: "user" }, other: { command: "user" } });
++		const project = write(join(cwd, ".pi", "mcp.json"), { probe: { command: "project" } });
++		const stack = write(join(root, "stack.json"), { probe: { command: "stack" } });
++		const second = write(join(root, "second.json"), { probe: { command: "second" } });
++
++		const loaded = loadMcpConfig({ agentDir, cwd, projectTrusted: true, cliConfigs: [stack, second] });
++		expect(loaded.errors).toEqual([]);
++		const probe = loaded.servers.find((server) => server.name === "probe");
++		expect(probe).toMatchObject({ scope: "cli", source: stack, config: { command: "stack" } });
++		expect(probe?.shadows).toEqual([
++			{ source: project, scope: "project" },
++			{ source: second, scope: "cli" },
++		]);
++		expect(loaded.servers.find((server) => server.name === "other")?.scope).toBe("global");
++		expect(loaded.collisions).toEqual([
++			{ name: "probe", winner: { source: stack, scope: "cli" }, loser: { source: project, scope: "project" } },
++			{ name: "probe", winner: { source: stack, scope: "cli" }, loser: { source: second, scope: "cli" } },
++		]);
++	});
++
++	it("reads cli files in untrusted projects and reports a missing one", () => {
++		const { root, agentDir, cwd, write } = setup();
++		const stack = write(join(root, "stack.json"), { probe: { command: "stack" } });
++		const missing = join(root, "missing.json");
++		const loaded = loadMcpConfig({ agentDir, cwd, projectTrusted: false, cliConfigs: [stack, missing] });
++		expect(loaded.servers.map((server) => [server.name, server.scope])).toEqual([["probe", "cli"]]);
++		expect(loaded.errors).toEqual([`${missing}: --mcp-config file does not exist`]);
++	});
++
++	it("pi mcp list takes --mcp-config and labels the cli scope", async () => {
++		const { root, agentDir, write } = setup();
++		write(join(agentDir, "mcp.json"), { fixture: { command: "pi-test-missing-mcp-server" } });
++		const stack = write(join(root, "stack.json"), { fixture: { command: process.execPath, args: [FIXTURE] } });
++		const output: string[] = [];
++		const exitCode = await runMcpCommand(["list", "--mcp-config", stack], {
++			cwd: root,
++			agentDir,
++			log: (line) => output.push(line),
++			error: (line) => output.push(line),
++		});
++		expect(exitCode).toBe(0);
++		expect(output.join("\n")).toContain("fixture: connected, 1 tool (codemode, cli)");
++		expect(output.join("\n")).toContain(`  shadows: ${join(agentDir, "mcp.json")} (global)`);
++
++		const refused = await runMcpCommand(["add", "x", "--mcp-config", stack, "--", "true"], {
++			cwd: root,
++			agentDir,
++			log: () => {},
++			error: (line) => output.push(line),
++		});
++		expect(refused).toBe(1);
++	});
++});

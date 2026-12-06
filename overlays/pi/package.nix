@@ -42,6 +42,7 @@ let
     inherit name;
   }) [
     "help-names-the-build.patch"
+    "mcp-config.patch"
   ];
 
   nodejs = nodejs_22;
@@ -157,6 +158,7 @@ stdenv.mkDerivation {
 
   doInstallCheck = true;
   nativeInstallCheckInputs = [
+    jq
     versionCheckHook
     versionCheckHomeHook
   ];
@@ -175,6 +177,27 @@ stdenv.mkDerivation {
     fi
     if ! $out/bin/pi --help < /dev/null | grep -q "agent-stacks' build of pi"; then
       echo "pi --help does not name agent-stacks' build" >&2
+      exit 1
+    fi
+
+    # Every check below runs pi in a fresh HOME and agent dir.
+    fresh_home() {
+      export HOME=$(mktemp -d)
+      export PI_CODING_AGENT_DIR=$HOME/.pi/agent
+      mkdir -p $PI_CODING_AGENT_DIR
+    }
+
+    # mcp-config.patch: a --mcp-config server is in the cli scope and
+    # shadows the user's server of the same name.
+    fresh_home
+    echo '{"mcpServers":{"probe":{"command":"user-probe"}}}' > $PI_CODING_AGENT_DIR/mcp.json
+    echo '{"mcpServers":{"probe":{"command":"stack-probe"}}}' > $HOME/stack.json
+    listed=$($out/bin/pi mcp list --json --mcp-config $HOME/stack.json < /dev/null || true)
+    if ! jq -e '.servers[] | select(.name == "probe")
+        | .scope == "cli" and .transport == "stack-probe" and .shadows[0].scope == "global"' \
+        <<< "$listed" > /dev/null; then
+      echo "pi mcp list --mcp-config did not rank the file's server first:" >&2
+      echo "$listed" >&2
       exit 1
     fi
   '';
