@@ -43,6 +43,7 @@ let
   }) [
     "help-names-the-build.patch"
     "mcp-config.patch"
+    "cli-resources-first.patch"
   ];
 
   nodejs = nodejs_22;
@@ -198,6 +199,24 @@ stdenv.mkDerivation {
         <<< "$listed" > /dev/null; then
       echo "pi mcp list --mcp-config did not rank the file's server first:" >&2
       echo "$listed" >&2
+      exit 1
+    fi
+
+    # cli-resources-first.patch: a --skill skill wins over the user's
+    # skill of the same name.
+    fresh_home
+    for dir in $PI_CODING_AGENT_DIR/skills/dupskill $HOME/stack/dupskill; do
+      mkdir -p $dir
+      printf -- '---\nname: dupskill\ndescription: probe\n---\nprobe\n' > $dir/SKILL.md
+    done
+    commands=$(echo '{"type":"get_commands"}' \
+      | $out/bin/pi --mode rpc --no-session --offline --skill $HOME/stack/dupskill 2> /dev/null)
+    if ! jq -e --arg want $HOME/stack/dupskill/SKILL.md \
+        'select(.command == "get_commands") | .data.commands[]
+          | select(.name == "skill:dupskill") | .sourceInfo.path == $want' \
+        <<< "$commands" > /dev/null; then
+      echo "a --skill skill did not win over the user's of the same name:" >&2
+      echo "$commands" >&2
       exit 1
     fi
   '';

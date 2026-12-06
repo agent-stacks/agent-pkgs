@@ -37,6 +37,7 @@ The derivation's `version` is the same string.
 | ---- | --------------- |
 | `help-names-the-build.patch` | `pi --help` names this build |
 | `mcp-config.patch` | adds `--mcp-config <file>` |
+| `cli-resources-first.patch` | `--skill`, `--prompt-template` and `--theme` rank first |
 
 The build's install check runs each patch's behaviour against the
 built binary, with a throwaway `HOME`, so a patch that still applies
@@ -45,7 +46,8 @@ and compiles but no longer works fails the build.
 ## Flags
 
 These are what `agent-stacks launch pi` relies on. Each one changes
-nothing unless it is given.
+nothing unless it is given, except the ranking of command-line
+resources, which applies to every run.
 
 ### `--mcp-config <file>`
 
@@ -66,3 +68,13 @@ Repeatable. The file has the `mcpServers` shape of `mcp.json`.
 - `pi mcp list`, `login` and `logout` take it too, and label its
   servers `cli`. `pi mcp list` shows what each one shadows; `--json`
   adds `shadows`. `add` and `remove` refuse it.
+
+### Command-line resources rank first
+
+`--skill`, `--prompt-template` and `--theme` paths load before the
+user's (`~/.pi/agent/`, settings) and the project's (`.pi/`)
+resources, together with the resources of `-e` packages, which
+upstream already ranks there. The first resource of a name wins, so a
+stack's skill beats the user's skill of the same name, and the user's
+is recorded as a `collision` diagnostic. Upstream loads these paths
+last, so there the user's silently wins.
