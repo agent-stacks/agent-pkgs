@@ -38,6 +38,7 @@ The derivation's `version` is the same string.
 | `help-names-the-build.patch` | `pi --help` names this build |
 | `mcp-config.patch` | adds `--mcp-config <file>` |
 | `cli-resources-first.patch` | `--skill`, `--prompt-template` and `--theme` rank first |
+| `collisions-printed.patch` | name clashes are reported at startup |
 
 The build's install check runs each patch's behaviour against the
 built binary, with a throwaway `HOME`, so a patch that still applies
@@ -78,3 +79,24 @@ upstream already ranks there. The first resource of a name wins, so a
 stack's skill beats the user's skill of the same name, and the user's
 is recorded as a `collision` diagnostic. Upstream loads these paths
 last, so there the user's silently wins.
+
+### Clashes are reported
+
+When two skills, prompt templates, themes or MCP servers share a name,
+the one that loses is reported once at startup:
+
+- In print, JSON and RPC mode, each clash is a `Warning:` line on
+  stderr, also when the run then stops for want of a model:
+
+  ```text
+  Warning: skill "dupskill" from <loser> is skipped: <winner> has the same name
+  Warning: MCP server "probe" from <file> (global) is skipped: <file> (cli) has the same name
+  ```
+
+- In the interactive startup, skill, prompt and theme clashes are in
+  the header's warnings section, as upstream already shows them, and
+  MCP server clashes are startup warnings.
+
+MCP clashes are reported only when the built-in MCP extension loads,
+since otherwise no server connects. The lines are for people;
+`agent-stacks` reads clashes from `pi resources --json`.

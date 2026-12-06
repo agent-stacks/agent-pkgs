@@ -44,6 +44,7 @@ let
     "help-names-the-build.patch"
     "mcp-config.patch"
     "cli-resources-first.patch"
+    "collisions-printed.patch"
   ];
 
   nodejs = nodejs_22;
@@ -219,6 +220,20 @@ stdenv.mkDerivation {
       echo "$commands" >&2
       exit 1
     fi
+
+    # collisions-printed.patch: print mode reports a skill clash and an
+    # MCP server clash on stderr. Without a model it stops right after.
+    echo '{"mcpServers":{"probe":{"command":"user-probe"}}}' > $PI_CODING_AGENT_DIR/mcp.json
+    echo '{"mcpServers":{"probe":{"command":"stack-probe"}}}' > $HOME/stack.json
+    printed=$($out/bin/pi -p probe --no-session --offline \
+      --skill $HOME/stack/dupskill --mcp-config $HOME/stack.json 2>&1 < /dev/null || true)
+    for clash in 'skill "dupskill" from' 'MCP server "probe" from'; do
+      if [[ $printed != *"$clash"* ]]; then
+        echo "print mode did not report the clash '$clash':" >&2
+        echo "$printed" >&2
+        exit 1
+      fi
+    done
   '';
 
   passthru = {
