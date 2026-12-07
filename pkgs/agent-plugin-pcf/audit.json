@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "pcf",
-      "dir": "/nix/store/bcb6z4hs0zjpa3n1na985qq26l3f9wzx-agent-plugin-pcf-1.0.1/share/agent-plugins/pcf",
+      "dir": "/nix/store/a8ifw68j7qyf6xskhiyzxykxqrldzvcj-agent-plugin-pcf-1.1.0/share/agent-plugins/pcf",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -79,7 +79,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 47.7,
+          "coverage": 49.3,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -93,12 +93,17 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "scripts/lib/cli-failure.js",
+              "path": "scripts/host/cli-failure.js",
               "line": 0
             },
             {
               "reason": "static_parse_limit",
-              "path": "scripts/lib/output-redaction.js",
+              "path": "scripts/host/output-redaction.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "scripts/host/process-runner.js",
               "line": 0
             },
             {
@@ -134,6 +139,11 @@
             {
               "reason": "static_parse_limit",
               "path": "scripts/lib/pcf-doctor.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "scripts/lib/pcf-error-text.js",
               "line": 0
             },
             {
@@ -179,26 +189,6 @@
             {
               "reason": "static_parse_limit",
               "path": "scripts/lib/pcf-upgrade.js",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "scripts/lib/process-runner.js",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/lib/process-runner.js",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "scripts/lib/sdk-http-client.js",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/lib/sdk-http-client.js",
               "line": 0
             },
             {
@@ -273,12 +263,12 @@
             },
             {
               "reason": "obfuscated_instruction_text",
-              "path": "scripts/vendor/cds-maker-sdk.cjs",
+              "path": "scripts/vendor/cds-maker-sdk.v2.core.cjs",
               "line": 0
             },
             {
               "reason": "static_parse_limit",
-              "path": "scripts/vendor/cds-maker-sdk.cjs",
+              "path": "scripts/vendor/cds-maker-sdk.v2.core.cjs",
               "line": 0
             },
             {
@@ -294,137 +284,74 @@
           ],
           "findings": [
             {
-              "id": "TM1",
-              "severity": "HIGH",
-              "message": "Tool Parameter Abuse",
-              "file": "scripts/lib/cli-failure.js",
-              "line": 80
-            },
-            {
-              "id": "TM2",
-              "severity": "HIGH",
-              "message": "Chaining Abuse",
-              "file": "scripts/lib/cli-failure.js",
-              "line": 80
-            },
-            {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/dataverse-auth.js",
+              "file": "scripts/host/dataverse-auth.js",
               "line": 11
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/dataverse-auth.js",
-              "line": 102
+              "file": "scripts/host/dataverse-auth.js",
+              "line": 24
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/dataverse-auth.js",
-              "line": 321
+              "file": "scripts/host/dataverse-auth.js",
+              "line": 251
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/dataverse-auth.js",
-              "line": 510
+              "file": "scripts/host/dataverse-auth.js",
+              "line": 440
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/output-redaction.js",
+              "file": "scripts/host/output-redaction.js",
               "line": 2
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/output-redaction.js",
-              "line": 801
+              "file": "scripts/host/output-redaction.js",
+              "line": 120
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/output-redaction.js",
-              "line": 802
+              "file": "scripts/host/output-redaction.js",
+              "line": 121
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/output-redaction.js",
-              "line": 812
+              "file": "scripts/host/output-redaction.js",
+              "line": 131
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/output-redaction.js",
-              "line": 837
+              "file": "scripts/host/output-redaction.js",
+              "line": 156
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/output-redaction.js",
-              "line": 905
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "scripts/lib/pcf-dataverse.js",
-              "line": 22
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "scripts/lib/sdk-http-client.js",
-              "line": 14
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "scripts/lib/sdk-http-client.js",
-              "line": 578
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "scripts/lib/sdk-http-client.js",
-              "line": 585
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "scripts/lib/sdk-http-client.js",
-              "line": 612
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "scripts/lib/sdk-http-client.js",
-              "line": 616
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "scripts/lib/sdk-http-client.js",
-              "line": 727
+              "file": "scripts/host/output-redaction.js",
+              "line": 224
             },
             {
               "id": "PE3",
@@ -438,98 +365,91 @@
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "scripts/pcf-push.js",
-              "line": 430
+              "line": 411
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "scripts/lib/process-runner.js",
+              "file": "scripts/host/process-runner.js",
               "line": 112
             },
             {
               "id": "P2",
               "severity": "HIGH",
               "message": "Hidden Instructions",
-              "file": "scripts/vendor/cds-maker-sdk.cjs",
-              "line": 50
+              "file": "scripts/vendor/cds-maker-sdk.v2.core.cjs",
+              "line": 6
             },
             {
               "id": "P2",
               "severity": "HIGH",
               "message": "Hidden Instructions",
-              "file": "scripts/vendor/cds-maker-sdk.cjs",
-              "line": 50
+              "file": "scripts/vendor/cds-maker-sdk.v2.core.cjs",
+              "line": 6
             },
             {
               "id": "MP3",
               "severity": "HIGH",
               "message": "Memory Manipulation",
-              "file": "scripts/vendor/cds-maker-sdk.cjs",
-              "line": 373
+              "file": "scripts/vendor/cds-maker-sdk.v2.core.cjs",
+              "line": 342
             },
             {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
-              "file": "scripts/vendor/cds-maker-sdk.cjs",
-              "line": 373
+              "file": "scripts/vendor/cds-maker-sdk.v2.core.cjs",
+              "line": 342
             },
             {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
-              "file": "scripts/vendor/cds-maker-sdk.cjs",
-              "line": 373
+              "file": "scripts/vendor/cds-maker-sdk.v2.core.cjs",
+              "line": 342
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
-              "file": "scripts/lib/dataverse-auth.js",
-              "line": 186
+              "file": "scripts/host/dataverse-auth.js",
+              "line": 114
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
-              "file": "scripts/lib/dataverse-auth.js",
-              "line": 193
+              "file": "scripts/host/dataverse-auth.js",
+              "line": 121
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
-              "file": "scripts/lib/dataverse-auth.js",
-              "line": 212
+              "file": "scripts/host/dataverse-auth.js",
+              "line": 141
             },
             {
               "id": "EA4",
               "severity": "MEDIUM",
               "message": "Unbounded Resource Access",
-              "file": "scripts/lib/process-runner.js",
-              "line": 269
+              "file": "scripts/host/process-runner.js",
+              "line": 315
             },
             {
               "id": "EA4",
               "severity": "MEDIUM",
               "message": "Unbounded Resource Access",
-              "file": "scripts/vendor/cds-maker-sdk.cjs",
-              "line": 30
+              "file": "scripts/vendor/cds-maker-sdk.v2.core.cjs",
+              "line": 33
             },
             {
               "id": "EA4",
               "severity": "MEDIUM",
               "message": "Unbounded Resource Access",
-              "file": "scripts/vendor/cds-maker-sdk.cjs",
-              "line": 367
-            },
-            {
-              "id": "EA4",
-              "severity": "MEDIUM",
-              "message": "Unbounded Resource Access",
-              "file": "scripts/vendor/cds-maker-sdk.cjs",
-              "line": 367
+              "file": "scripts/vendor/cds-maker-sdk.v2.core.cjs",
+              "line": 342
             }
           ],
           "suppressed": []
@@ -600,22 +520,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/pcf/SKILL.md",
-              "line": 179
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pcf/SKILL.md",
-              "line": 180
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pcf/SKILL.md",
-              "line": 181
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pcf/SKILL.md",
               "line": 182
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/pcf/SKILL.md",
+              "line": 183
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/pcf/SKILL.md",
+              "line": 184
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/pcf/SKILL.md",
+              "line": 185
             }
           ],
           "findings": [],
@@ -674,7 +594,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-26T23:18:56Z"
+      "checkedAt": "2026-12-07T07:27:37Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
