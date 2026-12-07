@@ -120,3 +120,26 @@ SkillSpector version.
   interpreter or libyara an audit ran with.
 - `-` A consumer of this flake fetches four more inputs, read by
   `skillspector` and so by `agent-stacks`.
+
+## Amended 2026-12-06
+
+SkillSpector now runs on `python313` built with `stripConfig`,
+`stripIdlelib`, `stripTkinter` and `stripTests`. That python has no
+`config-*` (the static `libpython*.a` and `python-config`), IDLE,
+tkinter or test suite, and SkillSpector uses none of them.
+
+On darwin, stock `python313` keeps about 1.2 GiB of toolchain alive:
+LLVM, clang, cctools and the Apple SDK. The debug info in its static
+`libpython*.a` names them as `store/<hash>-…`, without the leading
+`/nix/`, and the `nuke-refs` pass in nixpkgs' CPython build only
+removes `/nix/store/…`. The stripped python has no `config-*`, so it
+holds none of it. On aarch64-darwin `skillspector`'s closure drops
+from 1.5 GiB to 235 MiB. Every package that carries it
+(`agent-stacks` here, and `flox-agent` in agent-stacks) shrinks with
+it.
+
+Linux runs the same stripped python. It saves less there, but both
+systems then run the interpreter the package was tested with. The
+cost is that this python is built here, not fetched from the nixpkgs
+binary cache. It is built again on each nixpkgs bump that changes
+`python313`.

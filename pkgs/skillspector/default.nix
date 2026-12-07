@@ -13,6 +13,16 @@
 # python313 and yara (the libyara yara-python builds against) are not
 # pinned here: they come from this flake's nixpkgs and move with its
 # hourly bump. A known limit, ADR 0020.
+#
+# The python it runs on is python313 without what only building against
+# or developing CPython needs: config-* (libpython*.a, python-config),
+# idlelib, tkinter and the test suite. On darwin the static libpython's
+# debug info names the compiler, the SDK and LLVM in a form nixpkgs'
+# nuke-refs does not catch, so stock python313 holds about 1.2 GiB of
+# toolchain alive; this python's closure has none of it. Linux gets the
+# same python, so both systems run what was tested. The cost is that
+# CI builds this python itself rather than fetching it from the
+# binary cache.
 {
   lib,
   python313,
@@ -27,6 +37,13 @@
 }:
 
 let
+  python = python313.override {
+    stripConfig = true;
+    stripIdlelib = true;
+    stripTkinter = true;
+    stripTests = true;
+  };
+
   workspace = uv2nix.lib.workspace.loadWorkspace {
     workspaceRoot = skillspector-src;
   };
@@ -59,7 +76,7 @@ let
 
   pythonSet =
     (callPackage pyproject-nix.build.packages {
-      python = python313;
+      inherit python;
     }).overrideScope
       (
         lib.composeManyExtensions [
@@ -86,8 +103,7 @@ runCommand "skillspector-${version}"
     nativeBuildInputs = [ makeBinaryWrapper ];
 
     passthru = {
-      inherit venv;
-      python = python313;
+      inherit venv python;
     };
 
     meta = {
