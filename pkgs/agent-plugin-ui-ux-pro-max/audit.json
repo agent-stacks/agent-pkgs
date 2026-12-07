@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "ui-ux-pro-max",
-      "dir": "/nix/store/0mgl6wlms0gaybdrd7hncf8ix2vlk9b5-agent-plugin-ui-ux-pro-max-2.15.0/share/agent-plugins/ui-ux-pro-max",
+      "dir": "/nix/store/dci7fjjpcn648lr4fpsnx8xv41jxahba-agent-plugin-ui-ux-pro-max-2.15.0/share/agent-plugins/ui-ux-pro-max",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -787,7 +787,7 @@
           "risk": 64,
           "status": "do not install",
           "partial": true,
-          "coverage": 100,
+          "coverage": 97.4,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -808,6 +808,11 @@
               "reason": "reference_missing",
               "path": "skills/ui-styling/SKILL.md",
               "line": 232
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/ui-styling/scripts/shadcn_add.py",
+              "line": 0
             }
           ],
           "findings": [
@@ -922,6 +927,13 @@
               "message": "MCP Rug Pull",
               "file": "skills/ui-styling/scripts/shadcn_add.py",
               "line": 233
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/ui-styling/scripts/shadcn_add.py",
+              "line": 255
             },
             {
               "id": "EA3",
@@ -1149,6 +1161,22 @@
               "file": "skills/ui-styling/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/ui-styling/SKILL.md",
+              "line": 222,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/ui-styling/SKILL.md",
+              "line": 268,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -1789,7 +1817,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-07T10:39:10Z"
+      "checkedAt": "2026-12-07T13:36:42Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
