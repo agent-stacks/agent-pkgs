@@ -140,6 +140,8 @@
         "formatter"
         "wrapBuddy"
         "site"
+        "cargoDefaultProfileHook"
+        "hindsight-client"
       ];
 
       # Real packages whose packager omitted meta.mainProgram. Empty
