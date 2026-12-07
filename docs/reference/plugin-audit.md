@@ -74,7 +74,14 @@ A package that does not build keeps its previous `audit.json`. Any
 other failure is taken as the run's, not the plugin's: osv.dev
 unreachable, SkillSpector missing, a scan that failed or timed out,
 an interrupted or unexpected exit. It writes nothing, keeps the last
-good record, and fails the run. While the pinned `agent-stacks` predates
+good record, and fails the run. The CLI probes osv.dev once, before
+scanning, with a single five-second request, so an audit that finds
+it unreachable is retried after 10, 30 and 60 seconds
+(`AUDIT_OSV_RETRY_DELAYS`, in seconds; empty for no retry). Only
+when the last retry fails too is it the run's fault. The rest of that
+shard then tries osv.dev once per package, without the waits
+(`AUDIT_OSV_DOWN_FILE`), so an outage costs a shard the waits once.
+While the pinned `agent-stacks` predates
 the SkillSpector audit, every run skips with a notice.
 
 The workflow runs `scripts/record-plugin-audit.sh` once per package.

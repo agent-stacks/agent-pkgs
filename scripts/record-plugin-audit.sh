@@ -24,6 +24,11 @@
 # none). It is passed as --baseline only to a CLI whose `audit --help`
 # lists that flag (agent-stacks-cli #212); an older one scores every
 # finding. ADR 0029.
+# AUDIT_OSV_RETRY_DELAYS is how long to wait, in seconds, before each
+# retry of an audit that found api.osv.dev unreachable (default
+# "10 30 60": three retries; empty for none). AUDIT_OSV_DOWN_FILE, if
+# set, is a file this script creates when it gives up on api.osv.dev;
+# while it exists, later calls try once and do not wait. See below.
 #
 # What is written, each with an `agentStacks.version` field naming the
 # CLI that audited (`agent-stacks --version`):
@@ -47,8 +52,8 @@
 # plugin's result: a usage error, an interrupted run (exit 130), any
 # other exit code, an unreadable document, and every exit-3 reason
 # not listed above (a scan that failed or timed out, skillspector
-# missing, api.osv.dev unreachable, anything unforeseen). Those leave
-# the last good record in place.
+# missing, api.osv.dev unreachable after the retries, anything
+# unforeseen). Those leave the last good record in place.
 set -euo pipefail
 
 if [ $# -lt 2 ] || [ $# -gt 3 ]; then
@@ -115,9 +120,40 @@ if [ -n "$baseline" ] && grep -q -- '-baseline' <<< "$usage"; then
   args+=(--baseline "$baseline")
 fi
 
-rc=0
-(cd "$work" && "$agent_stacks" "${args[@]}") \
-  > "$work/out.json" 2> "$work/err.txt" || rc=$?
+# The CLI probes api.osv.dev once, before any scan, with one HEAD
+# request that gives up after five seconds (agent-stacks-cli
+# audit/preflight.rs); a blip there fails the whole audit with exit 3,
+# "api.osv.dev is unreachable". That reason alone is retried, after
+# each wait in AUDIT_OSV_RETRY_DELAYS, in seconds (default "10 30 60";
+# empty for no retry). The probe comes first, so a retry costs the
+# wait and nothing more. Still unreachable after the last one, it is
+# the run's fault as before. A shard audits its packages one after
+# another, so once one has waited through every retry, the rest try
+# once (AUDIT_OSV_DOWN_FILE): an outage costs a shard the waits once,
+# not once per package.
+read -ra osv_delays <<< "${AUDIT_OSV_RETRY_DELAYS-10 30 60}"
+osv_down="${AUDIT_OSV_DOWN_FILE:-}"
+if [ -n "$osv_down" ] && [ -e "$osv_down" ]; then
+  osv_delays=()
+fi
+attempt=0
+while :; do
+  rc=0
+  (cd "$work" && "$agent_stacks" "${args[@]}") \
+    > "$work/out.json" 2> "$work/err.txt" || rc=$?
+  if [ "$rc" = 3 ] && [ "$attempt" -lt "${#osv_delays[@]}" ] \
+    && grep -qx 'ERROR: cannot audit [^:]*: api\.osv\.dev is unreachable' "$work/err.txt"; then
+    echo "$package: api.osv.dev is unreachable; retrying in ${osv_delays[$attempt]}s" >&2
+    sleep "${osv_delays[$attempt]}"
+    attempt=$((attempt + 1))
+    continue
+  fi
+  if [ "$rc" = 3 ] && [ -n "$osv_down" ] \
+    && grep -qx 'ERROR: cannot audit [^:]*: api\.osv\.dev is unreachable' "$work/err.txt"; then
+    : > "$osv_down"
+  fi
+  break
+done
 
 case "$rc" in
   0 | 1)
