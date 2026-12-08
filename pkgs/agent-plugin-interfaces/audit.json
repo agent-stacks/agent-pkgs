@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "interfaces",
-      "dir": "/nix/store/6s4wkfpx5xziwcah8fijcadk9knli577-agent-plugin-interfaces-1.23.0/share/agent-plugins/interfaces",
+      "dir": "/nix/store/i1fpwgbky2md0qhbazal4wf29s34gmry-agent-plugin-interfaces-1.25.0/share/agent-plugins/interfaces",
       "spec": "1.1.0",
       "score": 83,
       "status": "incomplete",
@@ -28,7 +28,8 @@
           "skills/interface-review",
           "skills/state-machine",
           "skills/upskill",
-          "skills/variant"
+          "skills/variant",
+          "skills/viewport-audit"
         ],
         "validated": [
           "plugin.json"
@@ -421,6 +422,55 @@
           "exceptions": [],
           "findings": [],
           "suppressed": []
+        },
+        {
+          "path": "skills/viewport-audit",
+          "score": 100,
+          "risk": 0,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 83.3,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/viewport-audit/SKILL.md",
+              "line": 115
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/viewport-audit/SKILL.md",
+              "line": 119
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/viewport-audit/SKILL.md",
+              "line": 132
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/viewport-audit/browsers.md",
+              "line": 0
+            }
+          ],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/viewport-audit/SKILL.md",
+              "line": 38,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/viewport-audit/SKILL.md",
+              "line": 69,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         }
       ]
     }
@@ -433,7 +483,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T18:30:23Z"
+      "checkedAt": "2026-12-08T14:46:17Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
