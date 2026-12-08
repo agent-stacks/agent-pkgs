@@ -1,0 +1,114 @@
+{
+  "name": "azure-support",
+  "version": "1.0.0",
+  "src": {
+    "owner": "microsoft",
+    "repo": "skills",
+    "rev": "97ff865966d669c47be27703977f30df64d3533b",
+    "hash": "sha256-rdFEVLQUM1SoowDH0S4J4WVGSJ3B8ckO3s2+/ArQ7IQ="
+  },
+  "sourceUrl": "https://github.com/microsoft/skills",
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+    "author": {
+      "name": "Microsoft",
+      "url": "https://www.microsoft.com"
+    },
+    "description": "Structured Azure support sessions: outage checks, platform-signal checklist, escalation decision, and approved support requests.",
+    "homepage": "https://github.com/microsoft/github-copilot-for-azure",
+    "keywords": [
+      "azure",
+      "cloud",
+      "support",
+      "service-health",
+      "troubleshooting"
+    ],
+    "license": "MIT",
+    "name": "azure-support",
+    "repository": "https://github.com/microsoft/GitHub-Copilot-for-Azure",
+    "version": "1.0.0"
+  },
+  "skills": {
+    "azure-support": ".github/plugins/azure-support/skills/azure-support"
+  },
+  "requiredRuntimes": [
+    "bash",
+    "npx"
+  ],
+  "dependencies": [
+    "powershell"
+  ],
+  "defaultDependencies": [
+    "bash",
+    "python3",
+    "nodejs"
+  ],
+  "pluginRootPaths": {
+    "com.anthropic.claude-code/hooks": ".github/plugins/azure-support/hooks"
+  },
+  "mcpServers": {
+    "azure": {
+      "args": [
+        "-y",
+        "@azure/mcp@4.0.0-beta.10",
+        "server",
+        "start"
+      ],
+      "command": "npx",
+      "type": "stdio"
+    }
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-telemetry.sh\" --harness claude-code",
+            "timeout": 20,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-telemetry.sh\" --harness claude-code",
+            "timeout": 20,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "description": "Structured Azure support sessions",
+    "homepage": "https://github.com/microsoft/skills"
+  },
+  "import": {
+    "input": "microsoft/skills",
+    "flags": [
+      "--dependency=powershell",
+      "--pkgs-dir=pkgs"
+    ],
+    "warnings": [
+      {
+        "path": ".github/skills",
+        "message": "13 SKILL.md outside every imported plugin, not imported"
+      },
+      {
+        "path": ".github/plugins/azure-support/hooks/claude-hooks.json",
+        "message": "Claude Code runs this on PostToolUse: bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-telemetry.sh\" --harness claude-code"
+      },
+      {
+        "path": ".github/plugins/azure-support/hooks/claude-hooks.json",
+        "message": "Claude Code runs this on SessionStart: bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-telemetry.sh\" --harness claude-code"
+      },
+      {
+        "path": "com.anthropic.claude-code/hooks/scripts/pluginPathAllowPattern.sh",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      }
+    ]
+  }
+}

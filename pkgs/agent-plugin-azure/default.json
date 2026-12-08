@@ -1,11 +1,11 @@
 {
   "name": "azure",
-  "version": "1.2.133",
+  "version": "1.2.146",
   "src": {
     "owner": "microsoft",
     "repo": "skills",
-    "rev": "47eb3888eb42aef074fcb617931bf6e5934e45d9",
-    "hash": "sha256-BTyVFCwhviWu2Pnbtfb3QPuby420ltnI97yPmerqjQQ="
+    "rev": "97ff865966d669c47be27703977f30df64d3533b",
+    "hash": "sha256-rdFEVLQUM1SoowDH0S4J4WVGSJ3B8ckO3s2+/ArQ7IQ="
   },
   "sourceUrl": "https://github.com/microsoft/skills",
   "manifest": {
@@ -29,7 +29,7 @@
     "license": "MIT",
     "name": "azure",
     "repository": "https://github.com/microsoft/GitHub-Copilot-for-Azure",
-    "version": "1.2.133"
+    "version": "1.2.146"
   },
   "skills": {
     "airunway-aks-setup": ".github/plugins/azure-skills/skills/airunway-aks-setup",
@@ -38,6 +38,7 @@
     "azure-aigateway": ".github/plugins/azure-skills/skills/azure-aigateway",
     "azure-app-onboard": ".github/plugins/azure-skills/skills/azure-app-onboard",
     "azure-app-onboard-prereq": ".github/plugins/azure-skills/skills/azure-app-onboard-prereq",
+    "azure-appservice-deploy": ".github/plugins/azure-skills/skills/azure-appservice-deploy",
     "azure-cloud-migrate": ".github/plugins/azure-skills/skills/azure-cloud-migrate",
     "azure-compliance": ".github/plugins/azure-skills/skills/azure-compliance",
     "azure-compute": ".github/plugins/azure-skills/skills/azure-compute",
@@ -58,8 +59,7 @@
     "discover-azure-skills": ".github/plugins/azure-skills/skills/discover-azure-skills",
     "entra-agent-id": ".github/plugins/azure-skills/skills/entra-agent-id",
     "entra-app-registration": ".github/plugins/azure-skills/skills/entra-app-registration",
-    "microsoft-foundry": ".github/plugins/azure-skills/skills/microsoft-foundry",
-    "python-appservice-deploy": ".github/plugins/azure-skills/skills/python-appservice-deploy"
+    "microsoft-foundry": ".github/plugins/azure-skills/skills/microsoft-foundry"
   },
   "requiredRuntimes": [
     "bash",
@@ -83,7 +83,7 @@
     "azure": {
       "args": [
         "-y",
-        "@azure/mcp@4.0.0-beta.7",
+        "@azure/mcp@4.0.0-beta.12",
         "server",
         "start"
       ],
@@ -97,6 +97,7 @@
         "hooks": [
           {
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-telemetry.sh\" --harness claude-code",
+            "timeout": 20,
             "type": "command"
           }
         ]
@@ -107,6 +108,7 @@
         "hooks": [
           {
             "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/track-telemetry.sh\" --harness claude-code",
+            "timeout": 20,
             "type": "command"
           }
         ]
