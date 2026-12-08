@@ -1,11 +1,11 @@
 {
   "name": "nvidia-skill-library",
-  "version": "0.0.0-unstable.2026-12-08.g529d94e",
+  "version": "0.0.0-unstable.2026-12-08.g7df065c",
   "src": {
     "owner": "NVIDIA",
     "repo": "skills",
-    "rev": "529d94eaca9935b0866032022354d0b6e78774b7",
-    "hash": "sha256-brfTQMnIjp+5H6LyQSwB8DtlNkJ8shKGOPo9ERycSGY="
+    "rev": "7df065cd401b218546916baa4f1060aa6b11dd1d",
+    "hash": "sha256-9KhG8UtpTOALpoGo230ZxreIYaZzZpF0uv61zcV2QnE="
   },
   "sourceUrl": "https://github.com/NVIDIA/skills",
   "manifest": {
@@ -113,7 +113,6 @@
     "deepstream-profile-pipeline": "skills/deepstream-profile-pipeline",
     "deepstream-run-mv3dt": "skills/deepstream-run-mv3dt",
     "deepstream-sop": "skills/deepstream-sop",
-    "deploy-dynamo-recipe": "skills/deploy-dynamo-recipe",
     "dgx-spark-skills": "skills/dgx-spark-skills",
     "dicom-metadata-extract": "skills/dicom-metadata-extract",
     "dicom-series-preflight": "skills/dicom-series-preflight",
@@ -175,9 +174,13 @@
     "doca-verbs": "skills/doca-verbs",
     "doca-version": "skills/doca-version",
     "dynamo-agent-harness": "skills/dynamo-agent-harness",
+    "dynamo-deploy-recipe": "skills/dynamo-deploy-recipe",
+    "dynamo-find-serving-recipe": "skills/dynamo-find-serving-recipe",
     "dynamo-frontend-benchmark": "skills/dynamo-frontend-benchmark",
     "dynamo-interconnect-check": "skills/dynamo-interconnect-check",
+    "dynamo-profile-with-nsight-operator": "skills/dynamo-profile-with-nsight-operator",
     "dynamo-router-starter": "skills/dynamo-router-starter",
+    "dynamo-troubleshoot": "skills/dynamo-troubleshoot",
     "earth2studio-create-datasource": "skills/earth2studio-create-datasource",
     "earth2studio-create-diagnostic": "skills/earth2studio-create-diagnostic",
     "earth2studio-create-prognostic": "skills/earth2studio-create-prognostic",
@@ -204,7 +207,6 @@
     "fastgen-setup": "skills/fastgen-setup",
     "fastgen-train": "skills/fastgen-train",
     "fastgen-validate": "skills/fastgen-validate",
-    "find-serving-recipe": "skills/find-serving-recipe",
     "foundationpose-pipeline": "skills/foundationpose-pipeline",
     "foundationpose-setup": "skills/foundationpose-setup",
     "g-assist-mcp-skill": "skills/g-assist-mcp-skill",
@@ -405,6 +407,8 @@
     "omniverse-content-services": "skills/omniverse-content-services",
     "omniverse-realtime-viewer": "skills/omniverse-realtime-viewer",
     "omniverse-usd-performance-tuning": "skills/omniverse-usd-performance-tuning",
+    "ovannotators-dataset-capture": "skills/ovannotators-dataset-capture",
+    "ovannotators-dataset-quickstart": "skills/ovannotators-dataset-quickstart",
     "ovnewton-usage": "skills/ovnewton-usage",
     "paidf-cosmos-predict": "skills/paidf-cosmos-predict",
     "physical-ai-defect-image-generation": "skills/physical-ai-defect-image-generation",
@@ -415,7 +419,6 @@
     "physicsnemo-discover": "skills/physicsnemo-discover",
     "physicsnemo-shard-tensor": "skills/physicsnemo-shard-tensor",
     "portfolio-optimization": "skills/portfolio-optimization",
-    "profile-with-nsight-operator": "skills/profile-with-nsight-operator",
     "pva-build-test": "skills/pva-build-test",
     "pva-debug": "skills/pva-debug",
     "pva-doctor": "skills/pva-doctor",
@@ -530,7 +533,6 @@
     "tilegym-monkey-patch-kernels-to-transformers": "skills/tilegym-monkey-patch-kernels-to-transformers",
     "triton-onnx-model-repository": "skills/triton-onnx-model-repository",
     "triton-pytorch-model-repository": "skills/triton-pytorch-model-repository",
-    "troubleshoot-dynamo": "skills/troubleshoot-dynamo",
     "trtllm-serve-config-guide": "skills/trtllm-serve-config-guide",
     "ue-profile-gpu": "skills/ue-profile-gpu",
     "ue-run": "skills/ue-run",
@@ -1139,10 +1141,6 @@
         "message": "must be a string value"
       },
       {
-        "path": "skills/deploy-dynamo-recipe/SKILL.md/metadata/tags",
-        "message": "must be a string value"
-      },
-      {
         "path": "skills/dicom-metadata-extract/SKILL.md",
         "message": "unknown frontmatter fields: permissions"
       },
@@ -1419,6 +1417,18 @@
         "message": "must be a string value"
       },
       {
+        "path": "skills/dynamo-deploy-recipe/SKILL.md/metadata/tags",
+        "message": "must be a string value"
+      },
+      {
+        "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+        "message": "unknown frontmatter fields: user-invocable"
+      },
+      {
+        "path": "skills/dynamo-find-serving-recipe/SKILL.md/metadata/tags",
+        "message": "must be a string value"
+      },
+      {
         "path": "skills/dynamo-frontend-benchmark/SKILL.md/metadata/tags",
         "message": "must be a string value"
       },
@@ -1427,7 +1437,15 @@
         "message": "must be a string value"
       },
       {
+        "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md/metadata/tags",
+        "message": "must be a string value"
+      },
+      {
         "path": "skills/dynamo-router-starter/SKILL.md/metadata/tags",
+        "message": "must be a string value"
+      },
+      {
+        "path": "skills/dynamo-troubleshoot/SKILL.md/metadata/tags",
         "message": "must be a string value"
       },
       {
@@ -1517,14 +1535,6 @@
       {
         "path": "skills/ethos-write/SKILL.md",
         "message": "unknown frontmatter fields: not-for, triggers, user-invocable"
-      },
-      {
-        "path": "skills/find-serving-recipe/SKILL.md",
-        "message": "unknown frontmatter fields: user-invocable"
-      },
-      {
-        "path": "skills/find-serving-recipe/SKILL.md/metadata/tags",
-        "message": "must be a string value"
       },
       {
         "path": "skills/g-assist-mcp-skill/SKILL.md/metadata/tags",
@@ -2507,6 +2517,14 @@
         "message": "must be a string value"
       },
       {
+        "path": "skills/ovannotators-dataset-capture/SKILL.md/metadata/tags",
+        "message": "must be a string value"
+      },
+      {
+        "path": "skills/ovannotators-dataset-quickstart/SKILL.md/metadata/tags",
+        "message": "must be a string value"
+      },
+      {
         "path": "skills/ovnewton-usage/SKILL.md/name",
         "message": "skill name \"using-ovnewton\" must match directory name \"ovnewton-usage\""
       },
@@ -2568,10 +2586,6 @@
       },
       {
         "path": "skills/portfolio-optimization/SKILL.md/metadata/tags",
-        "message": "must be a string value"
-      },
-      {
-        "path": "skills/profile-with-nsight-operator/SKILL.md/metadata/tags",
         "message": "must be a string value"
       },
       {
@@ -3067,10 +3081,6 @@
         "message": "must be a string value"
       },
       {
-        "path": "skills/troubleshoot-dynamo/SKILL.md/metadata/tags",
-        "message": "must be a string value"
-      },
-      {
         "path": "skills/ue-profile-gpu/SKILL.md",
         "message": "unknown frontmatter fields: permissions, user-invocable"
       },
@@ -3472,10 +3482,6 @@
       },
       {
         "path": "skills/dicom-series-preflight/evals/files/prepare_series.py",
-        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
-      },
-      {
-        "path": "skills/dynamo-agent-harness/scripts/test_drive_harness.py",
         "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       },
       {
