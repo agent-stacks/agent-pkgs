@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "nvidia-skill-library",
-      "dir": "/nix/store/pciz8xi0kvh1045lb19iz7jk32jfyqf8-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-08.gf789fcc/share/agent-plugins/nvidia-skill-library",
+      "dir": "/nix/store/7sy33laa1dy9ggdf424pzdyykqzy1ws5-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-08.g506c824/share/agent-plugins/nvidia-skill-library",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -95,6 +95,7 @@
           "skills/cudnn-compile-and-serialize",
           "skills/cudnn-install",
           "skills/cuml",
+          "skills/cuopt",
           "skills/cuopt-mip-algorithm-discovery",
           "skills/cuopt-multi-objective-exploration",
           "skills/cuphoton-align-fits",
@@ -113,7 +114,6 @@
           "skills/deepstream-profile-pipeline",
           "skills/deepstream-run-mv3dt",
           "skills/deepstream-sop",
-          "skills/deploy-dynamo-recipe",
           "skills/dgx-spark-skills",
           "skills/dicom-metadata-extract",
           "skills/dicom-series-preflight",
@@ -175,9 +175,13 @@
           "skills/doca-verbs",
           "skills/doca-version",
           "skills/dynamo-agent-harness",
+          "skills/dynamo-deploy-recipe",
+          "skills/dynamo-find-serving-recipe",
           "skills/dynamo-frontend-benchmark",
           "skills/dynamo-interconnect-check",
+          "skills/dynamo-profile-with-nsight-operator",
           "skills/dynamo-router-starter",
+          "skills/dynamo-troubleshoot",
           "skills/earth2studio-create-datasource",
           "skills/earth2studio-create-diagnostic",
           "skills/earth2studio-create-prognostic",
@@ -204,7 +208,6 @@
           "skills/fastgen-setup",
           "skills/fastgen-train",
           "skills/fastgen-validate",
-          "skills/find-serving-recipe",
           "skills/foundationpose-pipeline",
           "skills/foundationpose-setup",
           "skills/g-assist-mcp-skill",
@@ -405,6 +408,8 @@
           "skills/omniverse-content-services",
           "skills/omniverse-realtime-viewer",
           "skills/omniverse-usd-performance-tuning",
+          "skills/ovannotators-dataset-capture",
+          "skills/ovannotators-dataset-quickstart",
           "skills/ovnewton-usage",
           "skills/paidf-cosmos-predict",
           "skills/physical-ai-defect-image-generation",
@@ -415,7 +420,6 @@
           "skills/physicsnemo-discover",
           "skills/physicsnemo-shard-tensor",
           "skills/portfolio-optimization",
-          "skills/profile-with-nsight-operator",
           "skills/pva-build-test",
           "skills/pva-debug",
           "skills/pva-doctor",
@@ -530,8 +534,9 @@
           "skills/tilegym-monkey-patch-kernels-to-transformers",
           "skills/triton-onnx-model-repository",
           "skills/triton-pytorch-model-repository",
-          "skills/troubleshoot-dynamo",
           "skills/trtllm-serve-config-guide",
+          "skills/ue-profile-gpu",
+          "skills/ue-run",
           "skills/vss-ask-video",
           "skills/vss-build-vision-ai",
           "skills/vss-generate-video-report",
@@ -5203,7 +5208,7 @@
           "risk": 0,
           "status": "incomplete",
           "partial": true,
-          "coverage": 78.6,
+          "coverage": 79.3,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -14299,6 +14304,33 @@
           ]
         },
         {
+          "path": "skills/cuopt",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/cuopt/SKILL.md",
+              "line": 3
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/cuopt/SKILL.md",
+              "line": 36
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/cuopt/SKILL.md",
+              "line": 43
+            }
+          ],
+          "findings": [],
+          "suppressed": []
+        },
+        {
           "path": "skills/cuopt-mip-algorithm-discovery",
           "score": 57,
           "risk": 43,
@@ -15181,18 +15213,8 @@
           "risk": 89,
           "status": "do not install",
           "partial": true,
-          "coverage": 46.2,
+          "coverage": 53.8,
           "exceptions": [
-            {
-              "reason": "runtime_limit",
-              "path": "skills/cute-dsl-deprecation-migration/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "runtime_limit",
-              "path": "skills/cute-dsl-deprecation-migration/evals/evals.json",
-              "line": 0
-            },
             {
               "reason": "static_parse_limit",
               "path": "skills/cute-dsl-deprecation-migration/evals/evals.json",
@@ -15204,18 +15226,8 @@
               "line": 0
             },
             {
-              "reason": "runtime_limit",
-              "path": "skills/cute-dsl-deprecation-migration/evals/files/4_7_PUBLIC_FUNCTIONS.md",
-              "line": 0
-            },
-            {
               "reason": "obfuscated_instruction_text",
               "path": "skills/cute-dsl-deprecation-migration/evals/files/4_7_PUBLIC_FUNCTIONS.md",
-              "line": 0
-            },
-            {
-              "reason": "runtime_limit",
-              "path": "skills/cute-dsl-deprecation-migration/evals/files/4_8_PUBLIC_FUNCTIONS.md",
               "line": 0
             },
             {
@@ -15229,33 +15241,18 @@
               "line": 0
             },
             {
-              "reason": "runtime_limit",
-              "path": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
-              "line": 0
-            },
-            {
               "reason": "obfuscated_instruction_text",
               "path": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
               "line": 0
             },
             {
-              "reason": "runtime_limit",
+              "reason": "static_parse_limit",
               "path": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
               "line": 0
             },
             {
-              "reason": "runtime_limit",
+              "reason": "static_parse_limit",
               "path": "skills/cute-dsl-deprecation-migration/evals/grader.py",
-              "line": 0
-            },
-            {
-              "reason": "runtime_limit",
-              "path": "skills/cute-dsl-deprecation-migration/evals/grader.py",
-              "line": 0
-            },
-            {
-              "reason": "runtime_limit",
-              "path": "skills/cute-dsl-deprecation-migration/skill-card.md",
               "line": 0
             }
           ],
@@ -15329,6 +15326,13 @@
               "message": "Unsafe Defaults",
               "file": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
               "line": 2592
+            },
+            {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "skills/cute-dsl-deprecation-migration/evals/files/4_9_PUBLIC_FUNCTIONS.md",
+              "line": 7806
             }
           ],
           "suppressed": [
@@ -17850,248 +17854,6 @@
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
-        },
-        {
-          "path": "skills/deploy-dynamo-recipe",
-          "score": 86,
-          "risk": 14,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 87.5,
-          "exceptions": [
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 32
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 60
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 61
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 70
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 93
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 96
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 111
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 112
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 113
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 114
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 118
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 119
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 125
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 133
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 165
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 168
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 180
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 188
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 194
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 200
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 217
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 220
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 229
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 231
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 253
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 259
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 294
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 330
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 333
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 337
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 339
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 349
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 352
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 354
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 355
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 356
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 357
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 361
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 385
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 386
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 390
-            }
-          ],
-          "findings": [
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 82
-            },
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/deploy-dynamo-recipe/SKILL.md",
-              "line": 317
-            }
-          ],
-          "suppressed": []
         },
         {
           "path": "skills/dgx-spark-skills",
@@ -26589,11 +26351,11 @@
         },
         {
           "path": "skills/dynamo-agent-harness",
-          "score": 88,
-          "risk": 12,
-          "status": "incomplete",
+          "score": 86,
+          "risk": 14,
+          "status": "safe",
           "partial": true,
-          "coverage": 87.5,
+          "coverage": 100,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -26603,22 +26365,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/dynamo-agent-harness/SKILL.md",
-              "line": 61
+              "line": 75
             },
             {
               "reason": "reference_missing",
               "path": "skills/dynamo-agent-harness/SKILL.md",
-              "line": 113
+              "line": 121
             },
             {
               "reason": "reference_missing",
               "path": "skills/dynamo-agent-harness/SKILL.md",
-              "line": 124
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/dynamo-agent-harness/scripts/test_drive_harness.py",
-              "line": 0
+              "line": 132
             }
           ],
           "findings": [
@@ -26627,14 +26384,301 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/dynamo-agent-harness/BENCHMARK.md",
-              "line": 119
+              "line": 120
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/dynamo-agent-harness/BENCHMARK.md",
-              "line": 119
+              "line": 121
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 3
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 50
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 51
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 53
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 58
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 66
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 66
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 107
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/agents/openai.yaml",
+              "line": 7
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 114
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 152
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 163
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 363
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/skill-card.md",
+              "line": 2
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 3
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 50
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 51
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 53
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 58
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 66
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 66
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/SKILL.md",
+              "line": 107
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/agents/openai.yaml",
+              "line": 7
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 114
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 152
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 163
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 363
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/skill-card.md",
+              "line": 2
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 41
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 261
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 97
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 99
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 99
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 111
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 162
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 260
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 361
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 368
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 368
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 372
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-agent-harness/scripts/drive_harness.py",
+              "line": 372
             }
           ],
           "suppressed": [
@@ -26647,6 +26691,347 @@
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
             }
           ]
+        },
+        {
+          "path": "skills/dynamo-deploy-recipe",
+          "score": 86,
+          "risk": 14,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 87.5,
+          "exceptions": [
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 0
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 32
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 36
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 60
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 61
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 70
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 93
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 96
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 111
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 112
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 113
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 114
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 118
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 119
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 125
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 133
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 165
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 168
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 180
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 188
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 194
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 200
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 217
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 220
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 229
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 231
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 253
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 259
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 294
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 330
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 333
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 337
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 339
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 349
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 352
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 354
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 355
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 356
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 357
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 361
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 385
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 386
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 390
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 82
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/dynamo-deploy-recipe/SKILL.md",
+              "line": 317
+            }
+          ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/dynamo-find-serving-recipe",
+          "score": 86,
+          "risk": 14,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 37
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 52
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 53
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 57
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 70
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 78
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 135
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 143
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 144
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 176
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 202
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 214
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 259
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA1",
+              "severity": "MEDIUM",
+              "message": "Unrestricted Tool Access",
+              "file": "skills/dynamo-find-serving-recipe/BENCHMARK.md",
+              "line": 116
+            },
+            {
+              "id": "EA1",
+              "severity": "MEDIUM",
+              "message": "Unrestricted Tool Access",
+              "file": "skills/dynamo-find-serving-recipe/BENCHMARK.md",
+              "line": 116
+            },
+            {
+              "id": "EA1",
+              "severity": "MEDIUM",
+              "message": "Unrestricted Tool Access",
+              "file": "skills/dynamo-find-serving-recipe/SKILL.md",
+              "line": 42
+            }
+          ],
+          "suppressed": []
         },
         {
           "path": "skills/dynamo-frontend-benchmark",
@@ -26664,17 +27049,27 @@
             {
               "reason": "reference_missing",
               "path": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 73
+              "line": 42
             },
             {
               "reason": "reference_missing",
               "path": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 94
+              "line": 43
             },
             {
               "reason": "reference_missing",
               "path": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 199
+              "line": 80
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-frontend-benchmark/SKILL.md",
+              "line": 101
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-frontend-benchmark/SKILL.md",
+              "line": 206
             },
             {
               "reason": "static_parse_limit",
@@ -26688,12 +27083,12 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/dynamo-frontend-benchmark/scripts/start.sh",
+              "path": "skills/dynamo-frontend-benchmark/scripts/unisolate.sh",
               "line": 0
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/dynamo-frontend-benchmark/scripts/unisolate.sh",
+              "path": "skills/dynamo-frontend-benchmark/skill-card.md",
               "line": 0
             }
           ],
@@ -26703,28 +27098,42 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 44
+              "line": 43
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 96
+              "line": 45
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 202
+              "line": 51
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 232
+              "line": 103
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/dynamo-frontend-benchmark/SKILL.md",
+              "line": 209
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/dynamo-frontend-benchmark/SKILL.md",
+              "line": 239
             },
             {
               "id": "PE2",
@@ -26774,13 +27183,6 @@
               "message": "Sudo/Root Execution",
               "file": "skills/dynamo-frontend-benchmark/scripts/capture_offcpu.sh",
               "line": 29
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/dynamo-frontend-benchmark/scripts/capture_offcpu.sh",
-              "line": 79
             },
             {
               "id": "PE2",
@@ -26843,7 +27245,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/dynamo-frontend-benchmark/scripts/start.sh",
-              "line": 104
+              "line": 119
             },
             {
               "id": "PE2",
@@ -26885,28 +27287,28 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 58
+              "line": 65
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 147
+              "line": 154
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 149
+              "line": 156
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 86
+              "line": 93
             },
             {
               "id": "PE2",
@@ -26972,7 +27374,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 59,
+              "line": 42,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -26980,7 +27382,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 60,
+              "line": 43,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -26988,7 +27390,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 95,
+              "line": 45,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -26996,7 +27398,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 100,
+              "line": 67,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -27004,7 +27406,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 115,
+              "line": 107,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -27012,7 +27414,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 130,
+              "line": 137,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -27020,7 +27422,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 233,
+              "line": 240,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -27028,7 +27430,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 235,
+              "line": 280,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -27036,7 +27438,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 273,
+              "line": 284,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -27044,23 +27446,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 274,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 277,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/dynamo-frontend-benchmark/SKILL.md",
-              "line": 278,
+              "line": 285,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -27110,6 +27496,71 @@
           ]
         },
         {
+          "path": "skills/dynamo-profile-with-nsight-operator",
+          "score": 94,
+          "risk": 6,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 83.3,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 0
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 31
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 33
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 45
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 63
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 185
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 281
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 291
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 325
+            }
+          ],
+          "findings": [
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/dynamo-profile-with-nsight-operator/SKILL.md",
+              "line": 36
+            }
+          ],
+          "suppressed": []
+        },
+        {
           "path": "skills/dynamo-router-starter",
           "score": 100,
           "risk": 0,
@@ -27125,7 +27576,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/dynamo-router-starter/SKILL.md",
-              "line": 76
+              "line": 49
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-router-starter/SKILL.md",
+              "line": 82
             }
           ],
           "findings": [],
@@ -27135,6 +27591,50 @@
               "severity": "MEDIUM",
               "message": "MCP Least Privilege",
               "file": "skills/dynamo-router-starter/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
+          "path": "skills/dynamo-troubleshoot",
+          "score": 91,
+          "risk": 9,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-troubleshoot/SKILL.md",
+              "line": 73
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-troubleshoot/SKILL.md",
+              "line": 164
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/dynamo-troubleshoot/SKILL.md",
+              "line": 172
+            }
+          ],
+          "findings": [
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/dynamo-troubleshoot/scripts/collect_dynamo_debug_bundle.py",
+              "line": 48
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/dynamo-troubleshoot/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
             }
@@ -29033,48 +29533,6 @@
               "line": 30
             }
           ],
-          "suppressed": []
-        },
-        {
-          "path": "skills/find-serving-recipe",
-          "score": 100,
-          "risk": 0,
-          "status": "safe",
-          "partial": true,
-          "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/find-serving-recipe/SKILL.md",
-              "line": 32
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/find-serving-recipe/SKILL.md",
-              "line": 106
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/find-serving-recipe/SKILL.md",
-              "line": 113
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/find-serving-recipe/SKILL.md",
-              "line": 114
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/find-serving-recipe/SKILL.md",
-              "line": 144
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/find-serving-recipe/SKILL.md",
-              "line": 171
-            }
-          ],
-          "findings": [],
           "suppressed": []
         },
         {
@@ -51829,11 +52287,6 @@
               "line": 0
             },
             {
-              "reason": "runtime_limit",
-              "path": "skills/omniverse-realtime-viewer/references/realtime-sim-integration",
-              "line": 0
-            },
-            {
               "reason": "obfuscated_instruction_text",
               "path": "skills/omniverse-realtime-viewer/references/routing.md",
               "line": 0
@@ -51851,6 +52304,11 @@
             {
               "reason": "static_parse_limit",
               "path": "skills/omniverse-realtime-viewer/references/tauri-shm-transform-gizmo/README.md",
+              "line": 0
+            },
+            {
+              "reason": "runtime_limit",
+              "path": "skills/omniverse-realtime-viewer/references/viewer-control-patterns",
               "line": 0
             },
             {
@@ -52418,6 +52876,223 @@
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
             }
           ]
+        },
+        {
+          "path": "skills/ovannotators-dataset-capture",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 25
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 84
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 91
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 94
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 96
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 103
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 105
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 115
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 118
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 123
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 125
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 138
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 141
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 142
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 149
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 152
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 159
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 160
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 164
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 166
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 169
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 180
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 188
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 196
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 198
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 210
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 213
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-capture/SKILL.md",
+              "line": 220
+            }
+          ],
+          "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "skills/ovannotators-dataset-quickstart",
+          "score": 93,
+          "risk": 7,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-quickstart/SKILL.md",
+              "line": 22
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-quickstart/SKILL.md",
+              "line": 90
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-quickstart/SKILL.md",
+              "line": 92
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-quickstart/SKILL.md",
+              "line": 99
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-quickstart/SKILL.md",
+              "line": 102
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-quickstart/SKILL.md",
+              "line": 103
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-quickstart/SKILL.md",
+              "line": 119
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-quickstart/SKILL.md",
+              "line": 124
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ovannotators-dataset-quickstart/SKILL.md",
+              "line": 129
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/ovannotators-dataset-quickstart/evals/evals.json",
+              "line": 8
+            }
+          ],
+          "suppressed": []
         },
         {
           "path": "skills/ovnewton-usage",
@@ -54678,78 +55353,6 @@
             }
           ],
           "findings": [],
-          "suppressed": []
-        },
-        {
-          "path": "skills/profile-with-nsight-operator",
-          "score": 79,
-          "risk": 21,
-          "status": "caution",
-          "partial": true,
-          "coverage": 83.3,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 31
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 45
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 63
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 185
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 281
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 291
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 325
-            }
-          ],
-          "findings": [
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/profile-with-nsight-operator/skill-card.md",
-              "line": 19
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/profile-with-nsight-operator/SKILL.md",
-              "line": 36
-            }
-          ],
           "suppressed": []
         },
         {
@@ -73530,57 +74133,6 @@
           "suppressed": []
         },
         {
-          "path": "skills/troubleshoot-dynamo",
-          "score": 76,
-          "risk": 24,
-          "status": "caution",
-          "partial": true,
-          "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/troubleshoot-dynamo/SKILL.md",
-              "line": 73
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/troubleshoot-dynamo/SKILL.md",
-              "line": 164
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/troubleshoot-dynamo/SKILL.md",
-              "line": 172
-            }
-          ],
-          "findings": [
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/troubleshoot-dynamo/skill-card.md",
-              "line": 19
-            },
-            {
-              "id": "AST4",
-              "severity": "MEDIUM",
-              "message": "subprocess module call",
-              "file": "skills/troubleshoot-dynamo/scripts/collect_dynamo_debug_bundle.py",
-              "line": 48
-            }
-          ],
-          "suppressed": [
-            {
-              "id": "LP3",
-              "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
-              "file": "skills/troubleshoot-dynamo/SKILL.md",
-              "line": 1,
-              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            }
-          ]
-        },
-        {
           "path": "skills/trtllm-serve-config-guide",
           "score": 92,
           "risk": 8,
@@ -73621,6 +74173,721 @@
               "message": "Context Window Stuffing",
               "file": "skills/trtllm-serve-config-guide/evals/files/trtllm-mini/docs/source/deployment-guide/deployment-guide-for-llama3.3-70b-on-trtllm.md",
               "line": 50
+            }
+          ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/ue-profile-gpu",
+          "score": 87,
+          "risk": 13,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 88.9,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 102
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 150
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 161
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 167
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 168
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 169
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 171
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 227
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 267
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 269
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 272
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 274
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 275
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 303
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 304
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 341
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 343
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 344
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-profile-gpu/SKILL.md",
+              "line": 345
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/ue-profile-gpu/scripts/utrace_gpu.py",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/ue-profile-gpu/scripts/ue_profile_common.py",
+              "line": 180
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/ue-profile-gpu/scripts/utrace_gpu.py",
+              "line": 352
+            }
+          ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/ue-run",
+          "score": 37,
+          "risk": 63,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 81.8,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/ue-run/SKILL.md",
+              "line": 107
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/ue-run/scripts/ue_run_lib.py",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/ue-run/SKILL.md",
+              "line": 92
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/ue-run/scripts/ue-run.py",
+              "line": 150
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/ue-run/scripts/ue-run.py",
+              "line": 164
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'internal_path' from pathlib.Path.read_bytes (line 3359, file read) → shutil.copy2 (file write)",
+              "file": "skills/ue-run/scripts/ue-run.py",
+              "line": 940
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/ue-run/scripts/ue-run.py",
+              "line": 2414
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/ue-run/scripts/ue-run.py",
+              "line": 2707
+            },
+            {
+              "id": "EA4",
+              "severity": "MEDIUM",
+              "message": "Unbounded Resource Access",
+              "file": "skills/ue-run/scripts/ue_run_context.py",
+              "line": 72
+            },
+            {
+              "id": "EA4",
+              "severity": "MEDIUM",
+              "message": "Unbounded Resource Access",
+              "file": "skills/ue-run/scripts/ue_run_context.py",
+              "line": 76
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 80
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 227
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 572
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 582
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 691
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 714
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 736
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 740
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 764
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 768
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 860
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 864
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1100
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1104
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1274
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1278
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1456
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1460
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1498
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1502
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1681
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1685
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1725
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1729
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1779
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1783
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 2493
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 2505
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 2860
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 2864
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3013
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3051
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3055
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3085
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3089
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3116
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3120
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3168
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3172
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3198
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3202
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3241
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3267
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3271
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3310
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3314
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3343
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3380
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3384
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3409
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3437
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3468
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3472
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3504
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3756
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3788
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3792
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3818
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 505
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 901
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 906
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 929
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 1034
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 2663
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 2668
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 2691
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 2796
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 2915
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3556
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3561
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3584
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/ue-run/assets/THIRD-PARTY-LICENSES.txt",
+              "line": 3689
             }
           ],
           "suppressed": []
@@ -76721,7 +77988,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-08T14:47:25Z"
+      "checkedAt": "2026-12-09T06:10:50Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
