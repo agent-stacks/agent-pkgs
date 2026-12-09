@@ -42,9 +42,12 @@ rustPlatform.buildRustPackage {
   __darwinAllowLocalNetworking = true;
   # The macOS Loop-install tests start a fake Loop and list processes
   # with /bin/ps, which the darwin build sandbox refuses ("Operation not
-  # permitted").
+  # permitted"). The designer removal-and-apply test waits for a reply
+  # that never comes in the darwin sandbox and fails after 60 seconds;
+  # it passes on Linux.
   checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
     "--skip=loop_install::tests::mac::"
+    "--skip=designer::imp::tests::a_removal_and_an_apply_reach_the_agent_and_their_applied_reaches_loop"
   ];
 
   # The launcher execs the sibling slot without asking its version, so
