@@ -44,6 +44,7 @@ agent-stacks repo, `docs/architecture/launch.md`.
 A built stack already says what it runs, so its launcher sets
 `AGENT_STACKS_STACK_FILE=none`. An agent-stacks that reads a project's
 `stack.json` then skips it, and one that does not ignores the variable.
+It reaches what the launcher starts, not a server that was already running.
 
 A stack can also carry models and name a model gateway
 ([ADR 0031][adr-0031]).

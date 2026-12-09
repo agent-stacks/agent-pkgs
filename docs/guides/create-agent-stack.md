@@ -429,7 +429,8 @@ Arguments you pass reach the agent verbatim — `./result/bin/caveman-stack
 pinned agent-stacks, which is how you run a stack against a local build.
 `AGENT_STACKS_STACK_FILE=none` tells an agent-stacks that reads a project's
 `stack.json` to skip it, since the stack already says what it runs. An
-agent-stacks without stack.json support ignores the variable.
+agent-stacks without stack.json support ignores the variable. It reaches what
+the launcher starts, not a server, such as tmux, that was already running.
 
 Without a pinned harness that first line is absent.
 
