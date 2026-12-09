@@ -1,11 +1,11 @@
 {
   "name": "cloudflare-security-audit-skill",
-  "version": "0.0.0-unstable.2026-09-14.gc1c8a8c",
+  "version": "0.0.0-unstable.2026-12-09.g0af7d42",
   "src": {
     "owner": "cloudflare",
     "repo": "security-audit-skill",
-    "rev": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
-    "hash": "sha256-oVVACjotkHvllQGxEP8yWaEt4c3GxT0d909TUM5P3NM="
+    "rev": "0af7d42f2e1f57bcf3b9fe9fb461f2798d84fcb4",
+    "hash": "sha256-MEeXrTUn8ki0XnP7Kzi+A+IDXCvIGsfpBUMne2P4tCk="
   },
   "sourceUrl": "https://github.com/cloudflare/security-audit-skill",
   "manifest": {
@@ -13,6 +13,7 @@
     "name": "cloudflare-security-audit-skill"
   },
   "skills": {
+    "lean": "bench/audit-variants/lean",
     "security-audit": "skills/security-audit"
   },
   "requiredRuntimes": [
@@ -31,6 +32,24 @@
     "input": "cloudflare/security-audit-skill",
     "flags": [
       "--pkgs-dir=pkgs"
+    ],
+    "warnings": [
+      {
+        "path": "bench/audit-variants/lean/SKILL.md/name",
+        "message": "skill name \"security-audit\" must match directory name \"lean\""
+      },
+      {
+        "path": "skills/security-audit/SKILL.md/name",
+        "message": "skill name \"security-audit\" is also declared by the skill in directory \"lean\""
+      },
+      {
+        "path": "skills/security-audit/delegate/omp-source.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/security-audit/delegate/omp-source.test.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      }
     ]
   }
 }
