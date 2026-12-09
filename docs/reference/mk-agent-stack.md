@@ -50,6 +50,17 @@ both are set:
 AGENT_STACKS_BIN=./agent-stacks ./result/bin/my-stack
 ```
 
+## A project's stack.json
+
+A project can keep default launch settings in a `stack.json` at its
+Flox environment's root, and `agent-stacks launch` reads it when
+that environment is active. A built stack already says what it runs,
+so the launcher exports `AGENT_STACKS_STACK_FILE=none`: launch then
+reads no stack.json, and a project's sandbox, model or plugins never
+reach the stack. The launcher sets it whatever the caller set.
+
+An agent-stacks without stack.json support ignores the variable.
+
 ## Model roles
 
 Some agents use more than one model in a session. `modelRoles` says

@@ -414,6 +414,7 @@ explains how the launcher works:
 
 ```sh
 export PATH="/nix/store/…-claude-code-…/bin:$PATH"
+export AGENT_STACKS_STACK_FILE=none
 exec "${AGENT_STACKS_BIN:-/nix/store/…-agent-stacks-bin-…/bin/agent-stacks}" \
   --dir "/nix/store/…-agent-stack-caveman-stack-0/share" \
   launch claude -- "$@"
@@ -426,6 +427,8 @@ has one on PATH, points it at its own `share`, and names the agent.
 Arguments you pass reach the agent verbatim — `./result/bin/caveman-stack
 --version` prints the pinned agent's version. `AGENT_STACKS_BIN` overrides the
 pinned agent-stacks, which is how you run a stack against a local build.
+`AGENT_STACKS_STACK_FILE=none` keeps launch from reading a `stack.json` in
+the project you start the stack in, since the stack already says what it runs.
 
 Without a pinned harness that first line is absent.
 

@@ -40,6 +40,8 @@ neutral plugin layout and a launcher named after the stack. It bakes
 no per-harness trees, because `agent-stacks launch` adapts plugins to
 the agent just in time; how that staging works is described in the
 agent-stacks repo, `docs/architecture/launch.md`.
+The launcher sets `AGENT_STACKS_STACK_FILE=none`, so launch never reads
+a `stack.json` from the project the stack is started in.
 
 A stack can also carry models and name a model gateway
 ([ADR 0031][adr-0031]).
