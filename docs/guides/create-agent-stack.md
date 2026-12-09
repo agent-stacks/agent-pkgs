@@ -427,10 +427,11 @@ has one on PATH, points it at its own `share`, and names the agent.
 Arguments you pass reach the agent verbatim — `./result/bin/caveman-stack
 --version` prints the pinned agent's version. `AGENT_STACKS_BIN` overrides the
 pinned agent-stacks, which is how you run a stack against a local build.
-`AGENT_STACKS_STACK_FILE=none` tells an agent-stacks that reads a project's
-`stack.json` to skip it, since the stack already says what it runs. An
-agent-stacks without stack.json support ignores the variable. It reaches what
-the launcher starts, not a server, such as tmux, that was already running.
+`AGENT_STACKS_STACK_FILE=none` tells an agent-stacks that reads a
+project's `stack.json` to skip it, since the stack already says what it
+runs. An agent-stacks without stack.json support ignores the variable.
+The variable reaches what the launcher starts, not a server, such as
+tmux, that was already running.
 
 Without a pinned harness that first line is absent.
 
@@ -451,10 +452,13 @@ execs the agent pointed at it. Each adapter does that differently:
 To see what a stack holds without launching anything, run the
 `agent-stacks` from this repo against the stack's `share`. The stack
 carries its own copy for the launcher but does not put it on your PATH,
-so reach for it through `nix run`:
+so reach for it through `nix run`. Setting
+`AGENT_STACKS_STACK_FILE=none` as the launcher does keeps a project's
+`stack.json` out of the report:
 
 ```sh
-nix run github:agent-stacks/agent-pkgs#agent-stacks -- \
+AGENT_STACKS_STACK_FILE=none \
+  nix run github:agent-stacks/agent-pkgs#agent-stacks -- \
   --dir ./result/share doctor
 ```
 

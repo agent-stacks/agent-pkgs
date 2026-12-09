@@ -72,11 +72,11 @@ doctor) started from inside the session reads no stack.json either,
 unless the agent keeps it from its shell commands, as Codex's
 `shell_environment_policy` can.
 
-A session started by a long-running server that was already running,
-such as a shared tmux server or a desktop app that was already open,
-does not get the variable and can read a stack.json. A server that a
-built stack starts carries the variable to its later sessions until
-it restarts.
+A session started by a server that was already running, such as a
+shared tmux server or a desktop app that was already open, does not
+get the variable and can read a stack.json. A server that a built
+stack starts carries the variable to its later sessions until it
+restarts.
 
 ## Model roles
 
