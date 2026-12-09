@@ -840,11 +840,18 @@
                 name = "skip-stack";
                 harness = "claude";
               } // extra);
+              # A gateway that is never started: the launcher only exports it.
+              gateway = (pkgs.writeShellScriptBin "agent-gateway-fake" "").overrideAttrs (old: {
+                passthru = (old.passthru or { }) // {
+                  agentGateway = { formats = [ "gguf" ]; platforms = systems; };
+                };
+              });
               stacks = [
                 (call { })
                 (call {
                   harness = "${pkgs.writeShellScriptBin "claude" ""}/bin/claude";
                   modelRoles = { default = "qwen3-8b"; };
+                  inherit gateway;
                 })
               ];
               # Stands in for agent-stacks and prints the variable.
@@ -866,7 +873,7 @@
           # modelRoles reaches launch as AGENT_STACKS_MODEL_ROLES, which
           # the launcher exports (agent-stacks ADR 0054, "Launch runs
           # each model role on the model the stack declares"); a stack with
-          # none exports nothing, and a role or model that cannot be
+          # none does not export it, and a role or model that cannot be
           # written into the variable fails evaluation.
           stack-model-roles =
             let

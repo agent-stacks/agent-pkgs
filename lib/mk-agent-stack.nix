@@ -418,8 +418,7 @@ stdenvNoCC.mkDerivation ({
     platforms = lib.platforms.all;
   };
 } // lib.optionalAttrs (checkedGateway != null) {
-  # Attributes a stack with no gateway does not have, so its
-  # derivation is unchanged.
+  # Attributes only a stack with a gateway has.
   inherit gatewayText;
   passAsFile = [ "launcherText" "gatewayText" ];
 } // lib.optionalAttrs (checkedGateway != null && buildCheckedModels != [ ]) {
