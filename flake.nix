@@ -830,9 +830,9 @@
               touch $out
             '');
 
-          # A built stack reads no stack.json: its launcher tells launch
-          # to skip the file, even one the caller names, whatever else
-          # the launcher exports.
+          # A built stack reads no project stack.json: its launcher tells
+          # launch to skip the file when the caller set no other, whatever
+          # else the launcher exports. A file the caller names is kept.
           stack-skips-stack-file =
             let
               lib' = mkLib pkgs;
@@ -859,13 +859,21 @@
                 printf '%s\n' "$AGENT_STACKS_STACK_FILE"
               '';
             in
-            pkgs.runCommand "stack-skips-stack-file" { } (nixpkgs.lib.concatMapStrings (stack: ''
-              got=$(AGENT_STACKS_STACK_FILE=/elsewhere/stack.json \
-                AGENT_STACKS_BIN=${fakeAgentStacks} ${stack}/bin/skip-stack)
-              if [ "$got" != none ]; then
-                echo "${stack}: launch got AGENT_STACKS_STACK_FILE=$got"
-                exit 1
-              fi
+            pkgs.runCommand "stack-skips-stack-file" { } (''
+              unset AGENT_STACKS_STACK_FILE
+              export AGENT_STACKS_BIN=${fakeAgentStacks}
+              expect() {
+                if [ "$3" != "$2" ]; then
+                  echo "$1: launch got AGENT_STACKS_STACK_FILE='$3', want '$2'"
+                  exit 1
+                fi
+              }
+            '' + nixpkgs.lib.concatMapStrings (stack: ''
+              launcher=${stack}/bin/skip-stack
+              expect "$launcher, unset" none "$($launcher)"
+              expect "$launcher, empty" none "$(AGENT_STACKS_STACK_FILE= $launcher)"
+              expect "$launcher, a path" /elsewhere/stack.json \
+                "$(AGENT_STACKS_STACK_FILE=/elsewhere/stack.json $launcher)"
             '') stacks + ''
               touch $out
             '');

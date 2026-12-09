@@ -414,7 +414,7 @@ explains how the launcher works:
 
 ```sh
 export PATH="/nix/store/…-claude-code-…/bin:$PATH"
-export AGENT_STACKS_STACK_FILE=none
+export AGENT_STACKS_STACK_FILE="${AGENT_STACKS_STACK_FILE:-none}"
 exec "${AGENT_STACKS_BIN:-/nix/store/…-agent-stacks-bin-…/bin/agent-stacks}" \
   --dir "/nix/store/…-agent-stack-caveman-stack-0/share" \
   launch claude -- "$@"
@@ -427,9 +427,10 @@ has one on PATH, points it at its own `share`, and names the agent.
 Arguments you pass reach the agent verbatim — `./result/bin/caveman-stack
 --version` prints the pinned agent's version. `AGENT_STACKS_BIN` overrides the
 pinned agent-stacks, which is how you run a stack against a local build.
-`AGENT_STACKS_STACK_FILE=none` tells an agent-stacks that reads a
-project's `stack.json` to skip it, since the stack already says what it
-runs. An agent-stacks without stack.json support ignores the variable.
+`AGENT_STACKS_STACK_FILE=none`, set unless you name a file yourself,
+tells an agent-stacks that reads a project's `stack.json` to skip it,
+since the stack already says what it runs. An agent-stacks without
+stack.json support ignores the variable.
 The variable reaches what the launcher starts, not a server, such as
 tmux, that was already running.
 

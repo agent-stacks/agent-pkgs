@@ -56,10 +56,11 @@ An agent-stacks with stack.json support lets a project keep default
 launch settings in `stack.json`, in the project folder beside `.flox`.
 `agent-stacks launch` reads that file while the project's environment
 is active. A built stack already says what it runs, so its launcher
-exports `AGENT_STACKS_STACK_FILE=none`, which tells launch to read no
-stack.json. It replaces any value the caller set, so neither the
-project's file nor one the caller names changes what the launcher
-starts. An agent-stacks without stack.json support ignores the
+exports `AGENT_STACKS_STACK_FILE=none` when the caller has not set the
+variable, which tells launch to read no stack.json, so the project's
+file does not change what the launcher starts. A file the caller names
+on purpose is kept. An empty value counts as unset, as it does in
+agent-stacks. An agent-stacks without stack.json support ignores the
 variable.
 
 Only the file is skipped. Variables the project's environment sets,
