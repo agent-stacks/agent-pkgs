@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "azure",
-      "dir": "/nix/store/i88lf2zcpl9hki9wr74vagwkc71rzl18-agent-plugin-azure-1.2.133/share/agent-plugins/azure",
+      "dir": "/nix/store/2wwym63cpsp18i63j9na5aznvcd0mw7c-agent-plugin-azure-1.2.146/share/agent-plugins/azure",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -20,6 +20,7 @@
           "skills/azure-aigateway",
           "skills/azure-app-onboard",
           "skills/azure-app-onboard-prereq",
+          "skills/azure-appservice-deploy",
           "skills/azure-cloud-migrate",
           "skills/azure-compliance",
           "skills/azure-compute",
@@ -40,8 +41,7 @@
           "skills/discover-azure-skills",
           "skills/entra-agent-id",
           "skills/entra-app-registration",
-          "skills/microsoft-foundry",
-          "skills/python-appservice-deploy"
+          "skills/microsoft-foundry"
         ],
         "validated": [
           "plugin.json"
@@ -220,11 +220,11 @@
         },
         {
           "path": "skills/azure-ai",
-          "score": 93,
-          "risk": 7,
-          "status": "incomplete",
+          "score": 49,
+          "risk": 51,
+          "status": "do not install",
           "partial": true,
-          "coverage": 84.9,
+          "coverage": 82.8,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -234,7 +234,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/azure-ai/SKILL.md",
-              "line": 30
+              "line": 34
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/azure-ai/SKILL.md",
+              "line": 39
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/azure-ai/references/api-version-retirement.md",
+              "line": 0
             },
             {
               "reason": "static_parse_limit",
@@ -268,7 +278,17 @@
             },
             {
               "reason": "static_parse_limit",
+              "path": "skills/azure-ai/scripts/check-request-shape.mjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
               "path": "skills/azure-ai/scripts/inspect-document-input.mjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/azure-ai/scripts/inspect-image-input.mjs",
               "line": 0
             },
             {
@@ -279,6 +299,16 @@
             {
               "reason": "static_parse_limit",
               "path": "skills/azure-ai/scripts/sanitize-har.mjs",
+              "line": 0
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/azure-ai/scripts/scan-ai-api-versions.mjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/azure-ai/scripts/scan-ai-api-versions.mjs",
               "line": 0
             },
             {
@@ -293,17 +323,71 @@
             },
             {
               "reason": "static_parse_limit",
+              "path": "skills/azure-ai/scripts/validate-language-request.mjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
               "path": "skills/azure-ai/scripts/validate-search-schema.mjs",
               "line": 0
             }
           ],
           "findings": [
             {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/azure-ai/references/translator/text-translation-request-and-auth.md",
+              "line": 87
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/azure-ai/scripts/check-request-shape.mjs",
+              "line": 284
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/azure-ai/scripts/check-request-shape.mjs",
+              "line": 289
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/azure-ai/scripts/scan-ai-api-versions.mjs",
+              "line": 17
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/azure-ai/scripts/scan-ai-api-versions.mjs",
+              "line": 75
+            },
+            {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/azure-ai/references/speech/logging-apis.md",
               "line": 71
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/azure-ai/scripts/check-request-shape.mjs",
+              "line": 224
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/azure-ai/scripts/scan-ai-api-versions.mjs",
+              "line": 54
             }
           ],
           "suppressed": [
@@ -314,6 +398,14 @@
               "file": "skills/azure-ai/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/azure-ai/SKILL.md",
+              "line": 42,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -751,7 +843,7 @@
               "severity": "HIGH",
               "message": "Direct Prompt Extraction",
               "file": "skills/azure-app-onboard-prereq/references/prereq-schemas.ts",
-              "line": 23
+              "line": 24
             },
             {
               "id": "RP1",
@@ -772,28 +864,28 @@
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/azure-app-onboard-prereq/references/dependency-compatibility.md",
-              "line": 124
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/azure-app-onboard-prereq/references/dependency-compatibility.md",
-              "line": 125
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/azure-app-onboard-prereq/references/dependency-compatibility.md",
               "line": 126
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/azure-app-onboard-prereq/references/dependency-compatibility.md",
+              "line": 127
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/azure-app-onboard-prereq/references/dependency-compatibility.md",
+              "line": 128
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/azure-app-onboard-prereq/references/prereq-schemas.ts",
-              "line": 59
+              "line": 60
             }
           ],
           "suppressed": [
@@ -811,6 +903,129 @@
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/azure-app-onboard-prereq/SKILL.md",
               "line": 69,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
+          "path": "skills/azure-appservice-deploy",
+          "score": 39,
+          "risk": 61,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 88.5,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/azure-appservice-deploy/SKILL.md",
+              "line": 7
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/azure-appservice-deploy/SKILL.md",
+              "line": 14
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/azure-appservice-deploy/SKILL.md",
+              "line": 21
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/azure-appservice-deploy/SKILL.md",
+              "line": 22
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/azure-appservice-deploy/references/create-app.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/azure-appservice-deploy/references/deploy-azcli.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/azure-appservice-deploy/references/post-deploy-message.md",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/azure-appservice-deploy/references/php/package.md",
+              "line": 14
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/azure-appservice-deploy/references/php/package.md",
+              "line": 14
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/azure-appservice-deploy/references/php/package.md",
+              "line": 18
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/azure-appservice-deploy/references/dotnet/startup-commands.md",
+              "line": 5
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/azure-appservice-deploy/references/nodejs/detect.md",
+              "line": 42
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/azure-appservice-deploy/references/php/detect.md",
+              "line": 41
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/azure-appservice-deploy/SKILL.md",
+              "line": 20,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/azure-appservice-deploy/SKILL.md",
+              "line": 22,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/azure-appservice-deploy/SKILL.md",
+              "line": 23,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/azure-appservice-deploy/SKILL.md",
+              "line": 27,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -4015,7 +4230,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 87,
+          "coverage": 87.4,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -4025,12 +4240,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 52
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 59
+              "line": 54
             },
             {
               "reason": "reference_missing",
@@ -4040,17 +4250,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 131
+              "line": 63
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 132
+              "line": 133
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 146
+              "line": 134
             },
             {
               "reason": "reference_missing",
@@ -4060,32 +4270,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 153
+              "line": 150
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 162
+              "line": 155
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 166
+              "line": 164
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 188
+              "line": 168
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 199
+              "line": 190
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 203
+              "line": 201
             },
             {
               "reason": "reference_missing",
@@ -4100,42 +4310,47 @@
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 213
+              "line": 209
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 222
+              "line": 215
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 230
+              "line": 224
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 233
+              "line": 232
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 239
+              "line": 235
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 249
+              "line": 241
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 267
+              "line": 251
             },
             {
               "reason": "reference_missing",
               "path": "skills/microsoft-foundry/SKILL.md",
-              "line": 306
+              "line": 269
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/microsoft-foundry/SKILL.md",
+              "line": 308
             },
             {
               "reason": "static_parse_limit",
@@ -4259,11 +4474,6 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/microsoft-foundry/foundry-agent/troubleshoot/troubleshoot.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
               "path": "skills/microsoft-foundry/models/deploy-model/customize/references/customize-workflow.md",
               "line": 0
             },
@@ -4322,14 +4532,14 @@
               "severity": "HIGH",
               "message": "Exfiltration Commands",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 51
+              "line": 53
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 166
+              "line": 168
             },
             {
               "id": "PE3",
@@ -4469,7 +4679,7 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 151
+              "line": 153
             },
             {
               "id": "AST6",
@@ -4511,21 +4721,21 @@
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/microsoft-foundry/finetuning/scripts/submit_training.py",
-              "line": 84
+              "line": 85
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/microsoft-foundry/foundry-agent/create/create-hosted.md",
-              "line": 62
+              "line": 64
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/microsoft-foundry/foundry-agent/create/create-hosted.md",
-              "line": 115
+              "line": 118
             },
             {
               "id": "EA2",
@@ -4539,7 +4749,7 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/microsoft-foundry/foundry-agent/create/quick-start-hosted.md",
-              "line": 70
+              "line": 71
             },
             {
               "id": "EA2",
@@ -4567,7 +4777,21 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/microsoft-foundry/foundry-agent/create/quick-start-hosted.md",
-              "line": 311
+              "line": 312
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/microsoft-foundry/foundry-agent/create/references/detect-existing-python-framework.md",
+              "line": 5
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/microsoft-foundry/references/standard-agent-setup.md",
+              "line": 37
             },
             {
               "id": "E1",
@@ -4860,13 +5084,6 @@
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
-              "file": "skills/microsoft-foundry/references/standard-agent-setup.md",
-              "line": 37
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
               "file": "skills/microsoft-foundry/resource/private-network/references/deploy.md",
               "line": 26
             },
@@ -4913,7 +5130,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 51,
+              "line": 35,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -4921,7 +5138,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 54,
+              "line": 53,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -4929,7 +5146,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 57,
+              "line": 56,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -4937,7 +5154,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 60,
+              "line": 62,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -4945,7 +5162,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 65,
+              "line": 67,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -4953,15 +5170,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 80,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 88,
+              "line": 82,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -4977,7 +5186,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 99,
+              "line": 92,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -4985,15 +5194,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 100,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 102,
+              "line": 101,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -5009,126 +5210,23 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/microsoft-foundry/SKILL.md",
-              "line": 138,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
-        },
-        {
-          "path": "skills/python-appservice-deploy",
-          "score": 85,
-          "risk": 15,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 46.2,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/python-appservice-deploy/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/python-appservice-deploy/SKILL.md",
-              "line": 14
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/python-appservice-deploy/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/python-appservice-deploy/references/create-app.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/python-appservice-deploy/references/deploy-azcli.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/python-appservice-deploy/references/detect.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/python-appservice-deploy/references/errors.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/python-appservice-deploy/references/post-deploy-message.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/python-appservice-deploy/scripts/retry-az-create.ps1",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/python-appservice-deploy/scripts/retry-az-create.sh",
-              "line": 0
-            }
-          ],
-          "findings": [
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/python-appservice-deploy/references/deploy-azcli.md",
-              "line": 91
-            }
-          ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/python-appservice-deploy/SKILL.md",
-              "line": 20,
+              "line": 104,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
-              "file": "skills/python-appservice-deploy/SKILL.md",
-              "line": 21,
+              "file": "skills/microsoft-foundry/SKILL.md",
+              "line": 104,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
-              "file": "skills/python-appservice-deploy/SKILL.md",
-              "line": 22,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/python-appservice-deploy/SKILL.md",
-              "line": 23,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/python-appservice-deploy/SKILL.md",
-              "line": 27,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/python-appservice-deploy/SKILL.md",
-              "line": 40,
+              "file": "skills/microsoft-foundry/SKILL.md",
+              "line": 140,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -5144,7 +5242,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-07T17:28:03Z"
+      "checkedAt": "2026-12-08T22:39:02Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
