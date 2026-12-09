@@ -52,14 +52,18 @@ AGENT_STACKS_BIN=./agent-stacks ./result/bin/my-stack
 
 ## A project's stack.json
 
-A project can keep default launch settings in a `stack.json` at its
-Flox environment's root, and `agent-stacks launch` reads it when
-that environment is active. A built stack already says what it runs,
-so the launcher exports `AGENT_STACKS_STACK_FILE=none`: launch then
-reads no stack.json, and a project's sandbox, model or plugins never
-reach the stack. The launcher sets it whatever the caller set.
+A coming agent-stacks release lets a project keep default launch
+settings in `stack.json`, in the project folder beside `.flox`.
+`agent-stacks launch` reads that file while the project's environment
+is active. A built stack already says what it runs, so its launcher
+exports `AGENT_STACKS_STACK_FILE=none`, which tells launch to read no
+stack.json. It replaces any value the caller set, so neither the
+project's file nor one the caller names changes the stack.
 
-An agent-stacks without stack.json support ignores the variable.
+The variable stays set for the agent and whatever it runs, so an
+`agent-stacks launch` started from inside the session reads no
+stack.json either. The build this set pins as `pkgs/agent-stacks`
+has no stack.json support yet and ignores the variable.
 
 ## Model roles
 
@@ -188,8 +192,9 @@ error: mkAgentStack: stack 'my-stack' carries models gateway
   model 'qwen3-8b' is gguf, and gateway 'agent-gateway-omlx' loads mlx
 ```
 
-With neither argument the stack is the same derivation as before
-they existed.
+With neither argument the stack has no `share/agent-models` and no
+`bin/<name>-gateway`, and its launcher does not export
+`AGENT_STACKS_GATEWAY`.
 
 ## The harness
 

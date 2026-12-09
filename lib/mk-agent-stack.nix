@@ -128,10 +128,10 @@ let
   + lib.optionalString (checkedGateway != null) ''
     export AGENT_STACKS_GATEWAY=${lib.escapeShellArg gatewayBin}
   ''
-  # A built stack already says what it runs, so launch must not take
-  # the sandbox, model or plugins from a stack.json in the project it
-  # is started in. An agent-stacks without stack.json support ignores
-  # the variable.
+  # A built stack already says what it runs, so it takes no settings
+  # from a stack.json, neither the project's nor one the caller names:
+  # `none` tells launch to read none. An agent-stacks without
+  # stack.json support ignores the variable.
   + ''
     export AGENT_STACKS_STACK_FILE=none
     exec ${agentStacksBin} \

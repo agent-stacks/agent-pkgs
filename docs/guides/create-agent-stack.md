@@ -427,8 +427,9 @@ has one on PATH, points it at its own `share`, and names the agent.
 Arguments you pass reach the agent verbatim — `./result/bin/caveman-stack
 --version` prints the pinned agent's version. `AGENT_STACKS_BIN` overrides the
 pinned agent-stacks, which is how you run a stack against a local build.
-`AGENT_STACKS_STACK_FILE=none` keeps launch from reading a `stack.json` in
-the project you start the stack in, since the stack already says what it runs.
+`AGENT_STACKS_STACK_FILE=none` tells an agent-stacks that reads a project's
+`stack.json` to skip it, since the stack already says what it runs. The pinned
+build has no stack.json support yet.
 
 Without a pinned harness that first line is absent.
 

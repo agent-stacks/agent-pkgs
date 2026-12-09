@@ -801,8 +801,7 @@
           # no other: its agents and its desktop apps
           # (`supported_names` in agent-stacks'
           # crates/agent-stacks/src/launch/agent.rs). The launcher hands
-          # the name to launch as it was given, and tells launch to skip
-          # any stack.json, even one the caller names.
+          # the name to launch as it was given.
           stack-agents =
             let
               lib' = mkLib pkgs;
@@ -821,19 +820,46 @@
                 "claude-code-desktop"
               ];
               refused = h: !(builtins.tryEval (call h).drvPath).success;
-              # An agent-stacks that prints the stack file launch would read.
-              stackFile = pkgs.writeShellScript "print-stack-file" ''
-                printf '%s\n' "$AGENT_STACKS_STACK_FILE"
-              '';
             in
             assert refused "claude-code";
             assert refused "opencode3";
             assert refused "/nix/store/x/bin/claude-desktop";
             pkgs.runCommand "stack-agents" { } (nixpkgs.lib.concatMapStrings (agent: ''
               grep -q ' launch ${agent} -- "\$@"$' ${call agent}/bin/agent-stack
-              [ "$(AGENT_STACKS_STACK_FILE=/elsewhere/stack.json AGENT_STACKS_BIN=${stackFile} \
-                ${call agent}/bin/agent-stack)" = none ]
             '') agents + ''
+              touch $out
+            '');
+
+          # A built stack reads no stack.json: its launcher tells launch
+          # to skip the file, even one the caller names, whatever else
+          # the launcher exports.
+          stack-skips-stack-file =
+            let
+              lib' = mkLib pkgs;
+              call = extra: lib'.mkAgentStack ({
+                name = "skip-stack";
+                harness = "claude";
+              } // extra);
+              stacks = [
+                (call { })
+                (call {
+                  harness = "${pkgs.writeShellScriptBin "claude" ""}/bin/claude";
+                  modelRoles = { default = "qwen3-8b"; };
+                })
+              ];
+              # Stands in for agent-stacks and prints the variable.
+              fakeAgentStacks = pkgs.writeShellScript "agent-stacks-fake" ''
+                printf '%s\n' "$AGENT_STACKS_STACK_FILE"
+              '';
+            in
+            pkgs.runCommand "stack-skips-stack-file" { } (nixpkgs.lib.concatMapStrings (stack: ''
+              got=$(AGENT_STACKS_STACK_FILE=/elsewhere/stack.json \
+                AGENT_STACKS_BIN=${fakeAgentStacks} ${stack}/bin/skip-stack)
+              if [ "$got" != none ]; then
+                echo "${stack}: launch got AGENT_STACKS_STACK_FILE=$got"
+                exit 1
+              fi
+            '') stacks + ''
               touch $out
             '');
 
