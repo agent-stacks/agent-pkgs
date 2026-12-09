@@ -58,11 +58,12 @@ launch settings in `stack.json`, in the project folder beside `.flox`.
 is active. A built stack already says what it runs, so its launcher
 exports `AGENT_STACKS_STACK_FILE=none`, which tells launch to read no
 stack.json. It replaces any value the caller set, so neither the
-project's file nor one the caller names changes the stack. An
-agent-stacks without stack.json support ignores the variable.
+project's file nor one the caller names changes the stack, with one
+exception for agent-deck, below. An agent-stacks without stack.json
+support ignores the variable.
 
 Only the file is skipped. Variables the project's environment sets,
-such as `AGENT_STACKS_MODEL_URL` or `AGENT_STACKS_SANDBOX_OPTIONS`,
+such as `AGENT_STACKS_MODEL_URL` or `AGENT_STACKS_DEFAULT_MODEL`,
 still reach launch.
 
 The variable stays set in the agent's environment, so an
@@ -74,9 +75,14 @@ that inherit the agent's environment, so there are limits:
   `shell_environment_policy` can;
 - Claude's desktop app, when it was already open, keeps the
   environment it started with, since launch only brings it to the
-  front;
-- agent-deck runs its sessions on a tmux server, and a server that was
-  already running may keep the environment it started with.
+  front.
+
+The agent-deck exception reaches the stack itself. Its claude sessions
+are `agent-stacks launch claude` runs of their own, on one tmux server
+per project. A server that was already running, such as one a plain
+`agent-stacks launch agent-deck` started, may keep the environment it
+started with, and then a built agent-deck stack's own sessions can
+read the project's stack.json.
 
 ## Model roles
 

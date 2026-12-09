@@ -418,7 +418,7 @@ stdenvNoCC.mkDerivation ({
     platforms = lib.platforms.all;
   };
 } // lib.optionalAttrs (checkedGateway != null) {
-  # Attributes only a stack with a gateway has.
+  # A stack with a gateway also writes its gateway script to a file.
   inherit gatewayText;
   passAsFile = [ "launcherText" "gatewayText" ];
 } // lib.optionalAttrs (checkedGateway != null && buildCheckedModels != [ ]) {
