@@ -1,7 +1,8 @@
 """What lib/agent-gateway's serve does with a server that misbehaves,
 which no real server in the agent-gateway-* builds can be made to do:
-one that ignores SIGTERM, one that never answers, and a reload that
-fails while the backend prepares it.
+one that ignores SIGTERM, one that never answers, a reload that fails
+while the backend prepares it, and a backend whose started hook (run
+once the server answers, before ready) fails.
 
   python3 serve_test.py <dir holding agent_gateway.py>
 
@@ -69,6 +70,12 @@ BACKEND.write_text(textwrap.dedent(f"""\
         return [sys.executable, {str(SERVER)!r}, str(port), os.environ["STUB_PIDFILE"]], None
     def reload(base, state, server_args):
         pass
+    def started(base, state, server_args):
+        if os.environ.get("STUB_STARTED_FILE"):
+            with open(os.environ["STUB_STARTED_FILE"], "a") as f:
+                f.write(base + "\\n")
+        if os.environ.get("STUB_STARTED_FAIL"):
+            raise RuntimeError("started failed on purpose")
     def status(base):
         return []
     if __name__ == "__main__":
@@ -191,6 +198,28 @@ gw.send_signal(signal.SIGTERM)
 gw.wait(timeout=15)
 if read("reload", "out") != "ready\n":
     fail(f"stdout holds more than ready: {read('reload', 'out')!r}")
+
+# --- started runs once the server answers, before ready -------------
+marker = WORK / "started.marker"
+gw, port, pidfile = start("started", STUB_STARTED_FILE=str(marker))
+wait_for(lambda: read("started", "out") == "ready\n", 30, "ready")
+if not marker.exists() or marker.read_text() != f"http://127.0.0.1:{port}\n":
+    fail(f"started was not run once with the server's base URL before ready: {marker.read_text() if marker.exists() else None!r}")
+gw.send_signal(signal.SIGTERM)
+gw.wait(timeout=15)
+
+# --- a started that fails stops the server: no ready, an error --------
+gw, port, pidfile = start("started-fail", STUB_STARTED_FAIL="1")
+pid = server_pid(pidfile)
+try:
+    code = gw.wait(timeout=15)
+except subprocess.TimeoutExpired:
+    gw.kill()
+    fail("serve kept running when started failed")
+out = read("started-fail", "out")
+if code == 0 or not out.startswith("error other ") or "started failed on purpose" not in out or "ready" in out:
+    fail(f"a failing started: exit {code}, stdout {out!r}")
+wait_for(lambda: not alive(pid), 5, "the server to be stopped after started failed")
 
 # --- a Flox environment that is not a stack carries no models ---------
 # Its share/agent-models is derived, not named, so its absence is said
