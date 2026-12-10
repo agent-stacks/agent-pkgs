@@ -31,3 +31,4 @@ A stack is built in three steps:
 | [create-agent-plugin.md](create-agent-plugin.md) | Create an agent-plugin package from an existing skills repository |
 | [create-agent-stack.md](create-agent-stack.md) | Create and use an agent-stack with harness and agent-plugins packages |
 | [run-hugging-face-models.md](run-hugging-face-models.md) | Run an agent on a local model: one a stack carries, or one downloaded with `hf download`, served by a model gateway |
+| [route-models-through-a-router.md](route-models-through-a-router.md) | Name models by role through a router, `agent-gateway-litellm`, so a role moves to another model with a change to the router's config alone |
