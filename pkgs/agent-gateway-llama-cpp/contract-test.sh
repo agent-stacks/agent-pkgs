@@ -3,12 +3,20 @@
 # describe, check on every kind of model directory, serve with a real
 # (tiny) GGUF, every protocol it names, status, and stopping cleanly.
 #
-#   bash contract-test.sh <path to agent-gateway-llama-cpp> <a small GGUF>
+#   bash contract-test.sh <path to agent-gateway-llama-cpp> <a small GGUF> \
+#     <platforms, as JSON> <acceleration, as JSON>
+#
+# The platforms and acceleration are what the package says describe
+# reports: they differ between the default build and the CUDA one. The
+# test itself runs on the CPU (`--device none`), so a CUDA build passes
+# it on a machine with no GPU and no driver.
 #
 # Needs jq, curl, python3 and coreutils on PATH, and a loopback interface.
 set -euo pipefail
 gw=$1
 gguf=$2
+want_platforms=$3
+want_acceleration=$4
 cd "$(mktemp -d)"
 root=$PWD
 export HOME=$root/home TMPDIR=$root/tmp
@@ -28,8 +36,12 @@ jq -e '.formats == ["gguf"]' d.json >/dev/null || fail "formats"
 jq -e '.defaultPort == 9931' d.json >/dev/null || fail "defaultPort"
 jq -e '.protocols | sort == ["anthropic-messages", "open-responses", "openai-chat-completions"]' d.json >/dev/null ||
   fail "protocols"
-jq -e '.platforms | index("aarch64-darwin") and index("x86_64-linux") and index("aarch64-linux")' d.json >/dev/null ||
-  fail "platforms"
+jq -e --argjson p "$want_platforms" '.platforms == $p' d.json >/dev/null ||
+  fail "platforms: $(jq -c .platforms d.json), not $want_platforms"
+# The GPU backends llama-server is built with: "metal" on macOS, "cuda"
+# for the CUDA build, none for the CPU-only Linux one.
+jq -e --argjson a "$want_acceleration" '.acceleration == $a' d.json >/dev/null ||
+  fail "acceleration: $(jq -c .acceleration d.json), not $want_acceleration"
 jq -e '.version | type == "string" and length > 0' d.json >/dev/null || fail "version"
 
 # --- a models dir with one of each kind -------------------------------

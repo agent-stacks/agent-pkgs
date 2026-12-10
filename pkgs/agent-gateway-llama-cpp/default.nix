@@ -19,8 +19,10 @@
 # unless the server arguments or LLAMA_ARG_CORS_ORIGINS name origins.
 #
 # The llama-server is nixpkgs' llama-cpp, as this flake pins it: Metal
-# on macOS. The build runs the contract on the built command against
-# that server, with a 1 MB GGUF, on the CPU.
+# on macOS, the CPU on Linux. With cudaSupport it is nixpkgs' CUDA build
+# instead, for Linux only: agent-gateway-llama-cpp-cuda. The build runs
+# the contract on the built command against that server, with a 1 MB
+# GGUF, on the CPU, so the CUDA build passes it with no GPU or driver.
 {
   lib,
   stdenvNoCC,
@@ -30,6 +32,9 @@
   jq,
   curl,
   coreutils,
+  # llama.cpp built with CUDA. Its CUDA libraries are unfree (the CUDA
+  # EULA), which the flake allows for this.
+  cudaSupport ? false,
 }:
 
 let
@@ -38,17 +43,30 @@ let
     url = "https://huggingface.co/ggml-org/models/resolve/499bc8821c6b12b4e53c5bffcb21ec206f212d81/tinyllamas/stories260K.gguf";
     hash = "sha256-Jwy6G9UQn0LQM1D2BAYCRWBGTbFzwOOH2R8EJtO9JW0=";
   };
-  # Where this set publishes it; llama-cpp itself builds for more.
-  platforms = [ "aarch64-darwin" "x86_64-linux" "aarch64-linux" ];
+  # nixpkgs' CUDA build of llama.cpp. ggml loads its CUDA backend at
+  # run time, from bin/libggml-cuda.so, and falls back to the CPU when
+  # it does not load: no NVIDIA driver, as in the build sandbox.
+  server = if cudaSupport then llama-cpp.override { cudaSupport = true; } else llama-cpp;
+  # Where this set publishes it; llama-cpp itself builds for more. CUDA
+  # is Linux only.
+  platforms =
+    if cudaSupport then [ "x86_64-linux" "aarch64-linux" ]
+    else [ "aarch64-darwin" "x86_64-linux" "aarch64-linux" ];
+  # The GPU backends llama-server is built with, which describe reports.
+  # It runs on the CPU whatever this says. Per system: Metal is on for
+  # nixpkgs' llama-cpp on macOS only.
+  acceleration =
+    if cudaSupport then [ "cuda" ]
+    else lib.optional stdenvNoCC.hostPlatform.isDarwin "metal";
   # What llama-server loads. describe reports it, and mkAgentStack
   # checks a stack's models against it (ADR 0031).
   formats = [ "gguf" ];
 in
 stdenvNoCC.mkDerivation {
-  pname = "agent-gateway-llama-cpp";
+  pname = "agent-gateway-llama-cpp" + lib.optionalString cudaSupport "-cuda";
   # The gateway's own version is the server's: it carries nothing else
   # that changes.
-  inherit (llama-cpp) version;
+  inherit (server) version;
 
   dontUnpack = true;
 
@@ -56,9 +74,10 @@ stdenvNoCC.mkDerivation {
     runHook preInstall
     mkdir -p $out/bin $out/libexec/agent-gateway-llama-cpp
     substitute ${./gateway.py} $out/libexec/agent-gateway-llama-cpp/gateway.py \
-      --replace-fail '@llamaServer@' '${lib.getExe' llama-cpp "llama-server"}' \
-      --replace-fail '@version@' '${llama-cpp.version}' \
+      --replace-fail '@llamaServer@' '${lib.getExe' server "llama-server"}' \
+      --replace-fail '@version@' '${server.version}' \
       --replace-fail '@platforms@' '${builtins.toJSON platforms}' \
+      --replace-fail '@acceleration@' '${builtins.toJSON acceleration}' \
       --replace-fail '@formats@' '${builtins.toJSON formats}'
     # The contract, shared with the other agent-gateway-* packages.
     cp ${../../lib/agent-gateway/agent_gateway.py} $out/libexec/agent-gateway-llama-cpp/agent_gateway.py
@@ -75,20 +94,27 @@ stdenvNoCC.mkDerivation {
   nativeInstallCheckInputs = [ jq curl coreutils python3 ];
   installCheckPhase = ''
     runHook preInstallCheck
-    bash ${./contract-test.sh} $out/bin/agent-gateway-llama-cpp ${stories260K}
+  '' + lib.optionalString cudaSupport ''
+    # A CUDA build, not the CPU one under another name: the backend ggml
+    # loads when a GPU is there.
+    [ -e ${server}/bin/libggml-cuda.so ] || { echo "no libggml-cuda.so in ${server}/bin" >&2; exit 1; }
+  '' + ''
+    bash ${./contract-test.sh} $out/bin/agent-gateway-llama-cpp ${stories260K} \
+      ${lib.escapeShellArg (builtins.toJSON platforms)} ${lib.escapeShellArg (builtins.toJSON acceleration)}
     runHook postInstallCheck
   '';
   # The contract test talks to llama-server on loopback.
   __darwinAllowLocalNetworking = true;
 
   passthru = {
-    inherit llama-cpp;
+    llama-cpp = server;
     # What a stack reads at evaluation, without building the gateway.
-    agentGateway = { inherit formats platforms; };
+    agentGateway = { inherit formats platforms acceleration; };
   };
 
   meta = {
-    description = "Model gateway that serves GGUF models with llama.cpp's llama-server";
+    description = "Model gateway that serves GGUF models with llama.cpp's llama-server"
+      + lib.optionalString cudaSupport ", built with CUDA";
     license = lib.licenses.mit;
     mainProgram = "agent-gateway-llama-cpp";
     inherit platforms;
