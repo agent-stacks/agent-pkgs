@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "security-guidance",
-      "dir": "/nix/store/kydvdv1hl0q1pq9sj614bx9r5sh93bma-agent-plugin-security-guidance-2.0.23/share/agent-plugins/security-guidance",
+      "dir": "/nix/store/i3cqbyllrjdidzlcgzk42z4nl9ava05i-agent-plugin-security-guidance-2.0.23/share/agent-plugins/security-guidance",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -32,7 +32,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 42.9,
+          "coverage": 40,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -61,6 +61,11 @@
             },
             {
               "reason": "static_parse_limit",
+              "path": "com.anthropic.claude-code/hooks/key_scan.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
               "path": "com.anthropic.claude-code/hooks/llm.py",
               "line": 0
             },
@@ -84,254 +89,275 @@
             {
               "id": "TT3",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'request' from os.environ.get (line 814, credential/environment) → urllib.request.urlopen (network output)",
+              "message": "Tainted flow: 'request' from os.environ.get (line 833, credential/environment) → urllib.request.urlopen (network output)",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 424
+              "line": 443
             },
             {
               "id": "E2",
               "severity": "HIGH",
               "message": "Env Variable Harvesting",
               "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 631
+              "line": 781
             },
             {
               "id": "P6",
               "severity": "HIGH",
               "message": "Direct Prompt Extraction",
               "file": "com.anthropic.claude-code/hooks/extensibility.py",
-              "line": 314
+              "line": 317
             },
             {
               "id": "P6",
               "severity": "HIGH",
               "message": "Direct Prompt Extraction",
               "file": "com.anthropic.claude-code/hooks/extensibility.py",
-              "line": 337
+              "line": 340
             },
             {
               "id": "P6",
               "severity": "HIGH",
               "message": "Direct Prompt Extraction",
               "file": "com.anthropic.claude-code/hooks/extensibility.py",
-              "line": 434
+              "line": 437
             },
             {
               "id": "E2",
               "severity": "HIGH",
               "message": "Env Variable Harvesting",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 858
+              "line": 861
             },
             {
               "id": "E2",
               "severity": "HIGH",
               "message": "Env Variable Harvesting",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1381
+              "line": 1384
             },
             {
               "id": "E2",
               "severity": "HIGH",
               "message": "Env Variable Harvesting",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1426
+              "line": 1429
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2680
+              "line": 2683
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2685
+              "line": 2684
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "com.anthropic.claude-code/hooks/gitutil.py",
+              "line": 2839
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "com.anthropic.claude-code/hooks/gitutil.py",
+              "line": 2835
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "com.anthropic.claude-code/hooks/gitutil.py",
+              "line": 2840
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 2645
+              "line": 2666
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2684
+              "line": 2839
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2684
+              "line": 2840
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2685
+              "line": 2882
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2734
+              "line": 2940
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2743
+              "line": 2949
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2744
+              "line": 2950
             },
             {
               "id": "MP3",
               "severity": "HIGH",
               "message": "Memory Manipulation",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 3051
+              "line": 3286
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 3071
+              "line": 3306
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 191
+              "line": 210
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 51
+              "line": 55
             },
             {
               "id": "E2",
               "severity": "HIGH",
               "message": "Env Variable Harvesting",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1134
+              "line": 1153
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1868
+              "line": 1889
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1868
+              "line": 1889
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1896
+              "line": 1917
             },
             {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1880
+              "line": 1901
             },
             {
               "id": "AS2",
               "severity": "HIGH",
               "message": "MCP Config Access",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1882
+              "line": 1903
             },
             {
               "id": "SSRF1",
               "severity": "HIGH",
               "message": "Cloud Metadata Access",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1882
+              "line": 1903
             },
             {
               "id": "SSRF1",
               "severity": "HIGH",
               "message": "Cloud Metadata Access",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1894
+              "line": 1915
             },
             {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1902
+              "line": 1923
             },
             {
               "id": "P6",
               "severity": "HIGH",
               "message": "Direct Prompt Extraction",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 2198
+              "line": 2219
             },
             {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "com.anthropic.claude-code/hooks/patterns.py",
-              "line": 218
+              "line": 221
             },
             {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "com.anthropic.claude-code/hooks/patterns.py",
-              "line": 219
+              "line": 222
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "com.anthropic.claude-code/hooks/_base.py",
-              "line": 32
+              "line": 35
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "com.anthropic.claude-code/hooks/_base.py",
-              "line": 32
+              "line": 35
             },
             {
               "id": "TM3",
               "severity": "MEDIUM",
               "message": "Unsafe Defaults",
               "file": "com.anthropic.claude-code/hooks/_base.py",
-              "line": 115
+              "line": 122
             },
             {
               "id": "MP2",
@@ -345,490 +371,525 @@
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/diffstate.py",
-              "line": 579
+              "line": 596
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/diffstate.py",
-              "line": 632
+              "line": 649
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/diffstate.py",
-              "line": 720
+              "line": 737
             },
             {
               "id": "TM3",
               "severity": "MEDIUM",
               "message": "Unsafe Defaults",
               "file": "com.anthropic.claude-code/hooks/diffstate.py",
-              "line": 802
+              "line": 819
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/diffstate.py",
-              "line": 1181
+              "line": 1230
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 2551
+              "line": 2731
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/diffstate.py",
-              "line": 1521
+              "line": 1570
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 442
+              "line": 448
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 556
+              "line": 580
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 635
+              "line": 785
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 880
-            },
-            {
-              "id": "AST4",
-              "severity": "MEDIUM",
-              "message": "subprocess module call",
-              "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 925
+              "line": 1068
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/extensibility.py",
-              "line": 755
+              "line": 758
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 128
+              "line": 131
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 128
+              "line": 131
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 226
+              "line": 229
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 250
+              "line": 253
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 270
+              "line": 273
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 388
+              "line": 391
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 708
+              "line": 711
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1040
+              "line": 1043
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'top' from os.environ.get (line 1622, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'top' from os.environ.get (line 1675, credential/environment) → subprocess.run (code execution)",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1040
+              "line": 1043
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1099
+              "line": 1102
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1178
+              "line": 1181
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'top' from os.environ.get (line 1622, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'top' from os.environ.get (line 1675, credential/environment) → subprocess.run (code execution)",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1178
+              "line": 1181
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1273
+              "line": 1276
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1396
+              "line": 1399
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1673
+              "line": 1726
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1689
+              "line": 1742
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1712
+              "line": 1765
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1738
+              "line": 1791
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1755
+              "line": 1808
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1773
+              "line": 1826
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1794
+              "line": 1847
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1849
+              "line": 1902
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 1573
+              "line": 1597
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1877
+              "line": 1930
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1948
+              "line": 2001
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 1968
+              "line": 2021
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2044
+              "line": 2097
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2089
+              "line": 2142
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2140
+              "line": 2193
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2150
+              "line": 2203
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2167
+              "line": 2220
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 2474
+              "line": 2539
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/gitutil.py",
-              "line": 3130
+              "line": 3370
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "com.anthropic.claude-code/hooks/gitutil.py",
+              "line": 3476
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "com.anthropic.claude-code/hooks/gitutil.py",
+              "line": 3531
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "com.anthropic.claude-code/hooks/key_scan.py",
+              "line": 76
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1131
+              "line": 1150
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1874
+              "line": 1895
             },
             {
               "id": "TM3",
               "severity": "MEDIUM",
               "message": "Unsafe Defaults",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1880
+              "line": 1901
             },
             {
               "id": "TM3",
               "severity": "MEDIUM",
               "message": "Unsafe Defaults",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1880
+              "line": 1901
             },
             {
               "id": "TM3",
               "severity": "MEDIUM",
               "message": "Unsafe Defaults",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1880
+              "line": 1901
             },
             {
               "id": "TM3",
               "severity": "MEDIUM",
               "message": "Unsafe Defaults",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1933
+              "line": 1954
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: '_dd' from os.environ (line 2745, credential/environment) → open (file write)",
+              "message": "Tainted flow: '_dd' from os.environ (line 2766, credential/environment) → open (file write)",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 2747
+              "line": 2768
             },
             {
               "id": "EA1",
               "severity": "MEDIUM",
               "message": "Unrestricted Tool Access",
               "file": "com.anthropic.claude-code/hooks/patterns.py",
-              "line": 161
+              "line": 164
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/reporesolve.py",
-              "line": 412
+              "line": 416
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/reporesolve.py",
-              "line": 443
+              "line": 447
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 1075
+              "line": 1092
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 1588
+              "line": 1612
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
+              "line": 2026
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
+              "line": 2035
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 's' from os.environ.get (line 3668, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 's' from os.environ.get (line 3858, credential/environment) → subprocess.run (code execution)",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 2551
+              "line": 2731
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 2662
+              "line": 2814
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 2770
+              "line": 2922
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 2803
+              "line": 2955
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 2806
+              "line": 2958
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 2825
+              "line": 2977
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 3773
+              "line": 3963
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "com.anthropic.claude-code/hooks/security_reminder_hook.py",
-              "line": 3827
+              "line": 4017
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "com.anthropic.claude-code/hooks/session_state.py",
-              "line": 4
+              "line": 7
+            },
+            {
+              "id": "AST7",
+              "severity": "LOW",
+              "message": "Dynamic attribute access via getattr()",
+              "file": "com.anthropic.claude-code/hooks/key_scan.py",
+              "line": 332
             },
             {
               "id": "EA3",
               "severity": "LOW",
               "message": "Scope Creep",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1882
+              "line": 1903
             },
             {
               "id": "EA3",
               "severity": "LOW",
               "message": "Scope Creep",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 1913
+              "line": 1934
             },
             {
               "id": "AST7",
               "severity": "LOW",
               "message": "Dynamic attribute access via getattr()",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 2702
+              "line": 2723
             }
           ],
           "suppressed": []
@@ -844,7 +905,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-09T15:57:08Z"
+      "checkedAt": "2026-12-10T00:04:09Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
