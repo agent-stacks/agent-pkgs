@@ -103,6 +103,10 @@ reviewed pull request.
 packages"). The hourly replay re-imports them with the plugins, to
 the repository's newer commit, once the pinned `agent-stacks` can
 import `hf:`; until then it skips them and says so.
+`agent-gateway-llama-cpp-cuda` is `agent-gateway-llama-cpp` over
+nixpkgs' CUDA build of llama.cpp, for Linux; the package set allows
+the CUDA EULA its CUDA libraries are under
+([ADR 0032](../decisions/0032-the-cuda-gateway-is-a-package-of-its-own.md)).
 `agent-stack-claude-qwen3-8b` is a stack written by hand: Claude Code
 on Qwen3 8B, the MLX model and `agent-gateway-omlx` on aarch64-darwin
 and the GGUF one and `agent-gateway-llama-cpp` elsewhere.
