@@ -79,8 +79,9 @@ yourself.
   ```
 
 - For `agent-gateway-omlx`: a Mac with Apple silicon and macOS 15 or
-  later. `agent-gateway-llama-cpp` runs on macOS and Linux, and
-  `agent-gateway-llama-cpp-cuda` on Linux with an NVIDIA GPU.
+  later. `agent-gateway-llama-cpp` and `agent-gateway-ollama` run on
+  macOS and Linux, and `agent-gateway-llama-cpp-cuda` on Linux with an
+  NVIDIA GPU.
 - `agent-stacks` 0.10.0-331 or later, for step 3: the build this set
   pins as `.#agent-stacks` is one. Launch finds a model gateway from
   that build on; older ones have no `--model-url` and do not read
@@ -94,6 +95,7 @@ Pick the format your gateway serves:
 | ------- | ------ | ------------------ |
 | `agent-gateway-llama-cpp` | GGUF | `Qwen/Qwen3-8B-GGUF` |
 | `agent-gateway-omlx` | MLX | `mlx-community/Qwen3-8B-4bit` |
+| `agent-gateway-ollama` | GGUF | `Qwen/Qwen3-8B-GGUF` |
 
 A GGUF repository usually holds one file per quantisation. Name the
 one you want, or `hf download` fetches all of them:
@@ -200,6 +202,29 @@ curl -s http://127.0.0.1:8000/v1/models | jq -r '.data[].id'
 mlx-community--Qwen3-8B-4bit
 ```
 
+`agent-gateway-ollama` serves the same GGUF files with Ollama, at
+Ollama's own port, 11434:
+
+```sh
+nix profile install github:agent-stacks/agent-pkgs#agent-gateway-ollama
+agent-gateway-ollama serve
+curl -s http://127.0.0.1:11434/v1/models | jq -r '.data[].id'
+```
+
+```text
+Qwen/Qwen3-8B-GGUF:Q4_K_M
+```
+
+Ollama reads models from its own store alone, so the gateway imports
+each GGUF into a store of its own before it says it is ready: a link
+to the file in the cache, named by its sha256, and an `ollama create`
+from it. Nothing is copied. The cache names each file by its sha256,
+so the gateway hashes a file only when it does not (a model in a
+folder of your own). When Ollama.app already runs on 11434, `serve`
+cannot listen there: stop the app, or pass `--listen
+127.0.0.1:<port>`. Launch can use the app as it is, with the models
+it holds ([below](#ollama-you-already-run)).
+
 Leave the gateway running in its own terminal. A model you download
 while it runs is listed once you send it `SIGHUP`
 (`kill -HUP <pid>`), or after a restart.
@@ -247,7 +272,12 @@ To let a browser client in, name its origins:
 ```sh
 agent-gateway-llama-cpp serve -- --cors-origins https://chat.example.com
 AGENT_GATEWAY_OMLX_CORS_ORIGINS=https://chat.example.com agent-gateway-omlx serve
+OLLAMA_ORIGINS=https://chat.example.com agent-gateway-ollama serve
 ```
+
+Ollama's own rules need no closing: it refuses an origin other than
+`localhost`, `127.0.0.1`, an app or an editor's web view unless
+`OLLAMA_ORIGINS` names it, and takes no API key.
 
 llama-server also reads `LLAMA_ARG_CORS_ORIGINS`. oMLX has no flag or
 variable for it, so the gateway's own variable sets it.
@@ -350,6 +380,7 @@ loads:
 | ------- | ----- | -------- |
 | `agent-gateway-llama-cpp` | Every `.gguf` whose name ends in a `-` or `.` part, taken as its quantisation (`-Q4_K_M`, `-f16`), one entry each; a split model by its first part; no `mmproj` files | `<owner>/<repo>:<QUANT>`, such as `Qwen/Qwen2.5-0.5B-Instruct-GGUF:Q4_K_M` |
 | `agent-gateway-omlx` | Every repository with a `config.json` and `model*.safetensors` that is MLX: its weights say so in their metadata, or its name is under `mlx-community/` or has `mlx` as a word | `<owner>--<repo>`, such as `mlx-community--Qwen3-0.6B-4bit` |
+| `agent-gateway-ollama` | What `agent-gateway-llama-cpp` lists, named as it names it, less a name Ollama cannot take (an owner with a `.`) | `<owner>/<repo>:<QUANT>`, as llama.cpp's |
 
 So a GGUF repository with two quantisations downloaded is two models,
 `…:Q4_K_M` and `…:Q8_0`; the repository without a quantisation is
@@ -370,14 +401,15 @@ oMLX takes the newest snapshot.
 
 ## The network
 
-Neither gateway downloads a model. `agent-gateway-omlx` loads
-borrowed models from the cache and asks the Hub nothing.
-`agent-gateway-llama-cpp` runs llama-server with `--offline`, which
-the router hands to every model it loads: a borrowed model is loaded
-from the snapshot the cache holds, and the Hub is not asked for a
-newer revision or for a missing file. Models come from the stack or
-from your own `hf download`; to move a borrowed model to a newer
-revision, `hf download` it again and restart the gateway.
+No gateway downloads a model. `agent-gateway-omlx` and
+`agent-gateway-ollama` load borrowed models from the cache and ask the
+Hub nothing. `agent-gateway-llama-cpp` runs llama-server with
+`--offline`, which the router hands to every model it loads: a
+borrowed model is loaded from the snapshot the cache holds, and the
+Hub is not asked for a newer revision or for a missing file. Models
+come from the stack or from your own `hf download`; to move a borrowed
+model to a newer revision, `hf download` it again and restart the
+gateway.
 
 ## In a sandbox
 
@@ -428,3 +460,39 @@ OMLX_SSD_CACHE_MAX_SIZE=64GB agent-gateway-omlx serve
 agent-gateway-omlx serve -- --paged-ssd-cache-dir /Volumes/fast/omlx-cache
 agent-gateway-omlx serve -- --no-cache
 ```
+
+## Where Ollama keeps its files
+
+`agent-gateway-ollama` runs Ollama with its store (`OLLAMA_MODELS`)
+and `HOME` in a fresh temporary folder each run, and deletes it on
+exit. Your `~/.ollama`, and the models you pulled into it, are never
+read or written, and Ollama's cloud models are off. The store holds
+links to the weights in the cache or the Nix store, and the
+manifests Ollama writes; Ollama's `create` reads only a GGUF's header,
+and the gateway hands it that, so not even the times of the files in
+your cache change.
+
+A model's context window is the `config.contextLength` its
+`model.json` gives, set as its `num_ctx`. A borrowed model has none,
+and Ollama picks one when it loads it, by the memory it finds (4,096
+tokens under 24 GB of GPU memory, 32,768 under 48 GB, else 262,144;
+never more than the model was trained for). `OLLAMA_CONTEXT_LENGTH`
+in `serve`'s environment sets it for every model. Until a model is
+loaded, `status` says no window for it, and launch takes 32,768 with
+a warning.
+
+## Ollama you already run
+
+`agent-gateway-ollama`'s `describe` and `status` need no server of
+the gateway's: with Ollama.app running on 11434, launch finds it when
+the gateway is named and nothing else names a URL, and `status`
+reports what the app runs:
+
+```sh
+AGENT_STACKS_GATEWAY=agent-gateway-ollama agent-stacks launch claude
+```
+
+Launch offers the models the app holds, by the names the app lists,
+such as `qwen3:8b`. The app reads only its own store, so a model in
+the Hugging Face cache is not among them until you import it into
+the app, or run `agent-gateway-ollama serve` on another port.

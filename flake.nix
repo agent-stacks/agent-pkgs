@@ -947,6 +947,7 @@
             # The real gateways say what they load.
             assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.formats == [ "gguf" ];
             assert gateways.agent-gateway-omlx.passthru.agentGateway.formats == [ "mlx" ];
+            assert gateways.agent-gateway-ollama.passthru.agentGateway.formats == [ "gguf" ];
             # The CUDA build is Linux only, and says it has CUDA,
             # evaluated without building (or instantiating) it.
             assert gateways.agent-gateway-llama-cpp-cuda.passthru.agentGateway == {

@@ -123,9 +123,9 @@ package's own directory, so a model is in the store once however many
 stacks carry it.
 
 `gateway` is an `agent-gateway-*` package: `agent-gateway-llama-cpp`
-for GGUF models, `agent-gateway-llama-cpp-cuda` for them on Linux
-with an NVIDIA GPU, `agent-gateway-omlx` for MLX ones on Apple
-silicon.
+or `agent-gateway-ollama` for GGUF models,
+`agent-gateway-llama-cpp-cuda` for them on Linux with an NVIDIA GPU,
+`agent-gateway-omlx` for MLX ones on Apple silicon.
 With one, the stack gains `bin/<name>-gateway`, which runs the
 gateway's `serve` over the stack's `share/agent-models/`. Its
 arguments pass through:
