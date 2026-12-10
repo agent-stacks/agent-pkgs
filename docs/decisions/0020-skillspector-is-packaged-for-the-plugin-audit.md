@@ -143,3 +143,22 @@ systems then run the interpreter the package was tested with. The
 cost is that this python is built here, not fetched from the nixpkgs
 binary cache. It is built again on each nixpkgs bump that changes
 `python313`.
+
+## Amended 2026-12-11
+
+SkillSpector's source is no longer the `skillspector-src` flake input.
+`pkgs/skillspector/source.json` pins it: owner, repository, release
+tag, the tag's revision and the NAR hash of its tree. The package
+fetches that tree at evaluation with `builtins.fetchTarball`, as
+`lib/plugin-source.nix` fetches a plugin's (ADR 0025), so uv2nix
+still reads upstream's `uv.lock` without import-from-derivation. The
+NAR hash is the one the flake input recorded, so at v2.12.0 the tree,
+and the package, are the same store paths as before the move.
+
+SkillSpector still moves only in a reviewed pull request, but nobody
+has to open it. `pkgs/skillspector/update.sh` picks the newest plain
+`vX.Y.Z` release and rewrites `source.json`, and `update-pkgs.yml`
+runs it daily, builds the package and opens the pull request. The
+consequences above that speak of the tag in `flake.nix` and four
+flake inputs now mean `source.json` and the three uv2nix inputs; the
+hourly flake.lock update still leaves those three alone.

@@ -3,12 +3,15 @@
 # users, as `agent-stacks/skillspector` in the catalog. ADR 0020.
 #
 # Built with uv2nix from the uv.lock upstream ships at the release tag
-# the `skillspector-src` flake input names, so the version is that
-# tag's and flake.lock pins its revision. SkillSpector moves by
-# editing the tag in flake.nix, in a reviewed pull request. Ported
-# from flox/floxenvs .flox/pkgs/skillspector, with that repository's
-# vendored lock and sibling wrapper packages for the uv2nix libraries
-# replaced by this flake's inputs.
+# source.json pins, by revision and NAR hash. The tree is fetched at
+# evaluation, not as a derivation, so uv2nix reads its uv.lock without
+# import-from-derivation, as lib/plugin-source.nix fetches a plugin's
+# (ADR 0025). The version is that tag's. update.sh moves source.json to
+# a new release, in a reviewed pull request update-pkgs.yml opens; it
+# was the `skillspector-src` flake input until 2026-12-11 (ADR 0020,
+# amended). Ported from flox/floxenvs .flox/pkgs/skillspector, with
+# that repository's vendored lock and sibling wrapper packages for the
+# uv2nix libraries replaced by this flake's inputs.
 #
 # python313 and yara (the libyara yara-python builds against) are not
 # pinned here: they come from this flake's nixpkgs and move with its
@@ -30,13 +33,21 @@
   yara,
   runCommand,
   makeBinaryWrapper,
-  skillspector-src,
   pyproject-nix,
   uv2nix,
   pyproject-build-systems,
 }:
 
 let
+  source = lib.importJSON ./source.json;
+
+  # The NAR hash of the unpacked tree, which is what fetchTarball's
+  # sha256 checks; the same hash a github flake input records.
+  skillspector-src = builtins.fetchTarball {
+    url = "https://github.com/${source.owner}/${source.repo}/archive/${source.rev}.tar.gz";
+    sha256 = source.narHash;
+  };
+
   python = python313.override {
     stripConfig = true;
     stripIdlelib = true;

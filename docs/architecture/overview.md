@@ -75,10 +75,10 @@ Not everything in `pkgs/` is a plugin. `agent-stacks`, the
 and `skillspector`, the scanner `agent-stacks audit` runs, are
 discovered the same way. `skillspector`
 is built with uv2nix from the `uv.lock` upstream ships at the release
-tag the `skillspector-src` input names. The uv2nix libraries are
-flake inputs (`pyproject-nix`, `uv2nix`, `pyproject-build-systems`)
-that follow this flake's nixpkgs, and they and the source reach the
-package through the same scope
+tag its `source.json` pins, fetched at evaluation. The uv2nix
+libraries are flake inputs (`pyproject-nix`, `uv2nix`,
+`pyproject-build-systems`) that follow this flake's nixpkgs, and they
+reach the package through the same scope
 ([ADR 0020](../decisions/0020-skillspector-is-packaged-for-the-plugin-audit.md)).
 `agent-stacks` is the published binary wrapped with `skillspector` on
 its PATH, so it audits with nothing else installed; plugin builds and
