@@ -7,10 +7,10 @@
   "plugins": [
     {
       "name": "ponytail",
-      "dir": "/nix/store/k0ipm6wgb1bn87kmiqr6h4gvn10n8ni2-agent-plugin-ponytail-5.3.3/share/agent-plugins/ponytail",
+      "dir": "/nix/store/nk51sas1n9dr46qn72akc0bxkynkdinx-agent-plugin-ponytail-5.3.3/share/agent-plugins/ponytail",
       "spec": "1.1.0",
-      "score": 71,
-      "status": "caution",
+      "score": 44,
+      "status": "do not install",
       "coverage": {
         "scanned": [
           "com.anthropic.claude-code/hooks",
@@ -36,15 +36,20 @@
       "components": [
         {
           "path": "com.anthropic.claude-code/hooks",
-          "score": 71,
-          "risk": 29,
-          "status": "caution",
+          "score": 44,
+          "risk": 56,
+          "status": "do not install",
           "partial": true,
-          "coverage": 71.4,
+          "coverage": 68.2,
           "exceptions": [
             {
               "reason": "static_parse_limit",
               "path": "com.anthropic.claude-code/hooks/band/board.ts",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "com.anthropic.claude-code/hooks/band/ledger.js",
               "line": 0
             },
             {
@@ -80,6 +85,13 @@
               "message": "Unvalidated Output Injection",
               "file": "com.anthropic.claude-code/hooks/band/metrics.ts",
               "line": 93
+            },
+            {
+              "id": "E4",
+              "severity": "HIGH",
+              "message": "Context Leakage",
+              "file": "com.anthropic.claude-code/hooks/ponytail-band-import.js",
+              "line": 266
             }
           ],
           "suppressed": []
@@ -136,15 +148,20 @@
         },
         {
           "path": "com.openai/hooks",
-          "score": 71,
-          "risk": 29,
-          "status": "caution",
+          "score": 44,
+          "risk": 56,
+          "status": "do not install",
           "partial": true,
-          "coverage": 70,
+          "coverage": 66.7,
           "exceptions": [
             {
               "reason": "static_parse_limit",
               "path": "com.openai/hooks/band/board.ts",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "com.openai/hooks/band/ledger.js",
               "line": 0
             },
             {
@@ -180,6 +197,13 @@
               "message": "Unvalidated Output Injection",
               "file": "com.openai/hooks/band/metrics.ts",
               "line": 93
+            },
+            {
+              "id": "E4",
+              "severity": "HIGH",
+              "message": "Context Leakage",
+              "file": "com.openai/hooks/ponytail-band-import.js",
+              "line": 266
             }
           ],
           "suppressed": []
@@ -277,15 +301,15 @@
       ]
     }
   ],
-  "score": 71,
-  "status": "caution",
+  "score": 44,
+  "status": "do not install",
   "tool": {
     "name": "skillspector",
     "version": "2.12.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-25T16:43:35Z"
+      "checkedAt": "2026-12-10T03:58:45Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
