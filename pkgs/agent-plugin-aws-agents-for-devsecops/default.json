@@ -1,11 +1,11 @@
 {
   "name": "aws-agents-for-devsecops",
-  "version": "1.2.1",
+  "version": "2.1.0",
   "src": {
     "owner": "aws",
     "repo": "agent-toolkit-for-aws",
-    "rev": "02982ec6063a56d1f52583273da36a47d846c291",
-    "hash": "sha256-YJOMBsDmpAvUGrTLFLPPAQmR3ebd4/StBZhsPNyiDog="
+    "rev": "ed2bc69c8e50b6383723eda2d9195a983e1d32e3",
+    "hash": "sha256-skLTt4rPLSL2bePTgQ3D1x6Vb0Wg8aDRg/CkYorEHRI="
   },
   "sourceUrl": "https://github.com/aws/agent-toolkit-for-aws",
   "manifest": {
@@ -13,11 +13,11 @@
     "author": {
       "name": "Amazon Web Services"
     },
-    "description": "Investigate incidents, review code and execute UAT for release readiness, scan code for vulnerabilities, and run penetration tests with AWS DevOps Agent and AWS Security Agent.",
+    "description": "Investigate incidents, review code and execute UAT for release readiness, scan code for vulnerabilities, and run penetration tests with AWS Ops Agent and AWS Security Agent.",
     "extensions": {
       "com.anthropic.claude-code": {
         "mcpServerFields": {
-          "aws-devops-agent": {
+          "aws-ops-agent": {
             "timeout": 120000
           }
         }
@@ -37,9 +37,9 @@
           ],
           "developerName": "Amazon Web Services",
           "displayName": "AWS Agents for DevSecOps",
-          "longDescription": "Bring your AWS DevOps Agent and AWS Security Agent capabilities into your coding agent. Investigate production incidents by querying logs, metrics, and traces across your connected observability tools. Scan source code for vulnerabilities, run penetration tests against live endpoints, and apply auto-generated fixes — all through conversational prompts without leaving your editor.\n\nTwo agents power the experience: AWS DevOps Agent for release readiness review of code changes, automated release testing of web and API based applications, and operational incident response, topology exploration, and telemetry queries across Grafana, Datadog, Splunk, New Relic, and CloudWatch; and AWS Security Agent for automated code security scanning, penetration testing, and vulnerability remediation. The plugin connects to your existing Agent Spaces and respects all configured IAM policies, tool allowlists, and integration settings.\n\nHow to use: After installing, configure your AWS credentials. Then use natural language prompts such as investigate why my service is returning 500 errors, scan this directory for security vulnerabilities, run a pentest against my staging endpoint, or what's alarming in my Grafana dashboards.",
+          "longDescription": "Bring your AWS Ops Agent and AWS Security Agent capabilities into your coding agent. Investigate production incidents by querying logs, metrics, and traces across your connected observability tools. Scan source code for vulnerabilities, run penetration tests against live endpoints, and apply auto-generated fixes — all through conversational prompts without leaving your editor.\n\nTwo agents power the experience: AWS Ops Agent for release readiness review of code changes, automated release testing of web and API based applications, and operational incident response, topology exploration, and telemetry queries across Grafana, Datadog, Splunk, New Relic, and CloudWatch; and AWS Security Agent for automated code security scanning, penetration testing, and vulnerability remediation. The plugin connects to your existing Agent Spaces and respects all configured IAM policies, tool allowlists, and integration settings.\n\nHow to use: After installing, configure your AWS credentials. Then use natural language prompts such as investigate why my service is returning 500 errors, scan this directory for security vulnerabilities, run a pentest against my staging endpoint, or what's alarming in my Grafana dashboards.",
           "privacyPolicyURL": "https://aws.amazon.com/privacy/",
-          "shortDescription": "Investigate incidents, scan code for vulnerabilities, and run penetration tests with AWS DevOps Agent and AWS Security Agent.",
+          "shortDescription": "Investigate incidents, scan code for vulnerabilities, and run penetration tests with AWS Ops Agent and AWS Security Agent.",
           "termsOfServiceURL": "https://aws.amazon.com/service-terms/",
           "websiteURL": "https://github.com/aws/agent-toolkit-for-aws"
         },
@@ -72,20 +72,20 @@
     "license": "Apache-2.0",
     "name": "aws-agents-for-devsecops",
     "repository": "https://github.com/aws/agent-toolkit-for-aws",
-    "version": "1.2.1"
+    "version": "2.1.0"
   },
   "skills": {
     "analyzing-release-readiness": "plugins/aws-agents-for-devsecops/skills/analyzing-release-readiness",
-    "chatting-with-aws-devops-agent": "plugins/aws-agents-for-devsecops/skills/chatting-with-aws-devops-agent",
-    "coordinating-multi-space-devops-agent": "plugins/aws-agents-for-devsecops/skills/coordinating-multi-space-devops-agent",
+    "chatting-with-aws-ops-agent": "plugins/aws-agents-for-devsecops/skills/chatting-with-aws-ops-agent",
+    "coordinating-multi-space-ops-agent": "plugins/aws-agents-for-devsecops/skills/coordinating-multi-space-ops-agent",
     "diff-scanning-with-aws-security-agent": "plugins/aws-agents-for-devsecops/skills/diff-scanning-with-aws-security-agent",
-    "investigating-incidents-with-aws-devops-agent": "plugins/aws-agents-for-devsecops/skills/investigating-incidents-with-aws-devops-agent",
+    "investigating-incidents-with-aws-ops-agent": "plugins/aws-agents-for-devsecops/skills/investigating-incidents-with-aws-ops-agent",
     "pentesting-with-aws-security-agent": "plugins/aws-agents-for-devsecops/skills/pentesting-with-aws-security-agent",
     "remediating-with-aws-security-agent": "plugins/aws-agents-for-devsecops/skills/remediating-with-aws-security-agent",
     "running-release-tests": "plugins/aws-agents-for-devsecops/skills/running-release-tests",
     "scanning-with-aws-security-agent": "plugins/aws-agents-for-devsecops/skills/scanning-with-aws-security-agent",
     "setup": "plugins/aws-agents-for-devsecops/skills/setup",
-    "setup-devops-agent": "plugins/aws-agents-for-devsecops/skills/setup-devops-agent",
+    "setup-ops-agent": "plugins/aws-agents-for-devsecops/skills/setup-ops-agent",
     "setup-security-agent": "plugins/aws-agents-for-devsecops/skills/setup-security-agent",
     "threat-modeling-with-aws-security-agent": "plugins/aws-agents-for-devsecops/skills/threat-modeling-with-aws-security-agent"
   },
@@ -104,16 +104,16 @@
     "com.openai/.mcp.json": "plugins/aws-agents-for-devsecops/.mcp.json"
   },
   "mcpServers": {
-    "aws-devops-agent": {
+    "aws-ops-agent": {
       "headers": {
-        "Authorization": "Bearer ${DEVOPS_AGENT_TOKEN}"
+        "Authorization": "Bearer ${OPS_AGENT_TOKEN}"
       },
       "type": "streamable-http",
       "url": "https://connect.aidevops.us-east-1.api.aws/mcp"
     }
   },
   "meta": {
-    "description": "Investigate incidents, review code and execute UAT for release readiness, scan code for vulnerabilities, and run penetration tests with AWS DevOps Agent and AWS Security Agent",
+    "description": "Investigate incidents, review code and execute UAT for release readiness, scan code for vulnerabilities, and run penetration tests with AWS Ops Agent and AWS Security Agent",
     "homepage": "https://github.com/aws/agent-toolkit-for-aws"
   },
   "import": {
@@ -124,12 +124,12 @@
     ],
     "warnings": [
       {
-        "path": "plugins/aws-agents-for-devsecops/.mcp.json/mcpServers/aws-devops-agent",
+        "path": "plugins/aws-agents-for-devsecops/.mcp.json/mcpServers/aws-ops-agent",
         "message": "Claude Code reads timeout here; carried in the manifest's extensions block, since mcp.json cannot hold them"
       },
       {
-        "path": "plugins/aws-agents-for-devsecops/.mcp.json/mcpServers/aws-devops-agent",
-        "message": "url or headers carry ${DEVOPS_AGENT_TOKEN}; a conforming client does not expand them and sends the text as written"
+        "path": "plugins/aws-agents-for-devsecops/.mcp.json/mcpServers/aws-ops-agent",
+        "message": "url or headers carry ${OPS_AGENT_TOKEN}; a conforming client does not expand them and sends the text as written"
       },
       {
         "path": "skills",
