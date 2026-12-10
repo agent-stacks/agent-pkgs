@@ -145,8 +145,14 @@ def cors_args(server_args):
 
 def command(state, host, port, server_args):
     # Router mode over the preset: every model at one endpoint.
+    # --offline: the router hands its arguments to every model it loads,
+    # and without it a borrowed model ("-hf <repo>:<quant>") asks the Hub
+    # for the repository's files on each load, and fetches a newer
+    # revision when there is one. Models come from the stack or from the
+    # user's own `hf download`; serve never downloads one. A file the
+    # cache does not hold fails the load instead.
     return [LLAMA_SERVER, "--models-preset", str(state / "models.ini"),
-            "--host", host, "--port", str(port)] + cors_args(server_args) + server_args, None
+            "--host", host, "--port", str(port), "--offline"] + cors_args(server_args) + server_args, None
 
 
 def reload(base, state, server_args):

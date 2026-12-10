@@ -338,18 +338,14 @@ oMLX takes the newest snapshot.
 
 ## The network
 
-`agent-gateway-omlx` loads borrowed models from the cache and asks the
-Hub nothing. `agent-gateway-llama-cpp` asks the Hub for the
-repository's latest commit each time it loads a model, with
-`HF_TOKEN` if it is set, and fetches the model's files at that
-commit into the cache when the cache lacks them. When the Hub
-refuses, as it does for a gated repository without a token, or
-cannot be reached, it loads what the cache holds. To keep it off
-the network, pass llama.cpp's `--offline`:
-
-```sh
-agent-gateway-llama-cpp serve -- --offline
-```
+Neither gateway downloads a model. `agent-gateway-omlx` loads
+borrowed models from the cache and asks the Hub nothing.
+`agent-gateway-llama-cpp` runs llama-server with `--offline`, which
+the router hands to every model it loads: a borrowed model is loaded
+from the snapshot the cache holds, and the Hub is not asked for a
+newer revision or for a missing file. Models come from the stack or
+from your own `hf download`; to move a borrowed model to a newer
+revision, `hf download` it again and restart the gateway.
 
 ## In a sandbox
 

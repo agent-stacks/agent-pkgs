@@ -22,6 +22,36 @@ fail() {
   exit 1
 }
 
+# A Hub that answers and writes down every request: serve never asks
+# it, not for a carried model and not for a borrowed one, loaded or not.
+# Models come from the stack or from the user's own `hf download`.
+cat >hub.py <<'PY'
+import http.server, sys
+class H(http.server.BaseHTTPRequestHandler):
+    def answer(self):
+        with open(sys.argv[1], "a") as f:
+            f.write(f"{self.command} {self.path}\n")
+        self.send_response(503)
+        self.send_header("content-length", "0")
+        self.end_headers()
+    do_GET = do_HEAD = do_POST = answer
+    def log_message(self, *a):
+        pass
+s = http.server.HTTPServer(("127.0.0.1", 0), H)
+print(s.server_address[1], flush=True)
+s.serve_forever()
+PY
+: >hub.log
+python3 hub.py "$root/hub.log" >hub.port &
+hubpid=$!
+for _ in $(seq 100); do [ -s hub.port ] && break; sleep 0.1; done
+[ -s hub.port ] || fail "the stand-in Hub did not start"
+hubport=$(cat hub.port)
+export MODEL_ENDPOINT=http://127.0.0.1:$hubport/ HF_ENDPOINT=http://127.0.0.1:$hubport
+no_hub() { # <when>
+  [ ! -s "$root/hub.log" ] || fail "$1: serve asked the Hub: $(cat "$root/hub.log")"
+}
+
 # --- describe --------------------------------------------------------
 "$gw" describe >d.json
 jq -e '.formats == ["gguf"]' d.json >/dev/null || fail "formats"
@@ -140,7 +170,7 @@ url=http://127.0.0.1:$port
 # server arguments are passed through.
 AGENT_STACKS_MODELS_DIR=$m:$m2 "$gw" serve --listen "127.0.0.1:$port" -- --device none -c 512 >serve.out 2>serve.err &
 pid=$!
-stop() { kill "$pid" 2>/dev/null || true; }
+stop() { kill "$pid" "$hubpid" 2>/dev/null || true; }
 trap stop EXIT
 for _ in $(seq 600); do
   [ -s serve.out ] && break
@@ -246,7 +276,7 @@ if grep -rl "$m" "$TMPDIR" 2>/dev/null | grep -q .; then fail "state left in $TM
 # What `hf download` leaves: refs/main names a snapshot of links to
 # blobs. llama-server lists each GGUF whose name ends in a quantisation
 # as <repo>:<QUANT>, and nothing else: not the MLX repository beside it.
-# No token, and a Hub that cannot be reached: the cache is enough.
+# No token, and a Hub that is never asked: the cache is enough.
 hub=$root/borrowed/hub
 commit=0123456789abcdef0123456789abcdef01234567
 cached() { # <repo dir> <file name> <target>
@@ -264,7 +294,7 @@ url=http://127.0.0.1:$port
 # In a Flox environment that is not a stack: it carries no models,
 # which is said quietly.
 mkdir -p "$root/plain-env"
-env -u LLAMA_CACHE -u HF_TOKEN HF_HUB_CACHE="$hub" HF_ENDPOINT=http://127.0.0.1:1 FLOX_ENV="$root/plain-env" \
+env -u LLAMA_CACHE -u HF_TOKEN HF_HUB_CACHE="$hub" FLOX_ENV="$root/plain-env" \
   "$gw" serve --listen "127.0.0.1:$port" -- --device none -c 512 >borrowed.out 2>borrowed.err &
 pid=$!
 trap stop EXIT
@@ -285,6 +315,7 @@ curl -fsS "$url/v1/chat/completions" -H 'content-type: application/json' \
   -d '{"model":"o/stories-GGUF:F32","messages":[{"role":"user","content":"Once upon a time"}],"max_tokens":8}' >bchat.json ||
   fail "borrowed chat: $(tail -20 borrowed.err)"
 jq -e '.choices[0].message | has("content")' bchat.json >/dev/null || fail "borrowed chat: $(cat bchat.json)"
+no_hub "loading a borrowed model"
 # status names the file in the cache a borrowed model is loaded from:
 # llama-server's own, once it is loaded.
 "$gw" status --url "$url" >bstatus.json
@@ -313,5 +344,7 @@ jq -e '.models[] | select(.id == "o/later-GGUF:Q8_0") | has("path") | not' bstat
 kill -TERM "$pid"
 for _ in $(seq 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
 if kill -0 "$pid" 2>/dev/null; then fail "serve with borrowed models still running after SIGTERM"; fi
+no_hub "serve"
+kill "$hubpid" 2>/dev/null || true
 trap - EXIT
 echo "agent-gateway-llama-cpp: contract OK"
