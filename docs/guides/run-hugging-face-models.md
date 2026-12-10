@@ -79,7 +79,8 @@ yourself.
   ```
 
 - For `agent-gateway-omlx`: a Mac with Apple silicon and macOS 15 or
-  later. `agent-gateway-llama-cpp` runs on macOS and Linux.
+  later. `agent-gateway-llama-cpp` runs on macOS and Linux, and
+  `agent-gateway-llama-cpp-cuda` on Linux with an NVIDIA GPU.
 - `agent-stacks` 0.10.0-331 or later, for step 3: the build this set
   pins as `.#agent-stacks` is one. Launch finds a model gateway from
   that build on; older ones have no `--model-url` and do not read
@@ -202,6 +203,34 @@ mlx-community--Qwen3-8B-4bit
 Leave the gateway running in its own terminal. A model you download
 while it runs is listed once you send it `SIGHUP`
 (`kill -HUP <pid>`), or after a restart.
+
+### On Linux with an NVIDIA GPU
+
+`agent-gateway-llama-cpp` on Linux runs on the CPU.
+`agent-gateway-llama-cpp-cuda` is the same gateway, with the same
+command, over llama.cpp built with CUDA, for x86_64-linux and
+aarch64-linux. Install one or the other, not both:
+
+```sh
+nix profile install github:agent-stacks/agent-pkgs#agent-gateway-llama-cpp-cuda
+agent-gateway-llama-cpp describe | jq -c .acceleration
+```
+
+```text
+["cuda"]
+```
+
+`acceleration` names the GPU backends the server is built with:
+`["metal"]` on macOS, `[]` for the CPU build on Linux. The CUDA build
+offloads to the GPU when it finds the NVIDIA driver's `libcuda.so.1`,
+and otherwise runs on the CPU. On NixOS the driver is found in
+`/run/opengl-driver/lib`, with `hardware.nvidia` set up. A Flox
+environment finds it on other distributions, with its CUDA detection
+on. Without either, a program from Nix does not look in the system's
+library directories, and runs on the CPU. llama-server's log, on the
+gateway's standard error, names the CUDA devices it found.
+
+The CUDA libraries it carries are NVIDIA's, under the CUDA EULA.
 
 ### Browsers and API keys
 
