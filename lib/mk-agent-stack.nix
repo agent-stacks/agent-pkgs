@@ -32,6 +32,13 @@
   # declares", in the series it restarted on 2026-11-17), from
   # 0.10.0-331 on, which pkgs/agent-stacks pins.
 , modelRoles ? { }
+  # The sampling settings the stack sets for its models, over the ones
+  # each model recommends in its model.json: a model's name to its
+  # `temperature`, `topP`, `topK` and `minP`, a null removing one.
+  # agent-stacks launch reads it from AGENT_STACKS_MODEL_SAMPLING
+  # (agent-stacks ADR 0076, "Launch hands the agent each model's
+  # sampling settings"); a launch that predates it ignores it.
+, modelSampling ? { }
   # Model packages built by buildAgentModel, each linked, never
   # copied, into share/agent-models/<name>/ (ADR 0031).
 , models ? [ ]
@@ -125,6 +132,9 @@ let
   + lib.optionalString (checkedModelRoles != { }) ''
     export AGENT_STACKS_MODEL_ROLES=${lib.escapeShellArg modelRolesValue}
   ''
+  + lib.optionalString (checkedModelSampling != { }) ''
+    export AGENT_STACKS_MODEL_SAMPLING=${lib.escapeShellArg (builtins.toJSON checkedModelSampling)}
+  ''
   + lib.optionalString (checkedGateway != null) ''
     export AGENT_STACKS_GATEWAY=${lib.escapeShellArg gatewayBin}
   ''
@@ -172,6 +182,40 @@ let
   missingRoles = lib.filterAttrs
     (_: model: !(lib.elem model (modelNames ++ modelIds)))
     modelRoles;
+
+  # Each model's settings name only the settings launch takes, each a
+  # number or null; launch holds them to their ranges (agent-stacks
+  # ADR 0076). A model is named as a role names it.
+  samplingSettings = [ "temperature" "topP" "topK" "minP" ];
+  checkedModelSampling =
+    let
+      okSettings = v: builtins.isAttrs v && lib.all
+        (k: lib.elem k samplingSettings && (v.${k} == null || builtins.isInt v.${k} || builtins.isFloat v.${k}))
+        (lib.attrNames v);
+      bad = lib.filterAttrs (_: v: !(okSettings v)) modelSampling;
+      missing = lib.filterAttrs
+        (model: _: !(lib.elem model (modelNames ++ modelIds)))
+        modelSampling;
+    in
+    if !builtins.isAttrs modelSampling then
+      throw ''
+        mkAgentStack: stack '${name}' passes modelSampling that is not
+        an attribute set. Name each model's settings:
+          modelSampling = { qwen3-8b = { temperature = 0.6; topK = 20; }; };
+      ''
+    else if bad != { } then
+      throw ''
+        mkAgentStack: stack '${name}' has modelSampling whose settings
+        are not ${lib.concatStringsSep ", " samplingSettings}, each a
+        number or null: ${lib.concatStringsSep ", " (lib.attrNames bad)}.
+      ''
+    else if models != [ ] && missing != { } then
+      throw ''
+        mkAgentStack: stack '${name}' has modelSampling naming a model
+        it does not carry: ${lib.concatStringsSep ", " (lib.attrNames missing)}.
+        The stack's models are: ${lib.concatStringsSep ", " modelNames}.
+      ''
+    else modelSampling;
 
   modelRolesValue = lib.concatStringsSep ","
     (lib.mapAttrsToList (role: model: "${role}=${model}") checkedModelRoles);
@@ -400,6 +444,7 @@ stdenvNoCC.mkDerivation ({
     inherit name adapter harness agentStacks;
     plugins = pluginNames;
     modelRoles = checkedModelRoles;
+    modelSampling = checkedModelSampling;
     models = modelNames;
     gateway = checkedGateway;
   };
