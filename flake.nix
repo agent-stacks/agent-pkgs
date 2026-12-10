@@ -620,6 +620,17 @@
               touch $out
             '';
 
+          # The script update-pkgs.yml moves pkgs/skillspector with,
+          # against a stub curl and a stub nix: the tag it picks, that
+          # it writes only the tag, revision and hash in source.json, and
+          # that it changes nothing when current or asked to re-lock.
+          skillspector-update = pkgs.runCommand "skillspector-update"
+            { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.diffutils pkgs.gnugrep pkgs.gnused pkgs.python3 ]; }
+            ''
+              bash ${./pkgs/skillspector/update.test.sh} ${./pkgs/skillspector/update.sh}
+              touch $out
+            '';
+
           # The page audit-plugins.yml publishes, built from a small
           # pkgs tree: which packages it lists, what it keeps of each
           # finding to link it upstream, and that no finding's text can
