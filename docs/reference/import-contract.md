@@ -99,6 +99,8 @@ so an undeclared key is a build error by design:
 
   "pluginRootPaths": { "scripts": "scripts" },
 
+  "uses": { "skills": 2, "mcp": 1, "hooks": 1 },
+
   "meta": {
     "description": "...",
     "homepage": "https://github.com/OWNER/REPO"
@@ -226,6 +228,28 @@ binary pinned before it keeps the copied file's `modules` and
 `description` beside the empty event map. The `hooks` a generated
 `default.nix` binds is the `overrideAttrs` function, not this
 argument.
+
+`uses` is present when the package uses anything: an object of
+capability id to how many of it the package carries, only the ids
+above 0, in the order agent-stacks lists its ids (agent-stacks ADR
+0072), such as `{"skills": 4, "mcp": 2, "hooks": 1, "claude-lsp": 1}`.
+The ids are agent-stacks's capability ids: `skills`, `mcp`,
+`commands`, `hooks`, `agents`, then `claude-lsp`,
+`claude-output-styles`, `claude-workflows`, `claude-themes`,
+`claude-settings`, `codex-apps` and `pi-extension`. Each count is read
+from the built tree, as agent-stacks's import reference lists it:
+skill folders and command, agent, output-style, workflow and theme
+files by file; `mcp`, `hooks` and `claude-lsp` by the servers and
+handlers their files declare; `claude-settings` and `codex-apps` as 1
+when the file ships. `commands`, `hooks` and `mcp` count Claude's
+layout, and what the Codex record names when that holds none, never
+both. The importer predicts it from the call, and agent-stacks's tests
+hold the prediction to the build; the builder checks no count and only
+passes it to `passthru.agentPlugin.uses`. A `default.json` from an
+earlier importer has no key, and its package gains it on the first
+replay with a binary that writes it. Since import writes the builder
+whole, the binary that writes `uses` also writes a builder that takes
+it.
 
 `meta` carries `description` and `homepage`, and `license` only
 when the manifest spells its licence in a way the builder cannot
@@ -475,6 +499,9 @@ passthru.agentPlugin = {
                             # null when the package was hand-written
   unresolvedLicense = null; # a meta.license string nixpkgs has no
                             #   licence for; null when it resolved
+  uses = { skills = 2; mcp = 1; };
+                            # capability id -> count, the ids above 0;
+                            #   null when the call records none
 };
 ```
 
