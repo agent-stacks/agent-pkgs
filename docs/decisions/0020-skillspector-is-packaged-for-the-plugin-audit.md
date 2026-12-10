@@ -162,3 +162,19 @@ runs it daily, builds the package and opens the pull request. The
 consequences above that speak of the tag in `flake.nix` and four
 flake inputs now mean `source.json` and the three uv2nix inputs; the
 hourly flake.lock update still leaves those three alone.
+
+## Amended 2026-12-11, flake.lock
+
+The hourly `update-flake-lock.yml` now runs `nix flake update` with no
+input named, so `pyproject-nix`, `uv2nix` and `pyproject-build-systems`
+move with `nixpkgs` every hour instead of only in a reviewed pull
+request. SkillSpector itself is not among them: `source.json` pins it
+(amendment above).
+
+That gives up a guard. The workflow lands a commit once `ci.yml`
+passes on it, and `ci.yml` evaluates every output and builds the
+gates, none of which builds `skillspector` or `omlx`. A library bump
+that still evaluates but breaks either build therefore lands
+unbuilt. Hydra reports the break after it has landed, and the next
+plugin audit, which runs `skillspector`, fails on it; the fix is a
+pull request that pins the library back or adapts the package.

@@ -34,11 +34,10 @@
     # What pkgs/skillspector and pkgs/omlx are built with: uv2nix
     # turns a uv.lock into a Python package set, pyproject-nix builds
     # that set, and pyproject-build-systems supplies the build
-    # backends the sdists in it need. Libraries evaluated, not packages built, so all three
-    # follow our nixpkgs as their READMEs recommend. The hourly
-    # flake.lock update leaves them alone: they shape the SkillSpector
-    # build the audit's score depends on, so they move only in a
-    # reviewed pull request. ADR 0020.
+    # backends the sdists in it need. Libraries evaluated, not
+    # packages built, so all three follow our nixpkgs as their READMEs
+    # recommend, and move with it in the hourly flake.lock update,
+    # which builds neither package before landing. ADR 0020.
     pyproject-nix = {
       url = "github:pyproject-nix/pyproject.nix";
       inputs.nixpkgs.follows = "nixpkgs";
