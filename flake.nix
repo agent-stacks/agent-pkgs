@@ -75,9 +75,19 @@
       # instance, so anything drifting into another package still fails
       # loudly. It governs only packages built through this flake; a
       # consumer's own nixpkgs config is untouched.
+      #
+      # The other unfree licence allowed is the CUDA EULA, and only it:
+      # NVIDIA's CUDA libraries, which agent-gateway-llama-cpp-cuda's
+      # llama.cpp links. A package under any other unfree licence still
+      # fails.
       pkgsFor = system: import nixpkgs {
         inherit system;
-        config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "agent-stacks-bin";
+        config.allowUnfreePredicate = pkg:
+          nixpkgs.lib.getName pkg == "agent-stacks-bin"
+          || (let licenses = nixpkgs.lib.toList (pkg.meta.license or [ ]); in
+            licenses != [ ] && builtins.all
+              (l: builtins.elem l (with nixpkgs.lib.licenses; [ nvidiaCuda nvidiaCudaRedist ]))
+              licenses);
       };
 
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f (pkgsFor system));
@@ -937,6 +947,15 @@
             # The real gateways say what they load.
             assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.formats == [ "gguf" ];
             assert gateways.agent-gateway-omlx.passthru.agentGateway.formats == [ "mlx" ];
+            # The CUDA build is Linux only, and says it has CUDA,
+            # evaluated without building (or instantiating) it.
+            assert gateways.agent-gateway-llama-cpp-cuda.passthru.agentGateway == {
+              formats = [ "gguf" ];
+              platforms = [ "x86_64-linux" "aarch64-linux" ];
+              acceleration = [ "cuda" ];
+            };
+            assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.acceleration
+              == nixpkgs.lib.optional pkgs.stdenv.hostPlatform.isDarwin "metal";
             pkgs.runCommand "stack-models" { } ''
               # Linked, never copied.
               [ -L ${stack}/share/agent-models/tiny ]

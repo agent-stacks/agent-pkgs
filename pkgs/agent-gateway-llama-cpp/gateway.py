@@ -24,6 +24,9 @@ from agent_gateway import Skip  # noqa: E402
 LLAMA_SERVER = "@llamaServer@"
 VERSION = "@version@"
 PLATFORMS = json.loads("""@platforms@""")
+# The GPU backends llama-server is built with: ["metal"] on macOS,
+# ["cuda"] for the CUDA build, [] for the CPU-only one.
+ACCELERATION = json.loads("""@acceleration@""")
 
 NAME = "agent-gateway-llama-cpp"
 SERVER = "llama-server"
@@ -31,7 +34,7 @@ FORMATS = json.loads("""@formats@""")  # filled in, from passthru.agentGateway
 # What llama-server serves itself, at these paths under /v1.
 PROTOCOLS = ["anthropic-messages", "openai-chat-completions", "open-responses"]
 DEFAULT_PORT = 9931
-DESCRIBE_EXTRA = {}
+DESCRIBE_EXTRA = {"acceleration": ACCELERATION}
 HEALTH_PATH = "/health"
 # The layouts whose entry can be handed to llama-server as one file.
 LAYOUTS = ["plain", "hf-cache"]
