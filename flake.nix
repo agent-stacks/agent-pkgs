@@ -937,6 +937,7 @@
             # The real gateways say what they load.
             assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.formats == [ "gguf" ];
             assert gateways.agent-gateway-omlx.passthru.agentGateway.formats == [ "mlx" ];
+            assert gateways.agent-gateway-ollama.passthru.agentGateway.formats == [ "gguf" ];
             pkgs.runCommand "stack-models" { } ''
               # Linked, never copied.
               [ -L ${stack}/share/agent-models/tiny ]
