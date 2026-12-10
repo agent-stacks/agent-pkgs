@@ -918,6 +918,12 @@
               stack = call { };
               refused = extra: !(builtins.tryEval (call extra).drvPath).success;
               gateways = mkPackages pkgs;
+              router = gateway [ ];
+              routed = call {
+                models = [ ];
+                gateway = router;
+                modelRoles = { default = "coder"; haiku = "fast"; };
+              };
             in
             assert stack.passthru.agentStack.models == [ "tiny" ];
             # A format the gateway does not load.
@@ -937,6 +943,11 @@
             # The real gateways say what they load.
             assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.formats == [ "gguf" ];
             assert gateways.agent-gateway-omlx.passthru.agentGateway.formats == [ "mlx" ];
+            # A router loads no model files: it carries none, and its
+            # roles name the aliases its config lists.
+            assert gateways.agent-gateway-litellm.passthru.agentGateway.formats == [ ];
+            assert refused { gateway = router; };
+            assert routed.passthru.agentStack.models == [ ];
             pkgs.runCommand "stack-models" { } ''
               # Linked, never copied.
               [ -L ${stack}/share/agent-models/tiny ]
@@ -945,6 +956,8 @@
               [ -f ${stack}/share/agent-models/tiny/model.json ]
               grep -qx "export AGENT_STACKS_GATEWAY=${gguf}/bin/agent-gateway-fake" \
                 ${stack}/bin/models-stack
+              grep -qx "export AGENT_STACKS_MODEL_ROLES='default=coder,haiku=fast'" \
+                ${routed}/bin/models-stack
               # The launcher never starts the gateway.
               if grep -q serve ${stack}/bin/models-stack; then
                 echo "the launcher starts the gateway"
