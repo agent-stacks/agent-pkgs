@@ -25,6 +25,7 @@ repo, `docs/architecture/launch.md`.
 | `plugins` | `[ ]` | Packages built by `buildAgentPlugin`. |
 | `agentStacks` | this set's | The agent-stacks package the launcher runs. |
 | `modelRoles` | `{ }` | The model the agent uses for each of its roles. See below. |
+| `modelSampling` | `{ }` | The sampling settings of each model. See [Sampling settings](#sampling-settings). |
 | `models` | `[ ]` | Packages built by `buildAgentModel`. See [Models and the gateway](#models-and-the-gateway). |
 | `gateway` | `null` | An `agent-gateway-*` package that serves them. |
 
@@ -96,6 +97,44 @@ written into that value: no `,`, `=` or whitespace, and not empty.
 When the stack carries `models`, each role must also name one of
 them, by its name or its ID. A stack with no `models` can name any
 model, since only launch sees what the gateway lists.
+
+## Sampling settings
+
+A model's `model.json` records the sampling settings its publisher
+recommends, read from its `generation_config.json` when it is built.
+`modelSampling` sets the stack's own over them, model by model:
+
+```nix
+mkAgentStack {
+  name = "my-stack";
+  harness = pi;
+  models = [ inkling-2-mini ];
+  modelSampling = {
+    inkling-2-mini = { temperature = 0.6; topK = null; };
+  };
+}
+```
+
+The settings are `temperature`, `topP`, `topK` and `minP`. One the
+stack gives replaces the model's; one it leaves out keeps it; `null`
+removes it, so the server's own is used. A model is named as a role
+names it: by its name, or for a model the stack does not carry, by
+the ID its gateway lists.
+
+The launcher exports the settings as `AGENT_STACKS_MODEL_SAMPLING`,
+a JSON object, and `agent-stacks launch` hands each model's to the
+agent where the agent has a setting for them, saying in one line
+when it has none (agent-stacks `docs/reference/model-gateway.md`,
+"Sampling settings", and agent-stacks ADR 0076, *Launch hands the
+agent each model's sampling settings*). Today that is pi, over
+`openai-chat-completions`. A stack without `modelSampling` exports
+nothing. An agent-stacks that predates ADR 0076 ignores the
+variable.
+
+Evaluation checks that each model's settings are an attribute set of
+those four names, each a number or `null`, and, when the stack
+carries `models`, that each names one of them. Launch holds the
+values to their ranges.
 
 ## Models and the gateway
 
@@ -297,6 +336,10 @@ An invalid stack never builds:
 - `modelRoles` that is not an attribute set, or a role or model in it
   that is not a string, is empty, or holds `,`, `=` or whitespace
 - with `models`, a role naming a model the stack does not carry
+- `modelSampling` that is not an attribute set of attribute sets
+  holding only `temperature`, `topP`, `topK` and `minP`, each a
+  number or `null`; with `models`, one naming a model the stack does
+  not carry
 - a `models` entry that did not come from `buildAgentModel`, or two
   models with the same name
 - a `gateway` that is not a package with `passthru.agentGateway`
@@ -313,6 +356,7 @@ passthru.agentStack = {
   agentStacks; # the agent-stacks package the scripts run, or null
   plugins;     # the plugin names in the stack
   modelRoles;  # the model each role names, as given; { } for none
+  modelSampling; # each model's sampling settings, as given; { } for none
   models;      # the model names in the stack; [ ] for none
   gateway;     # the gateway package, or null
 };

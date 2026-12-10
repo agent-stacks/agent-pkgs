@@ -870,6 +870,38 @@
               touch $out
             '';
 
+          # modelSampling reaches launch as AGENT_STACKS_MODEL_SAMPLING, a
+          # JSON object the launcher exports (agent-stacks ADR 0076,
+          # "Launch hands the agent each model's sampling settings"); a
+          # stack with none exports nothing, and a setting launch does
+          # not know fails evaluation.
+          stack-model-sampling =
+            let
+              lib' = mkLib pkgs;
+              call = modelSampling: lib'.mkAgentStack {
+                name = "sampling-stack";
+                harness = "pi";
+                inherit modelSampling;
+              };
+              stack = call { inkling = { temperature = 0.6; topK = null; }; };
+              none = call { };
+              refused = s: !(builtins.tryEval (call s).drvPath).success;
+            in
+            assert stack.passthru.agentStack.modelSampling.inkling.temperature == 0.6;
+            assert refused { inkling = { top_k = 20; }; };
+            assert refused { inkling = { temperature = "hot"; }; };
+            assert refused { inkling = 0.6; };
+            assert refused [ "inkling" ];
+            pkgs.runCommand "stack-model-sampling" { } ''
+              grep -qxF "export AGENT_STACKS_MODEL_SAMPLING='{\"inkling\":{\"temperature\":0.6,\"topK\":null}}'" \
+                ${stack}/bin/sampling-stack
+              if grep -q AGENT_STACKS_MODEL_SAMPLING ${none}/bin/sampling-stack; then
+                echo "a stack with no modelSampling exports AGENT_STACKS_MODEL_SAMPLING"
+                exit 1
+              fi
+              touch $out
+            '';
+
           # A stack's models are links into share/agent-models/, and its
           # gateway's serve is wrapped as bin/<name>-gateway over them
           # (ADR 0031). Evaluation refuses a model the gateway cannot
@@ -926,6 +958,9 @@
             assert refused { models = [ (model { meta.platforms = [ "riscv64-linux" ]; }) ]; };
             # A role naming a model the stack does not carry.
             assert refused { modelRoles = { default = "qwen3-8b"; }; };
+            # Sampling settings for a model the stack does not carry.
+            assert refused { modelSampling = { qwen3-8b = { temperature = 0.6; }; }; };
+            assert !(refused { modelSampling = { tiny = { temperature = 0.6; }; }; });
             assert refused { models = [ tiny tiny ]; };
             # One package, not a list: refused by mkAgentStack's own
             # message, which tryEval catches, and not by Nix's type
