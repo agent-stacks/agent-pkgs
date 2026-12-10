@@ -9,7 +9,7 @@
 # Python server and its CLI are built: upstream's menu-bar app and DMG
 # are not.
 #
-# Built with uv2nix from uv.lock next to this file, which upgrade.sh
+# Built with uv2nix from uv.lock next to this file, which update.sh
 # generates from pyproject.toml: oMLX at the release tag named there,
 # with the mcp, grammar and audio extras, every dependency at the
 # version uv resolved and from its wheel where PyPI has one. The uv2nix

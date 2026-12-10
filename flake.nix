@@ -618,6 +618,17 @@
               touch $out
             '';
 
+          # The script update-pkgs.yml moves pkgs/omlx with, against a
+          # stub curl and a stub uv: that it skips release candidates
+          # upstream does not flag, and changes nothing when the pin is
+          # already the newest release.
+          omlx-update = pkgs.runCommand "omlx-update"
+            { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.diffutils pkgs.gnugrep pkgs.gnused pkgs.python3 ]; }
+            ''
+              bash ${./pkgs/omlx/update.test.sh} ${./pkgs/omlx/update.sh}
+              touch $out
+            '';
+
           # The page audit-plugins.yml publishes, built from a small
           # pkgs tree: which packages it lists, what it keeps of each
           # finding to link it upstream, and that no finding's text can
