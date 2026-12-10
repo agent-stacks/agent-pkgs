@@ -29,6 +29,11 @@ module with:
   command(state, host, port, server_args) -> (argv, env or None)
   reload(base, state, server_args)
                           makes the running server re-read state
+  started(base, state, server_args)
+                          hands the server what it cannot read from
+                          state before it starts, once it answers and
+                          before serve says ready; raising stops it
+                          (optional)
   status(base)            -> [{"id", "loaded", "contextLength"}], and
                           "path" for a borrowed model: where in the
                           Hugging Face cache the server finds it
@@ -484,6 +489,15 @@ def serve(state, dirs, host, port, server_args, derived=False):
                     ready = r.status == 200
             except (OSError, urllib.error.URLError):
                 pass
+            if ready and hasattr(B, "started"):
+                try:
+                    B.started(base, state, server_args)
+                except Exception as e:  # noqa: BLE001 - any failure stops the server
+                    ready = False
+                    stop()
+                    print(f"error other {B.SERVER} started, but the gateway could not hand it the models: {e}",
+                          flush=True)
+                    continue
             if ready:
                 print("ready", flush=True)
             elif time.monotonic() > deadline:
