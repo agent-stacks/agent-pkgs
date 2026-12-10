@@ -24,7 +24,7 @@ shellcheck .github/actions/*/*.sh .github/scripts/*.sh
 # page on every dead upstream hourly.
 declare -A not_monitored=( ["update-agent-plugins.yml:report"]=1 )
 status=0
-for workflow in update-flake-lock update-agent-plugins update-agent-stacks; do
+for workflow in update-flake-lock update-agent-plugins update-agent-stacks update-pkgs; do
   file=".github/workflows/$workflow.yml"
   if [ "$(yq '.jobs.monitor | tag' "$file")" = '!!null' ]; then
     echo "$file has no monitor job" >&2

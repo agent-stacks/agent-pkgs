@@ -93,8 +93,8 @@ on Metal, so it is built for aarch64-darwin only. It is built with
 the same uv2nix inputs as `skillspector`, from a `uv.lock` kept next
 to it that locks oMLX at a release tag with its `mcp`, `grammar` and
 `audio` extras, on the prebuilt mlx wheels from PyPI. Its
-`upgrade.sh` moves the tag and regenerates the lock, by hand and in a
-reviewed pull request.
+`update.sh` moves the tag and regenerates the lock
+([Package updates](#package-updates)).
 
 `agent-model-*` packages are models, written by
 `agent-stacks import hf:<org>/<repo>` like a plugin is, as a
@@ -167,11 +167,15 @@ than Hydra does.
 package and runs the binary in an installCheck, which is the thing
 `ci.yml` no longer does for any package.
 
+`update-pkgs` keeps a matrix of its own too, one entry per package
+with an `update.sh`; see [Package updates](#package-updates).
+
 The binary cache is populated separately by Hydra (Distribution
 project); CI stays plain and forkable.
 
-The three update workflows report to Sentry through the
-`sentry-checkin` action. The two hourly ones send a cron check-in when
+The update workflows report to Sentry through the
+`sentry-checkin` action. The scheduled ones (the two hourly ones and
+`update-pkgs`, with one monitor per schedule) send a cron check-in when
 they start and another when a closing `monitor` job sees how the run
 ended; `update-agent-stacks`, which is dispatched, sends a failure
 event only. The monitor configuration (schedule, margins, thresholds)
@@ -181,3 +185,45 @@ every check-in. The DSN arrives as the organization secret
 without it the action sends nothing, so a fork runs the same
 workflows unchanged. `workflows-lint`
 in `ci.yml` checks that each `monitor` job waits for every other job.
+
+## Package updates
+
+Plugins and models move with the hourly replay, and agent CLIs,
+nixpkgs and the uv2nix libraries with the hourly flake.lock update,
+which moves every flake input. A package that tracks an upstream release
+outside both, such as `omlx` and `skillspector`, has an `update.sh`
+in its directory, and `update-pkgs.yml` runs every one. The contract
+each script keeps:
+
+- `update.sh` with no arguments moves the package to upstream's newest
+  stable release, or exits 0 having changed nothing when it is already
+  there. "Stable" is the highest plain `vX.Y.Z` that is neither a
+  draft nor a pre-release; the tag is read as well as the flag, because
+  oMLX publishes release candidates without flagging them.
+- `update.sh --relock` refreshes the dependencies at the current
+  version, or exits 0 having changed nothing. A package with no lock
+  of its own, such as `skillspector`, which builds from the `uv.lock`
+  upstream ships, says so and exits 0.
+- It changes only its own directory, and `flake.nix` or `flake.lock`
+  if it moves an input. It may use `uv`, `python3`, `curl`, `git` and
+  `nix`, and reads `GITHUB_TOKEN` when set. No hash is kept by hand:
+  each script writes whatever the build needs.
+- A stub-based test beside it, `update.test.sh`, is a flake check.
+
+`update-pkgs.yml` runs the release kind daily and the relock kind on
+Mondays; a dispatch chooses the kind and, optionally, one package.
+For each package, through `update-pkg.yml`, it runs the script, and
+when the package changed it commits `chore(<package>): <version>`, or
+`chore(<package>): re-lock the dependencies of <version>`, as
+agent-stacks-updater. It builds the package on a runner for each
+system the package is built for (`ubuntu-24.04`, `ubuntu-24.04-arm`,
+`macos-26`), which runs its install check, and opens or updates the
+package's pull request from `update/<package>`, with the script's
+output in it.
+
+One branch and one pull request serve both kinds. A release bump
+re-locks as well, so it replaces a pending re-lock; a re-lock leaves a
+pending release bump alone. A run that would push the same change on
+the same main pushes nothing. Unlike the other update workflows it
+never lands on main: a release, or a re-resolved lock, is worth a
+reviewer's look first.

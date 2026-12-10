@@ -1,0 +1,141 @@
+name: "Update packages"
+
+# Runs every pkgs/*/update.sh, the packages that track an upstream
+# release by hand-written script rather than by import, and opens a
+# pull request per package that moved. The script contract and what
+# a run does are in docs/architecture/overview.md, "Package updates";
+# the per-package work is update-pkg.yml, called once per package.
+#
+# Two kinds of run:
+#
+# - release: daily. Each script moves its package to upstream's newest
+#   stable release, or changes nothing.
+# - relock: weekly. Each script refreshes its package's dependencies at
+#   the current version, or changes nothing; a package with no lock of
+#   its own says so and changes nothing.
+#
+# Unlike the other update workflows it does not land on main itself: a
+# release, or a re-resolved lock, is worth a reviewer's look before it
+# ships.
+on:
+  schedule:
+    # Daily, at 05:23: release. Off the hour and away from :17 and
+    # :37, where the hourly update workflows start.
+    - cron: "23 5 * * *"
+    # Mondays, at 06:41: relock. plan's mode and the Sentry steps
+    # name this string; keep them equal.
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "release: move to upstream's newest release. relock: refresh dependencies at the current version."
+        type: choice
+        options: [release, relock]
+        default: release
+      package:
+        description: "One package under pkgs/ that has an update.sh. Empty runs every one."
+        type: string
+        required: false
+        default: ""
+
+# Every write goes through the app token update-pkg.yml mints.
+permissions:
+  contents: read
+
+# Two runs would race to force-push the same branches. Never
+# cancelled: a cancelled run can have already pushed one.
+concurrency:
+  group: update-pkgs
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: "Find the packages with an update.sh"
+    runs-on: ubuntu-24.04
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      packages: ${{ steps.plan.outputs.packages }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          persist-credentials: false
+
+      # One monitor per schedule, each with the cron that started the
+      # run, so a missed weekly run is not read against the daily
+      # schedule. A dispatch sends no check-in (checkin.sh).
+      - name: "Report the start to Sentry"
+        continue-on-error: true
+        uses: ./.github/actions/sentry-checkin
+        with:
+          dsn: ${{ secrets.MANAGED_PIPELINE_SENTRY_DSN }}
+          monitor: agent-pkgs-update-pkgs${{ github.event.schedule == '41 6 * * 1' && '-relock' || '' }}
+          schedule: ${{ github.event.schedule || '23 5 * * *' }}
+
+      - name: "List the packages"
+        id: plan
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          MODE_INPUT: ${{ inputs.mode }}
+          PACKAGE: ${{ inputs.package }}
+        run: |
+          set -euo pipefail
+          if [ "$SCHEDULE" = "41 6 * * 1" ] || [ "$MODE_INPUT" = relock ]; then
+            mode=relock
+          else
+            mode=release
+          fi
+          if [ -n "$PACKAGE" ]; then
+            if [ ! -f "pkgs/$PACKAGE/update.sh" ]; then
+              echo "::error::pkgs/$PACKAGE has no update.sh"
+              exit 1
+            fi
+            names="$PACKAGE"
+          else
+            names="$(for f in pkgs/*/update.sh; do basename "$(dirname "$f")"; done)"
+          fi
+          packages="$(printf '%s\n' "$names" | jq -R . | jq -sc 'map(select(. != ""))')"
+          echo "$mode: $packages"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+
+  # One call per package, each with its own branch and pull request,
+  # so one package's failure leaves the others' updates standing.
+  update:
+    name: "Update ${{ matrix.package }}"
+    needs: plan
+    if: ${{ needs.plan.outputs.packages != '[]' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJSON(needs.plan.outputs.packages) }}
+    uses: ./.github/workflows/update-pkg.yml
+    with:
+      package: ${{ matrix.package }}
+      mode: ${{ needs.plan.outputs.mode }}
+    secrets: inherit
+
+  # Reports how the run ended. Its own job, run on every outcome, so a
+  # failed or cancelled upstream job is still reported. Every step is
+  # continue-on-error and the token is read-only: this job must not be
+  # able to change a run's conclusion.
+  monitor:
+    name: "Report the run to Sentry"
+    needs: [plan, update]
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        continue-on-error: true
+        with:
+          persist-credentials: false
+
+      - name: "Close the Sentry check-in"
+        continue-on-error: true
+        uses: ./.github/actions/sentry-checkin
+        with:
+          dsn: ${{ secrets.MANAGED_PIPELINE_SENTRY_DSN }}
+          monitor: agent-pkgs-update-pkgs${{ github.event.schedule == '41 6 * * 1' && '-relock' || '' }}
+          schedule: ${{ github.event.schedule || '23 5 * * *' }}
+          results: ${{ toJSON(needs) }}
