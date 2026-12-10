@@ -270,6 +270,9 @@ AGENT_STACKS_GATEWAY=agent-gateway-llama-cpp \
 note: model gateway http://127.0.0.1:9931/v1 (from --model-url), claude talks anthropic-messages: Qwen/Qwen3-8B-GGUF:Q4_K_M (borrowed from /Users/you/.cache/huggingface/hub/models--Qwen--Qwen3-8B-GGUF/snapshots/…/Qwen3-8B-Q4_K_M.gguf)
 ```
 
+`AGENT_STACKS_GATEWAY` alone is also enough: without `--model-url`,
+launch asks the gateway's `describe` for its port.
+
 For a model llama.cpp has not loaded yet, `status` looks the file up
 in the cache it sees itself, so run it with the same `HF_HUB_CACHE`
 or `LLAMA_CACHE` as `serve`; without the file there, it names no path.

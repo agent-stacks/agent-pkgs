@@ -149,11 +149,10 @@ when `AGENT_STACKS_MODEL_URL` names that address too.
 
 Either argument works alone. `models` with no `gateway` links the
 models for a gateway the environment runs some other way, and a
-`gateway` with no `models` serves borrowed models only. Launch sends
-the agent to that gateway only with an agent-stacks build that makes
-`AGENT_STACKS_GATEWAY` a model source; with an older one, the agent
-uses the gateway only when `AGENT_STACKS_MODEL_URL` or a model flag
-names it too, and otherwise runs on its hosted models.
+`gateway` with no `models` serves borrowed models only. Launch
+sends the agent to that gateway with no flag: `AGENT_STACKS_GATEWAY`
+alone is a model source, and the gateway's `describe` gives its
+port.
 
 Evaluation checks each model against the gateway's
 `passthru.agentGateway`, its `formats` and `platforms`:
