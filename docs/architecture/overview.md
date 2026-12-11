@@ -212,18 +212,26 @@ each script keeps:
 
 `update-pkgs.yml` runs the release kind daily and the relock kind on
 Mondays; a dispatch chooses the kind and, optionally, one package.
-For each package, through `update-pkg.yml`, it runs the script, and
-when the package changed it commits `chore(<package>): <version>`, or
-`chore(<package>): re-lock the dependencies of <version>`, as
-agent-stacks-updater. It builds the package on a runner for each
-system the package is built for (`ubuntu-24.04`, `ubuntu-24.04-arm`,
-`macos-26`), which runs its install check, and opens or updates the
-package's pull request from `update/<package>`, with the script's
-output in it.
+For each package, through `update-pkg.yml`, it runs the script in a
+job that holds no secret and only a read-only `GITHUB_TOKEN`, since
+`uv lock` can run upstream build code and the updater app can push
+past main's pull request rule. That job hands the change on as a patch.
+The package is built on a runner for each system it is built for
+(`ubuntu-24.04`, `ubuntu-24.04-arm`, `macos-26`), which runs its
+install check. Only once every build passes does a last job mint the
+app token, scoped to contents and pull requests, check that the patch
+touches only the package's directory, `flake.nix` and `flake.lock`
+and gives the tree that was built, commit it as agent-stacks-updater
+as `chore(<package>): <version>`, or `chore(<package>): re-lock the
+dependencies of <version>`, push `update/<package>` and open or
+update the pull request, with the script's output in it. That last
+job runs only from main; a dispatch from another branch runs the
+script and the builds and stops there.
 
 One branch and one pull request serve both kinds. A release bump
 re-locks as well, so it replaces a pending re-lock; a re-lock leaves a
-pending release bump alone. A run that would push the same change on
-the same main pushes nothing. Unlike the other update workflows it
-never lands on main: a release, or a re-resolved lock, is worth a
-reviewer's look first.
+pending release bump alone. A run whose change the open pull request
+already carries, on the same main, pushes nothing. A failed build
+pushes nothing either, so the next run tries again. Unlike the other
+update workflows it never lands on main: a release, or a re-resolved
+lock, is worth a reviewer's look first.

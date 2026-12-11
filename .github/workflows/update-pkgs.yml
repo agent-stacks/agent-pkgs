@@ -38,9 +38,12 @@ on:
         required: false
         default: ""
 
-# Every write goes through the app token update-pkg.yml mints.
+# Every write goes through the app token update-pkg.yml mints in its
+# publish job. pull-requests: read is the most update-pkg.yml's prepare
+# job asks of GITHUB_TOKEN; a called workflow gets no more than this.
 permissions:
   contents: read
+  pull-requests: read
 
 # Two runs would race to force-push the same branches. Never
 # cancelled: a cancelled run can have already pushed one.

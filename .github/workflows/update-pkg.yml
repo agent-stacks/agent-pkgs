@@ -4,6 +4,14 @@ name: "Update one package"
 # build what moved on every system the package is built for, and open
 # or update the package's pull request from update/<package>.
 #
+# update.sh runs third-party code: `uv lock` can build an upstream
+# package to read its metadata. So the job that runs it holds no
+# secret and no write token, and hands its change on as a patch. Only
+# publish, after every build passed, mints the app token, and it runs
+# nothing from the repository: it applies the patch, checks which files
+# it touches, commits and pushes. The app is on main's bypass list, so
+# its token must never be where upstream code can read it.
+#
 # Each package has one branch and one pull request for both kinds of
 # run. A release bump re-locks as well, so it replaces a pending
 # re-lock; a re-lock never replaces a release bump still waiting in an
@@ -35,46 +43,44 @@ env:
   # The pull request's head. Force-pushed with each new change, so the
   # pull request always carries one commit on the main it was made from.
   PR_BRANCH: update/${{ inputs.package }}
+  # A re-lock's title starts with this; prepare tells a pending re-lock
+  # from a pending release bump by it.
+  RELOCK_PREFIX: "chore(${{ inputs.package }}): re-lock the dependencies of "
 
 jobs:
   prepare:
-    name: "Run update.sh and push the change"
+    name: "Run update.sh"
     runs-on: ubuntu-24.04
+    # Read-only: the script may run upstream code. pull-requests: read
+    # is for the open and closed pull request lookups below.
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
       changed: ${{ steps.stage.outputs.changed }}
-      sha: ${{ steps.stage.outputs.sha }}
+      base: ${{ steps.stage.outputs.base }}
+      tree: ${{ steps.stage.outputs.tree }}
       title: ${{ steps.stage.outputs.title }}
+      version: ${{ steps.stage.outputs.version }}
       systems: ${{ steps.stage.outputs.systems }}
       log: ${{ steps.stage.outputs.log }}
     steps:
-      # agent-stacks-updater, as in the other update workflows. Its
-      # token, not GITHUB_TOKEN, pushes the branch and opens the pull
-      # request: a pull request opened with GITHUB_TOKEN starts no
-      # workflow, so ci.yml would never report on it.
-      - name: "Mint a token for the app that writes the commit"
-        id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-        with:
-          app-id: ${{ secrets.MANAGED_AGENT_STACKS_UPDATER_APP_ID }}
-          private-key: ${{ secrets.MANAGED_AGENT_STACKS_UPDATER_PRIVATE_KEY }}
-
       # The branch as it is when this job starts, so the change is made
-      # on the newest main. fetch-depth 0 for the comparison with the
-      # pull request branch below.
+      # on the newest main. No credentials kept in .git/config.
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
-          token: ${{ steps.app-token.outputs.token }}
           ref: ${{ github.ref }}
-          fetch-depth: 0
+          persist-credentials: false
 
       - uses: ./.github/actions/nix-setup
 
       # The tools the update.sh contract promises a script. Run through
       # bash, so a script committed without its executable bit still
-      # runs. Its output goes into the pull request.
+      # runs. Its output goes into the pull request. GITHUB_TOKEN is
+      # this job's read-only token, for the release lookups' rate limit.
       - name: "Run update.sh"
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           args=()
@@ -86,17 +92,17 @@ jobs:
             -c bash "pkgs/$PACKAGE/update.sh" ${args[@]+"${args[@]}"} 2>&1 |
             tee "$RUNNER_TEMP/update.log"
 
-      - name: "Commit and push the change"
+      - name: "Stage the change"
         id: stage
         env:
-          # gh looks up the bot user id and the open pull request.
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           # The package's directory, and the flake's own files for a
-          # script that moves an input.
-          paths=("pkgs/$PACKAGE" flake.nix flake.lock)
-          git add -A -- "${paths[@]}"
+          # script that moves an input. publish refuses a patch that
+          # touches anything else.
+          git add -A -- "pkgs/$PACKAGE" flake.nix flake.lock
           if git diff --cached --quiet; then
             echo "pkgs/$PACKAGE unchanged, nothing to do"
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -116,55 +122,51 @@ jobs:
             exit 1
           fi
           version="$(nix eval --raw ".#packages.$(jq -r '.[0]' <<<"$systems").$PACKAGE.version")"
-
-          # The app's bot user, so the commit names what wrote it.
-          slug="${{ steps.app-token.outputs.app-slug }}"
-          git config user.name "${slug}[bot]"
-          # The numeric form links the commit to the bot account. A
-          # lookup that is refused leaves the plain form, which is
-          # still a valid noreply address.
-          id="$(gh api "/users/${slug}%5Bbot%5D" --jq .id 2>/dev/null || true)"
-          git config user.email "${id:+$id+}${slug}[bot]@users.noreply.github.com"
-          relock_prefix="chore($PACKAGE): re-lock the dependencies of "
           if [ "$MODE" = relock ]; then
-            title="${relock_prefix}${version}"
-            what="Dependencies re-locked at ${version} by pkgs/${PACKAGE}/update.sh --relock; ${PACKAGE} itself is unchanged."
+            title="${RELOCK_PREFIX}${version}"
           else
             title="chore($PACKAGE): ${version}"
-            what="Moved to ${version} by pkgs/${PACKAGE}/update.sh."
           fi
-          git commit -q -m "$title" -m "$what"
+          base="$(git rev-parse HEAD)"
+          tree="$(git write-tree)"
 
-          if git fetch -q origin "refs/heads/$PR_BRANCH" 2>/dev/null; then
+          # Only the branch of an open pull request counts. publish
+          # pushes only after every build passed, so a branch with no
+          # open pull request is left behind and is replaced.
+          open="$(gh pr list --head "$PR_BRANCH" --base main --state open \
+            --json title,headRefOid --jq '.[0] // empty')"
+          if [ -n "$open" ]; then
+            pending="$(jq -r .title <<<"$open")"
             # A re-lock never replaces a release bump waiting in the
             # open pull request: that bump re-locked as well, and moves
-            # the package. A release bump does replace a re-lock. A
-            # branch left behind by a closed pull request is replaced
-            # either way.
-            pending="$(git log -1 --format=%s FETCH_HEAD)"
-            open="$(gh pr list --head "$PR_BRANCH" --base main --state open \
-              --json number --jq '.[0].number // empty')"
-            if [ "$MODE" = relock ] && [ -n "$open" ] && [[ "$pending" != "$relock_prefix"* ]]; then
+            # the package. A release bump does replace a re-lock.
+            if [ "$MODE" = relock ] && [[ "$pending" != "$RELOCK_PREFIX"* ]]; then
               echo "$PR_BRANCH carries '$pending'; not replaced by a re-lock"
               echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            # The same change on the same main is already pushed and
-            # was built: another run would only rebuild it. One that
-            # differs, as a lock does when a dependency released since,
-            # is pushed and built again.
-            if [ "$(git rev-parse FETCH_HEAD^)" = "$(git rev-parse HEAD^)" ] &&
-              git diff --quiet FETCH_HEAD HEAD; then
-              echo "$PR_BRANCH already carries this change"
+            # The same change on the same main is already in the open
+            # pull request, and was built before it was pushed. One
+            # that differs, as a lock does when a dependency released
+            # since, is built and pushed again.
+            head="$(gh api --method GET "repos/$GH_REPO/commits/$(jq -r .headRefOid <<<"$open")" \
+              --jq '[.parents[0].sha, .commit.tree.sha] | @tsv')"
+            if [ "$head" = "$base"$'\t'"$tree" ]; then
+              echo "the open pull request from $PR_BRANCH already carries this change"
               echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
           fi
-          git push --force origin "HEAD:refs/heads/$PR_BRANCH"
+
+          # The change as a binary patch, for build and publish. They
+          # apply it to the same base and check the tree it gives.
+          git diff --cached --binary > "$RUNNER_TEMP/change.patch"
           {
             echo "changed=true"
-            echo "sha=$(git rev-parse HEAD)"
+            echo "base=$base"
+            echo "tree=$tree"
             echo "title=$title"
+            echo "version=$version"
             echo "systems=$systems"
             # The end of the script's output, for the pull request.
             delim="log-$(openssl rand -hex 8)"
@@ -172,6 +174,13 @@ jobs:
             tail -n 80 "$RUNNER_TEMP/update.log"
             echo "$delim"
           } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ steps.stage.outputs.changed == 'true' }}
+        with:
+          name: update-${{ inputs.package }}
+          path: ${{ runner.temp }}/change.patch
+          retention-days: 1
 
   # ci.yml builds no package, so this is the build that proves the
   # change, on a runner of each system the package is built for. Its
@@ -191,30 +200,117 @@ jobs:
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
-          ref: ${{ needs.prepare.outputs.sha }}
+          ref: ${{ needs.prepare.outputs.base }}
           persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: update-${{ inputs.package }}
+          path: ${{ runner.temp }}/update
+
+      # Staged, because the flake evaluates the git index.
+      - name: "Apply the change"
+        env:
+          TREE: ${{ needs.prepare.outputs.tree }}
+        run: |
+          set -euo pipefail
+          git apply --index "$RUNNER_TEMP/update/change.patch"
+          test "$(git write-tree)" = "$TREE"
 
       - uses: ./.github/actions/nix-setup
 
       - name: "Build ${{ inputs.package }}"
         run: nix build -L --no-link ".#packages.${{ matrix.system }}.$PACKAGE"
 
-  pr:
-    name: "Open or update the pull request"
+  publish:
+    name: "Push the change and open or update the pull request"
     needs: [prepare, build]
     # Only from main: the pull request is against main, and a dispatch
-    # from another branch would put that branch's commits in it.
+    # from another branch would put that branch's commits in it and
+    # overwrite the open update. A dispatch from a branch still runs
+    # update.sh and the builds, which is how a script is tried out.
     if: >-
       ${{ needs.prepare.outputs.changed == 'true'
       && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-24.04
     steps:
-      - name: "Mint a token for the app that opens the pull request"
+      # agent-stacks-updater, as in the other update workflows. Its
+      # token, not GITHUB_TOKEN, pushes the branch and opens the pull
+      # request: a pull request opened with GITHUB_TOKEN starts no
+      # workflow, so ci.yml would never report on it. Scoped to what
+      # this job does, rather than all of the app's permissions.
+      - name: "Mint a token for the app that writes the commit"
         id: app-token
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
           app-id: ${{ secrets.MANAGED_AGENT_STACKS_UPDATER_APP_ID }}
           private-key: ${{ secrets.MANAGED_AGENT_STACKS_UPDATER_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          ref: ${{ needs.prepare.outputs.base }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: update-${{ inputs.package }}
+          path: ${{ runner.temp }}/update
+
+      # The patch came from a job that ran upstream code, so it is
+      # checked before anything here commits it: it touches only the
+      # package's directory and the flake's own files, and gives the
+      # tree every build built.
+      - name: "Apply and check the change"
+        env:
+          TREE: ${{ needs.prepare.outputs.tree }}
+        run: |
+          set -euo pipefail
+          git apply --index "$RUNNER_TEMP/update/change.patch"
+          bad=0
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              "pkgs/$PACKAGE/"* | flake.nix | flake.lock) ;;
+              *)
+                echo "::error::the change touches $path"
+                bad=1
+                ;;
+            esac
+          done < <(git diff --cached --name-only --no-renames -z)
+          [ "$bad" = 0 ]
+          if [ "$(git write-tree)" != "$TREE" ]; then
+            echo "::error::the change is not the tree the builds built"
+            exit 1
+          fi
+
+      - name: "Commit and push the change"
+        env:
+          # gh looks up the bot user id.
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          TITLE: ${{ needs.prepare.outputs.title }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          set -euo pipefail
+          # The app's bot user, so the commit names what wrote it.
+          slug="${{ steps.app-token.outputs.app-slug }}"
+          git config user.name "${slug}[bot]"
+          # The numeric form links the commit to the bot account. A
+          # lookup that is refused leaves the plain form, which is
+          # still a valid noreply address.
+          id="$(gh api --method GET "/users/${slug}%5Bbot%5D" --jq .id 2>/dev/null || true)"
+          git config user.email "${id:+$id+}${slug}[bot]@users.noreply.github.com"
+          if [ "$MODE" = relock ]; then
+            what="Dependencies re-locked at ${VERSION} by pkgs/${PACKAGE}/update.sh --relock; ${PACKAGE} itself is unchanged."
+          else
+            what="Moved to ${VERSION} by pkgs/${PACKAGE}/update.sh."
+          fi
+          git commit -q -m "$TITLE" -m "$what"
+          # The token goes to this one push, not to .git/config.
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push --force origin "HEAD:refs/heads/$PR_BRANCH"
 
       - name: "Open or update the pull request"
         env:
