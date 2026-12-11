@@ -24,6 +24,9 @@ from agent_gateway import Skip  # noqa: E402
 LLAMA_SERVER = "@llamaServer@"
 VERSION = "@version@"
 PLATFORMS = json.loads("""@platforms@""")
+# The GPU backends llama-server is built with: ["metal"] on macOS,
+# ["cuda"] for the CUDA build, [] for the CPU-only one.
+ACCELERATION = json.loads("""@acceleration@""")
 
 NAME = "agent-gateway-llama-cpp"
 SERVER = "llama-server"
@@ -31,7 +34,7 @@ FORMATS = json.loads("""@formats@""")  # filled in, from passthru.agentGateway
 # What llama-server serves itself, at these paths under /v1.
 PROTOCOLS = ["anthropic-messages", "openai-chat-completions", "open-responses"]
 DEFAULT_PORT = 9931
-DESCRIBE_EXTRA = {}
+DESCRIBE_EXTRA = {"acceleration": ACCELERATION}
 HEALTH_PATH = "/health"
 # The layouts whose entry can be handed to llama-server as one file.
 LAYOUTS = ["plain", "hf-cache"]
@@ -145,8 +148,14 @@ def cors_args(server_args):
 
 def command(state, host, port, server_args):
     # Router mode over the preset: every model at one endpoint.
+    # --offline: the router hands its arguments to every model it loads,
+    # and without it a borrowed model ("-hf <repo>:<quant>") asks the Hub
+    # for the repository's files on each load, and fetches a newer
+    # revision when there is one. Models come from the stack or from the
+    # user's own `hf download`; serve never downloads one. A file the
+    # cache does not hold fails the load instead.
     return [LLAMA_SERVER, "--models-preset", str(state / "models.ini"),
-            "--host", host, "--port", str(port)] + cors_args(server_args) + server_args, None
+            "--host", host, "--port", str(port), "--offline"] + cors_args(server_args) + server_args, None
 
 
 def reload(base, state, server_args):

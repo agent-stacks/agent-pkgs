@@ -75,9 +75,19 @@
       # instance, so anything drifting into another package still fails
       # loudly. It governs only packages built through this flake; a
       # consumer's own nixpkgs config is untouched.
+      #
+      # The other unfree licence allowed is the CUDA EULA, and only it:
+      # NVIDIA's CUDA libraries, which agent-gateway-llama-cpp-cuda's
+      # llama.cpp links. A package under any other unfree licence still
+      # fails.
       pkgsFor = system: import nixpkgs {
         inherit system;
-        config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "agent-stacks-bin";
+        config.allowUnfreePredicate = pkg:
+          nixpkgs.lib.getName pkg == "agent-stacks-bin"
+          || (let licenses = nixpkgs.lib.toList (pkg.meta.license or [ ]); in
+            licenses != [ ] && builtins.all
+              (l: builtins.elem l (with nixpkgs.lib.licenses; [ nvidiaCuda nvidiaCudaRedist ]))
+              licenses);
       };
 
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f (pkgsFor system));
@@ -870,6 +880,47 @@
               touch $out
             '';
 
+          # modelSampling reaches launch as AGENT_STACKS_MODEL_SAMPLING, a
+          # JSON object the launcher exports (agent-stacks ADR 0076,
+          # "Launch hands the agent each model's sampling settings"); a
+          # stack with none exports nothing, and a setting launch does
+          # not know fails evaluation.
+          stack-model-sampling =
+            let
+              lib' = mkLib pkgs;
+              call = modelSampling: lib'.mkAgentStack {
+                name = "sampling-stack";
+                harness = "pi";
+                inherit modelSampling;
+              };
+              stack = call { inkling = { temperature = 0.6; topK = null; }; };
+              none = call { };
+              refused = s: !(builtins.tryEval (call s).drvPath).success;
+            in
+            assert stack.passthru.agentStack.modelSampling.inkling.temperature == 0.6;
+            assert refused { inkling = { top_k = 20; }; };
+            assert refused { inkling = { temperature = "hot"; }; };
+            # The ranges launch holds them to (agent-stacks-cli,
+            # model/sampling.rs): checked at build instead.
+            assert !(refused { inkling = { temperature = 0; topP = 1; topK = 0; minP = 0.05; }; });
+            assert !(refused { inkling = { temperature = 1.5; topP = 0; topK = 40; minP = 1; }; });
+            assert refused { inkling = { temperature = -0.1; }; };
+            assert refused { inkling = { topP = 1.5; }; };
+            assert refused { inkling = { minP = -1; }; };
+            assert refused { inkling = { topK = 20.0; }; };
+            assert refused { inkling = { topK = -1; }; };
+            assert refused { inkling = 0.6; };
+            assert refused [ "inkling" ];
+            pkgs.runCommand "stack-model-sampling" { } ''
+              grep -qxF "export AGENT_STACKS_MODEL_SAMPLING='{\"inkling\":{\"temperature\":0.6,\"topK\":null}}'" \
+                ${stack}/bin/sampling-stack
+              if grep -q AGENT_STACKS_MODEL_SAMPLING ${none}/bin/sampling-stack; then
+                echo "a stack with no modelSampling exports AGENT_STACKS_MODEL_SAMPLING"
+                exit 1
+              fi
+              touch $out
+            '';
+
           # A stack's models are links into share/agent-models/, and its
           # gateway's serve is wrapped as bin/<name>-gateway over them
           # (ADR 0031). Evaluation refuses a model the gateway cannot
@@ -918,6 +969,12 @@
               stack = call { };
               refused = extra: !(builtins.tryEval (call extra).drvPath).success;
               gateways = mkPackages pkgs;
+              router = gateway [ ];
+              routed = call {
+                models = [ ];
+                gateway = router;
+                modelRoles = { default = "coder"; haiku = "fast"; };
+              };
             in
             assert stack.passthru.agentStack.models == [ "tiny" ];
             # A format the gateway does not load.
@@ -926,6 +983,9 @@
             assert refused { models = [ (model { meta.platforms = [ "riscv64-linux" ]; }) ]; };
             # A role naming a model the stack does not carry.
             assert refused { modelRoles = { default = "qwen3-8b"; }; };
+            # Sampling settings for a model the stack does not carry.
+            assert refused { modelSampling = { qwen3-8b = { temperature = 0.6; }; }; };
+            assert !(refused { modelSampling = { tiny = { temperature = 0.6; }; }; });
             assert refused { models = [ tiny tiny ]; };
             # One package, not a list: refused by mkAgentStack's own
             # message, which tryEval catches, and not by Nix's type
@@ -937,6 +997,21 @@
             # The real gateways say what they load.
             assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.formats == [ "gguf" ];
             assert gateways.agent-gateway-omlx.passthru.agentGateway.formats == [ "mlx" ];
+            assert gateways.agent-gateway-ollama.passthru.agentGateway.formats == [ "gguf" ];
+            # The CUDA build is Linux only, and says it has CUDA,
+            # evaluated without building (or instantiating) it.
+            assert gateways.agent-gateway-llama-cpp-cuda.passthru.agentGateway == {
+              formats = [ "gguf" ];
+              platforms = [ "x86_64-linux" "aarch64-linux" ];
+              acceleration = [ "cuda" ];
+            };
+            assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.acceleration
+              == nixpkgs.lib.optional pkgs.stdenv.hostPlatform.isDarwin "metal";
+            # A router loads no model files: it carries none, and its
+            # roles name the aliases its config lists.
+            assert gateways.agent-gateway-litellm.passthru.agentGateway.formats == [ ];
+            assert refused { gateway = router; };
+            assert routed.passthru.agentStack.models == [ ];
             pkgs.runCommand "stack-models" { } ''
               # Linked, never copied.
               [ -L ${stack}/share/agent-models/tiny ]
@@ -945,6 +1020,8 @@
               [ -f ${stack}/share/agent-models/tiny/model.json ]
               grep -qx "export AGENT_STACKS_GATEWAY=${gguf}/bin/agent-gateway-fake" \
                 ${stack}/bin/models-stack
+              grep -qx "export AGENT_STACKS_MODEL_ROLES='default=coder,haiku=fast'" \
+                ${routed}/bin/models-stack
               # The launcher never starts the gateway.
               if grep -q serve ${stack}/bin/models-stack; then
                 echo "the launcher starts the gateway"

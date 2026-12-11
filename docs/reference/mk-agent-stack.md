@@ -25,6 +25,7 @@ repo, `docs/architecture/launch.md`.
 | `plugins` | `[ ]` | Packages built by `buildAgentPlugin`. |
 | `agentStacks` | this set's | The agent-stacks package the launcher runs. |
 | `modelRoles` | `{ }` | The model the agent uses for each of its roles. See below. |
+| `modelSampling` | `{ }` | The sampling settings of each model. See [Sampling settings](#sampling-settings). |
 | `models` | `[ ]` | Packages built by `buildAgentModel`. See [Models and the gateway](#models-and-the-gateway). |
 | `gateway` | `null` | An `agent-gateway-*` package that serves them. |
 
@@ -97,6 +98,46 @@ When the stack carries `models`, each role must also name one of
 them, by its name or its ID. A stack with no `models` can name any
 model, since only launch sees what the gateway lists.
 
+## Sampling settings
+
+A model's `model.json` records the sampling settings its publisher
+recommends, read from its `generation_config.json` when it is built.
+`modelSampling` sets the stack's own over them, model by model:
+
+```nix
+mkAgentStack {
+  name = "my-stack";
+  harness = pi;
+  models = [ inkling-2-mini ];
+  modelSampling = {
+    inkling-2-mini = { temperature = 0.6; topK = null; };
+  };
+}
+```
+
+The settings are `temperature`, `topP`, `topK` and `minP`. One the
+stack gives replaces the model's; one it leaves out keeps it; `null`
+removes it, so the server's own is used. A model is named as a role
+names it: by its name, or for a model the stack does not carry, by
+the ID its gateway lists.
+
+The launcher exports the settings as `AGENT_STACKS_MODEL_SAMPLING`,
+a JSON object, and `agent-stacks launch` hands each model's to the
+agent where the agent has a setting for them, saying in one line
+when it has none (agent-stacks `docs/reference/model-gateway.md`,
+"Sampling settings", and agent-stacks ADR 0076, *Launch hands the
+agent each model's sampling settings*). Today that is pi, over
+`openai-chat-completions`. A stack without `modelSampling` exports
+nothing. An agent-stacks that predates ADR 0076 ignores the
+variable.
+
+Evaluation checks that each model's settings are an attribute set of
+those four names, each `null` or in the range launch holds it to: a
+`temperature` of 0 or more, a `topP` or `minP` from 0 to 1, and a
+`topK` that is a whole number (an integer, not `20.0`) of 0 or more.
+When the stack carries `models`, it also checks that each names one
+of them.
+
 ## Models and the gateway
 
 A stack can carry the models its agent runs on, and name the gateway
@@ -123,7 +164,12 @@ package's own directory, so a model is in the store once however many
 stacks carry it.
 
 `gateway` is an `agent-gateway-*` package: `agent-gateway-llama-cpp`
-for GGUF models, `agent-gateway-omlx` for MLX ones on Apple silicon.
+or `agent-gateway-ollama` for GGUF models,
+`agent-gateway-llama-cpp-cuda` for them on Linux with an NVIDIA GPU,
+`agent-gateway-omlx` for MLX ones on Apple silicon, or
+`agent-gateway-litellm`, a router that loads no model and forwards
+the aliases its config names to another gateway
+([route-models-through-a-router.md](../guides/route-models-through-a-router.md)).
 With one, the stack gains `bin/<name>-gateway`, which runs the
 gateway's `serve` over the stack's `share/agent-models/`. Its
 arguments pass through:
@@ -133,6 +179,10 @@ arguments pass through:
 ./result/bin/my-stack-gateway --listen 127.0.0.1:9000
 ./result/bin/my-stack-gateway -- --ctx-size 16384   # to the server
 ```
+
+`--listen` alone chooses the address: `serve` refuses a `--host` or
+`--port` among the server's arguments, which would move the server
+off the address it checked and decided its rules for.
 
 The gateway still serves borrowed models from the Hugging Face cache
 beside the stack's own, as its `serve` always does.
@@ -149,14 +199,15 @@ when `AGENT_STACKS_MODEL_URL` names that address too.
 
 Either argument works alone. `models` with no `gateway` links the
 models for a gateway the environment runs some other way, and a
-`gateway` with no `models` serves borrowed models only. Launch sends
-the agent to that gateway only with an agent-stacks build that makes
-`AGENT_STACKS_GATEWAY` a model source; with an older one, the agent
-uses the gateway only when `AGENT_STACKS_MODEL_URL` or a model flag
-names it too, and otherwise runs on its hosted models.
+`gateway` with no `models` serves borrowed models only. Launch
+sends the agent to that gateway with no flag: `AGENT_STACKS_GATEWAY`
+alone is a model source, and the gateway's `describe` gives its
+port.
 
 Evaluation checks each model against the gateway's
-`passthru.agentGateway`, its `formats` and `platforms`:
+`passthru.agentGateway`, its `formats` and `platforms` (its
+`acceleration`, the GPU backends its server is built with, is not
+checked):
 
 - the model's format must be one the gateway loads. The format is the
   model call's `format`, or `gguf` when one of its files is a `.gguf`.
@@ -297,6 +348,10 @@ An invalid stack never builds:
 - `modelRoles` that is not an attribute set, or a role or model in it
   that is not a string, is empty, or holds `,`, `=` or whitespace
 - with `models`, a role naming a model the stack does not carry
+- `modelSampling` that is not an attribute set of attribute sets
+  holding only `temperature`, `topP`, `topK` and `minP`, each a
+  number or `null`; a setting out of its range; with `models`, one
+  naming a model the stack does not carry
 - a `models` entry that did not come from `buildAgentModel`, or two
   models with the same name
 - a `gateway` that is not a package with `passthru.agentGateway`
@@ -313,6 +368,7 @@ passthru.agentStack = {
   agentStacks; # the agent-stacks package the scripts run, or null
   plugins;     # the plugin names in the stack
   modelRoles;  # the model each role names, as given; { } for none
+  modelSampling; # each model's sampling settings, as given; { } for none
   models;      # the model names in the stack; [ ] for none
   gateway;     # the gateway package, or null
 };

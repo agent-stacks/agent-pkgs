@@ -60,3 +60,4 @@ on one of those links to it rather than restating it.
 | [0029](0029-the-audit-leaves-out-what-a-reviewed-baseline-lists.md) | The audit leaves out what a reviewed baseline lists |
 | [0030](0030-a-servers-dependencies-are-their-own-package.md) | A server's dependencies are their own package |
 | [0031](0031-a-stack-links-its-models-and-wraps-its-gateway.md) | A stack links its models and wraps its gateway |
+| [0032](0032-the-cuda-gateway-is-a-package-of-its-own.md) | The CUDA gateway is a package of its own |

@@ -3,12 +3,20 @@
 # describe, check on every kind of model directory, serve with a real
 # (tiny) GGUF, every protocol it names, status, and stopping cleanly.
 #
-#   bash contract-test.sh <path to agent-gateway-llama-cpp> <a small GGUF>
+#   bash contract-test.sh <path to agent-gateway-llama-cpp> <a small GGUF> \
+#     <platforms, as JSON> <acceleration, as JSON>
+#
+# The platforms and acceleration are what the package says describe
+# reports: they differ between the default build and the CUDA one. The
+# test itself runs on the CPU (`--device none`), so a CUDA build passes
+# it on a machine with no GPU and no driver.
 #
 # Needs jq, curl, python3 and coreutils on PATH, and a loopback interface.
 set -euo pipefail
 gw=$1
 gguf=$2
+want_platforms=$3
+want_acceleration=$4
 cd "$(mktemp -d)"
 root=$PWD
 export HOME=$root/home TMPDIR=$root/tmp
@@ -22,14 +30,51 @@ fail() {
   exit 1
 }
 
+# A Hub that answers and writes down every request: serve never asks
+# it, not for a carried model and not for a borrowed one, loaded or not.
+# Models come from the stack or from the user's own `hf download`.
+cat >hub.py <<'PY'
+import http.server, sys
+class H(http.server.BaseHTTPRequestHandler):
+    def answer(self):
+        with open(sys.argv[1], "a") as f:
+            f.write(f"{self.command} {self.path}\n")
+        self.send_response(503)
+        self.send_header("content-length", "0")
+        self.end_headers()
+    do_GET = do_HEAD = do_POST = answer
+    def log_message(self, *a):
+        pass
+s = http.server.HTTPServer(("127.0.0.1", 0), H)
+print(s.server_address[1], flush=True)
+s.serve_forever()
+PY
+: >hub.log
+python3 hub.py "$root/hub.log" >hub.port &
+hubpid=$!
+for _ in $(seq 100); do [ -s hub.port ] && break; sleep 0.1; done
+[ -s hub.port ] || fail "the stand-in Hub did not start"
+hubport=$(cat hub.port)
+export MODEL_ENDPOINT=http://127.0.0.1:$hubport/ HF_ENDPOINT=http://127.0.0.1:$hubport
+no_hub() { # <when>
+  # A Hub that died would refuse every request, and an empty log would
+  # prove nothing.
+  kill -0 "$hubpid" 2>/dev/null || fail "$1: the stand-in Hub is not running"
+  [ ! -s "$root/hub.log" ] || fail "$1: serve asked the Hub: $(cat "$root/hub.log")"
+}
+
 # --- describe --------------------------------------------------------
 "$gw" describe >d.json
 jq -e '.formats == ["gguf"]' d.json >/dev/null || fail "formats"
 jq -e '.defaultPort == 9931' d.json >/dev/null || fail "defaultPort"
 jq -e '.protocols | sort == ["anthropic-messages", "open-responses", "openai-chat-completions"]' d.json >/dev/null ||
   fail "protocols"
-jq -e '.platforms | index("aarch64-darwin") and index("x86_64-linux") and index("aarch64-linux")' d.json >/dev/null ||
-  fail "platforms"
+jq -e --argjson p "$want_platforms" '.platforms == $p' d.json >/dev/null ||
+  fail "platforms: $(jq -c .platforms d.json), not $want_platforms"
+# The GPU backends llama-server is built with: "metal" on macOS, "cuda"
+# for the CUDA build, none for the CPU-only Linux one.
+jq -e --argjson a "$want_acceleration" '.acceleration == $a' d.json >/dev/null ||
+  fail "acceleration: $(jq -c .acceleration d.json), not $want_acceleration"
 jq -e '.version | type == "string" and length > 0' d.json >/dev/null || fail "version"
 
 # --- a models dir with one of each kind -------------------------------
@@ -140,7 +185,7 @@ url=http://127.0.0.1:$port
 # server arguments are passed through.
 AGENT_STACKS_MODELS_DIR=$m:$m2 "$gw" serve --listen "127.0.0.1:$port" -- --device none -c 512 >serve.out 2>serve.err &
 pid=$!
-stop() { kill "$pid" 2>/dev/null || true; }
+stop() { kill "$pid" "$hubpid" 2>/dev/null || true; }
 trap stop EXIT
 for _ in $(seq 600); do
   [ -s serve.out ] && break
@@ -232,6 +277,16 @@ if "$gw" serve --listen "127.0.0.1:$port" "$m" >taken.out 2>/dev/null; then fail
 grep -q '^error address ' taken.out || fail "taken port: $(cat taken.out)"
 [ "$(wc -l <taken.out)" -eq 1 ] || fail "taken port: more than one line"
 
+# --- server args may not move it off --listen -------------------------
+# llama-server takes the last --host it is given: one after -- would
+# bind where serve did not check. serve refuses it, and nothing starts.
+mport=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
+if timeout 120 "$gw" serve --listen "127.0.0.1:$mport" "$m" -- --device none --host 0.0.0.0 >moved.out 2>moved.err; then
+  fail "served with --host after --"
+fi
+grep -q '^error address .*--listen' moved.out || fail "--host after --: $(cat moved.out) $(tail -5 moved.err)"
+if curl -fsS "http://127.0.0.1:$mport/health" >/dev/null 2>&1; then fail "llama-server started with --host after --"; fi
+
 # --- SIGTERM stops everything ----------------------------------------
 kill -TERM "$pid"
 for _ in $(seq 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
@@ -246,7 +301,7 @@ if grep -rl "$m" "$TMPDIR" 2>/dev/null | grep -q .; then fail "state left in $TM
 # What `hf download` leaves: refs/main names a snapshot of links to
 # blobs. llama-server lists each GGUF whose name ends in a quantisation
 # as <repo>:<QUANT>, and nothing else: not the MLX repository beside it.
-# No token, and a Hub that cannot be reached: the cache is enough.
+# No token, and a Hub that is never asked: the cache is enough.
 hub=$root/borrowed/hub
 commit=0123456789abcdef0123456789abcdef01234567
 cached() { # <repo dir> <file name> <target>
@@ -264,7 +319,7 @@ url=http://127.0.0.1:$port
 # In a Flox environment that is not a stack: it carries no models,
 # which is said quietly.
 mkdir -p "$root/plain-env"
-env -u LLAMA_CACHE -u HF_TOKEN HF_HUB_CACHE="$hub" HF_ENDPOINT=http://127.0.0.1:1 FLOX_ENV="$root/plain-env" \
+env -u LLAMA_CACHE -u HF_TOKEN HF_HUB_CACHE="$hub" FLOX_ENV="$root/plain-env" \
   "$gw" serve --listen "127.0.0.1:$port" -- --device none -c 512 >borrowed.out 2>borrowed.err &
 pid=$!
 trap stop EXIT
@@ -285,6 +340,7 @@ curl -fsS "$url/v1/chat/completions" -H 'content-type: application/json' \
   -d '{"model":"o/stories-GGUF:F32","messages":[{"role":"user","content":"Once upon a time"}],"max_tokens":8}' >bchat.json ||
   fail "borrowed chat: $(tail -20 borrowed.err)"
 jq -e '.choices[0].message | has("content")' bchat.json >/dev/null || fail "borrowed chat: $(cat bchat.json)"
+no_hub "loading a borrowed model"
 # status names the file in the cache a borrowed model is loaded from:
 # llama-server's own, once it is loaded.
 "$gw" status --url "$url" >bstatus.json
@@ -313,5 +369,7 @@ jq -e '.models[] | select(.id == "o/later-GGUF:Q8_0") | has("path") | not' bstat
 kill -TERM "$pid"
 for _ in $(seq 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done
 if kill -0 "$pid" 2>/dev/null; then fail "serve with borrowed models still running after SIGTERM"; fi
+no_hub "serve"
+kill "$hubpid" 2>/dev/null || true
 trap - EXIT
 echo "agent-gateway-llama-cpp: contract OK"
