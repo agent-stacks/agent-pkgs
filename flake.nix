@@ -900,6 +900,15 @@
             assert stack.passthru.agentStack.modelSampling.inkling.temperature == 0.6;
             assert refused { inkling = { top_k = 20; }; };
             assert refused { inkling = { temperature = "hot"; }; };
+            # The ranges launch holds them to (agent-stacks-cli,
+            # model/sampling.rs): checked at build instead.
+            assert !(refused { inkling = { temperature = 0; topP = 1; topK = 0; minP = 0.05; }; });
+            assert !(refused { inkling = { temperature = 1.5; topP = 0; topK = 40; minP = 1; }; });
+            assert refused { inkling = { temperature = -0.1; }; };
+            assert refused { inkling = { topP = 1.5; }; };
+            assert refused { inkling = { minP = -1; }; };
+            assert refused { inkling = { topK = 20.0; }; };
+            assert refused { inkling = { topK = -1; }; };
             assert refused { inkling = 0.6; };
             assert refused [ "inkling" ];
             pkgs.runCommand "stack-model-sampling" { } ''

@@ -183,16 +183,34 @@ let
     (_: model: !(lib.elem model (modelNames ++ modelIds)))
     modelRoles;
 
-  # Each model's settings name only the settings launch takes, each a
-  # number or null; launch holds them to their ranges (agent-stacks
-  # ADR 0076). A model is named as a role names it.
+  # Each model's settings name only the settings launch takes, each in
+  # the range launch holds it to, or null (agent-stacks ADR 0076;
+  # agent-stacks-cli model/sampling.rs): a temperature of 0 or more, a
+  # topP or minP from 0 to 1, a topK that is a whole number of 0 or
+  # more. Checked here too, so a stack that launch would refuse fails
+  # to build. A model is named as a role names it.
   samplingSettings = [ "temperature" "topP" "topK" "minP" ];
+  samplingRanges = {
+    temperature = { fits = v: isNumber v && v >= 0; range = "a number of 0 or more"; };
+    topP = { fits = v: isNumber v && v >= 0 && v <= 1; range = "a number from 0 to 1"; };
+    minP = { fits = v: isNumber v && v >= 0 && v <= 1; range = "a number from 0 to 1"; };
+    topK = { fits = v: builtins.isInt v && v >= 0; range = "a whole number of 0 or more"; };
+  };
+  isNumber = v: builtins.isInt v || builtins.isFloat v;
   checkedModelSampling =
     let
       okSettings = v: builtins.isAttrs v && lib.all
-        (k: lib.elem k samplingSettings && (v.${k} == null || builtins.isInt v.${k} || builtins.isFloat v.${k}))
+        (k: lib.elem k samplingSettings && (v.${k} == null || isNumber v.${k}))
         (lib.attrNames v);
       bad = lib.filterAttrs (_: v: !(okSettings v)) modelSampling;
+      # "<model>: <setting> is <value>, where it must be <range>", as
+      # launch says it.
+      outOfRange = lib.concatLists (lib.mapAttrsToList
+        (model: v: lib.concatMap
+          (k: lib.optional (v.${k} != null && !(samplingRanges.${k}.fits v.${k}))
+            "${model}: ${k} is ${builtins.toJSON v.${k}}, where it must be ${samplingRanges.${k}.range}")
+          (lib.attrNames v))
+        modelSampling);
       missing = lib.filterAttrs
         (model: _: !(lib.elem model (modelNames ++ modelIds)))
         modelSampling;
@@ -208,6 +226,11 @@ let
         mkAgentStack: stack '${name}' has modelSampling whose settings
         are not ${lib.concatStringsSep ", " samplingSettings}, each a
         number or null: ${lib.concatStringsSep ", " (lib.attrNames bad)}.
+      ''
+    else if outOfRange != [ ] then
+      throw ''
+        mkAgentStack: stack '${name}' has modelSampling out of range:
+          ${lib.concatStringsSep "\n  " outOfRange}
       ''
     else if models != [ ] && missing != { } then
       throw ''

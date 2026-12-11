@@ -132,9 +132,11 @@ nothing. An agent-stacks that predates ADR 0076 ignores the
 variable.
 
 Evaluation checks that each model's settings are an attribute set of
-those four names, each a number or `null`, and, when the stack
-carries `models`, that each names one of them. Launch holds the
-values to their ranges.
+those four names, each `null` or in the range launch holds it to: a
+`temperature` of 0 or more, a `topP` or `minP` from 0 to 1, and a
+`topK` that is a whole number (an integer, not `20.0`) of 0 or more.
+When the stack carries `models`, it also checks that each names one
+of them.
 
 ## Models and the gateway
 
@@ -348,8 +350,8 @@ An invalid stack never builds:
 - with `models`, a role naming a model the stack does not carry
 - `modelSampling` that is not an attribute set of attribute sets
   holding only `temperature`, `topP`, `topK` and `minP`, each a
-  number or `null`; with `models`, one naming a model the stack does
-  not carry
+  number or `null`; a setting out of its range; with `models`, one
+  naming a model the stack does not carry
 - a `models` entry that did not come from `buildAgentModel`, or two
   models with the same name
 - a `gateway` that is not a package with `passthru.agentGateway`
