@@ -345,6 +345,8 @@ jobs:
           \`pkgs/$PACKAGE/update.sh\`."
           fi
           systems="$(jq -r 'join(", ")' <<<"$SYSTEMS")"
+          # Four backticks: the output quotes upstream text, and a
+          # three-backtick line in it would close a three-backtick fence.
           body="$(cat <<EOF
           ${what}
 
@@ -358,9 +360,9 @@ jobs:
 
           <details><summary>update.sh output</summary>
 
-          \`\`\`text
+          \`\`\`\`text
           ${LOG}
-          \`\`\`
+          \`\`\`\`
 
           </details>
           EOF
