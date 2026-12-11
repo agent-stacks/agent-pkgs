@@ -23,8 +23,12 @@
 #
 # Ollama runs with HOME and OLLAMA_MODELS in the per-run state, so the
 # user's ~/.ollama is never read or written, and with cloud models
-# off. Its own CORS rules apply: no web page outside localhost and
-# OLLAMA_ORIGINS may call it.
+# off. Its own CORS rules apply, and the gateway cannot narrow them:
+# Ollama 0.40 allows http(s) pages on localhost, 127.0.0.1 and 0.0.0.0
+# at any port, app://, file://, tauri://, vscode-webview:// and
+# vscode-file:// pages, and browser extensions (envconfig/config.go,
+# server/routes.go). OLLAMA_ORIGINS adds origins to those; it cannot
+# remove one. Any other web page is refused.
 #
 # describe, check and status need no server of the gateway's: status
 # asks any Ollama, the user's own Ollama.app at the default port

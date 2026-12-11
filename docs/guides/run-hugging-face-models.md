@@ -275,9 +275,14 @@ AGENT_GATEWAY_OMLX_CORS_ORIGINS=https://chat.example.com agent-gateway-omlx serv
 OLLAMA_ORIGINS=https://chat.example.com agent-gateway-ollama serve
 ```
 
-Ollama's own rules need no closing: it refuses an origin other than
-`localhost`, `127.0.0.1`, an app or an editor's web view unless
-`OLLAMA_ORIGINS` names it, and takes no API key.
+Ollama's gateway keeps Ollama's own rules, which it cannot narrow.
+Ollama refuses a web page on any other site, but always allows pages
+on `localhost`, `127.0.0.1` and `0.0.0.0` at any port, `app://`,
+`file://`, `tauri://`, `vscode-webview://` and `vscode-file://`
+pages, and browser extensions. So an HTML file opened from disk, or
+an extension you installed, can call a model it serves.
+`OLLAMA_ORIGINS` adds origins to that list and cannot remove one.
+Ollama takes no API key.
 
 llama-server also reads `LLAMA_ARG_CORS_ORIGINS`. oMLX has no flag or
 variable for it, so the gateway's own variable sets it.
