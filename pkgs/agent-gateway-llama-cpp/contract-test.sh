@@ -274,6 +274,16 @@ if "$gw" serve --listen "127.0.0.1:$port" "$m" >taken.out 2>/dev/null; then fail
 grep -q '^error address ' taken.out || fail "taken port: $(cat taken.out)"
 [ "$(wc -l <taken.out)" -eq 1 ] || fail "taken port: more than one line"
 
+# --- server args may not move it off --listen -------------------------
+# llama-server takes the last --host it is given: one after -- would
+# bind where serve did not check. serve refuses it, and nothing starts.
+mport=$(python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1",0)); print(s.getsockname()[1])')
+if timeout 120 "$gw" serve --listen "127.0.0.1:$mport" "$m" -- --device none --host 0.0.0.0 >moved.out 2>moved.err; then
+  fail "served with --host after --"
+fi
+grep -q '^error address .*--listen' moved.out || fail "--host after --: $(cat moved.out) $(tail -5 moved.err)"
+if curl -fsS "http://127.0.0.1:$mport/health" >/dev/null 2>&1; then fail "llama-server started with --host after --"; fi
+
 # --- SIGTERM stops everything ----------------------------------------
 kill -TERM "$pid"
 for _ in $(seq 100); do kill -0 "$pid" 2>/dev/null || break; sleep 0.1; done

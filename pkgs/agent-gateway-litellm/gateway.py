@@ -59,6 +59,11 @@ def command(state, host, port, server_args):
     # other gateways, and launch hands them no key; off loopback, or
     # with LITELLM_MASTER_KEY (or the config's master_key) set, LiteLLM
     # decides as it does.
+    #
+    # Loopback is decided from host, and host is also the --host
+    # LiteLLM is started with, below: one value for both. serve refuses
+    # a --host or --port among the server arguments (agent_gateway.py,
+    # LISTEN_ARGS), so nothing after `--` can move LiteLLM off it.
     if ag.is_loopback(host) and not env.get("LITELLM_MASTER_KEY"):
         env.setdefault("LITELLM_DANGEROUSLY_PERMIT_WEAK_OR_UNSET_MASTER_KEY", "true")
     # No browser origin may call the model: LiteLLM allows every origin

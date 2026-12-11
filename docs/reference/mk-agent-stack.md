@@ -178,6 +178,10 @@ arguments pass through:
 ./result/bin/my-stack-gateway -- --ctx-size 16384   # to the server
 ```
 
+`--listen` alone chooses the address: `serve` refuses a `--host` or
+`--port` among the server's arguments, which would move the server
+off the address it checked and decided its rules for.
+
 The gateway still serves borrowed models from the Hugging Face cache
 beside the stack's own, as its `serve` always does.
 

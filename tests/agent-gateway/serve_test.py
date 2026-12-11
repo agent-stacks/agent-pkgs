@@ -118,7 +118,7 @@ def alive(pid):
     return True
 
 
-def start(name, dirs=(), **env):
+def start(name, dirs=(), server_args=(), **env):
     port = free_port()
     pidfile = WORK / f"{name}.pid"
     out = open(WORK / f"{name}.out", "w")
@@ -127,7 +127,8 @@ def start(name, dirs=(), **env):
     e.pop("AGENT_STACKS_MODELS_DIR", None)
     e.pop("FLOX_ENV", None)
     e.update(env)
-    gw = subprocess.Popen([sys.executable, "-I", str(BACKEND), "serve", "--listen", f"127.0.0.1:{port}", *dirs],
+    rest = ["--", *server_args] if server_args else []
+    gw = subprocess.Popen([sys.executable, "-I", str(BACKEND), "serve", "--listen", f"127.0.0.1:{port}", *dirs, *rest],
                           stdout=out, stderr=err, env=e)
     STARTED.append(gw.pid)
     return gw, port, pidfile
@@ -241,5 +242,31 @@ for name, how in (("named-dir", {"dirs": [str(WORK / "nowhere")]}),
         fail(f"{name}: a missing models dir named explicitly: {read(name, 'err')}")
     gw.send_signal(signal.SIGTERM)
     gw.wait(timeout=15)
+
+# --- server args may not move the server off --listen -----------------
+# Each server takes its address as --host and --port, and the last one
+# given wins, so one after `--` would bind where serve did not check,
+# and where a backend did not decide its rules for. serve refuses it
+# before it starts anything, in every spelling a server's parser takes:
+# with its value apart or after '=', or shortened as argparse allows.
+for i, args in enumerate((["--host", "0.0.0.0"], ["--host=0.0.0.0"], ["--port", "1"], ["--port=1"],
+                          ["--config", "x.yaml", "--host", "0.0.0.0"], ["--hos", "0.0.0.0"], ["--po=1"])):
+    name = f"moved-{i}"
+    gw, port, pidfile = start(name, server_args=args)
+    try:
+        code = gw.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        gw.kill()
+        fail(f"serve -- {' '.join(args)}: started")
+    out = read(name, "out")
+    if code == 0 or not out.startswith("error address ") or "--listen" not in out or out.count("\n") != 1:
+        fail(f"serve -- {' '.join(args)}: exit {code}, stdout {out!r}")
+    if pidfile.exists():
+        fail(f"serve -- {' '.join(args)}: the server was started")
+# An argument that only starts like one is the server's.
+gw, port, pidfile = start("not-moved", server_args=["--hostname-file", "x", "--ports-open"])
+wait_for(lambda: read("not-moved", "out") == "ready\n", 30, "ready with server args that do not move it")
+gw.send_signal(signal.SIGTERM)
+gw.wait(timeout=15)
 
 print("agent-gateway: serve OK")

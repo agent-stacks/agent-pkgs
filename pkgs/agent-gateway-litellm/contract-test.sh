@@ -183,6 +183,18 @@ if "$gw" serve --listen "127.0.0.1:$port" -- --config router.yaml >taken.out 2>/
 grep -q '^error address ' taken.out || fail "taken port: $(cat taken.out)"
 [ "$(wc -l <taken.out)" -eq 1 ] || fail "taken port: more than one line"
 
+# --- server args may not move it off --listen -------------------------
+# LiteLLM takes the last --host it is given: one after -- would bind
+# every interface, while the gateway, reading --listen, took loopback
+# and started it with no master key. serve refuses it, and nothing
+# starts.
+mport=$(free_port)
+if timeout 120 "$gw" serve --listen "127.0.0.1:$mport" -- --config router.yaml --host 0.0.0.0 >moved.out 2>moved.err; then
+  fail "served with --host after --"
+fi
+grep -q '^error address .*--listen' moved.out || fail "--host after --: $(cat moved.out) $(tail -5 moved.err)"
+if curl -fsS "http://127.0.0.1:$mport/health/liveliness" >/dev/null 2>&1; then fail "LiteLLM started with --host after --"; fi
+
 # --- SIGTERM stops everything ----------------------------------------
 stop "$spid"
 [ "$(cat serve.out)" = ready ] || fail "stdout holds more than ready: $(cat serve.out)"

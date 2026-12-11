@@ -76,8 +76,9 @@ router_settings:
 agent-gateway-litellm serve -- --config router.yaml
 ```
 
-Everything after `--` goes to LiteLLM unchanged. It listens at
-`http://127.0.0.1:4000/v1` and prints `ready`. On loopback it needs no
+Everything after `--` goes to LiteLLM unchanged, except `--host` and
+`--port`, which `serve` refuses: `--listen <host>:<port>` chooses the
+address. It listens at `http://127.0.0.1:4000/v1` and prints `ready`. On loopback it needs no
 master key, as the other gateways need none. Off loopback, LiteLLM
 refuses to start without `LITELLM_MASTER_KEY`. No browser origin may
 call it unless `LITELLM_CORS_ORIGINS` names some.

@@ -17,6 +17,9 @@ module with:
 
   NAME, SERVER, VERSION, PLATFORMS, FORMATS, PROTOCOLS, DEFAULT_PORT
   DESCRIBE_EXTRA          more describe fields ({} for none)
+  LISTEN_ARGS             the server arguments that set where it
+                          listens, which serve refuses after `--`
+                          (optional; --host and --port by default)
   HEALTH_PATH             answers 200 once the server takes requests
   check_files(d, m, mid)  -> {"id": mid, ...}, or raise Skip
   id_problem(mid)         why the server cannot take an ID the spec
@@ -64,6 +67,15 @@ STOP_GRACE = 10
 # unified memory by default, and a model bigger than that does not
 # load or swaps.
 MEMORY_FRACTION = 0.75
+
+# The server arguments that set where a server listens, as
+# llama-server, oMLX and LiteLLM spell them. serve passes its own, from
+# --listen, and each takes the last one given: one after `--` would
+# bind the server where serve did not check, and where its backend did
+# not decide its rules for (LiteLLM's master key, say). A backend whose
+# server spells them otherwise names them in LISTEN_ARGS. Ollama takes
+# its address from OLLAMA_HOST alone, which its backend sets.
+LISTEN_ARGS = ("--host", "--port")
 
 B = None  # the backend, set by main()
 
@@ -368,6 +380,16 @@ def parse_listen(s):
     return m.group(1) or "127.0.0.1", int(m.group(2))
 
 
+def moves_listen(arg):
+    """Whether the server argument arg sets where the server listens:
+    one of its LISTEN_ARGS, with its value apart or after '=', or
+    shortened, as argparse (oMLX's parser) takes a long option. '_' is
+    '-', as llama-server reads it."""
+    stem = arg.split("=", 1)[0].replace("_", "-")
+    return (len(stem) > 2 and stem.startswith("--")
+            and any(a.startswith(stem) for a in getattr(B, "LISTEN_ARGS", LISTEN_ARGS)))
+
+
 def is_loopback(host):
     return host in ("localhost", "::1") or host.startswith("127.")
 
@@ -411,6 +433,10 @@ def cmd_serve(args):
         host, port = parse_listen(listen)
     except ValueError as e:
         emit_error("address", str(e))
+    moved = [a for a in server_args if moves_listen(a)]
+    if moved:
+        emit_error("address", f"{moved[0]!r} after -- would move {B.SERVER} off the address serve "
+                   f"listens on; choose the address with --listen <host>:<port>")
     try:
         info = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)[0]
         with socket.socket(info[0], socket.SOCK_STREAM) as s:
