@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "mengto-skills",
-      "dir": "/nix/store/immlgckpl3c3nmxikk2pff49v1dslvpg-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-11.g7064d61/share/agent-plugins/mengto-skills",
+      "dir": "/nix/store/nkfmhp711zim224kv97vq1w010hzx681-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-11.gff2e339/share/agent-plugins/mengto-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -229,6 +229,7 @@
           "skills/pricing-page",
           "skills/product-proof-saas",
           "skills/progressive-blur",
+          "skills/project-depth-mapped-layers",
           "skills/project-scan-ui",
           "skills/project-surface-dot-grids",
           "skills/project-to-tutorial-film",
@@ -237,6 +238,7 @@
           "skills/refract-liquid-glass",
           "skills/refract-rain-glass",
           "skills/release-threeui-demo",
+          "skills/relight-layers-in-blender",
           "skills/relight-painted-surfaces",
           "skills/relight-windblown-portraits",
           "skills/render-depth-snow",
@@ -264,6 +266,7 @@
           "skills/short-twin-camera",
           "skills/site-3d-game-structures",
           "skills/skeuomorphic-ui",
+          "skills/slipstream-captions",
           "skills/solar-duotone-bold",
           "skills/split-layout-technical",
           "skills/sponsored-tutorial-film",
@@ -10279,6 +10282,50 @@
           "suppressed": []
         },
         {
+          "path": "skills/project-depth-mapped-layers",
+          "score": 100,
+          "risk": 0,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 75,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/project-depth-mapped-layers/SKILL.md",
+              "line": 37
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/project-depth-mapped-layers/SKILL.md",
+              "line": 38
+            },
+            {
+              "reason": "opaque_content",
+              "path": "skills/project-depth-mapped-layers/references/distance.jpg",
+              "line": 0
+            }
+          ],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/project-depth-mapped-layers/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/project-depth-mapped-layers/SKILL.md",
+              "line": 20,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
           "path": "skills/project-scan-ui",
           "score": 100,
           "risk": 0,
@@ -10851,6 +10898,40 @@
               "file": "skills/release-threeui-demo/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
+          "path": "skills/relight-layers-in-blender",
+          "score": 97,
+          "risk": 3,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 66.7,
+          "exceptions": [
+            {
+              "reason": "opaque_content",
+              "path": "skills/relight-layers-in-blender/references/raking-light.jpg",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "AST7",
+              "severity": "LOW",
+              "message": "Dynamic attribute access via getattr()",
+              "file": "skills/relight-layers-in-blender/scripts/lighting.py",
+              "line": 193
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/relight-layers-in-blender/SKILL.md",
+              "line": 8,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -11855,6 +11936,40 @@
             }
           ],
           "suppressed": []
+        },
+        {
+          "path": "skills/slipstream-captions",
+          "score": 97,
+          "risk": 3,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 83.3,
+          "exceptions": [
+            {
+              "reason": "opaque_content",
+              "path": "skills/slipstream-captions/references/causeway.png",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/slipstream-captions/assets/OFL.txt",
+              "line": 86
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/slipstream-captions/SKILL.md",
+              "line": 8,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/solar-duotone-bold",
@@ -13736,7 +13851,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-11T10:19:51Z"
+      "checkedAt": "2026-12-11T11:59:16Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
