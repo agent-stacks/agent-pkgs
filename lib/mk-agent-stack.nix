@@ -128,7 +128,13 @@ let
   + lib.optionalString (checkedGateway != null) ''
     export AGENT_STACKS_GATEWAY=${lib.escapeShellArg gatewayBin}
   ''
+  # A built stack already says what it runs, so it takes no settings
+  # from the project's stack.json: `none` tells launch to read none.
+  # A file the caller names on purpose is kept, and an empty value
+  # counts as unset, as it does in agent-stacks. An agent-stacks
+  # without stack.json support ignores the variable.
   + ''
+    export AGENT_STACKS_STACK_FILE="''${AGENT_STACKS_STACK_FILE:-none}"
     exec ${agentStacksBin} \
       --dir "${builtins.placeholder "out"}/share" \
       launch ${adapter} -- "$@"
@@ -413,8 +419,7 @@ stdenvNoCC.mkDerivation ({
     platforms = lib.platforms.all;
   };
 } // lib.optionalAttrs (checkedGateway != null) {
-  # Attributes a stack with no gateway does not have, so its
-  # derivation is unchanged.
+  # A stack with a gateway also writes its gateway script to a file.
   inherit gatewayText;
   passAsFile = [ "launcherText" "gatewayText" ];
 } // lib.optionalAttrs (checkedGateway != null && buildCheckedModels != [ ]) {

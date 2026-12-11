@@ -50,6 +50,35 @@ both are set:
 AGENT_STACKS_BIN=./agent-stacks ./result/bin/my-stack
 ```
 
+## A project's stack.json
+
+An agent-stacks with stack.json support lets a project keep default
+launch settings in `stack.json`, in the project folder beside `.flox`.
+`agent-stacks launch` reads that file while the project's environment
+is active. A built stack already says what it runs, so its launcher
+exports `AGENT_STACKS_STACK_FILE=none` when the caller has not set the
+variable, which tells launch to read no stack.json, so the project's
+file does not change what the launcher starts. A file the caller names
+on purpose is kept. An empty value counts as unset, as it does in
+agent-stacks. An agent-stacks without stack.json support ignores the
+variable.
+
+Only the file is skipped. Variables the project's environment sets,
+such as `AGENT_STACKS_MODEL_URL` or `AGENT_STACKS_DEFAULT_MODEL`,
+still reach launch.
+
+The variable reaches what the launcher starts, and stays set in the
+agent's environment, so an `agent-stacks` command (launch, list,
+doctor) started from inside the session reads no stack.json either,
+unless the agent keeps it from its shell commands, as Codex's
+`shell_environment_policy` can.
+
+A session started by a server that was already running, such as a
+shared tmux server or a desktop app that was already open, does not
+get the variable and can read a stack.json. A server that a built
+stack starts carries the variable to its later sessions until it
+restarts.
+
 ## Model roles
 
 Some agents use more than one model in a session. `modelRoles` says
@@ -83,7 +112,8 @@ role names a model the gateway does not serve (agent-stacks
 `docs/reference/model-gateway.md`, and agent-stacks ADR 0054, *Launch
 runs each model role on the model the stack declares*, in the series
 agent-stacks restarted on 2026-11-17). With no gateway the roles are
-not read. A stack without `modelRoles` exports nothing.
+not read. A stack without `modelRoles` does not export
+`AGENT_STACKS_MODEL_ROLES`.
 
 Reading the roles needs agent-stacks 0.10.0-331 or later. The build
 this set pins as `pkgs/agent-stacks`, which a stack runs by default,
@@ -177,8 +207,9 @@ error: mkAgentStack: stack 'my-stack' carries models gateway
   model 'qwen3-8b' is gguf, and gateway 'agent-gateway-omlx' loads mlx
 ```
 
-With neither argument the stack is the same derivation as before
-they existed.
+With neither argument the stack has no `share/agent-models` and no
+`bin/<name>-gateway`, and its launcher does not export
+`AGENT_STACKS_GATEWAY`.
 
 ## The harness
 
