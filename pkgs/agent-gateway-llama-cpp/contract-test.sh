@@ -57,6 +57,9 @@ for _ in $(seq 100); do [ -s hub.port ] && break; sleep 0.1; done
 hubport=$(cat hub.port)
 export MODEL_ENDPOINT=http://127.0.0.1:$hubport/ HF_ENDPOINT=http://127.0.0.1:$hubport
 no_hub() { # <when>
+  # A Hub that died would refuse every request, and an empty log would
+  # prove nothing.
+  kill -0 "$hubpid" 2>/dev/null || fail "$1: the stand-in Hub is not running"
   [ ! -s "$root/hub.log" ] || fail "$1: serve asked the Hub: $(cat "$root/hub.log")"
 }
 
