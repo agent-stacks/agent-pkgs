@@ -207,11 +207,28 @@ mk late '{"schemaVersion":1,"id":"late","layout":"plain","format":"gguf","entry"
 mkdir -p "$m/late/files" && ln -s "$gguf" "$m/late/files/stories.gguf"
 mk late-bad '{"schemaVersion":1,"id":"late-bad","layout":"plain","format":"gguf","entry":"files/stories.gguf","files":[{"path":7}]}'
 rm -r "$m2/second"
+# late's weights are those of models already served. Ollama reads a
+# GGUF's header to create a model from it, and the gateway hands it a
+# stand-in of the header alone at the blob's path: a model served from
+# that blob would load the stand-in. So the blob a manifest uses is
+# left as it is, and late is the copy of a served model with the same
+# blobs and settings. late-ctx, with other settings, has none to copy:
+# it is not created, and a restart serves it.
+mk late-ctx '{"schemaVersion":1,"id":"late-ctx","layout":"plain","format":"gguf","entry":"files/stories.gguf","config":{"contextLength":512}}'
+mkdir -p "$m/late-ctx/files" && ln -s "$gguf" "$m/late-ctx/files/stories.gguf"
+inode() { python3 -c 'import os, sys; print(os.lstat(sys.argv[1]).st_ino)' "$store/sha256-$sha"; }
+before=$(inode)
 kill -HUP "$pid"
 for _ in $(seq 100); do grep -q 'reloaded: ' serve.err && break; sleep 0.1; done
 after='["late:latest","noid:latest","tiny-hf:latest","tiny:latest"]'
 [ "$(served)" = "$after" ] || fail "after SIGHUP: $(served) $(tail -5 serve.err)"
 grep -q 'late-bad skip model-json' serve.err || fail "reload did not warn about late-bad: $(tail -5 serve.err)"
+[ "$(inode)" = "$before" ] || fail "reload swapped the blob served models load"
+[ -L "$store/sha256-$sha" ] || fail "the served blob is no longer a link: $(ls -l "$store")"
+grep -q 'late-ctx: .*restart the gateway' serve.err || fail "reload did not warn about late-ctx: $(tail -5 serve.err)"
+curl -fsS "$url/v1/chat/completions" -H 'content-type: application/json' \
+  -d '{"model":"late","messages":[{"role":"user","content":"Once upon a time"}],"max_tokens":8}' >late.json ||
+  fail "chat with late: $(tail -20 serve.err)"
 # A reload that fails warns and keeps serving what it served.
 if [ "$(id -u)" != 0 ]; then
   chmod 000 "$m2"

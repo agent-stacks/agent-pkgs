@@ -16,7 +16,10 @@
 # llama-server names it. An import is a link to the weights in the
 # store's blobs, named by their sha256 (from model.json, the cache's
 # blob name, or hashed), and a create from it: nothing is copied.
-# SIGHUP re-reads both and imports or removes what changed.
+# SIGHUP re-reads both and imports or removes what changed. It never
+# touches a blob a served model's manifest names: a new model with the
+# same weights and settings as a served one is a copy of it, and one
+# with other settings waits for a restart.
 #
 # Ollama runs with HOME and OLLAMA_MODELS in the per-run state, so the
 # user's ~/.ollama is never read or written, and with cloud models

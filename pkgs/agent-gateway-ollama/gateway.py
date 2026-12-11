@@ -337,7 +337,57 @@ def standing_in(blobs, digests):
     return restore
 
 
-def create(base, blobs, name, p):
+def manifest_digests(store):
+    """The sha256 of every blob a manifest in Ollama's store names:
+    the blobs a model it serves may load at any moment. Ollama keeps a
+    model's manifest under manifests-v2/<host>/<namespace>/<model>/<tag>,
+    a link to the manifest's own blob (manifests/ before 0.40); a
+    manifest list names its manifests by digest, as blobs."""
+    out = set()
+
+    def read(f, depth=0):
+        try:
+            mf = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return
+        if not isinstance(mf, dict):
+            return
+        for layer in [mf.get("config")] + list(mf.get("layers") or []) + list(mf.get("manifests") or []):
+            d = layer.get("digest") if isinstance(layer, dict) else None
+            if isinstance(d, str) and d.startswith("sha256:"):
+                out.add(d[len("sha256:"):])
+                if depth == 0 and layer in (mf.get("manifests") or []):
+                    read(store / "blobs" / f"sha256-{d[len('sha256:'):]}", 1)
+
+    for root in sorted(store.glob("manifests*")):
+        for f in root.rglob("*"):
+            if f.is_file():
+                read(f)
+    return out
+
+
+def create(base, blobs, name, p, served=None):
+    """Creates name in Ollama from the plan entry p.
+
+    served: {name: plan entry} of the models Ollama serves, once it
+    may be asked to load them (after ready); None before. A blob one
+    of their manifests names is never swapped for a stand-in, which
+    such a load would read. Ollama cannot create a model from it as it
+    is either: it sets the blob's times, and the blob links to a file
+    it may not write. So a model whose weights are a served model's is
+    a copy of a served model with the same blobs and settings, and
+    with none, it is not created until a restart."""
+    if served is not None and manifest_digests(blobs.parent) & set(p["files"].values()):
+        # The same blobs, whatever the files are called where they are.
+        twin = next((n for n, q in served.items() if n != name
+                     and sorted(q["files"].values()) == sorted(p["files"].values())
+                     and q["contextLength"] == p["contextLength"]), None)
+        if twin is None:
+            raise ValueError("its weights are those of a model Ollama serves, under other settings, and "
+                             "Ollama cannot create it without reading a stand-in for them where that model "
+                             "loads them from; restart the gateway to serve it")
+        api(base, "POST", "/api/copy", {"source": twin, "destination": name})
+        return
     req = {"model": name, "files": {f: f"sha256:{d}" for f, d in p["files"].items()}, "stream": False}
     if p["contextLength"]:
         req["parameters"] = {"num_ctx": p["contextLength"]}
@@ -348,11 +398,12 @@ def create(base, blobs, name, p):
         restore()
 
 
-def apply(base, state):
+def apply(base, state, serving):
     """Creates every model the plan names that the last apply did not
     create as it is now, and deletes the ones it created that the plan
     no longer names. A model Ollama refuses is a warning; it is not
-    served."""
+    served. serving: Ollama may be asked to load the models already
+    created (a reload, after ready)."""
     plan = json.loads((state / "plan.json").read_text(encoding="utf-8"))
     applied_file = state / "applied.json"
     applied = json.loads(applied_file.read_text()) if applied_file.exists() else {}
@@ -363,7 +414,7 @@ def apply(base, state):
             done[name] = p
             continue
         try:
-            create(base, blobs, name, p)
+            create(base, blobs, name, p, {**applied, **done} if serving else None)
             done[name] = p
         except (OSError, ValueError) as e:
             ag.log(f"warning: {name}: Ollama would not create it: {e}")
@@ -376,11 +427,12 @@ def apply(base, state):
 
 
 def started(base, state, server_args):
-    apply(base, state)
+    # Before ready: no caller has been told the models are there.
+    apply(base, state, serving=False)
 
 
 def reload(base, state, server_args):
-    apply(base, state)
+    apply(base, state, serving=True)
 
 
 def num_ctx(parameters):
