@@ -84,12 +84,10 @@ jobs:
       # 0020). pyproject-nix, uv2nix and pyproject-build-systems float
       # with nixpkgs, which they follow.
       #
-      # What guards a bad bump is verify alone: ci.yml evaluates every
-      # output for every system and builds the gates. It builds no
-      # package, and no gate depends on skillspector or omlx, so a
-      # uv2nix-library bump that evaluates but breaks either build
-      # lands on main unbuilt. Hydra reports it after it has landed,
-      # and the plugin audit, which runs skillspector, fails on it.
+      # What guards a bad bump is verify, which evaluates every output
+      # for every system and builds the gates, and build-skillspector.
+      # No gate depends on omlx, so a uv2nix-library bump that breaks
+      # only omlx lands on main unbuilt, and Hydra reports it after.
       - name: "Update flake inputs"
         run: nix flake update
 
@@ -140,9 +138,31 @@ jobs:
     with:
       ref: ${{ needs.prepare.outputs.sha }}
 
+  # verify builds no package, and a pyproject-nix, uv2nix or
+  # pyproject-build-systems bump can still evaluate while breaking the
+  # uv2nix packages. SkillSpector is built here because the plugin
+  # audit runs it, so a break would stop every audit; one Linux system
+  # is enough to catch a library bump. oMLX, the other uv2nix package,
+  # builds only on aarch64-darwin, and Hydra reports it after landing.
+  build-skillspector:
+    name: "Build skillspector"
+    needs: prepare
+    if: ${{ needs.prepare.outputs.changed == 'true' }}
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          persist-credentials: false
+
+      - uses: ./.github/actions/nix-setup
+
+      - name: "Build skillspector"
+        run: nix build -L --no-link .#packages.x86_64-linux.skillspector
+
   land:
     name: "Move main onto the staged commit"
-    needs: [prepare, verify]
+    needs: [prepare, verify, build-skillspector]
     # Only from main. prepare stages on whatever ref was dispatched,
     # and the token below bypasses the pull request main requires, so
     # landing a dispatch from another branch would put that branch's
@@ -251,7 +271,7 @@ jobs:
   # able to change a run's conclusion.
   monitor:
     name: "Report the run to Sentry"
-    needs: [prepare, verify, land]
+    needs: [prepare, verify, build-skillspector, land]
     if: always()
     runs-on: ubuntu-24.04
     permissions:

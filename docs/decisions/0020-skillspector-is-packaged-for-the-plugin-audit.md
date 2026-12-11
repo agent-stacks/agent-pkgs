@@ -171,10 +171,11 @@ move with `nixpkgs` every hour instead of only in a reviewed pull
 request. SkillSpector itself is not among them: `source.json` pins it
 (amendment above).
 
-That gives up a guard. The workflow lands a commit once `ci.yml`
-passes on it, and `ci.yml` evaluates every output and builds the
-gates, none of which builds `skillspector` or `omlx`. A library bump
-that still evaluates but breaks either build therefore lands
-unbuilt. Hydra reports the break after it has landed, and the next
-plugin audit, which runs `skillspector`, fails on it; the fix is a
+The guard those inputs had moves into the workflow. It lands a
+commit once `ci.yml` passes on it, which evaluates every output and
+builds the gates but no package, and once it has built `skillspector`
+on `x86_64-linux`. A library bump that breaks SkillSpector stops
+there, before it can stop the plugin audit. `omlx`, the other uv2nix
+package, builds only on `aarch64-darwin` and is not built: a bump
+that breaks only it lands, Hydra reports the break, and the fix is a
 pull request that pins the library back or adapts the package.
