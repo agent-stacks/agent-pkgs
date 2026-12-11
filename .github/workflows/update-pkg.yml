@@ -132,7 +132,7 @@ jobs:
 
           # Only the branch of an open pull request counts. publish
           # pushes only after every build passed, so a branch with no
-          # open pull request is left behind and is replaced.
+          # open pull request is either rejected (below) or left behind.
           open="$(gh pr list --head "$PR_BRANCH" --base main --state open \
             --json title,headRefOid --jq '.[0] // empty')"
           if [ -n "$open" ]; then
@@ -153,6 +153,20 @@ jobs:
               --jq '[.parents[0].sha, .commit.tree.sha] | @tsv')"
             if [ "$head" = "$base"$'\t'"$tree" ]; then
               echo "the open pull request from $PR_BRANCH already carries this change"
+              echo "changed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          elif [ "$MODE" = release ]; then
+            # A release bump closed without merging is a rejected
+            # version: it is not opened again. Reopening it by hand
+            # brings it back under these runs; the next release gets a
+            # new title and a new pull request. A re-lock is not held
+            # back this way: next week's resolves other versions.
+            rejected="$(gh pr list --head "$PR_BRANCH" --base main --state closed \
+              --limit 100 --json title,mergedAt |
+              jq --arg t "$title" '[.[] | select(.mergedAt == null and .title == $t)] | length')"
+            if [ "$rejected" -gt 0 ]; then
+              echo "::notice::'$title' was closed without merging; not opened again"
               echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -339,6 +353,8 @@ jobs:
 
           Read the lock diff, and for a release upstream's release notes,
           for new dependencies and breaking changes before merging.
+          Closing a release bump without merging rejects that version:
+          later runs do not open it again.
 
           <details><summary>update.sh output</summary>
 

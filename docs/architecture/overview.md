@@ -232,6 +232,8 @@ One branch and one pull request serve both kinds. A release bump
 re-locks as well, so it replaces a pending re-lock; a re-lock leaves a
 pending release bump alone. A run whose change the open pull request
 already carries, on the same main, pushes nothing. A failed build
-pushes nothing either, so the next run tries again. Unlike the other
-update workflows it never lands on main: a release, or a re-resolved
-lock, is worth a reviewer's look first.
+pushes nothing either, so the next run tries again. A release bump
+closed without merging rejects its version: no later run opens it
+again, and the next release opens a new one. Unlike the
+other update workflows it never lands on main: a release, or a
+re-resolved lock, is worth a reviewer's look first.
