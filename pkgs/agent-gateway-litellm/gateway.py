@@ -15,7 +15,9 @@ is skipped, and the config is LiteLLM's own, passed after `--`:
 
 import json
 import os
+import re
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import agent_gateway as ag  # noqa: E402
@@ -39,6 +41,62 @@ DESCRIBE_EXTRA = {"router": True}
 HEALTH_PATH = "/health/liveliness"
 
 
+# What a provider credential in LiteLLM's environment is named: every
+# one LiteLLM reads (litellm/, its get_secret and os.environ calls) is
+# <PROVIDER>_API_KEY or ends so, as AWS's, Azure's, Google's and Hugging
+# Face's do: _KEY, _KEY_ID, _APIKEY, _TOKEN, _SECRET, _PASSWORD,
+# _CREDENTIALS, or a file of one (_TOKEN_FILE, _AUTH_FILE).
+CREDENTIAL_RE = re.compile(
+    r"(?:^|_)(?:KEY|KEY_ID|APIKEY|ZENAPIKEY|TOKEN|SECRET|PASSWORD|CREDENTIALS?)(?:_FILE)?$|_AUTH_FILE$")
+# LiteLLM's own keys, which guard the proxy rather than open a provider.
+OWN_KEYS = ("LITELLM_MASTER_KEY", "LITELLM_SALT_KEY")
+# How a LiteLLM config names an environment variable.
+CONFIG_ENV_RE = re.compile(r"os\.environ/([A-Za-z_][A-Za-z0-9_]*)")
+
+
+def config_path(server_args):
+    """The config LiteLLM is given: --config <path>, --config=<path>,
+    -c <path> or -c<path>. None when it is given none."""
+    for i, a in enumerate(server_args):
+        if a in ("--config", "-c"):
+            return server_args[i + 1] if i + 1 < len(server_args) else None
+        if a.startswith("--config="):
+            return a.split("=", 1)[1]
+        if a.startswith("-c") and not a.startswith("--"):
+            return a[2:]
+    return None
+
+
+def named_by_config(server_args):
+    """The environment variables the config names (os.environ/<NAME>).
+    None that it cannot read, which LiteLLM then reports itself."""
+    path = config_path(server_args)
+    if not path:
+        return set()
+    try:
+        return set(CONFIG_ENV_RE.findall(Path(path).read_text(encoding="utf-8")))
+    except (OSError, UnicodeDecodeError):
+        return set()
+
+
+def drop_credentials(env, server_args):
+    """env without the provider credentials the config does not name.
+
+    LiteLLM reads a provider's key from its environment where its
+    config gives none, and its pass-through routes (/anthropic,
+    /openai, /bedrock, ...) forward requests upstream with it. The
+    version this pins has no setting that turns those routes off, and
+    with no master key every local caller may use them. So LiteLLM
+    gets only the keys its config names: those it routes with."""
+    named = named_by_config(server_args)
+    dropped = sorted(k for k in env if CREDENTIAL_RE.search(k) and k not in OWN_KEYS and k not in named)
+    for k in dropped:
+        del env[k]
+    if dropped:
+        ag.log(f"not handing LiteLLM {', '.join(dropped)}: its config names none of them")
+    return env
+
+
 def check_files(d, m, mid):
     raise Skip("format", "LiteLLM is a router and runs no model files; "
                "serve the model with an inference server and name it in the router's config")
@@ -50,7 +108,7 @@ def prepare(state, models, host, server_args):
 
 
 def command(state, host, port, server_args):
-    env = dict(os.environ)
+    env = drop_credentials(dict(os.environ), server_args)
     # The model cost map ships inside LiteLLM; without this it is
     # fetched from GitHub at every start.
     env.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")

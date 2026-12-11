@@ -24,7 +24,9 @@
 # stack with this gateway carries no models. On loopback it starts with
 # no master key, as the other gateways need none; off loopback LiteLLM
 # refuses to start without one. No browser origin may call it unless
-# LITELLM_CORS_ORIGINS names some.
+# LITELLM_CORS_ORIGINS names some. LiteLLM gets no provider credential
+# from the environment unless its config names it (os.environ/<NAME>),
+# so that its pass-through routes cannot forward the user's own keys.
 #
 # The LiteLLM is nixpkgs' litellm, as this flake pins it. The build
 # runs the contract on the built command against it, in front of a

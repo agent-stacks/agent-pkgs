@@ -70,6 +70,27 @@ router_settings:
   LiteLLM otherwise rests a backend that failed for a few seconds,
   and with one backend per alias that refuses every request.
 
+### Provider keys
+
+LiteLLM gets a provider's key from its environment only when the
+config names it, as `os.environ/<NAME>`:
+
+```yaml
+    litellm_params:
+      model: anthropic/claude-sonnet-4-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+```
+
+`serve` drops every other credential from the environment it starts
+LiteLLM with: each `*_API_KEY`, and the rest named as LiteLLM names
+them (`*_TOKEN`, `*_SECRET`, `*_CREDENTIALS`, AWS's and Google's), and
+says which on standard error. With no master key, any program on this
+machine may call the router, and LiteLLM's pass-through routes
+(`/anthropic`, `/openai` and the like) would forward its requests with
+your own keys; this LiteLLM has no setting that turns those routes off.
+A key the config names is one those routes use too. Keeping keys out
+of the environment altogether is separate, later work.
+
 ## 3. Run the router
 
 ```sh
@@ -78,10 +99,10 @@ agent-gateway-litellm serve -- --config router.yaml
 
 Everything after `--` goes to LiteLLM unchanged, except `--host` and
 `--port`, which `serve` refuses: `--listen <host>:<port>` chooses the
-address. It listens at `http://127.0.0.1:4000/v1` and prints `ready`. On loopback it needs no
-master key, as the other gateways need none. Off loopback, LiteLLM
-refuses to start without `LITELLM_MASTER_KEY`. No browser origin may
-call it unless `LITELLM_CORS_ORIGINS` names some.
+address. It listens at `http://127.0.0.1:4000/v1` and prints `ready`. On
+loopback it needs no master key, as the other gateways need none. Off
+loopback, LiteLLM refuses to start without `LITELLM_MASTER_KEY`. No
+browser origin may call it unless `LITELLM_CORS_ORIGINS` names some.
 
 ## 4. Name the aliases in a stack
 

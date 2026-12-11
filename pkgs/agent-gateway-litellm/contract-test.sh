@@ -2,7 +2,8 @@
 # 7), run in the package's own build against the LiteLLM it pins:
 # describe, check, serve with a config of two aliases in front of a
 # backend gateway, every protocol it names, status, a changed config
-# moving an alias to another backend model, and stopping cleanly.
+# moving an alias to another backend model, no provider key its config
+# does not name reaching LiteLLM, and stopping cleanly.
 #
 #   bash contract-test.sh <path to agent-gateway-litellm> <fake-backend.py>
 #
@@ -210,6 +211,64 @@ start moved.out moved.err --listen "127.0.0.1:$port" -- --config router.yaml
 for p in chat messages responses; do
   [ "$($p coder)" = "served by model-b" ] || fail "moved $p coder: $($p coder 2>&1) $(tail -20 moved.err)"
 done
+stop "$pid"
+
+# --- provider keys stay out of LiteLLM --------------------------------
+# LiteLLM's pass-through routes (/anthropic, /openai, ...) forward a
+# request upstream with the provider key from its environment, and
+# with no master key any local caller may use them. The gateway hands
+# LiteLLM no provider credential its config does not name, so they
+# forward none of the user's. Both providers' upstream here is a stand-
+# in that writes down what it is sent; a key the config names
+# (os.environ/<NAME>) still reaches the backend that names it.
+cat >upstream.py <<'PY'
+import http.server, json, sys
+class H(http.server.BaseHTTPRequestHandler):
+    def answer(self):
+        self.rfile.read(int(self.headers.get("content-length") or 0))
+        with open(sys.argv[1], "a") as f:
+            f.write(json.dumps({"path": self.path, "headers": dict(self.headers)}) + "\n")
+        self.send_response(200)
+        self.send_header("content-type", "application/json")
+        self.send_header("content-length", "2")
+        self.end_headers()
+        self.wfile.write(b"{}")
+    do_GET = do_POST = answer
+    def log_message(self, *a):
+        pass
+s = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+print(s.server_address[1], flush=True)
+s.serve_forever()
+PY
+: >upstream.log
+python3 -I upstream.py "$root/upstream.log" >upstream.port &
+pids+=($!)
+for _ in $(seq 100); do [ -s upstream.port ] && break; sleep 0.1; done
+uport=$(cat upstream.port)
+cat >named.yaml <<EOF
+model_list:
+  - model_name: named
+    litellm_params:
+      model: hosted_vllm/model-a
+      api_base: http://127.0.0.1:$uport/v1
+      api_key: os.environ/ROUTER_BACKEND_KEY
+EOF
+port=$(free_port)
+url=http://127.0.0.1:$port
+ANTHROPIC_API_KEY=canary-anthropic-key OPENAI_API_KEY=canary-openai-key AWS_SECRET_ACCESS_KEY=canary-aws-key \
+  ROUTER_BACKEND_KEY=canary-named-key ANTHROPIC_API_BASE=http://127.0.0.1:$uport \
+  OPENAI_API_BASE=http://127.0.0.1:$uport \
+  start keys.out keys.err --listen "127.0.0.1:$port" -- --config named.yaml
+curl -sS -o /dev/null "$url/anthropic/v1/messages" -H 'content-type: application/json' \
+  -d '{"model":"claude-x","max_tokens":1,"messages":[{"role":"user","content":"hi"}]}' || true
+curl -sS -o /dev/null "$url/openai/v1/chat/completions" -H 'content-type: application/json' \
+  -d '{"model":"gpt-x","messages":[{"role":"user","content":"hi"}]}' || true
+curl -sS -o /dev/null "$url/v1/chat/completions" -H 'content-type: application/json' \
+  -d '{"model":"named","messages":[{"role":"user","content":"hi"}],"max_tokens":1}' || true
+if grep -Eq 'canary-(anthropic|openai|aws)' upstream.log; then
+  fail "LiteLLM forwarded a provider key its config does not name: $(cat upstream.log)"
+fi
+grep -q 'Bearer canary-named-key' upstream.log || fail "the key the config names did not reach its backend: $(cat upstream.log)"
 stop "$pid"
 
 # --- no config: serves no model, and is ready -------------------------
