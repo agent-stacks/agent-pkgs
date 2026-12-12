@@ -31,23 +31,13 @@
     # take that pin away.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # SkillSpector's own source at a release tag, for pkgs/skillspector,
-    # which builds it from the uv.lock upstream ships there. The tag is
-    # the package's version. SkillSpector moves by editing the tag here
-    # in a reviewed pull request, never with the hourly update. ADR 0020.
-    skillspector-src = {
-      url = "github:NVIDIA/SkillSpector/v2.12.0";
-      flake = false;
-    };
-
     # What pkgs/skillspector and pkgs/omlx are built with: uv2nix
     # turns a uv.lock into a Python package set, pyproject-nix builds
     # that set, and pyproject-build-systems supplies the build
-    # backends the sdists in it need. Libraries evaluated, not packages built, so all three
-    # follow our nixpkgs as their READMEs recommend. The hourly
-    # flake.lock update leaves them alone: they shape the SkillSpector
-    # build the audit's score depends on, so they move only in a
-    # reviewed pull request. ADR 0020.
+    # backends the sdists in it need. Libraries evaluated, not
+    # packages built, so all three follow our nixpkgs as their READMEs
+    # recommend, and move with it in the hourly flake.lock update,
+    # which builds neither package before landing. ADR 0020.
     pyproject-nix = {
       url = "github:pyproject-nix/pyproject.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -65,7 +55,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, llm-agents, skillspector-src, pyproject-nix, uv2nix, pyproject-build-systems }:
+  outputs = { self, nixpkgs, llm-agents, pyproject-nix, uv2nix, pyproject-build-systems }:
     let
       # Every system this set is built, cached and published for.
       # x86_64-darwin is absent: Intel Macs are not a target.
@@ -243,14 +233,15 @@
       mkPackages = pkgs:
         let
           lib' = mkLib pkgs;
-          # SkillSpector's source and the uv2nix inputs are in scope for
-          # pkgs/skillspector, which takes them as arguments, and the
-          # uv2nix inputs for pkgs/omlx; nothing else in pkgs/ names
-          # them. llmAgentsPkgsFor is in scope for
-          # pkgs/agent-sandbox-nono, which runs llm-agents.nix's nono.
+          # The uv2nix inputs are in scope for pkgs/skillspector and
+          # pkgs/omlx, which take them as arguments; nothing else in
+          # pkgs/ names them. SkillSpector's own source is pinned in
+          # pkgs/skillspector/source.json. llmAgentsPkgsFor is in scope
+          # for pkgs/agent-sandbox-nono, which runs llm-agents.nix's
+          # nono.
           scope = {
             inherit (lib') buildAgentPlugin buildAgentModel mkAgentStack;
-            inherit skillspector-src pyproject-nix uv2nix pyproject-build-systems llmAgentsPkgsFor;
+            inherit pyproject-nix uv2nix pyproject-build-systems llmAgentsPkgsFor;
           } // built;
           built = nixpkgs.lib.genAttrs (pluginDirs pkgs) (name:
             pkgs.newScope scope (./pkgs + "/${name}") { });
@@ -615,6 +606,28 @@
             ''
               bash ${./scripts/record-plugin-audit.test.sh} \
                 ${./scripts/record-plugin-audit.sh}
+              touch $out
+            '';
+
+          # The script update-pkgs.yml moves pkgs/omlx with, against a
+          # stub curl and a stub uv: that it skips release candidates
+          # upstream does not flag, and changes nothing when the pin is
+          # already the newest release.
+          omlx-update = pkgs.runCommand "omlx-update"
+            { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.diffutils pkgs.gnugrep pkgs.gnused pkgs.python3 ]; }
+            ''
+              bash ${./pkgs/omlx/update.test.sh} ${./pkgs/omlx/update.sh}
+              touch $out
+            '';
+
+          # The script update-pkgs.yml moves pkgs/skillspector with,
+          # against a stub curl and a stub nix: the tag it picks, that
+          # it writes only the tag, revision and hash in source.json, and
+          # that it changes nothing when current or asked to re-lock.
+          skillspector-update = pkgs.runCommand "skillspector-update"
+            { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.diffutils pkgs.gnugrep pkgs.gnused pkgs.python3 ]; }
+            ''
+              bash ${./pkgs/skillspector/update.test.sh} ${./pkgs/skillspector/update.sh}
               touch $out
             '';
 
