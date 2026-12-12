@@ -1,11 +1,11 @@
 {
   "name": "planning-with-files",
-  "version": "3.31.0",
+  "version": "3.32.1",
   "src": {
     "owner": "othmanadi",
     "repo": "planning-with-files",
-    "rev": "db30fd965914997d9db483afe5e8b938a5356ca6",
-    "hash": "sha256-eydPjStKa3Xf6qEkuy6HwuUb9kDgkj8ka5iXSeWEmaA="
+    "rev": "0873f1d4c7d64894ecf8cccf1e62b37af69a689d",
+    "hash": "sha256-N8jn2ZeTOHnukjn90BhgFl047nWfuQGy8pPLXU2rmVk="
   },
   "sourceUrl": "https://github.com/othmanadi/planning-with-files",
   "manifest": {
@@ -61,7 +61,7 @@
     "license": "MIT",
     "name": "planning-with-files",
     "repository": "https://github.com/OthmanAdi/planning-with-files",
-    "version": "3.31.0"
+    "version": "3.32.1"
   },
   "skills": {
     "planning-with-files": "skills/planning-with-files",
@@ -95,11 +95,7 @@
       {
         "hooks": [
           {
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh",
-              "post-tool-use"
-            ],
-            "command": "sh",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" post-tool-use",
             "timeout": 10,
             "type": "command"
           }
@@ -111,11 +107,7 @@
       {
         "hooks": [
           {
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh",
-              "pre-compact"
-            ],
-            "command": "sh",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" pre-compact",
             "timeout": 10,
             "type": "command"
           }
@@ -127,11 +119,7 @@
       {
         "hooks": [
           {
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh",
-              "pre-tool-use"
-            ],
-            "command": "sh",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" pre-tool-use",
             "timeout": 10,
             "type": "command"
           }
@@ -143,11 +131,7 @@
       {
         "hooks": [
           {
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh",
-              "session-start"
-            ],
-            "command": "sh",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" session-start",
             "statusMessage": "Restoring planning context",
             "timeout": 10,
             "type": "command"
@@ -160,11 +144,7 @@
       {
         "hooks": [
           {
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh",
-              "stop"
-            ],
-            "command": "sh",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" stop",
             "statusMessage": "Checking planning completion",
             "timeout": 10,
             "type": "command"
@@ -176,11 +156,7 @@
       {
         "hooks": [
           {
-            "args": [
-              "${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh",
-              "user-prompt-submit"
-            ],
-            "command": "sh",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" user-prompt-submit",
             "timeout": 10,
             "type": "command"
           }
@@ -280,27 +256,27 @@
       },
       {
         "path": "hooks/hooks.json",
-        "message": "Claude Code runs this on PostToolUse: sh ${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh post-tool-use"
+        "message": "Claude Code runs this on PostToolUse: sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" post-tool-use"
       },
       {
         "path": "hooks/hooks.json",
-        "message": "Claude Code runs this on PreCompact: sh ${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh pre-compact"
+        "message": "Claude Code runs this on PreCompact: sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" pre-compact"
       },
       {
         "path": "hooks/hooks.json",
-        "message": "Claude Code runs this on PreToolUse: sh ${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh pre-tool-use"
+        "message": "Claude Code runs this on PreToolUse: sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" pre-tool-use"
       },
       {
         "path": "hooks/hooks.json",
-        "message": "Claude Code runs this on SessionStart: sh ${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh session-start"
+        "message": "Claude Code runs this on SessionStart: sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" session-start"
       },
       {
         "path": "hooks/hooks.json",
-        "message": "Claude Code runs this on Stop: sh ${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh stop"
+        "message": "Claude Code runs this on Stop: sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" stop"
       },
       {
         "path": "hooks/hooks.json",
-        "message": "Claude Code runs this on UserPromptSubmit: sh ${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh user-prompt-submit"
+        "message": "Claude Code runs this on UserPromptSubmit: sh \"${CLAUDE_PLUGIN_ROOT}/hooks/claude-hook.sh\" user-prompt-submit"
       },
       {
         "path": "hooks/codex-hooks.json",
