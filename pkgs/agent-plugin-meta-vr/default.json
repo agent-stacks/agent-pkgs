@@ -1,11 +1,11 @@
 {
   "name": "meta-vr",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "src": {
     "owner": "meta-quest",
     "repo": "agentic-tools",
-    "rev": "3a8553d10a5a1bd1bf9beaaa950243fbbed3b9ea",
-    "hash": "sha256-iKxmH7OG/S7Lz5jUBU2IP6+CkWR8Da4nsjyD23+J5EM="
+    "rev": "fa4da783902e03f69e572baf8a04c9f403a3a08b",
+    "hash": "sha256-OeXaT2GVizl/MFUp+B7Gr7WxJejP6NsrDxApMGyAJG4="
   },
   "sourceUrl": "https://github.com/meta-quest/agentic-tools",
   "manifest": {
@@ -59,11 +59,12 @@
     "license": "Apache-2.0",
     "name": "meta-vr",
     "repository": "https://github.com/meta-quest/agentic-tools",
-    "version": "2.0.0"
+    "version": "2.2.0"
   },
   "skills": {
     "hz-android-2d-porting": "skills/hz-android-2d-porting",
     "hz-api-upgrade": "skills/hz-api-upgrade",
+    "hz-godot-vr-on-xr-simulator": "skills/hz-godot-vr-on-xr-simulator",
     "hz-immersive-designer": "skills/hz-immersive-designer",
     "hz-iwsdk-webxr": "skills/hz-iwsdk-webxr",
     "hz-metavrx-layout-sdk": "skills/hz-metavrx-layout-sdk",
@@ -77,7 +78,9 @@
     "hz-simpleperf-debug": "skills/hz-simpleperf-debug",
     "hz-spatial-sdk": "skills/hz-spatial-sdk",
     "hz-store-pwa": "skills/hz-store-pwa",
+    "hz-store-share": "skills/hz-store-share",
     "hz-store-submit": "skills/hz-store-submit",
+    "hz-unity-build-deploy": "skills/hz-unity-build-deploy",
     "hz-unity-code-review": "skills/hz-unity-code-review",
     "hz-unity-device-readiness": "skills/hz-unity-device-readiness",
     "hz-unity-face-tracking": "skills/hz-unity-face-tracking",
@@ -93,14 +96,21 @@
     "hz-unity-project-analyzer": "skills/hz-unity-project-analyzer",
     "hz-unity-sdk-upgrade": "skills/hz-unity-sdk-upgrade",
     "hz-unity-tmp-resources": "skills/hz-unity-tmp-resources",
+    "hz-unity-vr-game-bug-report": "skills/hz-unity-vr-game-bug-report",
+    "hz-unity-vr-game-build": "skills/hz-unity-vr-game-build",
+    "hz-unity-vr-game-design": "skills/hz-unity-vr-game-design",
+    "hz-unity-vr-game-test": "skills/hz-unity-vr-game-test",
     "hz-vr-debug": "skills/hz-vr-debug",
     "hz-xr-simulator-control": "skills/hz-xr-simulator-control",
     "hz-xr-simulator-install-and-configure": "skills/hz-xr-simulator-install-and-configure",
+    "hz-xr-simulator-linux-vm": "skills/hz-xr-simulator-linux-vm",
     "metavr-cli": "skills/metavr-cli",
     "portal": "skills/portal"
   },
   "requiredRuntimes": [
-    "npx"
+    "bash",
+    "npx",
+    "python3"
   ],
   "defaultDependencies": [
     "bash",
@@ -119,6 +129,9 @@
         "server"
       ],
       "command": "npx",
+      "env": {
+        "METAVR_REFERRER": "meta_vr_plugin"
+      },
       "type": "stdio"
     }
   },
