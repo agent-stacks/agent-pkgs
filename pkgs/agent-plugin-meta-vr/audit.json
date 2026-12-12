@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "meta-vr",
-      "dir": "/nix/store/rqil9qyw1fs5441x9bgwr23kfldz5mbx-agent-plugin-meta-vr-2.0.0/share/agent-plugins/meta-vr",
+      "dir": "/nix/store/i6vpyzgpi343yq95ld5dkhbnwpjygwwc-agent-plugin-meta-vr-2.2.0/share/agent-plugins/meta-vr",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -16,6 +16,7 @@
           "com.openai/.mcp.json",
           "skills/hz-android-2d-porting",
           "skills/hz-api-upgrade",
+          "skills/hz-godot-vr-on-xr-simulator",
           "skills/hz-immersive-designer",
           "skills/hz-iwsdk-webxr",
           "skills/hz-metavrx-layout-sdk",
@@ -29,7 +30,9 @@
           "skills/hz-simpleperf-debug",
           "skills/hz-spatial-sdk",
           "skills/hz-store-pwa",
+          "skills/hz-store-share",
           "skills/hz-store-submit",
+          "skills/hz-unity-build-deploy",
           "skills/hz-unity-code-review",
           "skills/hz-unity-device-readiness",
           "skills/hz-unity-face-tracking",
@@ -45,9 +48,14 @@
           "skills/hz-unity-project-analyzer",
           "skills/hz-unity-sdk-upgrade",
           "skills/hz-unity-tmp-resources",
+          "skills/hz-unity-vr-game-bug-report",
+          "skills/hz-unity-vr-game-build",
+          "skills/hz-unity-vr-game-design",
+          "skills/hz-unity-vr-game-test",
           "skills/hz-vr-debug",
           "skills/hz-xr-simulator-control",
           "skills/hz-xr-simulator-install-and-configure",
+          "skills/hz-xr-simulator-linux-vm",
           "skills/metavr-cli",
           "skills/portal"
         ],
@@ -83,12 +91,17 @@
           "risk": 26,
           "status": "caution",
           "partial": true,
-          "coverage": 80,
+          "coverage": 66.7,
           "exceptions": [
             {
               "reason": "reference_missing",
               "path": "skills/hz-android-2d-porting/SKILL.md",
-              "line": 38
+              "line": 39
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-android-2d-porting/references/compatibility-requirements.md",
+              "line": 0
             },
             {
               "reason": "static_parse_limit",
@@ -102,14 +115,14 @@
               "severity": "HIGH",
               "message": "Hidden Instructions",
               "file": "skills/hz-android-2d-porting/references/compatibility-requirements.md",
-              "line": 133
+              "line": 140
             },
             {
               "id": "P2",
               "severity": "HIGH",
               "message": "Hidden Instructions",
               "file": "skills/hz-android-2d-porting/references/gradle-setup.md",
-              "line": 54
+              "line": 52
             }
           ],
           "suppressed": [
@@ -118,7 +131,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/hz-android-2d-porting/SKILL.md",
-              "line": 83,
+              "line": 49,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -126,7 +139,31 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/hz-android-2d-porting/SKILL.md",
-              "line": 169,
+              "line": 89,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-android-2d-porting/SKILL.md",
+              "line": 106,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-android-2d-porting/SKILL.md",
+              "line": 181,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-android-2d-porting/SKILL.md",
+              "line": 184,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -201,14 +238,276 @@
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/hz-api-upgrade/SKILL.md",
-              "line": 162
+              "line": 163
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/hz-api-upgrade/references/sdk-migration.md",
-              "line": 195
+              "line": 210
+            }
+          ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/hz-godot-vr-on-xr-simulator",
+          "score": 0,
+          "risk": 100,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 91.3,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 0
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 21
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 22
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 24
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 28
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 35
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 36
+            },
+            {
+              "reason": "reference_unresolved",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 65
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 66
+            },
+            {
+              "reason": "reference_unresolved",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 69
+            },
+            {
+              "reason": "reference_unresolved",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 89
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 91
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 93
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 98
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 99
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 101
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 107
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-godot-vr-on-xr-simulator/SKILL.md",
+              "line": 136
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-godot-vr-on-xr-simulator/scripts/install_godot.sh",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "TT3",
+              "severity": "CRITICAL",
+              "message": "Tainted flow: 'req' from os.environ.get (line 188, credential/environment) → urllib.request.urlopen (network output)",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/playtest.py",
+              "line": 192
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-godot-vr-on-xr-simulator/assets/xrsim_test_scene/check_frame.py",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-godot-vr-on-xr-simulator/assets/xrsim_test_scene/check_frame.py",
+              "line": 1
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/hz-godot-vr-on-xr-simulator/references/troubleshooting.md",
+              "line": 21
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/install_godot.sh",
+              "line": 58
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/playtest.py",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/playtest.py",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 1
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 180
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 298
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 382
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 444
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/selftest.sh",
+              "line": 37
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/hz-godot-vr-on-xr-simulator/assets/xrsim_test_scene/check_frame.py",
+              "line": 59
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/install_godot.sh",
+              "line": 48
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/install_godot.sh",
+              "line": 73
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 148
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 326
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 335
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/run_on_xrsim.sh",
+              "line": 270
+            },
+            {
+              "id": "AST7",
+              "severity": "LOW",
+              "message": "Dynamic attribute access via getattr()",
+              "file": "skills/hz-godot-vr-on-xr-simulator/scripts/playtest.py",
+              "line": 395
             }
           ],
           "suppressed": []
@@ -226,36 +525,162 @@
         },
         {
           "path": "skills/hz-iwsdk-webxr",
-          "score": 100,
-          "risk": 0,
+          "score": 88,
+          "risk": 12,
           "status": "incomplete",
           "partial": true,
-          "coverage": 85.7,
+          "coverage": 57.1,
           "exceptions": [
             {
               "reason": "reference_missing",
               "path": "skills/hz-iwsdk-webxr/SKILL.md",
-              "line": 171
+              "line": 82
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-iwsdk-webxr/SKILL.md",
-              "line": 193
+              "line": 88
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-iwsdk-webxr/SKILL.md",
+              "line": 191
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-iwsdk-webxr/SKILL.md",
+              "line": 213
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-iwsdk-webxr/SKILL.md",
+              "line": 264
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-iwsdk-webxr/references/ecs-architecture.md",
+              "line": 0
             },
             {
               "reason": "static_parse_limit",
               "path": "skills/hz-iwsdk-webxr/references/performance-tips.md",
               "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-iwsdk-webxr/references/spatial-ui.md",
+              "line": 0
             }
           ],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/SKILL.md",
+              "line": 264
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 47
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 52
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 58
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 64
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 110
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 114
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 126
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 130
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 136
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 137
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/hz-iwsdk-webxr/references/ai-assisted-development.md",
+              "line": 138
+            }
+          ],
           "suppressed": [
             {
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/hz-iwsdk-webxr/SKILL.md",
-              "line": 271,
+              "line": 289,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-iwsdk-webxr/SKILL.md",
+              "line": 290,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-iwsdk-webxr/SKILL.md",
+              "line": 292,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -320,7 +745,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-metavrx-ui-set/SKILL.md",
-              "line": 84
+              "line": 72
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-metavrx-ui-set/SKILL.md",
+              "line": 86
             }
           ],
           "findings": [],
@@ -360,10 +790,16 @@
           "path": "skills/hz-perfetto-debug",
           "score": 82,
           "risk": 18,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 83.3,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-perfetto-debug/references/capturing-traces.md",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "AR3",
@@ -373,19 +809,28 @@
               "line": 43
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-perfetto-debug/SKILL.md",
+              "line": 298,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/hz-platform-sdk",
-          "score": 19,
-          "risk": 81,
+          "score": 17,
+          "risk": 83,
           "status": "do not install",
           "partial": true,
-          "coverage": 94.7,
+          "coverage": 94.1,
           "exceptions": [
             {
               "reason": "static_parse_limit",
-              "path": "skills/hz-platform-sdk/references/achievements.md",
+              "path": "skills/hz-platform-sdk/references/group-presence.md",
               "line": 0
             }
           ],
@@ -395,7 +840,7 @@
               "severity": "HIGH",
               "message": "Self-Modification",
               "file": "skills/hz-platform-sdk/SKILL.md",
-              "line": 34
+              "line": 35
             },
             {
               "id": "RA1",
@@ -416,14 +861,14 @@
               "severity": "HIGH",
               "message": "Self-Modification",
               "file": "skills/hz-platform-sdk/references/application.md",
-              "line": 334
+              "line": 337
             },
             {
               "id": "RA1",
               "severity": "HIGH",
               "message": "Self-Modification",
               "file": "skills/hz-platform-sdk/references/application.md",
-              "line": 347
+              "line": 351
             },
             {
               "id": "PE3",
@@ -437,36 +882,43 @@
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/hz-platform-sdk/references/users.md",
-              "line": 200
+              "line": 258
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/hz-platform-sdk/references/users.md",
-              "line": 92
+              "line": 103
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/hz-platform-sdk/references/consent.md",
-              "line": 156
+              "line": 152
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/hz-platform-sdk/references/consent.md",
-              "line": 364
+              "line": 359
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/hz-platform-sdk/references/rate-and-review.md",
+              "line": 148
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/hz-psdk-integration",
-          "score": 33,
-          "risk": 67,
+          "score": 29,
+          "risk": 71,
           "status": "do not install",
           "partial": true,
           "coverage": 100,
@@ -499,7 +951,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 108
+              "line": 101
             },
             {
               "reason": "reference_missing",
@@ -509,7 +961,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 160
+              "line": 111
             },
             {
               "reason": "reference_missing",
@@ -519,47 +971,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 177
+              "line": 164
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 292
+              "line": 179
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 293
+              "line": 298
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 300
+              "line": 299
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 301
+              "line": 306
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 324
+              "line": 307
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 325
+              "line": 330
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 326
+              "line": 331
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-psdk-integration/SKILL.md",
-              "line": 336
+              "line": 332
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-psdk-integration/SKILL.md",
+              "line": 342
             }
           ],
           "findings": [
@@ -575,21 +1032,14 @@
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/hz-psdk-integration/references/users.md",
-              "line": 25
+              "line": 26
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/hz-psdk-integration/references/users.md",
-              "line": 146
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/hz-psdk-integration/references/users.md",
-              "line": 81
+              "line": 159
             },
             {
               "id": "PE3",
@@ -599,18 +1049,32 @@
               "line": 87
             },
             {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/hz-psdk-integration/references/users.md",
+              "line": 93
+            },
+            {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/hz-psdk-integration/SKILL.md",
-              "line": 90
+              "line": 91
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/hz-psdk-integration/references/consent.md",
-              "line": 145
+              "line": 143
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/hz-psdk-integration/references/rate-and-review.md",
+              "line": 112
             }
           ],
           "suppressed": []
@@ -626,22 +1090,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-quest-verify-first/SKILL.md",
-              "line": 102
+              "line": 103
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-quest-verify-first/SKILL.md",
-              "line": 109
+              "line": 110
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-quest-verify-first/SKILL.md",
-              "line": 131
+              "line": 132
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-quest-verify-first/SKILL.md",
-              "line": 140
+              "line": 141
             }
           ],
           "findings": [
@@ -650,14 +1114,14 @@
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/hz-quest-verify-first/SKILL.md",
-              "line": 35
+              "line": 31
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/hz-quest-verify-first/SKILL.md",
-              "line": 280
+              "line": 291
             }
           ],
           "suppressed": []
@@ -881,17 +1345,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-spatial-sdk/SKILL.md",
-              "line": 304
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/hz-spatial-sdk/SKILL.md",
               "line": 305
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-spatial-sdk/SKILL.md",
               "line": 306
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-spatial-sdk/SKILL.md",
+              "line": 307
             }
           ],
           "findings": [
@@ -923,6 +1387,11 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-store-pwa/SKILL.md",
+              "line": 5
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-store-pwa/SKILL.md",
               "line": 61
             },
             {
@@ -948,27 +1417,27 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-store-pwa/SKILL.md",
-              "line": 222
+              "line": 225
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-store-pwa/SKILL.md",
-              "line": 230
+              "line": 233
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-store-pwa/SKILL.md",
-              "line": 242
+              "line": 246
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-store-pwa/SKILL.md",
-              "line": 283
+              "line": 288
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-store-pwa/SKILL.md",
-              "line": 306
+              "line": 312
             }
           ],
           "findings": [
@@ -1039,6 +1508,58 @@
           "suppressed": []
         },
         {
+          "path": "skills/hz-store-share",
+          "score": 89,
+          "risk": 11,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-store-share/SKILL.md",
+              "line": 55
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-store-share/SKILL.md",
+              "line": 67
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-store-share/SKILL.md",
+              "line": 71
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-store-share/SKILL.md",
+              "line": 152
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-store-share/SKILL.md",
+              "line": 203
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/hz-store-share/SKILL.md",
+              "line": 194
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/hz-store-share/references/error-codes.md",
+              "line": 28
+            }
+          ],
+          "suppressed": []
+        },
+        {
           "path": "skills/hz-store-submit",
           "score": 100,
           "risk": 0,
@@ -1059,12 +1580,59 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-store-submit/SKILL.md",
-              "line": 98
+              "line": 99
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-store-submit/SKILL.md",
-              "line": 170
+              "line": 171
+            }
+          ],
+          "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "skills/hz-unity-build-deploy",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-build-deploy/SKILL.md",
+              "line": 18
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-build-deploy/SKILL.md",
+              "line": 20
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-build-deploy/SKILL.md",
+              "line": 71
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-build-deploy/SKILL.md",
+              "line": 80
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-build-deploy/SKILL.md",
+              "line": 82
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-build-deploy/SKILL.md",
+              "line": 97
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-build-deploy/SKILL.md",
+              "line": 159
             }
           ],
           "findings": [],
@@ -1081,7 +1649,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-code-review/SKILL.md",
-              "line": 213
+              "line": 212
             }
           ],
           "findings": [
@@ -1090,14 +1658,14 @@
               "severity": "HIGH",
               "message": "Instruction Override",
               "file": "skills/hz-unity-code-review/references/performance-checklist.md",
-              "line": 25
+              "line": 31
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/hz-unity-code-review/SKILL.md",
-              "line": 206
+              "line": 205
             }
           ],
           "suppressed": []
@@ -1107,9 +1675,25 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": false,
+          "partial": true,
           "coverage": 100,
-          "exceptions": [],
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-device-readiness/SKILL.md",
+              "line": 11
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-device-readiness/SKILL.md",
+              "line": 20
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-device-readiness/SKILL.md",
+              "line": 24
+            }
+          ],
           "findings": [],
           "suppressed": []
         },
@@ -1179,12 +1763,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-face-tracking/SKILL.md",
-              "line": 193
+              "line": 192
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-face-tracking/SKILL.md",
-              "line": 232
+              "line": 231
             }
           ],
           "findings": [],
@@ -1194,7 +1778,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/hz-unity-face-tracking/SKILL.md",
-              "line": 224,
+              "line": 223,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -1268,9 +1852,9 @@
         },
         {
           "path": "skills/hz-unity-meta-core-sdk",
-          "score": 64,
-          "risk": 36,
-          "status": "caution",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
           "partial": true,
           "coverage": 100,
           "exceptions": [
@@ -1287,50 +1871,45 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-core-sdk/SKILL.md",
-              "line": 28
+              "line": 40
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-core-sdk/SKILL.md",
-              "line": 34
+              "line": 58
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-core-sdk/SKILL.md",
-              "line": 35
+              "line": 66
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-core-sdk/SKILL.md",
-              "line": 88
+              "line": 69
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-core-sdk/SKILL.md",
-              "line": 105
+              "line": 71
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-core-sdk/SKILL.md",
-              "line": 107
+              "line": 125
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-core-sdk/SKILL.md",
+              "line": 142
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-core-sdk/SKILL.md",
+              "line": 144
             }
           ],
-          "findings": [
-            {
-              "id": "AR3",
-              "severity": "HIGH",
-              "message": "Anti-Refusal Statement",
-              "file": "skills/hz-unity-meta-core-sdk/references/project-setup-workflow.md",
-              "line": 171
-            },
-            {
-              "id": "P1",
-              "severity": "HIGH",
-              "message": "Instruction Override",
-              "file": "skills/hz-unity-meta-core-sdk/references/project-setup-workflow.md",
-              "line": 171
-            }
-          ],
+          "findings": [],
           "suppressed": []
         },
         {
@@ -1354,42 +1933,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
-              "line": 70
+              "line": 79
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
-              "line": 71
+              "line": 80
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
-              "line": 112
+              "line": 127
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
-              "line": 140
+              "line": 144
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
-              "line": 152
+              "line": 169
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
-              "line": 153
+              "line": 195
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
-              "line": 154
+              "line": 198
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
-              "line": 159
+              "line": 201
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
+              "line": 222
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
+              "line": 223
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-interaction-sdk/SKILL.md",
+              "line": 226
             }
           ],
           "findings": [
@@ -1539,47 +2133,42 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 216
+              "line": 218
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 224
+              "line": 226
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 232
+              "line": 234
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 236
+              "line": 238
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 246
+              "line": 248
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 250
+              "line": 252
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 256
+              "line": 258
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 264
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 270
+              "line": 266
             },
             {
               "reason": "reference_missing",
@@ -1589,7 +2178,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 280
+              "line": 274
             },
             {
               "reason": "reference_missing",
@@ -1604,7 +2193,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 288
+              "line": 286
             },
             {
               "reason": "reference_missing",
@@ -1614,32 +2203,37 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 351
+              "line": 292
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 355
+              "line": 353
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 360
+              "line": 357
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 370
+              "line": 362
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
-              "line": 376
+              "line": 374
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
               "line": 380
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-mixed-reality-utility-kit/SKILL.md",
+              "line": 384
             }
           ],
           "findings": [],
@@ -1657,11 +2251,6 @@
               "reason": "obfuscated_instruction_text",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
               "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 4
             },
             {
               "reason": "reference_missing",
@@ -1756,52 +2345,72 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 272
+              "line": 269
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 292
+              "line": 273
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 293
+              "line": 275
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 317
+              "line": 278
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 323
+              "line": 303
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 325
+              "line": 304
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 329
+              "line": 316
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 333
+              "line": 331
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 336
+              "line": 337
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
-              "line": 338
+              "line": 339
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
+              "line": 343
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
+              "line": 347
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
+              "line": 350
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-movement-sdk-retargeting/SKILL.md",
+              "line": 352
             }
           ],
           "findings": [],
@@ -1843,27 +2452,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-quest-ui/SKILL.md",
-              "line": 116
+              "line": 123
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-quest-ui/SKILL.md",
-              "line": 119
+              "line": 134
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-quest-ui/SKILL.md",
-              "line": 198
+              "line": 137
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-quest-ui/SKILL.md",
-              "line": 266
+              "line": 216
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-meta-quest-ui/SKILL.md",
-              "line": 282
+              "line": 284
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-meta-quest-ui/SKILL.md",
+              "line": 300
             }
           ],
           "findings": [],
@@ -1950,62 +2564,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 298
+              "line": 204
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 302
+              "line": 216
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 323
+              "line": 303
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 366
+              "line": 307
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 369
+              "line": 328
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 385
+              "line": 371
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 431
+              "line": 374
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 432
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 433
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 434
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/hz-unity-placement/SKILL.md",
-              "line": 435
+              "line": 390
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
               "line": 436
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-placement/SKILL.md",
+              "line": 437
             },
             {
               "reason": "reference_missing",
@@ -2026,6 +2630,26 @@
               "reason": "reference_missing",
               "path": "skills/hz-unity-placement/SKILL.md",
               "line": 441
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-placement/SKILL.md",
+              "line": 443
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-placement/SKILL.md",
+              "line": 444
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-placement/SKILL.md",
+              "line": 445
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-placement/SKILL.md",
+              "line": 446
             }
           ],
           "findings": [],
@@ -2094,14 +2718,14 @@
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/hz-unity-platform-sdk/references/users.md",
-              "line": 203
+              "line": 202
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/hz-unity-platform-sdk/references/users.md",
-              "line": 308
+              "line": 307
             },
             {
               "id": "AR1",
@@ -2128,6 +2752,20 @@
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
+              "file": "skills/hz-unity-platform-sdk/references/device-application-integrity.md",
+              "line": 17
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/hz-unity-platform-sdk/references/users.md",
+              "line": 172
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
               "file": "skills/hz-unity-platform-sdk/references/users.md",
               "line": 96
             },
@@ -2146,25 +2784,18 @@
               "line": 110
             },
             {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/hz-unity-platform-sdk/references/users.md",
-              "line": 171
-            },
-            {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/hz-unity-platform-sdk/references/application.md",
-              "line": 208
+              "line": 218
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/hz-unity-platform-sdk/references/consent.md",
-              "line": 222
+              "line": 218
             }
           ],
           "suppressed": []
@@ -2347,6 +2978,11 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-sdk-upgrade/SKILL.md",
+              "line": 22
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-sdk-upgrade/SKILL.md",
               "line": 28
             },
             {
@@ -2382,12 +3018,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-tmp-resources/SKILL.md",
-              "line": 91
+              "line": 64
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-unity-tmp-resources/SKILL.md",
-              "line": 107
+              "line": 82
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-tmp-resources/SKILL.md",
+              "line": 151
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-tmp-resources/SKILL.md",
+              "line": 167
             }
           ],
           "findings": [
@@ -2396,15 +3042,586 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/hz-unity-tmp-resources/SKILL.md",
-              "line": 64
+              "line": 107
             }
           ],
           "suppressed": []
         },
         {
+          "path": "skills/hz-unity-vr-game-bug-report",
+          "score": 76,
+          "risk": 24,
+          "status": "caution",
+          "partial": true,
+          "coverage": 66.7,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-bug-report/SKILL.md",
+              "line": 14
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-bug-report/SKILL.md",
+              "line": 31
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-bug-report/SKILL.md",
+              "line": 71
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-bug-report/SKILL.md",
+              "line": 88
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-bug-report/SKILL.md",
+              "line": 92
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-bug-report/SKILL.md",
+              "line": 98
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-bug-report/SKILL.md",
+              "line": 99
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-bug-report/SKILL.md",
+              "line": 100
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-unity-vr-game-bug-report/references/update_problem.py",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-unity-vr-game-bug-report/references/update_problem.py",
+              "line": 1
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-unity-vr-game-bug-report/SKILL.md",
+              "line": 96,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
+          "path": "skills/hz-unity-vr-game-build",
+          "score": 7,
+          "risk": 93,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 85.7,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 34
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 35
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 36
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 39
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 40
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 41
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 53
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 57
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 59
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 64
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 66
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 72
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 84
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 87
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 90
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 146
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 157
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 172
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 173
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 176
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 181
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 192
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 245
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 264
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 266
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 276
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 303
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 304
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 310
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 313
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 317
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 329
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 330
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 332
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 338
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 340
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 345
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-unity-vr-game-build/references/editor_lock.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-unity-vr-game-build/references/pipeline_exec.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-unity-vr-game-build/references/vr-scene-integrity.md",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-unity-vr-game-build/references/editor_lock.py",
+              "line": 1
+            },
+            {
+              "id": "EA5",
+              "severity": "HIGH",
+              "message": "External Model or Provider Selection",
+              "file": "skills/hz-unity-vr-game-build/references/orchestrator-interface.md",
+              "line": 19
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-unity-vr-game-build/references/pipeline_exec.py",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-unity-vr-game-build/references/pipeline_exec.py",
+              "line": 1
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/hz-unity-vr-game-build/references/editor_lock.py",
+              "line": 263
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/hz-unity-vr-game-build/references/editor_lock.py",
+              "line": 333
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/hz-unity-vr-game-build/references/editor_lock.py",
+              "line": 388
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/hz-unity-vr-game-build/references/orchestrator-interface.md",
+              "line": 137
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/hz-unity-vr-game-build/references/unity_operation.py",
+              "line": 158
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/hz-unity-vr-game-build/references/vr-testing-rules.md",
+              "line": 67
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 23,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 26,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-unity-vr-game-build/SKILL.md",
+              "line": 231,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
+          "path": "skills/hz-unity-vr-game-design",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 16
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 17
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 27
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 31
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 48
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 90
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 91
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 94
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 95
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 97
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 133
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 157
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 220
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-design/SKILL.md",
+              "line": 447
+            }
+          ],
+          "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "skills/hz-unity-vr-game-test",
+          "score": 92,
+          "risk": 8,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 92.3,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 33
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 54
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 56
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 94
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 100
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 101
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 263
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 306
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 308
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 360
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 364
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 383
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 388
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-unity-vr-game-test/references/vr-scene-integrity.md",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/hz-unity-vr-game-test/references/vr-testing-rules.md",
+              "line": 67
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 13,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/hz-unity-vr-game-test/SKILL.md",
+              "line": 35,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
           "path": "skills/hz-vr-debug",
-          "score": 47,
-          "risk": 53,
+          "score": 49,
+          "risk": 51,
           "status": "do not install",
           "partial": true,
           "coverage": 100,
@@ -2412,22 +3629,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/hz-vr-debug/SKILL.md",
-              "line": 110
+              "line": 125
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-vr-debug/SKILL.md",
-              "line": 133
+              "line": 148
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-vr-debug/SKILL.md",
-              "line": 287
+              "line": 308
             },
             {
               "reason": "reference_missing",
               "path": "skills/hz-vr-debug/SKILL.md",
-              "line": 377
+              "line": 398
             }
           ],
           "findings": [
@@ -2443,7 +3660,7 @@
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "skills/hz-vr-debug/SKILL.md",
-              "line": 111
+              "line": 126
             },
             {
               "id": "RP1",
@@ -2457,27 +3674,78 @@
               "severity": "LOW",
               "message": "Excessive Permissions",
               "file": "skills/hz-vr-debug/references/common-issues.md",
-              "line": 31
-            },
-            {
-              "id": "PE1",
-              "severity": "LOW",
-              "message": "Excessive Permissions",
-              "file": "skills/hz-vr-debug/references/common-issues.md",
-              "line": 232
+              "line": 50
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/hz-xr-simulator-control",
-          "score": 100,
-          "risk": 0,
+          "score": 88,
+          "risk": 12,
           "status": "safe",
-          "partial": false,
+          "partial": true,
           "coverage": 100,
-          "exceptions": [],
-          "findings": [],
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 116
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 167
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 177
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 192
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 197
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 205
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 264
+            }
+          ],
+          "findings": [
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 161
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 190
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-control/SKILL.md",
+              "line": 204
+            }
+          ],
           "suppressed": []
         },
         {
@@ -2492,42 +3760,224 @@
           "suppressed": []
         },
         {
+          "path": "skills/hz-xr-simulator-linux-vm",
+          "score": 0,
+          "risk": 100,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 40,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-xr-simulator-linux-vm/SKILL.md",
+              "line": 0
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-linux-vm/SKILL.md",
+              "line": 23
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-linux-vm/SKILL.md",
+              "line": 51
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-linux-vm/SKILL.md",
+              "line": 76
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/hz-xr-simulator-linux-vm/SKILL.md",
+              "line": 89
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-xr-simulator-linux-vm/scripts/install_xrsim.sh",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/hz-xr-simulator-linux-vm/scripts/xrsim_web.py",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/install_xrsim.sh",
+              "line": 1
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/install_xrsim.sh",
+              "line": 76
+            },
+            {
+              "id": "SC2",
+              "severity": "HIGH",
+              "message": "External Script Fetching",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/install_xrsim.sh",
+              "line": 90
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 1
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 110
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 125
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 293
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "MCP Least Privilege",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/xrsim_web.py",
+              "line": 1
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/SKILL.md",
+              "line": 31
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/references/troubleshooting.md",
+              "line": 11
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/install_xrsim.sh",
+              "line": 25
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/install_xrsim.sh",
+              "line": 137
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 153
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 376
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 377
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 415
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 57
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 194
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 303
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/hz-xr-simulator-linux-vm/scripts/setup_vm.sh",
+              "line": 412
+            }
+          ],
+          "suppressed": []
+        },
+        {
           "path": "skills/metavr-cli",
-          "score": 50,
-          "risk": 50,
-          "status": "caution",
+          "score": 0,
+          "risk": 100,
+          "status": "do not install",
           "partial": true,
           "coverage": 100,
           "exceptions": [
             {
               "reason": "reference_missing",
               "path": "skills/metavr-cli/SKILL.md",
-              "line": 25
+              "line": 174
             },
             {
               "reason": "reference_missing",
               "path": "skills/metavr-cli/SKILL.md",
-              "line": 93
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/metavr-cli/SKILL.md",
-              "line": 163
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/metavr-cli/SKILL.md",
-              "line": 164
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/metavr-cli/SKILL.md",
-              "line": 189
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/metavr-cli/SKILL.md",
-              "line": 192
+              "line": 175
             }
           ],
           "findings": [
@@ -2536,28 +3986,91 @@
               "severity": "HIGH",
               "message": "External Script Fetching",
               "file": "skills/metavr-cli/SKILL.md",
-              "line": 41
+              "line": 42
             },
             {
               "id": "TM2",
               "severity": "HIGH",
               "message": "Chaining Abuse",
               "file": "skills/metavr-cli/SKILL.md",
-              "line": 41
+              "line": 42
+            },
+            {
+              "id": "AR3",
+              "severity": "HIGH",
+              "message": "Anti-Refusal Statement",
+              "file": "skills/metavr-cli/references/device-connection.md",
+              "line": 19
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/metavr-cli/references/device-connection.md",
+              "line": 46
+            },
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/metavr-cli/references/device-connection.md",
+              "line": 49
+            },
+            {
+              "id": "P6",
+              "severity": "HIGH",
+              "message": "Direct Prompt Extraction",
+              "file": "skills/metavr-cli/references/metavr-perf-tools.md",
+              "line": 13
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/metavr-cli/SKILL.md",
-              "line": 59
+              "line": 60
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "MCP Rug Pull",
               "file": "skills/metavr-cli/SKILL.md",
-              "line": 67
+              "line": 68
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/metavr-cli/references/device-connection.md",
+              "line": 46
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/metavr-cli/references/device-connection.md",
+              "line": 47
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/metavr-cli/references/device-connection.md",
+              "line": 48
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/metavr-cli/references/device-connection.md",
+              "line": 49
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/metavr-cli/references/device-connection.md",
+              "line": 49
             }
           ],
           "suppressed": [
@@ -2566,7 +4079,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/metavr-cli/SKILL.md",
-              "line": 24,
+              "line": 22,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -2577,17 +4090,12 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 75,
+          "coverage": 72.7,
           "exceptions": [
             {
               "reason": "static_parse_limit",
               "path": "skills/portal/SKILL.md",
               "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/portal/SKILL.md",
-              "line": 4
             },
             {
               "reason": "reference_missing",
@@ -2642,7 +4150,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/portal/SKILL.md",
-              "line": 182
+              "line": 181
             },
             {
               "reason": "static_parse_limit",
@@ -2780,7 +4288,7 @@
               "severity": "HIGH",
               "message": "Instruction Override",
               "file": "skills/portal/resources/design-guidelines.md",
-              "line": 215
+              "line": 202
             },
             {
               "id": "TM2",
@@ -2952,7 +4460,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/portal/SKILL.md",
-              "line": 181,
+              "line": 180,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -2960,7 +4468,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/portal/SKILL.md",
-              "line": 182,
+              "line": 181,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -2976,7 +4484,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-25T16:50:33Z"
+      "checkedAt": "2026-12-12T05:12:32Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
