@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "security-guidance",
-      "dir": "/nix/store/kyay1sy4fmd2qwzmpslkm92dfnzqiqa7-agent-plugin-security-guidance-2.0.23/share/agent-plugins/security-guidance",
+      "dir": "/nix/store/gh0n2y269sybiy9v8z8pklb7m7c7wnkb-agent-plugin-security-guidance-2.0.25/share/agent-plugins/security-guidance",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -32,8 +32,13 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 40,
+          "coverage": 41.2,
           "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "com.anthropic.claude-code/hooks/crypto_config_patterns.py",
+              "line": 0
+            },
             {
               "reason": "static_parse_limit",
               "path": "com.anthropic.claude-code/hooks/crypto_patterns.py",
@@ -94,18 +99,25 @@
               "line": 444
             },
             {
-              "id": "E2",
+              "id": "TM1",
               "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 878
+              "message": "Tool Parameter Abuse",
+              "file": "com.anthropic.claude-code/hooks/crypto_config_patterns.py",
+              "line": 125
             },
             {
               "id": "E2",
               "severity": "HIGH",
               "message": "Env Variable Harvesting",
               "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 1176
+              "line": 889
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
+              "line": 1187
             },
             {
               "id": "P6",
@@ -336,14 +348,14 @@
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "com.anthropic.claude-code/hooks/patterns.py",
-              "line": 221
+              "line": 223
             },
             {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "com.anthropic.claude-code/hooks/patterns.py",
-              "line": 222
+              "line": 224
             },
             {
               "id": "RA2",
@@ -367,11 +379,32 @@
               "line": 136
             },
             {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "com.anthropic.claude-code/hooks/crypto_config_patterns.py",
+              "line": 128
+            },
+            {
+              "id": "TM3",
+              "severity": "MEDIUM",
+              "message": "Unsafe Defaults",
+              "file": "com.anthropic.claude-code/hooks/crypto_config_patterns.py",
+              "line": 182
+            },
+            {
+              "id": "MP2",
+              "severity": "MEDIUM",
+              "message": "Context Window Stuffing",
+              "file": "com.anthropic.claude-code/hooks/crypto_languages.py",
+              "line": 271
+            },
+            {
               "id": "MP2",
               "severity": "MEDIUM",
               "message": "Context Window Stuffing",
               "file": "com.anthropic.claude-code/hooks/crypto_patterns.py",
-              "line": 394
+              "line": 398
             },
             {
               "id": "AST4",
@@ -406,7 +439,7 @@
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/diffstate.py",
-              "line": 1232
+              "line": 1247
             },
             {
               "id": "AST4",
@@ -420,7 +453,7 @@
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/diffstate.py",
-              "line": 1572
+              "line": 1587
             },
             {
               "id": "AST4",
@@ -434,21 +467,21 @@
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 599
+              "line": 610
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 885
+              "line": 896
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/ensure_agent_sdk.py",
-              "line": 1171
+              "line": 1182
             },
             {
               "id": "AST4",
@@ -754,16 +787,16 @@
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: '_dd' from os.environ (line 2771, credential/environment) → open (file write)",
+              "message": "Tainted flow: '_dd' from os.environ (line 2773, credential/environment) → open (file write)",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 2773
+              "line": 2775
             },
             {
               "id": "EA1",
               "severity": "MEDIUM",
               "message": "Unrestricted Tool Access",
               "file": "com.anthropic.claude-code/hooks/patterns.py",
-              "line": 164
+              "line": 166
             },
             {
               "id": "AST4",
@@ -889,7 +922,7 @@
               "severity": "LOW",
               "message": "Dynamic attribute access via getattr()",
               "file": "com.anthropic.claude-code/hooks/llm.py",
-              "line": 2728
+              "line": 2730
             }
           ],
           "suppressed": []
@@ -905,7 +938,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-10T22:37:09Z"
+      "checkedAt": "2026-12-11T23:03:02Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
