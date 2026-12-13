@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "mengto-skills",
-      "dir": "/nix/store/qaqpgrfmjyg2mwb8p0x7vy4rgdc9i3j9-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-12.gcca600c/share/agent-plugins/mengto-skills",
+      "dir": "/nix/store/a99r2kljk98ajgf57803lvg6bdla441i-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-13.gf83641b/share/agent-plugins/mengto-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -44,10 +44,12 @@
           "skills/ambient-section-particles",
           "skills/animate-3d-construction",
           "skills/animate-a-station-sign",
+          "skills/animate-ashwyrm-moves",
           "skills/animate-chrome-wordmarks",
           "skills/animate-human-and-robot-hands",
           "skills/animate-ink-landscapes",
           "skills/animate-procedural-birds",
+          "skills/animated-pixel-backgrounds",
           "skills/animation-on-scroll",
           "skills/animation-systems",
           "skills/article-prompts-to-skills",
@@ -70,6 +72,7 @@
           "skills/browser-video-recording",
           "skills/build-3d-character-selector",
           "skills/build-a-cyberpunk-room",
+          "skills/build-ashwyrm-character",
           "skills/build-awwwards-quality-sites",
           "skills/build-custom-car-garages",
           "skills/build-daily-inspiration-sites",
@@ -227,6 +230,8 @@
           "skills/paper-cinder-transition",
           "skills/perching-butterfly",
           "skills/performance-profiling",
+          "skills/pixel-game",
+          "skills/pixel-game-shaders",
           "skills/pointer-trail-emitter",
           "skills/pollen-pointer-trail",
           "skills/pricing-page",
@@ -267,6 +272,7 @@
           "skills/ship-web-games",
           "skills/short-release",
           "skills/short-twin-camera",
+          "skills/simulate-character-cloth",
           "skills/site-3d-game-structures",
           "skills/skeuomorphic-ui",
           "skills/slipstream-captions",
@@ -1769,6 +1775,17 @@
           ]
         },
         {
+          "path": "skills/animate-ashwyrm-moves",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": []
+        },
+        {
           "path": "skills/animate-chrome-wordmarks",
           "score": 100,
           "risk": 0,
@@ -1882,6 +1899,121 @@
               "file": "skills/animate-procedural-birds/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
+          "path": "skills/animated-pixel-backgrounds",
+          "score": 92,
+          "risk": 8,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 55.6,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 94
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 146
+            },
+            {
+              "reason": "opaque_content",
+              "path": "skills/animated-pixel-backgrounds/assets/preview.webp",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/animated-pixel-backgrounds/references/plates-masks-and-sway.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/animated-pixel-backgrounds/references/water-light-lightning.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/animated-pixel-backgrounds/references/weather.md",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "AE4",
+              "severity": "MEDIUM",
+              "message": "analysis-evasion",
+              "file": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 1
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 8,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 16,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 24,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 73,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 135,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 241,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 242,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/animated-pixel-backgrounds/SKILL.md",
+              "line": 243,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -2431,6 +2563,17 @@
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
+        },
+        {
+          "path": "skills/build-ashwyrm-character",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": []
         },
         {
           "path": "skills/build-awwwards-quality-sites",
@@ -10288,6 +10431,212 @@
           "suppressed": []
         },
         {
+          "path": "skills/pixel-game",
+          "score": 82,
+          "risk": 18,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 60,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/pixel-game/SKILL.md",
+              "line": 37
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/pixel-game/SKILL.md",
+              "line": 57
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/pixel-game/SKILL.md",
+              "line": 88
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/pixel-game/SKILL.md",
+              "line": 135
+            },
+            {
+              "reason": "opaque_content",
+              "path": "skills/pixel-game/assets/preview.webp",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/pixel-game/assets/starter.html",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/pixel-game/references/architecture.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/pixel-game/references/testing.md",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "TM2",
+              "severity": "HIGH",
+              "message": "Chaining Abuse",
+              "file": "skills/pixel-game/assets/starter.html",
+              "line": 195
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game/SKILL.md",
+              "line": 8,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game/SKILL.md",
+              "line": 12,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game/SKILL.md",
+              "line": 18,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game/SKILL.md",
+              "line": 33,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game/SKILL.md",
+              "line": 39,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game/SKILL.md",
+              "line": 61,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game/SKILL.md",
+              "line": 197,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game/SKILL.md",
+              "line": 202,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
+          "path": "skills/pixel-game-shaders",
+          "score": 100,
+          "risk": 0,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 66.7,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/pixel-game-shaders/SKILL.md",
+              "line": 46
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/pixel-game-shaders/assets/capture.mjs",
+              "line": 0
+            },
+            {
+              "reason": "opaque_content",
+              "path": "skills/pixel-game-shaders/assets/preview.webp",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/pixel-game-shaders/references/driving-effects.md",
+              "line": 0
+            }
+          ],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "MCP Least Privilege",
+              "file": "skills/pixel-game-shaders/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game-shaders/SKILL.md",
+              "line": 8,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game-shaders/SKILL.md",
+              "line": 25,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game-shaders/SKILL.md",
+              "line": 27,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game-shaders/SKILL.md",
+              "line": 42,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/pixel-game-shaders/SKILL.md",
+              "line": 212,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
           "path": "skills/pointer-trail-emitter",
           "score": 100,
           "risk": 0,
@@ -12005,6 +12354,17 @@
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
+        },
+        {
+          "path": "skills/simulate-character-cloth",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": []
         },
         {
           "path": "skills/site-3d-game-structures",
@@ -13970,7 +14330,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-12T10:38:28Z"
+      "checkedAt": "2026-12-13T08:54:42Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
