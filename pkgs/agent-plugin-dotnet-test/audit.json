@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "dotnet-test",
-      "dir": "/nix/store/5pxkfnrfz6i5prqax4qd31xqvzhxwr9y-agent-plugin-dotnet-test-2.0.0/share/agent-plugins/dotnet-test",
+      "dir": "/nix/store/pswn2gmpw8b1hl6m8sr758xgsi6fl6mg-agent-plugin-dotnet-test-2.0.0/share/agent-plugins/dotnet-test",
       "spec": "1.1.0",
       "score": 41,
       "status": "do not install",
@@ -30,10 +30,16 @@
           "path": "com.anthropic.claude-code/agents",
           "score": 80,
           "risk": 20,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 90,
+          "exceptions": [
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "com.anthropic.claude-code/agents/test-engineer.agent.md",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "RP1",
@@ -557,7 +563,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-11T11:59:10Z"
+      "checkedAt": "2026-12-13T20:54:17Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
