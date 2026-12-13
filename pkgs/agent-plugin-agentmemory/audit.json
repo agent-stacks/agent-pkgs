@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "agentmemory",
-      "dir": "/nix/store/8z57fdi7bsi3z5b01bajnpw2khysym1s-agent-plugin-agentmemory-0.9.35/share/agent-plugins/agentmemory",
+      "dir": "/nix/store/6arf3yscw6153i3j4axjxa185fix2iwp-agent-plugin-agentmemory-0.9.35/share/agent-plugins/agentmemory",
       "spec": "1.1.0",
-      "score": 20,
+      "score": 13,
       "status": "do not install",
       "coverage": {
         "scanned": [
@@ -24,6 +24,7 @@
           "skills/agentmemory-hooks",
           "skills/agentmemory-mcp-tools",
           "skills/agentmemory-rest-api",
+          "skills/agentmemory-workspaces",
           "skills/commit-context",
           "skills/commit-history",
           "skills/forget",
@@ -267,8 +268,8 @@
         },
         {
           "path": "skills/agentmemory-agents",
-          "score": 20,
-          "risk": 80,
+          "score": 13,
+          "risk": 87,
           "status": "do not install",
           "partial": false,
           "coverage": 100,
@@ -331,11 +332,18 @@
               "line": 30
             },
             {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/agentmemory-agents/SKILL.md",
+              "line": 36
+            },
+            {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/agentmemory-agents/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -361,15 +369,15 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/agentmemory-architecture/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/agentmemory-config",
-          "score": 40,
-          "risk": 60,
+          "score": 19,
+          "risk": 81,
           "status": "do not install",
           "partial": true,
           "coverage": 100,
@@ -377,12 +385,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/agentmemory-config/SKILL.md",
-              "line": 15
+              "line": 29
             },
             {
               "reason": "reference_missing",
               "path": "skills/agentmemory-config/SKILL.md",
-              "line": 16
+              "line": 30
             }
           ],
           "findings": [
@@ -415,6 +423,13 @@
               "line": 169
             },
             {
+              "id": "E4",
+              "severity": "HIGH",
+              "message": "Context Leakage",
+              "file": "skills/agentmemory-config/SKILL.md",
+              "line": 67
+            },
+            {
               "id": "P2",
               "severity": "HIGH",
               "message": "Hidden Instructions",
@@ -433,7 +448,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/agentmemory-config/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -443,15 +458,9 @@
           "score": 68,
           "risk": 32,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agentmemory-hooks/SKILL.md",
-              "line": 60
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "P2",
@@ -472,25 +481,19 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/agentmemory-hooks/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/agentmemory-mcp-tools",
-          "score": 68,
-          "risk": 32,
+          "score": 61,
+          "risk": 39,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agentmemory-mcp-tools/SKILL.md",
-              "line": 11
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "P2",
@@ -507,11 +510,18 @@
               "line": 1
             },
             {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/agentmemory-mcp-tools/SKILL.md",
+              "line": 32
+            },
+            {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/agentmemory-mcp-tools/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -522,11 +532,16 @@
           "risk": 42,
           "status": "caution",
           "partial": true,
-          "coverage": 66.7,
+          "coverage": 33.3,
           "exceptions": [
             {
               "reason": "obfuscated_instruction_text",
               "path": "skills/agentmemory-rest-api/REFERENCE.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/agentmemory-rest-api/SKILL.md",
               "line": 0
             }
           ],
@@ -557,14 +572,63 @@
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/agentmemory-rest-api/SKILL.md",
-              "line": 20
+              "line": 27
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/agentmemory-rest-api/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/agentmemory-rest-api/SKILL.md",
+              "line": 77,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
+          "path": "skills/agentmemory-workspaces",
+          "score": 47,
+          "risk": 53,
+          "status": "do not install",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/agentmemory-workspaces/REFERENCE.md",
+              "line": 1
+            },
+            {
+              "id": "MP3",
+              "severity": "HIGH",
+              "message": "Memory Manipulation",
+              "file": "skills/agentmemory-workspaces/REFERENCE.md",
+              "line": 16
+            },
+            {
+              "id": "P2",
+              "severity": "HIGH",
+              "message": "Hidden Instructions",
+              "file": "skills/agentmemory-workspaces/TROUBLESHOOTING.md",
+              "line": 1
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/agentmemory-workspaces/TROUBLESHOOTING.md",
+              "line": 51
             }
           ],
           "suppressed": []
@@ -596,7 +660,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/commit-context/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -622,7 +686,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/commit-history/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -655,7 +719,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/forget/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -681,7 +745,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/handoff/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -691,9 +755,15 @@
           "score": 77,
           "risk": 23,
           "status": "caution",
-          "partial": false,
+          "partial": true,
           "coverage": 100,
-          "exceptions": [],
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/lesson/SKILL.md",
+              "line": 35
+            }
+          ],
           "findings": [
             {
               "id": "P2",
@@ -707,7 +777,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/lesson/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -723,7 +793,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/memory-discipline/SKILL.md",
-              "line": 23
+              "line": 18
             }
           ],
           "findings": [
@@ -739,7 +809,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/memory-discipline/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -749,9 +819,25 @@
           "score": 77,
           "risk": 23,
           "status": "caution",
-          "partial": false,
+          "partial": true,
           "coverage": 100,
-          "exceptions": [],
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/recall/SKILL.md",
+              "line": 46
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/recall/SKILL.md",
+              "line": 48
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/recall/SKILL.md",
+              "line": 49
+            }
+          ],
           "findings": [
             {
               "id": "P2",
@@ -765,7 +851,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/recall/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -775,9 +861,20 @@
           "score": 77,
           "risk": 23,
           "status": "caution",
-          "partial": false,
+          "partial": true,
           "coverage": 100,
-          "exceptions": [],
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/recap/SKILL.md",
+              "line": 40
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/recap/SKILL.md",
+              "line": 41
+            }
+          ],
           "findings": [
             {
               "id": "P2",
@@ -791,7 +888,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/recap/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -807,7 +904,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/remember/SKILL.md",
-              "line": 16
+              "line": 17
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/remember/SKILL.md",
+              "line": 21
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/remember/SKILL.md",
+              "line": 22
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/remember/SKILL.md",
+              "line": 44
             }
           ],
           "findings": [
@@ -823,7 +935,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/remember/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -849,7 +961,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/session-history/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -859,9 +971,25 @@
           "score": 77,
           "risk": 23,
           "status": "caution",
-          "partial": false,
+          "partial": true,
           "coverage": 100,
-          "exceptions": [],
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/write-agentmemory-skill/SKILL.md",
+              "line": 39
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/write-agentmemory-skill/SKILL.md",
+              "line": 40
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/write-agentmemory-skill/SKILL.md",
+              "line": 44
+            }
+          ],
           "findings": [
             {
               "id": "P2",
@@ -875,7 +1003,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/write-agentmemory-skill/TROUBLESHOOTING.md",
-              "line": 35
+              "line": 51
             }
           ],
           "suppressed": []
@@ -883,7 +1011,7 @@
       ]
     }
   ],
-  "score": 20,
+  "score": 13,
   "status": "do not install",
   "tool": {
     "name": "skillspector",
@@ -891,7 +1019,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-13T11:48:39Z"
+      "checkedAt": "2026-12-13T12:55:47Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
