@@ -1,0 +1,592 @@
+diff --git a/cmd/agent-deck/main.go b/cmd/agent-deck/main.go
+index bc7dfe17..9761fac0 100644
+--- a/cmd/agent-deck/main.go
++++ b/cmd/agent-deck/main.go
+@@ -5431,6 +5431,7 @@ func printHelp() {
+ 	fmt.Println()
+ 	fmt.Println("Environment Variables:")
+ 	fmt.Println("  AGENTDECK_PROFILE    Default profile to use")
++	fmt.Println("  AGENT_DECK_HOME      One directory for all config, data and cache (separate deck)")
+ 	fmt.Println("  AGENTDECK_COLOR      Color mode: truecolor, 256, 16, none")
+ 	fmt.Println()
+ 	fmt.Println("Configuration:")
+diff --git a/cmd/agent-deck/migrate_paths_cmd.go b/cmd/agent-deck/migrate_paths_cmd.go
+index aa5a063b..88ffa2f8 100644
+--- a/cmd/agent-deck/migrate_paths_cmd.go
++++ b/cmd/agent-deck/migrate_paths_cmd.go
+@@ -50,6 +50,11 @@ func runMigratePaths(args []string, stdout, stderr io.Writer) int {
+ 		return 2
+ 	}
+ 
++	if home, ok := agentpaths.HomeOverride(); ok {
++		fmt.Fprintf(stdout, "%s is set: config, data and cache all live in %s; nothing to migrate\n", agentpaths.HomeEnv, home)
++		return 0
++	}
++
+ 	legacyDir, err := agentpaths.LegacyDir()
+ 	if err != nil {
+ 		fmt.Fprintf(stderr, "failed to resolve legacy directory: %v\n", err)
+diff --git a/cmd/agent-deck/migrate_paths_cmd_test.go b/cmd/agent-deck/migrate_paths_cmd_test.go
+index a67118a7..f796ab87 100644
+--- a/cmd/agent-deck/migrate_paths_cmd_test.go
++++ b/cmd/agent-deck/migrate_paths_cmd_test.go
+@@ -15,6 +15,7 @@ func setupMigratePathsCommandHome(t *testing.T) (home, legacy string) {
+ 	t.Setenv("XDG_CONFIG_HOME", "")
+ 	t.Setenv("XDG_DATA_HOME", "")
+ 	t.Setenv("XDG_CACHE_HOME", "")
++	t.Setenv("AGENT_DECK_HOME", "")
+ 	legacy = filepath.Join(home, ".agent-deck")
+ 	return home, legacy
+ }
+@@ -95,3 +96,25 @@ func TestMigratePathsCommand_HelpExitsSuccess(t *testing.T) {
+ 		t.Fatalf("help must print usage on stdout only:\nstdout:\n%s\nstderr:\n%s", stdout.String(), stderr.String())
+ 	}
+ }
++
++// Under AGENT_DECK_HOME the legacy and XDG roots are one directory, so there
++// is nothing to copy and no XDG root to pin.
++func TestMigratePathsCommand_AgentDeckHomeHasNothingToMigrate(t *testing.T) {
++	setupMigratePathsCommandHome(t)
++	deck := filepath.Join(t.TempDir(), "deck")
++	t.Setenv("AGENT_DECK_HOME", deck)
++	if err := os.MkdirAll(filepath.Join(deck, "profiles", "default"), 0o700); err != nil {
++		t.Fatal(err)
++	}
++
++	var stdout, stderr bytes.Buffer
++	if code := runMigratePaths(nil, &stdout, &stderr); code != 0 {
++		t.Fatalf("runMigratePaths exit = %d\nstdout:\n%s\nstderr:\n%s", code, stdout.String(), stderr.String())
++	}
++	if want := "AGENT_DECK_HOME is set"; !strings.Contains(stdout.String(), want) {
++		t.Fatalf("output missing %q:\n%s", want, stdout.String())
++	}
++	if _, err := os.Stat(filepath.Join(deck, "profiles", ".active-root")); !os.IsNotExist(err) {
++		t.Fatalf("migrate-paths pinned an XDG root inside AGENT_DECK_HOME, stat err=%v", err)
++	}
++}
+diff --git a/internal/agentpaths/home_override_test.go b/internal/agentpaths/home_override_test.go
+new file mode 100644
+index 00000000..c002d937
+--- /dev/null
++++ b/internal/agentpaths/home_override_test.go
+@@ -0,0 +1,153 @@
++package agentpaths
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++)
++
++// seedGlobalDeck writes the files a user's normal deck would have under both
++// the XDG layout and the legacy ~/.agent-deck layout, so a test can prove that
++// AGENT_DECK_HOME never falls back to either of them.
++func seedGlobalDeck(t *testing.T, home string) {
++	t.Helper()
++	for _, dir := range []string{
++		filepath.Join(home, ".config", AppDirName),
++		filepath.Join(home, ".local", "share", AppDirName, "profiles"),
++		filepath.Join(home, ".agent-deck", "profiles"),
++	} {
++		if err := os.MkdirAll(dir, 0o700); err != nil {
++			t.Fatal(err)
++		}
++	}
++	for _, file := range []string{
++		filepath.Join(home, ".config", AppDirName, "config.toml"),
++		filepath.Join(home, ".agent-deck", "config.toml"),
++	} {
++		if err := os.WriteFile(file, []byte("# global deck\n"), 0o600); err != nil {
++			t.Fatal(err)
++		}
++	}
++}
++
++func TestHomeOverride_RootsEveryDirectory(t *testing.T) {
++	home := setupHome(t)
++	seedGlobalDeck(t, home)
++	root := t.TempDir()
++	t.Setenv("XDG_CONFIG_HOME", filepath.Join(root, "xdg-config"))
++	t.Setenv("XDG_DATA_HOME", filepath.Join(root, "xdg-data"))
++	t.Setenv("XDG_CACHE_HOME", filepath.Join(root, "xdg-cache"))
++	deck := filepath.Join(root, "deck")
++	t.Setenv(HomeEnv, deck)
++
++	for name, resolve := range map[string]func() (string, error){
++		"ConfigDir": ConfigDir,
++		"DataDir":   DataDir,
++		"CacheDir":  CacheDir,
++		"LegacyDir": LegacyDir,
++	} {
++		got, err := resolve()
++		if err != nil {
++			t.Fatalf("%s() error = %v", name, err)
++		}
++		if got != deck {
++			t.Errorf("%s() = %q, want %q (AGENT_DECK_HOME)", name, got, deck)
++		}
++	}
++
++	configPath, err := EffectiveConfigPath("config.toml")
++	if err != nil {
++		t.Fatalf("EffectiveConfigPath() error = %v", err)
++	}
++	if want := filepath.Join(deck, "config.toml"); configPath != want {
++		t.Errorf("EffectiveConfigPath() = %q, want %q: the global deck's config must not leak in", configPath, want)
++	}
++
++	dataDir, err := EffectiveDataDir("profiles")
++	if err != nil {
++		t.Fatalf("EffectiveDataDir() error = %v", err)
++	}
++	if dataDir != deck {
++		t.Errorf("EffectiveDataDir() = %q, want %q: the global deck's profiles must not leak in", dataDir, deck)
++	}
++
++	runtimeDir, err := ProfileRuntimeDir("work")
++	if err != nil {
++		t.Fatalf("ProfileRuntimeDir() error = %v", err)
++	}
++	if want := filepath.Join(deck, "runtime", "profiles", "work"); runtimeDir != want {
++		t.Errorf("ProfileRuntimeDir() = %q, want %q", runtimeDir, want)
++	}
++
++	cachePath, err := CachePath("update-cache.json")
++	if err != nil {
++		t.Fatalf("CachePath() error = %v", err)
++	}
++	if want := filepath.Join(deck, "update-cache.json"); cachePath != want {
++		t.Errorf("CachePath() = %q, want %q", cachePath, want)
++	}
++}
++
++func TestHomeOverride_IgnoresEmptyAndRelativeValues(t *testing.T) {
++	for _, value := range []string{"", "   ", "relative/deck"} {
++		t.Run(value, func(t *testing.T) {
++			home := setupHome(t)
++			t.Setenv("XDG_CONFIG_HOME", "")
++			t.Setenv(HomeEnv, value)
++
++			if got, ok := HomeOverride(); ok {
++				t.Fatalf("HomeOverride() = %q, true; want no override for %q", got, value)
++			}
++			configDir, err := ConfigDir()
++			if err != nil {
++				t.Fatalf("ConfigDir() error = %v", err)
++			}
++			if want := filepath.Join(home, ".config", AppDirName); configDir != want {
++				t.Errorf("ConfigDir() = %q, want %q", configDir, want)
++			}
++		})
++	}
++}
++
++func TestHomeOverride_CleansValue(t *testing.T) {
++	setupHome(t)
++	deck := t.TempDir()
++	t.Setenv(HomeEnv, "  "+deck+"/./ ")
++
++	got, ok := HomeOverride()
++	if !ok || got != deck {
++		t.Fatalf("HomeOverride() = %q, %v; want %q, true", got, ok, deck)
++	}
++}
++
++func TestHomeOverride_RefusesRealHomeUnderTest(t *testing.T) {
++	realHome := osRealHome(t)
++	setupHome(t)
++	t.Setenv(HomeEnv, filepath.Join(realHome, "deck"))
++
++	if dir, err := ConfigDir(); err == nil {
++		t.Fatalf("ConfigDir() = %q, nil; want the real-home refusal for an AGENT_DECK_HOME under %q", dir, realHome)
++	}
++}
++
++func TestHomeOverride_MigrationHasNothingToDo(t *testing.T) {
++	setupHome(t)
++	deck := t.TempDir()
++	t.Setenv(HomeEnv, deck)
++	if err := os.MkdirAll(filepath.Join(deck, "profiles", "default"), 0o700); err != nil {
++		t.Fatal(err)
++	}
++	if err := os.WriteFile(filepath.Join(deck, "config.toml"), []byte("# deck\n"), 0o600); err != nil {
++		t.Fatal(err)
++	}
++
++	for _, force := range []bool{false, true} {
++		result, err := MigrateLegacyLayout(MigrationOptions{Force: force})
++		if err != nil {
++			t.Fatalf("MigrateLegacyLayout(force=%v) error = %v; the legacy and XDG roots are the same directory", force, err)
++		}
++		if n := len(result.Copied) + len(result.Conflicts) + len(result.Skipped); n != 0 {
++			t.Fatalf("MigrateLegacyLayout(force=%v) reported %d items, want none: %+v", force, n, result)
++		}
++	}
++}
+diff --git a/internal/agentpaths/migrate.go b/internal/agentpaths/migrate.go
+index 5262d559..c1ddef85 100644
+--- a/internal/agentpaths/migrate.go
++++ b/internal/agentpaths/migrate.go
+@@ -133,6 +133,11 @@ func migrationItems() ([]MigrationItem, error) {
+ 			return fmt.Errorf("stat legacy item %q: %w", source, err)
+ 		}
+ 		destination := filepath.Join(root, name)
++		if filepath.Clean(source) == filepath.Clean(destination) {
++			// AGENT_DECK_HOME makes the legacy and XDG roots one directory:
++			// the item is already where it belongs.
++			return nil
++		}
+ 		key := string(category) + "\x00" + name
+ 		if _, ok := seen[key]; ok {
+ 			return nil
+diff --git a/internal/agentpaths/migrate_test.go b/internal/agentpaths/migrate_test.go
+index 4bb73639..a87177d0 100644
+--- a/internal/agentpaths/migrate_test.go
++++ b/internal/agentpaths/migrate_test.go
+@@ -14,6 +14,7 @@ func setupMigrationHome(t *testing.T) (home, legacy string) {
+ 	t.Setenv("XDG_CONFIG_HOME", "")
+ 	t.Setenv("XDG_DATA_HOME", "")
+ 	t.Setenv("XDG_CACHE_HOME", "")
++	t.Setenv(HomeEnv, "")
+ 	legacy = filepath.Join(home, ".agent-deck")
+ 	return home, legacy
+ }
+diff --git a/internal/agentpaths/paths.go b/internal/agentpaths/paths.go
+index 693ee253..8b10f089 100644
+--- a/internal/agentpaths/paths.go
++++ b/internal/agentpaths/paths.go
+@@ -17,6 +17,39 @@ import (
+ 
+ const AppDirName = "agent-deck"
+ 
++// HomeEnv names the single-directory override. When it holds an absolute
++// path, that directory is agent-deck's config, data and cache dir and its
++// legacy dir: every resolver in this package returns it, and neither the XDG
++// base dirs nor ~/.agent-deck are consulted. It lets two decks on one machine
++// keep fully separate state without overriding XDG_*, which agent-deck's tmux
++// server would hand to every pane. The layout inside it is the flat legacy
++// layout (config.toml, profiles/, hooks/, ... side by side); the file names
++// of the three categories never collide (see migrationItems).
++const HomeEnv = "AGENT_DECK_HOME"
++
++// HomeOverride returns the cleaned $AGENT_DECK_HOME and true when it is set
++// to an absolute path. An empty or relative value is ignored, the same way
++// xdgDir ignores a relative $XDG_*_HOME.
++func HomeOverride() (string, bool) {
++	value := strings.TrimSpace(os.Getenv(HomeEnv))
++	if value == "" || !filepath.IsAbs(value) {
++		return "", false
++	}
++	return filepath.Clean(value), true
++}
++
++// homeOverrideDir is HomeOverride with the test-time real-home guard applied.
++func homeOverrideDir() (string, bool, error) {
++	dir, ok := HomeOverride()
++	if !ok {
++		return "", false, nil
++	}
++	if err := ensureSafeForTest(dir); err != nil {
++		return "", true, err
++	}
++	return dir, true, nil
++}
++
+ // S4 data-loss safeguard (2026-06-04 incident).
+ //
+ // Path resolution uses $HOME and XDG_* env vars. Under go test, a package that
+@@ -143,6 +176,17 @@ func ensureSafeForTest(resolved string) error {
+ }
+ 
+ func LegacyDir() (string, error) {
++	if dir, ok, err := homeOverrideDir(); ok {
++		return dir, err
++	}
++	return HomeLegacyDir()
++}
++
++// HomeLegacyDir is ~/.agent-deck whatever AGENT_DECK_HOME says: the legacy
++// root of the deck that runs without the override. Only for telling that
++// deck's files apart (dir-local config discovery); resolve paths with
++// LegacyDir.
++func HomeLegacyDir() (string, error) {
+ 	home, err := homeDir()
+ 	if err != nil {
+ 		return "", err
+@@ -155,6 +199,9 @@ func LegacyDir() (string, error) {
+ }
+ 
+ func xdgDir(envName string, fallbackParts ...string) (string, error) {
++	if dir, ok, err := homeOverrideDir(); ok {
++		return dir, err
++	}
+ 	if value := strings.TrimSpace(os.Getenv(envName)); value != "" {
+ 		if filepath.IsAbs(value) {
+ 			dir := filepath.Join(value, AppDirName)
+diff --git a/internal/agentpaths/paths_test.go b/internal/agentpaths/paths_test.go
+index 2f7b5201..222cc207 100644
+--- a/internal/agentpaths/paths_test.go
++++ b/internal/agentpaths/paths_test.go
+@@ -345,6 +345,7 @@ func setupHome(t *testing.T) string {
+ 
+ 	home := t.TempDir()
+ 	t.Setenv("HOME", home)
++	t.Setenv(HomeEnv, "")
+ 	return home
+ }
+ 
+diff --git a/internal/session/agent_deck_home_test.go b/internal/session/agent_deck_home_test.go
+new file mode 100644
+index 00000000..8e4c3f0f
+--- /dev/null
++++ b/internal/session/agent_deck_home_test.go
+@@ -0,0 +1,87 @@
++package session
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/asheshgoplani/agent-deck/internal/agentpaths"
++)
++
++// setupAgentDeckHome points AGENT_DECK_HOME at a fresh directory beside a
++// global deck that already holds a populated legacy store, a populated XDG
++// store and a config.toml in both layouts: the state a second deck on the
++// same machine must never read.
++func setupAgentDeckHome(t *testing.T) (deck string) {
++	t.Helper()
++	xdgRoot, legacyRoot := setupStoreRootEnv(t)
++	seedProfileStore(t, legacyRoot, "default", 2)
++	seedProfileStore(t, xdgRoot, "default", 3)
++	xdgConfig := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "agent-deck")
++	for _, dir := range []string{xdgConfig, legacyRoot} {
++		if err := os.MkdirAll(dir, 0o700); err != nil {
++			t.Fatal(err)
++		}
++		if err := os.WriteFile(filepath.Join(dir, UserConfigFileName), []byte("default_tool = \"global-deck\"\n"), 0o600); err != nil {
++			t.Fatal(err)
++		}
++	}
++	deck = filepath.Join(t.TempDir(), "deck")
++	t.Setenv(agentpaths.HomeEnv, deck)
++	ResetStoreRootSelection()
++	ClearUserConfigCache()
++	return deck
++}
++
++func TestAgentDeckHome_StoreRootIsTheHomeAndNotDivergent(t *testing.T) {
++	for _, seeded := range []int{-1, 0, 1} {
++		t.Run(map[int]string{-1: "fresh", 0: "empty-store", 1: "populated-store"}[seeded], func(t *testing.T) {
++			deck := setupAgentDeckHome(t)
++			if seeded >= 0 {
++				seedProfileStore(t, deck, "default", seeded)
++			}
++
++			sel, err := SelectStoreRoot()
++			if err != nil {
++				t.Fatalf("SelectStoreRoot() error = %v", err)
++			}
++			if sel.Active != deck {
++				t.Fatalf("SelectStoreRoot().Active = %q, want AGENT_DECK_HOME %q", sel.Active, deck)
++			}
++			if sel.Divergent || sel.Warning() != "" {
++				t.Fatalf("one directory is not two roots: divergent=%v reason=%s warning=%q", sel.Divergent, sel.Reason, sel.Warning())
++			}
++		})
++	}
++}
++
++func TestAgentDeckHome_StorageAndConfigStayInsideTheHome(t *testing.T) {
++	deck := setupAgentDeckHome(t)
++
++	storage, err := NewStorageWithProfile("default")
++	if err != nil {
++		t.Fatalf("NewStorageWithProfile() error = %v", err)
++	}
++	t.Cleanup(func() { _ = storage.Close() })
++	if want := filepath.Join(deck, ProfilesDirName, "default", "state.db"); storage.Path() != want {
++		t.Fatalf("storage path = %q, want %q", storage.Path(), want)
++	}
++	instances, err := storage.Load()
++	if err != nil {
++		t.Fatalf("Load() error = %v", err)
++	}
++	if len(instances) != 0 {
++		t.Fatalf("a new deck under AGENT_DECK_HOME loaded %d sessions of the global deck", len(instances))
++	}
++
++	configPath, err := GetUserConfigPath()
++	if err != nil {
++		t.Fatalf("GetUserConfigPath() error = %v", err)
++	}
++	if want := filepath.Join(deck, UserConfigFileName); configPath != want {
++		t.Fatalf("GetUserConfigPath() = %q, want %q", configPath, want)
++	}
++	if got := GetHooksDir(); got != filepath.Join(deck, "hooks") {
++		t.Fatalf("GetHooksDir() = %q, want it under %q", got, deck)
++	}
++}
+diff --git a/internal/session/dirlocalconfig.go b/internal/session/dirlocalconfig.go
+index 6c85bdab..7aecffd7 100644
+--- a/internal/session/dirlocalconfig.go
++++ b/internal/session/dirlocalconfig.go
+@@ -142,6 +142,11 @@ func DiscoverDirLocalConfigPaths(targetDir string) ([]string, error) {
+ 	if legacyDir, err := agentpaths.LegacyDir(); err == nil {
+ 		addGlobal(filepath.Join(legacyDir, UserConfigFileName))
+ 	}
++	// Under AGENT_DECK_HOME, LegacyDir is that home, but ~/.agent-deck is
++	// still the other deck's global config, not a dir-local one.
++	if homeLegacyDir, err := agentpaths.HomeLegacyDir(); err == nil {
++		addGlobal(filepath.Join(homeLegacyDir, UserConfigFileName))
++	}
+ 	isGlobal := func(info os.FileInfo) bool {
+ 		return slices.ContainsFunc(globalFiles, func(g os.FileInfo) bool { return os.SameFile(g, info) })
+ 	}
+diff --git a/internal/session/dirlocalconfig_test.go b/internal/session/dirlocalconfig_test.go
+index beca6d0a..a302a6cc 100644
+--- a/internal/session/dirlocalconfig_test.go
++++ b/internal/session/dirlocalconfig_test.go
+@@ -142,6 +142,27 @@ func TestDiscoverDirLocalConfigPaths_StopsAtHomeAndExcludesGlobal(t *testing.T)
+ 	}
+ }
+ 
++// Under AGENT_DECK_HOME the global config is <AGENT_DECK_HOME>/config.toml,
++// but $HOME/.agent-deck/config.toml is still the other deck's global config,
++// never a dir-local one for every project under $HOME.
++func TestDiscoverDirLocalConfigPaths_AgentDeckHomeStillExcludesHomeLegacyConfig(t *testing.T) {
++	home := setupDirLocalHome(t)
++	t.Setenv("AGENT_DECK_HOME", filepath.Join(t.TempDir(), "deck"))
++	globalPath := writeDirLocalConfig(t, home, "[worktree]\ndefault_location = \"sibling\"\n")
++
++	target := filepath.Join(home, "projects", "example", "main")
++	if err := os.MkdirAll(target, 0o755); err != nil {
++		t.Fatal(err)
++	}
++	paths, err := DiscoverDirLocalConfigPaths(target)
++	if err != nil {
++		t.Fatalf("DiscoverDirLocalConfigPaths: %v", err)
++	}
++	if len(paths) != 0 {
++		t.Fatalf("paths = %v, want none: %s belongs to the deck outside AGENT_DECK_HOME", paths, globalPath)
++	}
++}
++
+ func TestResolveWorktreeSettingsForDir_Precedence(t *testing.T) {
+ 	home := setupDirLocalHome(t)
+ 
+diff --git a/internal/session/store_root.go b/internal/session/store_root.go
+index 84cad78d..387c708f 100644
+--- a/internal/session/store_root.go
++++ b/internal/session/store_root.go
+@@ -230,8 +230,12 @@ func selectStoreRoot(countAll bool) (StoreRootSelection, error) {
+ 	if err != nil {
+ 		return StoreRootSelection{}, err
+ 	}
+-	legacy, err := inspectStoreRoot(storeRootLegacyLabel, legacyDir, countAll)
+-	if err != nil {
++	var legacy StoreRootInfo
++	if filepath.Clean(legacyDir) == filepath.Clean(xdgDir) {
++		// AGENT_DECK_HOME makes both candidates one directory. There is one
++		// root, so it is never divergent: report the legacy side as absent.
++		legacy = StoreRootInfo{Kind: storeRootLegacyLabel, Path: legacyDir, Profiles: map[string]int{}, Counted: countAll}
++	} else if legacy, err = inspectStoreRoot(storeRootLegacyLabel, legacyDir, countAll); err != nil {
+ 		return StoreRootSelection{}, err
+ 	}
+ 
+diff --git a/internal/testutil/homeenv.go b/internal/testutil/homeenv.go
+index a6e9b093..3f7a169f 100644
+--- a/internal/testutil/homeenv.go
++++ b/internal/testutil/homeenv.go
+@@ -4,6 +4,7 @@ import (
+ 	"fmt"
+ 	"os"
+ 
++	"github.com/asheshgoplani/agent-deck/internal/agentpaths"
+ 	"github.com/asheshgoplani/agent-deck/internal/sandboxguard"
+ )
+ 
+@@ -70,6 +71,7 @@ var ToolConfigDirEnvs = sandboxguard.ToolConfigDirEnvs
+ //   - XDG_DATA_HOME    -> ""  (cleared; resolves under $HOME/.local/share)
+ //   - XDG_CACHE_HOME   -> ""  (cleared; resolves under $HOME/.cache)
+ //   - XDG_STATE_HOME   -> ""  (cleared; resolves under $HOME/.local/state)
++//   - AGENT_DECK_HOME  -> ""  (cleared; it beats HOME and every XDG dir)
+ //   - CLAUDE_CONFIG_DIR, CODEX_HOME, ... -> "" (cleared; see ToolConfigDirEnvs)
+ //   - AGENTDECK_PROFILE -> _test
+ //   - AGENT_DECK_TEST_HOME_ISOLATED -> 1  (marker for guard/runtime checks)
+@@ -100,6 +102,7 @@ func IsolateHome() func() {
+ 		"XDG_DATA_HOME",
+ 		"XDG_CACHE_HOME",
+ 		"XDG_STATE_HOME",
++		agentpaths.HomeEnv,
+ 		"AGENTDECK_PROFILE",
+ 		HomeIsolationMarkerEnv,
+ 	}
+@@ -128,6 +131,9 @@ func IsolateHome() func() {
+ 	_ = os.Unsetenv("XDG_DATA_HOME")
+ 	_ = os.Unsetenv("XDG_CACHE_HOME")
+ 	_ = os.Unsetenv("XDG_STATE_HOME")
++	// AGENT_DECK_HOME wins over HOME and XDG_* in agentpaths, and a test run
++	// from inside a deck that sets it would otherwise write into that deck.
++	_ = os.Unsetenv(agentpaths.HomeEnv)
+ 	for _, k := range ToolConfigDirEnvs {
+ 		_ = os.Unsetenv(k)
+ 	}
+diff --git a/internal/testutil/homeenv_test.go b/internal/testutil/homeenv_test.go
+index 9024b241..7b07c20a 100644
+--- a/internal/testutil/homeenv_test.go
++++ b/internal/testutil/homeenv_test.go
+@@ -55,3 +55,20 @@ func TestIsolateHomeClearsDSHHome(t *testing.T) {
+ 		t.Fatalf("after IsolateHome DSH_HOME=%q is still set", v)
+ 	}
+ }
++
++// TestIsolateHomeClearsAgentDeckHome: AGENT_DECK_HOME beats HOME and every
++// XDG dir in agentpaths, so a test run started from inside a deck that sets it
++// would write into that deck's live state until IsolateHome cleared it.
++func TestIsolateHomeClearsAgentDeckHome(t *testing.T) {
++	live := filepath.Join(t.TempDir(), "live-deck")
++	t.Setenv("AGENT_DECK_HOME", live)
++	cleanup := IsolateHome()
++	v, ok := os.LookupEnv("AGENT_DECK_HOME")
++	cleanup()
++	if ok {
++		t.Fatalf("after IsolateHome AGENT_DECK_HOME=%q is still set", v)
++	}
++	if got := os.Getenv("AGENT_DECK_HOME"); got != live {
++		t.Fatalf("cleanup did not restore AGENT_DECK_HOME: got %q, want %q", got, live)
++	}
++}
+diff --git a/llms-full.txt b/llms-full.txt
+index a6158955..d8a81d85 100644
+--- a/llms-full.txt
++++ b/llms-full.txt
+@@ -1318,6 +1318,7 @@ description = "GitHub access"
+ | Variable | Purpose |
+ |----------|---------|
+ | `AGENTDECK_PROFILE` | Override default profile |
++| `AGENT_DECK_HOME` | One absolute directory for all of agent-deck's config, data and cache (flat, like the legacy `~/.agent-deck`); the XDG dirs and `~/.agent-deck` are then never read. Gives a second, fully separate deck on one machine; give that deck its own `[tmux].socket_name` too |
+ | `CLAUDE_CONFIG_DIR` | Override Claude config dir |
+ | `AGENTDECK_DEBUG=1` | Enable debug logging |
+ 
+diff --git a/skills/agent-deck/references/config-reference.md b/skills/agent-deck/references/config-reference.md
+index ffce964a..a918286e 100644
+--- a/skills/agent-deck/references/config-reference.md
++++ b/skills/agent-deck/references/config-reference.md
+@@ -2128,12 +2128,15 @@ description = "GitHub access"
+ | Variable | Purpose |
+ |----------|---------|
+ | `AGENTDECK_PROFILE` | Override default profile |
++| `AGENT_DECK_HOME` | One absolute directory for all of agent-deck's config, data and cache (flat, like the legacy `~/.agent-deck`); the XDG dirs and `~/.agent-deck` are then never read. Gives a second, fully separate deck on one machine; give that deck its own `[tmux].socket_name` too |
+ | `CLAUDE_CONFIG_DIR` | Override Claude config dir |
+ | `AGENTDECK_DEBUG=1` | Enable debug logging |
+ | `AGENTDECK_IDENTITY_FILE` | Set in every spawned session: path of the model-readable identity block for that session (see `[launch] inject_identity`) |
+ 
+ ## Data Locations
+ 
++With `AGENT_DECK_HOME` set to an absolute path, that directory is the only root: `config.toml`, `profiles/`, `hooks/`, logs and caches all live directly in it, no XDG dir or `~/.agent-deck` is consulted, the table below does not apply and `migrate-paths` has nothing to do.
++
+ Session state lives in one **profile store** per profile: `profiles/<profile>/state.db` under a single data root, either the XDG data dir (`$XDG_DATA_HOME/agent-deck`, default `~/.local/share/agent-deck`) or the legacy `~/.agent-deck`. Which root is active is decided per process by this table, never by a bare directory stat or by which copy has more rows:
+ 
+ | legacy `profiles/` | XDG `profiles/` | active root | reason |
