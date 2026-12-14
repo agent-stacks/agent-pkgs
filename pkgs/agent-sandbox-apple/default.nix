@@ -827,9 +827,10 @@ in
     # The cache volume goes on last, at the run: it can be a copy.
     run_args+=("''${mount_args[@]}")
     # Launch's --settings file stays: when it is under the start folder,
-    # as with the default config folder in the environment's .flox, the
-    # VM reads it, and it is how a model gateway given only on the host,
-    # by a flag or a variable of the host's shell, reaches the agent.
+    # as it is by default when launched from the environment's project
+    # folder, the VM reads it, and it is how a model gateway given only
+    # on the host, by a flag or a variable of the host's shell, reaches
+    # the agent.
     drop_launch_args plugins "''${@:2}"
     command=("$guest" "$agent" "''${agent_args[@]}")
 
