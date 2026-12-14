@@ -826,7 +826,10 @@ in
     for v in "''${env_names[@]}"; do run_args+=(-e "$v"); done
     # The cache volume goes on last, at the run: it can be a copy.
     run_args+=("''${mount_args[@]}")
-    drop_launch_args "''${@:2}"
+    # Launch's --settings file stays: the VM reads it through the .flox
+    # mount, and it is how a model gateway given only on the host, by a
+    # flag or a variable of the host's shell, reaches the agent.
+    drop_launch_args plugins "''${@:2}"
     command=("$guest" "$agent" "''${agent_args[@]}")
 
     if [ -n "$dry_run" ]; then

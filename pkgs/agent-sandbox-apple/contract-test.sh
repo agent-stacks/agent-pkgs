@@ -301,14 +301,15 @@ CLAUDE_CODE_PLUGIN_DIRS=$root/plugin dry -- /some/store/bin/claude --flag "a b" 
 has '.command[0] == "/opt/agent-sandbox-apple/guest.sh"'
 has '.command[-3:] == ["claude", "--flag", "a b"]'
 has '.env | index("CLAUDE_CODE_PLUGIN_DIRS") | not'
-# The --plugin-dir and --settings the host's launch put in front of the
-# user's arguments name its own staged files: dropped, as the launch in
-# the VM stages its own. The user's own stay, even with the same flags.
+# The --plugin-dir the host's launch put in front of the user's
+# arguments name its own staged plugins: dropped, as the launch in the
+# VM stages its own. Its --settings stays, and so do the user's own.
 staged=$root/.flox/cache/agent-stacks/launch/claude/4242
 dry -- claude --plugin-dir="$staged/plugins/a" --plugin-dir "$staged/plugins/b" \
   --settings "$staged/settings.json" --settings mine.json --plugin-dir="$staged/plugins/c" -p hi \
   >out 2>err || fail "dry run with launch's arguments: $(cat err)"
-has '.command[1:] == ["claude", "--settings", "mine.json", "--plugin-dir=\($c)", "-p", "hi"]' --arg c "$staged/plugins/c"
+has '.command[1:] == ["claude", "--settings", "\($s)", "--settings", "mine.json", "--plugin-dir=\($c)", "-p", "hi"]' \
+  --arg s "$staged/settings.json" --arg c "$staged/plugins/c"
 dry -- claude --settings mine.json -p hi >out 2>err || fail "dry run with --settings: $(cat err)"
 has '.command[1:] == ["claude", "--settings", "mine.json", "-p", "hi"]'
 
