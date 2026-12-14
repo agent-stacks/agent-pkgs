@@ -308,7 +308,7 @@ staged=$root/.flox/cache/agent-stacks/launch/claude/4242
 dry -- claude --plugin-dir="$staged/plugins/a" --plugin-dir "$staged/plugins/b" \
   --settings "$staged/settings.json" --settings mine.json --plugin-dir="$staged/plugins/c" -p hi \
   >out 2>err || fail "dry run with launch's arguments: $(cat err)"
-has --arg c "$staged/plugins/c" '.command[1:] == ["claude", "--settings", "mine.json", "--plugin-dir=\($c)", "-p", "hi"]'
+has '.command[1:] == ["claude", "--settings", "mine.json", "--plugin-dir=\($c)", "-p", "hi"]' --arg c "$staged/plugins/c"
 dry -- claude --settings mine.json -p hi >out 2>err || fail "dry run with --settings: $(cat err)"
 has '.command[1:] == ["claude", "--settings", "mine.json", "-p", "hi"]'
 
