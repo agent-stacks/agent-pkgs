@@ -51,6 +51,7 @@
       echo "agent-sandbox-k8s: $*" >&2
       exit 2
     }
+    ${builtins.readFile ../../lib/drop-launch-args.sh}
     kubectl=''${AGENT_SANDBOX_K8S_KUBECTL:-${lib.getExe kubectl}}
     keys='["environment", "context", "namespace", "copyWorkspace", "copyWorkspaceBack", "forwardLogin", "forwardFloxhubToken", "ttl", "modelGateway"]'
 
@@ -142,6 +143,7 @@
     env_ref=$(resolve_environment)
     namespace=$(jq -r .namespace <<<"$opts")
     agent=''${1##*/}
+    drop_launch_args "''${@:2}"
 
     # <agent>-<project folder>-<5 random>, as a DNS label: two launches
     # from one folder never share a name.
@@ -241,7 +243,7 @@
     if [ -n "''${AGENT_SANDBOX_K8S_DRY_RUN:-}" ]; then
       [ "$secret_data" = "{}" ] || secret_manifest redact
       sandbox_manifest
-      echo "would run: $show create -f - (the Sandbox), then exec $sandbox_name -- env -C /workspace $agent ''${*:2}, through flox-agent launch when the environment has it" >&2
+      echo "would run: $show create -f - (the Sandbox), then exec $sandbox_name -- env -C /workspace $agent ''${agent_args[*]}, through flox-agent launch when the environment has it" >&2
       exit 0
     fi
 
@@ -358,9 +360,9 @@
     # stdin given explicitly, as a background job would get /dev/null.
     it=-i
     if [ -t 0 ] && [ -t 1 ]; then it=-it; fi
-    agent_cmd=("$agent" "''${@:2}")
+    agent_cmd=("$agent" "''${agent_args[@]}")
     if "''${k[@]}" exec "$sandbox_name" -c agent -- flox-agent version >/dev/null 2>&1; then
-      agent_cmd=(flox-agent --config-dir /tmp/agent-stacks launch "$agent" -- "''${@:2}")
+      agent_cmd=(flox-agent --config-dir /tmp/agent-stacks launch "$agent" -- "''${agent_args[@]}")
     fi
     echo "agent-sandbox-k8s: running $agent in $sandbox_name" >&2
     "''${k[@]}" exec "$it" "$sandbox_name" -c agent -- env -C /workspace "''${agent_cmd[@]}" <&0 &

@@ -150,6 +150,7 @@ in
       echo "agent-sandbox-apple: $*" >&2
       exit 2
     }
+    ${builtins.readFile ../../lib/drop-launch-args.sh}
     # Text the agent or container chose, made safe to print: each control
     # character but newline becomes '?', so none can drive the terminal.
     # GNU tr works on bytes whatever the locale. No LC_ALL=C here: set in
@@ -825,7 +826,8 @@ in
     for v in "''${env_names[@]}"; do run_args+=(-e "$v"); done
     # The cache volume goes on last, at the run: it can be a copy.
     run_args+=("''${mount_args[@]}")
-    command=("$guest" "$agent" "''${@:2}")
+    drop_launch_args "''${@:2}"
+    command=("$guest" "$agent" "''${agent_args[@]}")
 
     if [ -n "$dry_run" ]; then
       json_list() {

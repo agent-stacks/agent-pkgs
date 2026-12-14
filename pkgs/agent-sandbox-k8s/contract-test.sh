@@ -275,6 +275,17 @@ fresh
   fail "live run with flox-agent: $(cat err)"
 called '-- env -C /workspace flox-agent --config-dir /tmp/agent-stacks launch claude -- --version' ||
   fail "agent not run through flox-agent launch"
+# The --plugin-dir and --settings the host's launch put in front of the
+# user's arguments name its own staged files, which the pod does not
+# have: dropped. The user's own stay, even with the same flags.
+fresh
+staged=$root/.flox/cache/agent-stacks/launch/claude/4242
+(cd "$root/live" && STUB_FLOX_AGENT=1 exec "$k8s" --options "$env_opt" -- claude \
+  --plugin-dir="$staged/plugins/a" --plugin-dir "$staged/plugins/b" --settings "$staged/settings.json" \
+  --settings mine.json --plugin-dir="$staged/plugins/c" -p hi) >out 2>err ||
+  fail "live run with launch's arguments: $(cat err)"
+called "launch claude -- --settings mine.json --plugin-dir=$staged/plugins/c -p hi\$" ||
+  fail "launch's arguments not dropped, or the user's not kept: $(grep -- '-- env' "$root/log")"
 
 # The Secret comes after the Sandbox, owned by it.
 fresh
