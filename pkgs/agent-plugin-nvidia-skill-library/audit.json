@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "nvidia-skill-library",
-      "dir": "/nix/store/9rwaps6sm4ki37ywpiifg9sdykhx1858-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-11.g77df7e6/share/agent-plugins/nvidia-skill-library",
+      "dir": "/nix/store/b31wk21fnb6xvlnk3dcncj57q3vddg7p-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-14.g17cf38a/share/agent-plugins/nvidia-skill-library",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -194,6 +194,7 @@
           "skills/edge-llm-convert-model",
           "skills/edge-llm-install",
           "skills/edge-llm-serve",
+          "skills/enable-monai-mlflow-tracking",
           "skills/ethos-explore",
           "skills/ethos-orchestrate",
           "skills/ethos-write",
@@ -212,6 +213,7 @@
           "skills/foundationpose-setup",
           "skills/g-assist-mcp-skill",
           "skills/holoscan-app-debug-build-run",
+          "skills/holoscan-app-lifecycle",
           "skills/holoscan-install-conda",
           "skills/holoscan-install-container",
           "skills/holoscan-install-debian",
@@ -18286,15 +18288,9 @@
           "score": 92,
           "risk": 8,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dicom-metadata-extract/SKILL.md",
-              "line": 70
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "LP4",
@@ -18322,8 +18318,8 @@
         },
         {
           "path": "skills/dicom-series-preflight",
-          "score": 92,
-          "risk": 8,
+          "score": 89,
+          "risk": 11,
           "status": "safe",
           "partial": true,
           "coverage": 100,
@@ -18337,11 +18333,6 @@
               "reason": "reference_missing",
               "path": "skills/dicom-series-preflight/SKILL.md",
               "line": 76
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dicom-series-preflight/SKILL.md",
-              "line": 93
             }
           ],
           "findings": [
@@ -18358,6 +18349,20 @@
               "message": "MCP Least Privilege",
               "file": "skills/dicom-series-preflight/SKILL.md",
               "line": 1
+            },
+            {
+              "id": "LP4",
+              "severity": "LOW",
+              "message": "MCP Least Privilege",
+              "file": "skills/dicom-series-preflight/SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "PE1",
+              "severity": "LOW",
+              "message": "Excessive Permissions",
+              "file": "skills/dicom-series-preflight/SKILL.md",
+              "line": 6
             },
             {
               "id": "AST7",
@@ -28469,6 +28474,41 @@
           "suppressed": []
         },
         {
+          "path": "skills/enable-monai-mlflow-tracking",
+          "score": 97,
+          "risk": 3,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/enable-monai-mlflow-tracking/SKILL.md",
+              "line": 70
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/enable-monai-mlflow-tracking/SKILL.md",
+              "line": 71
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/enable-monai-mlflow-tracking/SKILL.md",
+              "line": 72
+            }
+          ],
+          "findings": [
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/enable-monai-mlflow-tracking/NOTICE.txt",
+              "line": 61
+            }
+          ],
+          "suppressed": []
+        },
+        {
           "path": "skills/ethos-explore",
           "score": 89,
           "risk": 11,
@@ -29863,12 +29903,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/holoscan-app-debug-build-run/SKILL.md",
-              "line": 56
+              "line": 42
             },
             {
               "reason": "reference_missing",
               "path": "skills/holoscan-app-debug-build-run/SKILL.md",
-              "line": 130
+              "line": 57
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-app-debug-build-run/SKILL.md",
+              "line": 134
             }
           ],
           "findings": [
@@ -29885,6 +29930,73 @@
               "message": "Autonomous Decision Making",
               "file": "skills/holoscan-app-debug-build-run/evals/evals.json",
               "line": 33
+            }
+          ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/holoscan-app-lifecycle",
+          "score": 91,
+          "risk": 9,
+          "status": "safe",
+          "partial": true,
+          "coverage": 100,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-app-lifecycle/SKILL.md",
+              "line": 60
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-app-lifecycle/SKILL.md",
+              "line": 61
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-app-lifecycle/SKILL.md",
+              "line": 76
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-app-lifecycle/SKILL.md",
+              "line": 95
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-app-lifecycle/SKILL.md",
+              "line": 105
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-app-lifecycle/SKILL.md",
+              "line": 121
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-app-lifecycle/SKILL.md",
+              "line": 144
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-app-lifecycle/SKILL.md",
+              "line": 158
+            }
+          ],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/holoscan-app-lifecycle/evals/evals.json",
+              "line": 23
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/holoscan-app-lifecycle/evals/evals.json",
+              "line": 79
             }
           ],
           "suppressed": []
@@ -30214,8 +30326,8 @@
         },
         {
           "path": "skills/holoscan-module-lifecycle",
-          "score": 93,
-          "risk": 7,
+          "score": 82,
+          "risk": 18,
           "status": "safe",
           "partial": true,
           "coverage": 100,
@@ -30223,31 +30335,78 @@
             {
               "reason": "reference_missing",
               "path": "skills/holoscan-module-lifecycle/SKILL.md",
-              "line": 28
+              "line": 29
             },
             {
               "reason": "reference_missing",
               "path": "skills/holoscan-module-lifecycle/SKILL.md",
-              "line": 55
+              "line": 57
             },
             {
               "reason": "reference_missing",
               "path": "skills/holoscan-module-lifecycle/SKILL.md",
-              "line": 74
+              "line": 58
             },
             {
               "reason": "reference_missing",
               "path": "skills/holoscan-module-lifecycle/SKILL.md",
-              "line": 141
+              "line": 59
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/holoscan-module-lifecycle/SKILL.md",
+              "line": 78
             }
           ],
           "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/holoscan-module-lifecycle/evals/evals.json",
+              "line": 7
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/holoscan-module-lifecycle/evals/evals.json",
+              "line": 119
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/holoscan-module-lifecycle/evals/evals.json",
+              "line": 134
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/holoscan-module-lifecycle/evals/extended-evals.json",
+              "line": 7
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/holoscan-module-lifecycle/evals/evals.json",
+              "line": 10
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP Rug Pull",
+              "file": "skills/holoscan-module-lifecycle/evals/extended-evals.json",
+              "line": 10
+            },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/holoscan-module-lifecycle/evals/evals.json",
-              "line": 65
+              "line": 66
             }
           ],
           "suppressed": []
@@ -32827,17 +32986,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-lerobot-viz/SKILL.md",
-              "line": 7
+              "line": 4
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-lerobot-viz/SKILL.md",
-              "line": 62
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-lerobot-viz/SKILL.md",
-              "line": 74
+              "line": 27
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-lerobot-viz/SKILL.md",
+              "line": 67
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-lerobot-viz/SKILL.md",
+              "line": 70
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-lerobot-viz/SKILL.md",
+              "line": 72
             },
             {
               "reason": "reference_missing",
@@ -32847,7 +33021,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-lerobot-viz/SKILL.md",
-              "line": 85
+              "line": 88
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-lerobot-viz/SKILL.md",
+              "line": 92
             }
           ],
           "findings": [],
@@ -32864,37 +33043,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow/SKILL.md",
-              "line": 7
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow/SKILL.md",
-              "line": 25
+              "line": 26
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow/SKILL.md",
-              "line": 51
+              "line": 49
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow/SKILL.md",
-              "line": 54
+              "line": 55
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow/SKILL.md",
-              "line": 64
+              "line": 63
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow/SKILL.md",
-              "line": 92
+              "line": 65
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow/SKILL.md",
-              "line": 108
+              "line": 68
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow/SKILL.md",
+              "line": 73
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow/SKILL.md",
+              "line": 94
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow/SKILL.md",
+              "line": 98
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow/SKILL.md",
+              "line": 106
             }
           ],
           "findings": [],
@@ -32902,80 +33101,123 @@
         },
         {
           "path": "skills/i4h-workflow-create",
-          "score": 100,
-          "risk": 0,
-          "status": "safe",
+          "score": 79,
+          "risk": 21,
+          "status": "caution",
           "partial": true,
-          "coverage": 100,
+          "coverage": 75,
           "exceptions": [
             {
-              "reason": "reference_missing",
+              "reason": "static_parse_limit",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 7
+              "line": 0
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 24
+              "line": 4
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 34
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 56
+              "line": 21
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 63
+              "line": 26
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 70
+              "line": 43
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 71
+              "line": 51
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 72
+              "line": 67
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 74
+              "line": 69
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 77
+              "line": 75
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 81
+              "line": 82
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-create/SKILL.md",
-              "line": 83
+              "line": 90
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-create/SKILL.md",
+              "line": 91
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-create/SKILL.md",
+              "line": 94
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-create/SKILL.md",
+              "line": 96
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-create/SKILL.md",
+              "line": 99
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-create/SKILL.md",
+              "line": 102
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-create/SKILL.md",
+              "line": 109
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-create/SKILL.md",
+              "line": 141
             }
           ],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-create/skill-card.md",
+              "line": 34
+            }
+          ],
           "suppressed": []
         },
         {
           "path": "skills/i4h-workflow-dataset-annotate",
-          "score": 100,
-          "risk": 0,
+          "score": 88,
+          "risk": 12,
           "status": "incomplete",
           "partial": true,
           "coverage": 75,
@@ -32988,30 +33230,91 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
-              "line": 7
+              "line": 4
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
-              "line": 71
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
-              "line": 99
+              "line": 58
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
-              "line": 104
+              "line": 60
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
-              "line": 112
+              "line": 62
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
+              "line": 92
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
+              "line": 124
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
+              "line": 129
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
+              "line": 137
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-annotate/SKILL.md",
+              "line": 142
             }
           ],
-          "findings": [],
+          "findings": [
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/i4h-workflow-dataset-annotate/BENCHMARK.md",
+              "line": 107
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/i4h-workflow-dataset-annotate/BENCHMARK.md",
+              "line": 108
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/i4h-workflow-dataset-annotate/evals/evals.json",
+              "line": 23
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/i4h-workflow-dataset-annotate/SKILL.md",
+              "line": 95
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/i4h-workflow-dataset-annotate/SKILL.md",
+              "line": 95
+            }
+          ],
           "suppressed": []
         },
         {
@@ -33030,32 +33333,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
-              "line": 7
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
-              "line": 71
+              "line": 60
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
-              "line": 77
+              "line": 62
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
-              "line": 78
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
-              "line": 79
+              "line": 81
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
               "line": 85
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
+              "line": 87
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
+              "line": 93
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
+              "line": 94
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
+              "line": 95
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
+              "line": 96
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-convert/SKILL.md",
+              "line": 110
             }
           ],
           "findings": [],
@@ -33072,7 +33400,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-mimic/SKILL.md",
-              "line": 7
+              "line": 8
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-mimic/SKILL.md",
+              "line": 28
             },
             {
               "reason": "reference_missing",
@@ -33082,7 +33415,27 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-mimic/SKILL.md",
-              "line": 73
+              "line": 62
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-mimic/SKILL.md",
+              "line": 70
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-mimic/SKILL.md",
+              "line": 80
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-mimic/SKILL.md",
+              "line": 85
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-mimic/SKILL.md",
+              "line": 98
             }
           ],
           "findings": [],
@@ -33099,7 +33452,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
-              "line": 7
+              "line": 4
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
+              "line": 8
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
+              "line": 22
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
+              "line": 28
             },
             {
               "reason": "reference_missing",
@@ -33109,7 +33477,37 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
-              "line": 70
+              "line": 69
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
+              "line": 71
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
+              "line": 73
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
+              "line": 77
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
+              "line": 79
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
+              "line": 83
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-replay/SKILL.md",
+              "line": 91
             }
           ],
           "findings": [],
@@ -33119,29 +33517,49 @@
           "path": "skills/i4h-workflow-dataset-teleop",
           "score": 100,
           "risk": 0,
-          "status": "safe",
+          "status": "incomplete",
           "partial": true,
-          "coverage": 100,
+          "coverage": 75,
           "exceptions": [
             {
-              "reason": "reference_missing",
+              "reason": "static_parse_limit",
               "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
-              "line": 7
+              "line": 0
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
-              "line": 27
+              "line": 4
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
-              "line": 46
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
-              "line": 47
+              "line": 22
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 28
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 52
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 53
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 58
             },
             {
               "reason": "reference_missing",
@@ -33151,7 +33569,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
-              "line": 69
+              "line": 65
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 72
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 75
             },
             {
               "reason": "reference_missing",
@@ -33161,12 +33589,37 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
-              "line": 78
+              "line": 79
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
-              "line": 81
+              "line": 86
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 87
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 94
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 98
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 102
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-dataset-teleop/SKILL.md",
+              "line": 106
             }
           ],
           "findings": [],
@@ -33183,22 +33636,62 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-e2e/SKILL.md",
-              "line": 7
+              "line": 4
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-e2e/SKILL.md",
-              "line": 54
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-e2e/SKILL.md",
-              "line": 62
+              "line": 26
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-e2e/SKILL.md",
+              "line": 59
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-e2e/SKILL.md",
+              "line": 67
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-e2e/SKILL.md",
+              "line": 76
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-e2e/SKILL.md",
+              "line": 82
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-e2e/SKILL.md",
               "line": 83
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-e2e/SKILL.md",
+              "line": 84
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-e2e/SKILL.md",
+              "line": 87
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-e2e/SKILL.md",
+              "line": 89
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-e2e/SKILL.md",
+              "line": 91
             }
           ],
           "findings": [],
@@ -33215,27 +33708,27 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-finetune/SKILL.md",
-              "line": 7
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-finetune/SKILL.md",
-              "line": 46
+              "line": 55
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-finetune/SKILL.md",
-              "line": 47
+              "line": 61
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-finetune/SKILL.md",
-              "line": 54
+              "line": 81
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-finetune/SKILL.md",
-              "line": 74
+              "line": 112
             }
           ],
           "findings": [],
@@ -33243,11 +33736,11 @@
         },
         {
           "path": "skills/i4h-workflow-scene-edit",
-          "score": 100,
-          "risk": 0,
-          "status": "incomplete",
+          "score": 63,
+          "risk": 37,
+          "status": "caution",
           "partial": true,
-          "coverage": 85.7,
+          "coverage": 87.5,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -33257,32 +33750,37 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 7
+              "line": 4
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 47
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 50
+              "line": 26
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 51
+              "line": 27
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 56
+              "line": 53
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 60
+              "line": 64
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
+              "line": 68
             },
             {
               "reason": "reference_missing",
@@ -33292,37 +33790,27 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 71
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 73
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 77
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
               "line": 80
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 89
+              "line": 83
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 94
+              "line": 87
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 100
+              "line": 96
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
+              "line": 98
             },
             {
               "reason": "reference_missing",
@@ -33332,12 +33820,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 109
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 113
+              "line": 107
             },
             {
               "reason": "reference_missing",
@@ -33347,7 +33830,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 118
+              "line": 119
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
+              "line": 121
             },
             {
               "reason": "reference_missing",
@@ -33357,27 +33845,42 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 132
+              "line": 125
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 133
+              "line": 126
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 138
+              "line": 129
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 155
+              "line": 131
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 158
+              "line": 149
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
+              "line": 150
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
+              "line": 154
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
+              "line": 156
             },
             {
               "reason": "reference_missing",
@@ -33387,40 +33890,100 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 161
+              "line": 163
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 164
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 184
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 185
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 186
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 190
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-scene-edit/SKILL.md",
-              "line": 195
+              "line": 167
             }
           ],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 9
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 25
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 41
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 57
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 73
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 89
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 105
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 121
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 136
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 152
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 168
+            },
+            {
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
+              "file": "skills/i4h-workflow-scene-edit/evals/evals.json",
+              "line": 184
+            }
+          ],
           "suppressed": []
         },
         {
@@ -33434,22 +33997,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-setup/SKILL.md",
-              "line": 7
+              "line": 4
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-setup/SKILL.md",
-              "line": 57
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-setup/SKILL.md",
-              "line": 60
+              "line": 26
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-setup/SKILL.md",
-              "line": 67
+              "line": 70
             },
             {
               "reason": "reference_missing",
@@ -33459,22 +34022,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-setup/SKILL.md",
-              "line": 76
+              "line": 77
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-setup/SKILL.md",
-              "line": 81
+              "line": 79
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-setup/SKILL.md",
-              "line": 82
+              "line": 84
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-setup/SKILL.md",
-              "line": 83
+              "line": 90
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-setup/SKILL.md",
+              "line": 95
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-setup/SKILL.md",
+              "line": 105
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-setup/SKILL.md",
+              "line": 106
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-setup/SKILL.md",
+              "line": 107
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-setup/SKILL.md",
+              "line": 108
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-setup/SKILL.md",
+              "line": 111
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-setup/SKILL.md",
+              "line": 133
             }
           ],
           "findings": [],
@@ -33484,59 +34082,94 @@
           "path": "skills/i4h-workflow-train-rl",
           "score": 100,
           "risk": 0,
-          "status": "safe",
+          "status": "incomplete",
           "partial": true,
-          "coverage": 100,
+          "coverage": 66.7,
           "exceptions": [
             {
-              "reason": "reference_missing",
+              "reason": "static_parse_limit",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 7
+              "line": 0
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 53
+              "line": 4
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 63
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 64
+              "line": 27
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 65
+              "line": 28
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 74
+              "line": 36
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 86
+              "line": 60
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 112
+              "line": 70
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 119
+              "line": 71
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 128
+              "line": 80
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 83
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 89
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 91
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 102
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 111
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 131
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 136
             },
             {
               "reason": "reference_missing",
@@ -33546,7 +34179,27 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 163
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
               "line": 165
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 169
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 173
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-train-rl/SKILL.md",
+              "line": 179
             },
             {
               "reason": "reference_missing",
@@ -33556,47 +34209,42 @@
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 182
+              "line": 184
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 189
+              "line": 186
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 190
+              "line": 191
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 193
+              "line": 196
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 194
+              "line": 201
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 198
+              "line": 210
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 203
+              "line": 214
             },
             {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 208
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/i4h-workflow-train-rl/SKILL.md",
-              "line": 212
+              "reason": "static_parse_limit",
+              "path": "skills/i4h-workflow-train-rl/evals/evals.json",
+              "line": 0
             }
           ],
           "findings": [],
@@ -33606,74 +34254,204 @@
           "path": "skills/i4h-workflow-validate",
           "score": 100,
           "risk": 0,
-          "status": "safe",
+          "status": "incomplete",
           "partial": true,
-          "coverage": 100,
+          "coverage": 75,
           "exceptions": [
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 7
+              "line": 4
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 45
+              "line": 8
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 55
+              "line": 21
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 60
+              "line": 23
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 68
+              "line": 28
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 80
+              "line": 46
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 89
+              "line": 56
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 97
+              "line": 61
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 102
+              "line": 70
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 108
+              "line": 74
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 120
+              "line": 82
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 132
+              "line": 84
             },
             {
               "reason": "reference_missing",
               "path": "skills/i4h-workflow-validate/SKILL.md",
-              "line": 135
+              "line": 88
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 98
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 101
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 106
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 109
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 117
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 119
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 121
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 122
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 126
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 129
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 131
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 134
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 136
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 140
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 142
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 143
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 150
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 161
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 166
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 168
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 180
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 184
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 185
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 187
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/i4h-workflow-validate/SKILL.md",
+              "line": 193
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/i4h-workflow-validate/evals/evals.json",
+              "line": 0
             }
           ],
           "findings": [],
@@ -48362,22 +49140,12 @@
         },
         {
           "path": "skills/nv-generate-mr",
-          "score": 59,
-          "risk": 41,
+          "score": 53,
+          "risk": 47,
           "status": "caution",
           "partial": true,
-          "coverage": 92.3,
+          "coverage": 92.9,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 28
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 71
-            },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr/SKILL.md",
@@ -48386,7 +49154,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 75
+              "line": 90
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nv-generate-mr/SKILL.md",
+              "line": 91
             },
             {
               "reason": "reference_missing",
@@ -48396,37 +49169,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 111
+              "line": 104
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 114
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 120
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 121
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 128
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 131
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr/SKILL.md",
-              "line": 141
+              "line": 110
             },
             {
               "reason": "static_parse_limit",
@@ -48462,6 +49210,20 @@
               "message": "Tainted flow: 'cmd' from os.environ.get (line 603, credential/environment) → subprocess.run (code execution)",
               "file": "skills/nv-generate-mr/scripts/run_mr.py",
               "line": 611
+            },
+            {
+              "id": "LP4",
+              "severity": "LOW",
+              "message": "MCP Least Privilege",
+              "file": "skills/nv-generate-mr/SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "PE1",
+              "severity": "LOW",
+              "message": "Excessive Permissions",
+              "file": "skills/nv-generate-mr/SKILL.md",
+              "line": 6
             }
           ],
           "suppressed": [
@@ -48486,15 +49248,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/nv-generate-mr/SKILL.md",
-              "line": 35,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/nv-generate-mr/SKILL.md",
-              "line": 132,
+              "line": 36,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -48674,9 +49428,9 @@
         },
         {
           "path": "skills/nv-generate-mr-brain-finetune",
-          "score": 69,
-          "risk": 31,
-          "status": "caution",
+          "score": 37,
+          "risk": 63,
+          "status": "do not install",
           "partial": true,
           "coverage": 100,
           "exceptions": [
@@ -48688,12 +49442,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 38
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 46
+              "line": 39
             },
             {
               "reason": "reference_missing",
@@ -48703,52 +49452,67 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 59
+              "line": 48
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 74
+              "line": 62
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 75
+              "line": 63
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 79
+              "line": 67
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 111
+              "line": 86
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 115
+              "line": 93
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 122
+              "line": 95
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 129
+              "line": 103
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 131
+              "line": 107
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 139
+              "line": 112
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
+              "line": 121
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
+              "line": 123
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
+              "line": 133
             },
             {
               "reason": "reference_missing",
@@ -48763,88 +49527,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 157
+              "line": 156
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 159
+              "line": 160
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 169
+              "line": 161
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 177
+              "line": 163
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 188
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 189
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 199
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 200
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 209
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 220
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 224
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 225
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 227
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 250
+              "line": 186
             }
           ],
           "findings": [
+            {
+              "id": "AR2",
+              "severity": "HIGH",
+              "message": "Anti-Refusal Statement",
+              "file": "skills/nv-generate-mr-brain-finetune/BENCHMARK.md",
+              "line": 108
+            },
+            {
+              "id": "AR2",
+              "severity": "HIGH",
+              "message": "Anti-Refusal Statement",
+              "file": "skills/nv-generate-mr-brain-finetune/BENCHMARK.md",
+              "line": 108
+            },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/nv-generate-mr-brain-finetune/BENCHMARK.md",
-              "line": 109
+              "line": 104
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/nv-generate-mr-brain-finetune/SKILL.md",
-              "line": 80
+              "line": 68
             },
             {
               "id": "AST4",
@@ -48886,9 +49619,9 @@
         },
         {
           "path": "skills/nv-generate-vae-finetune",
-          "score": 82,
-          "risk": 18,
-          "status": "safe",
+          "score": 76,
+          "risk": 24,
+          "status": "caution",
           "partial": true,
           "coverage": 100,
           "exceptions": [
@@ -49059,6 +49792,20 @@
               "message": "subprocess module call",
               "file": "skills/nv-generate-vae-finetune/scripts/run_vae_finetune.py",
               "line": 203
+            },
+            {
+              "id": "LP4",
+              "severity": "LOW",
+              "message": "MCP Least Privilege",
+              "file": "skills/nv-generate-vae-finetune/SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "PE1",
+              "severity": "LOW",
+              "message": "Excessive Permissions",
+              "file": "skills/nv-generate-vae-finetune/SKILL.md",
+              "line": 6
             }
           ],
           "suppressed": []
@@ -49142,11 +49889,11 @@
         },
         {
           "path": "skills/nv-reason-ct",
-          "score": 100,
-          "risk": 0,
+          "score": 92,
+          "risk": 8,
           "status": "incomplete",
           "partial": true,
-          "coverage": 90,
+          "coverage": 88.9,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -49156,22 +49903,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 28
+              "line": 29
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 35
+              "line": 36
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 40
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 52
+              "line": 41
             },
             {
               "reason": "reference_missing",
@@ -49191,32 +49933,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 58
+              "line": 56
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 62
+              "line": 59
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 78
+              "line": 63
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 82
+              "line": 79
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 93
+              "line": 83
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 99
+              "line": 94
             },
             {
               "reason": "reference_missing",
@@ -49291,32 +50033,66 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 115
+              "line": 114
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 133
+              "line": 116
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 149
+              "line": 134
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-ct/SKILL.md",
-              "line": 155
+              "line": 150
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nv-reason-ct/SKILL.md",
+              "line": 156
             }
           ],
-          "findings": [],
+          "findings": [
+            {
+              "id": "LP4",
+              "severity": "LOW",
+              "message": "MCP Least Privilege",
+              "file": "skills/nv-reason-ct/SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "LP4",
+              "severity": "LOW",
+              "message": "MCP Least Privilege",
+              "file": "skills/nv-reason-ct/SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "LP4",
+              "severity": "LOW",
+              "message": "MCP Least Privilege",
+              "file": "skills/nv-reason-ct/SKILL.md",
+              "line": 1
+            },
+            {
+              "id": "PE1",
+              "severity": "LOW",
+              "message": "Excessive Permissions",
+              "file": "skills/nv-reason-ct/SKILL.md",
+              "line": 6
+            }
+          ],
           "suppressed": [
             {
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/nv-reason-ct/SKILL.md",
-              "line": 35,
+              "line": 36,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -49332,17 +50108,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 73
+              "line": 78
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 80
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 88
+              "line": 85
             },
             {
               "reason": "reference_missing",
@@ -49352,57 +50123,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 123
+              "line": 98
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 211
+              "line": 128
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 230
+              "line": 216
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 238
+              "line": 235
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 251
+              "line": 243
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 257
+              "line": 256
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 263
+              "line": 266
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 270
+              "line": 273
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 279
+              "line": 282
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 326
+              "line": 332
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-reason-cxr/SKILL.md",
-              "line": 327
+              "line": 333
             }
           ],
           "findings": [
@@ -49411,7 +50182,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/nv-reason-cxr/SKILL.md",
-              "line": 42
+              "line": 47
             },
             {
               "id": "AST3",
@@ -49678,8 +50449,8 @@
         },
         {
           "path": "skills/nv-segment-ct-finetune",
-          "score": 71,
-          "risk": 29,
+          "score": 68,
+          "risk": 32,
           "status": "caution",
           "partial": true,
           "coverage": 88.9,
@@ -49687,57 +50458,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 47
+              "line": 48
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 53
+              "line": 54
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 61
+              "line": 62
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 79
+              "line": 80
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 102
+              "line": 103
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 114
+              "line": 115
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 120
+              "line": 121
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 125
+              "line": 126
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 140
+              "line": 141
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 156
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 165
+              "line": 157
             },
             {
               "reason": "reference_missing",
@@ -49752,32 +50518,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 175
+              "line": 168
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 185
+              "line": 176
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 197
+              "line": 186
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 202
+              "line": 198
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 209
+              "line": 203
             },
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 218
+              "line": 210
             },
             {
               "reason": "reference_missing",
@@ -49797,7 +50563,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 238
+              "line": 222
             },
             {
               "reason": "reference_missing",
@@ -49807,7 +50573,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/nv-segment-ct-finetune/SKILL.md",
-              "line": 243
+              "line": 240
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nv-segment-ct-finetune/SKILL.md",
+              "line": 244
             },
             {
               "reason": "static_parse_limit",
@@ -49821,14 +50592,14 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/nv-segment-ct-finetune/BENCHMARK.md",
-              "line": 115
+              "line": 111
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/nv-segment-ct-finetune/BENCHMARK.md",
-              "line": 116
+              "line": 113
             },
             {
               "id": "AST4",
@@ -49871,6 +50642,13 @@
               "message": "subprocess module call",
               "file": "skills/nv-segment-ct-finetune/scripts/run_finetune.py",
               "line": 1297
+            },
+            {
+              "id": "PE1",
+              "severity": "LOW",
+              "message": "Excessive Permissions",
+              "file": "skills/nv-segment-ct-finetune/SKILL.md",
+              "line": 6
             }
           ],
           "suppressed": []
@@ -52287,6 +53065,11 @@
               "line": 0
             },
             {
+              "reason": "runtime_limit",
+              "path": "skills/omniverse-realtime-viewer/references/prim-info-display",
+              "line": 0
+            },
+            {
               "reason": "obfuscated_instruction_text",
               "path": "skills/omniverse-realtime-viewer/references/routing.md",
               "line": 0
@@ -52294,11 +53077,6 @@
             {
               "reason": "static_parse_limit",
               "path": "skills/omniverse-realtime-viewer/references/stage-hierarchy/README.md",
-              "line": 0
-            },
-            {
-              "reason": "runtime_limit",
-              "path": "skills/omniverse-realtime-viewer/references/stage-management",
               "line": 0
             },
             {
@@ -78964,7 +79742,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-14T03:31:47Z"
+      "checkedAt": "2026-12-14T20:31:28Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
