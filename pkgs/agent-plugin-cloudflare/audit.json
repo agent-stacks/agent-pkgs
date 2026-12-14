@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "cloudflare",
-      "dir": "/nix/store/pknpnbgvhi1k4mg0mqb2qgaccjdfz7gz-agent-plugin-cloudflare-1.0.4/share/agent-plugins/cloudflare",
+      "dir": "/nix/store/4w1q9bpmcyd76gpmmww3k7ry3l3phg84-agent-plugin-cloudflare-1.0.4/share/agent-plugins/cloudflare",
       "spec": "1.1.0",
       "score": 13,
       "status": "do not install",
@@ -500,12 +500,22 @@
         },
         {
           "path": "skills/cf-cli",
-          "score": 88,
-          "risk": 12,
-          "status": "safe",
+          "score": 78,
+          "risk": 22,
+          "status": "caution",
           "partial": true,
-          "coverage": 100,
+          "coverage": 50,
           "exceptions": [
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/cf-cli/SKILL.md",
+              "line": 0
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/cf-cli/SKILL.md",
+              "line": 8
+            },
             {
               "reason": "reference_missing",
               "path": "skills/cf-cli/SKILL.md",
@@ -514,59 +524,50 @@
             {
               "reason": "reference_missing",
               "path": "skills/cf-cli/SKILL.md",
-              "line": 45
+              "line": 46
             },
             {
               "reason": "reference_missing",
               "path": "skills/cf-cli/SKILL.md",
-              "line": 77
+              "line": 82
             },
             {
               "reason": "reference_missing",
               "path": "skills/cf-cli/SKILL.md",
-              "line": 78
+              "line": 83
             },
             {
               "reason": "reference_missing",
               "path": "skills/cf-cli/SKILL.md",
-              "line": 81
+              "line": 88
             },
             {
               "reason": "reference_missing",
               "path": "skills/cf-cli/SKILL.md",
-              "line": 87
+              "line": 89
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/cf-cli/SKILL.md",
+              "line": 92
             }
           ],
           "findings": [
             {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "id": "RA1",
+              "severity": "HIGH",
+              "message": "Self-Modification",
               "file": "skills/cf-cli/SKILL.md",
-              "line": 87
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/cf-cli/SKILL.md",
-              "line": 89
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/cf-cli/SKILL.md",
-              "line": 90
+              "line": 40
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/cloudflare",
-          "score": 47,
-          "risk": 53,
-          "status": "do not install",
+          "score": 54,
+          "risk": 46,
+          "status": "caution",
           "partial": true,
           "coverage": 100,
           "exceptions": [
@@ -574,6 +575,11 @@
               "reason": "reference_missing",
               "path": "skills/cloudflare/SKILL.md",
               "line": 16
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/cloudflare/SKILL.md",
+              "line": 17
             },
             {
               "reason": "reference_missing",
@@ -600,13 +606,6 @@
               "message": "Credential Access",
               "file": "skills/cloudflare/references/secrets-store/api.md",
               "line": 7
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/cloudflare/SKILL.md",
-              "line": 20
             },
             {
               "id": "RA2",
@@ -899,6 +898,11 @@
               "reason": "reference_missing",
               "path": "skills/frameworks-on-cloudflare/SKILL.md",
               "line": 12
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/frameworks-on-cloudflare/SKILL.md",
+              "line": 17
             }
           ],
           "findings": [
@@ -907,7 +911,7 @@
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
               "file": "skills/frameworks-on-cloudflare/SKILL.md",
-              "line": 25
+              "line": 26
             }
           ],
           "suppressed": []
@@ -1723,17 +1727,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/wrangler/SKILL.md",
-              "line": 25
+              "line": 10
             },
             {
               "reason": "reference_missing",
               "path": "skills/wrangler/SKILL.md",
-              "line": 44
+              "line": 27
             },
             {
               "reason": "reference_missing",
               "path": "skills/wrangler/SKILL.md",
-              "line": 50
+              "line": 46
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/wrangler/SKILL.md",
+              "line": 52
             }
           ],
           "findings": [
@@ -1742,7 +1751,7 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/wrangler/SKILL.md",
-              "line": 49
+              "line": 51
             }
           ],
           "suppressed": []
@@ -1758,7 +1767,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-08T13:46:05Z"
+      "checkedAt": "2026-12-14T13:57:07Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
