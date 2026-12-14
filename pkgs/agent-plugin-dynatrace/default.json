@@ -1,11 +1,11 @@
 {
   "name": "dynatrace",
-  "version": "11.0.0",
+  "version": "12.0.0",
   "src": {
     "owner": "Dynatrace",
     "repo": "dynatrace-for-ai",
-    "rev": "7b281cfd442f43f9225cc8a58bdfacc561873d0a",
-    "hash": "sha256-khLy1NZDz5G9VZlxKe7feW21aBCW2R/1UBAqs2gyyXw="
+    "rev": "53633726d88b8b51f3292a779f9b88005671f4eb",
+    "hash": "sha256-PZgCT8XzHl6K9XhJNgCijiWzwFxcZ+UErfPyN65Q/3Y="
   },
   "sourceUrl": "https://github.com/Dynatrace/dynatrace-for-ai",
   "manifest": {
@@ -18,13 +18,15 @@
     "license": "Apache-2.0",
     "name": "dynatrace",
     "repository": "https://github.com/Dynatrace/dynatrace-for-ai",
-    "version": "11.0.0"
+    "version": "12.0.0"
   },
   "skills": {
     "dt-alerting": "skills/dt-alerting",
     "dt-app-dashboards": "skills/dt-app-dashboards",
     "dt-app-notebooks": "skills/dt-app-notebooks",
     "dt-dql-essentials": "skills/dt-dql-essentials",
+    "dt-extension-development": "skills/dt-extension-development",
+    "dt-extension-plan": "skills/dt-extension-plan",
     "dt-js-runtime": "skills/dt-js-runtime",
     "dt-migration": "skills/dt-migration",
     "dt-obs-analytics": "skills/dt-obs-analytics",
@@ -74,7 +76,7 @@
     "dynatrace": {
       "headers": {
         "Authorization": "Bearer ${DT_PLATFORM_TOKEN}",
-        "Dt-External-Source": "dynatrace-for-ai/11.0.0"
+        "Dt-External-Source": "dynatrace-for-ai/12.0.0"
       },
       "type": "streamable-http",
       "url": "${DT_ENVIRONMENT}/platform-reserved/mcp-gateway/v0.1/servers/dynatrace-mcp/mcp"
@@ -109,6 +111,26 @@
       {
         "path": "skills/dt-upgrade/references/edge-data-platform/classic-cloud-integrations/per-key-mappings.json",
         "message": "larger than 1MiB, so it was not read; a ${PLUGIN_ROOT} reference inside it ships nothing, and a script only it runs is not reported"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/check.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/templates/python/${module_name}/__init__.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/templates/python/${module_name}/__main__.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/templates/python/setup.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/validate.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       },
       {
         "path": "skills/dt-upgrade/references/application-observability/calculated-service-metrics/scanner/src/calculated_service_metric_scanner/__init__.py",
