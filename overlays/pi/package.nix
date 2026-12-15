@@ -196,11 +196,21 @@ stdenv.mkDerivation {
       mkdir -p $PI_CODING_AGENT_DIR
     }
 
+    # A fresh HOME whose stack has a skill and an MCP server that each
+    # share a name with the user's: dupskill and probe.
+    clashing_stack() {
+      fresh_home
+      for dir in $PI_CODING_AGENT_DIR/skills/dupskill $HOME/stack/dupskill; do
+        mkdir -p $dir
+        printf -- '---\nname: dupskill\ndescription: probe\n---\nprobe\n' > $dir/SKILL.md
+      done
+      echo '{"mcpServers":{"probe":{"command":"user-probe"}}}' > $PI_CODING_AGENT_DIR/mcp.json
+      echo '{"mcpServers":{"probe":{"command":"stack-probe"}}}' > $HOME/stack.json
+    }
+
     # mcp-config.patch: a --mcp-config server is in the cli scope and
     # shadows the user's server of the same name.
-    fresh_home
-    echo '{"mcpServers":{"probe":{"command":"user-probe"}}}' > $PI_CODING_AGENT_DIR/mcp.json
-    echo '{"mcpServers":{"probe":{"command":"stack-probe"}}}' > $HOME/stack.json
+    clashing_stack
     listed=$($out/bin/pi mcp list --json --mcp-config $HOME/stack.json < /dev/null || true)
     if ! jq -e '.servers[] | select(.name == "probe")
         | .scope == "cli" and .transport == "stack-probe" and .shadows[0].scope == "global"' \
@@ -254,11 +264,7 @@ stdenv.mkDerivation {
 
     # cli-resources-first.patch: a --skill skill wins over the user's
     # skill of the same name.
-    fresh_home
-    for dir in $PI_CODING_AGENT_DIR/skills/dupskill $HOME/stack/dupskill; do
-      mkdir -p $dir
-      printf -- '---\nname: dupskill\ndescription: probe\n---\nprobe\n' > $dir/SKILL.md
-    done
+    clashing_stack
     commands=$(echo '{"type":"get_commands"}' \
       | $out/bin/pi --mode rpc --no-session --offline --skill $HOME/stack/dupskill 2> /dev/null)
     if ! jq -e --arg want $HOME/stack/dupskill/SKILL.md \
@@ -272,8 +278,7 @@ stdenv.mkDerivation {
 
     # collisions-printed.patch: print mode reports a skill clash and an
     # MCP server clash on stderr. Without a model it stops right after.
-    echo '{"mcpServers":{"probe":{"command":"user-probe"}}}' > $PI_CODING_AGENT_DIR/mcp.json
-    echo '{"mcpServers":{"probe":{"command":"stack-probe"}}}' > $HOME/stack.json
+    clashing_stack
     printed=$($out/bin/pi -p probe --no-session --offline \
       --skill $HOME/stack/dupskill --mcp-config $HOME/stack.json 2>&1 < /dev/null || true)
     for clash in 'skill "dupskill" from' 'MCP server "probe" from'; do
@@ -286,6 +291,7 @@ stdenv.mkDerivation {
 
     # resources-command.patch: pi resources --json lists the stack's
     # skill and server, with what each shadows, without a model.
+    clashing_stack
     report=$($out/bin/pi resources --json --offline \
       --skill $HOME/stack/dupskill --mcp-config $HOME/stack.json < /dev/null 2> /dev/null)
     if ! jq -e --arg skill $HOME/stack/dupskill/SKILL.md '
