@@ -237,8 +237,12 @@ jobs:
 
       - uses: ./.github/actions/nix-setup
 
+      # The system comes from prepare's output, so it reaches the
+      # shell as an environment variable, never spliced into the script.
       - name: "Build ${{ inputs.package }}"
-        run: nix build -L --no-link ".#packages.${{ matrix.system }}.$PACKAGE"
+        env:
+          SYSTEM: ${{ matrix.system }}
+        run: nix build -L --no-link ".#packages.$SYSTEM.$PACKAGE"
 
   publish:
     name: "Push the change and open or update the pull request"
