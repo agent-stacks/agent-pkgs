@@ -218,14 +218,15 @@ To bump the tag:
    ```sh
    git clone --branch v<new> https://github.com/earendil-works/pi
    cd pi
-   for p in help-names-the-build mcp-config cli-resources-first \
-            collisions-printed resources-command; do
+   # the order package.nix lists them in
+   patches="help-names-the-build mcp-config cli-resources-first
+            collisions-printed resources-command"
+   for p in $patches; do
      git apply --3way ../agent-pkgs/overlays/pi/$p.patch || break
      git add -A && git commit -qm $p
    done
    # after fixing any that failed, committed with the same message:
-   for p in help-names-the-build mcp-config cli-resources-first \
-            collisions-printed resources-command; do
+   for p in $patches; do
      c=$(git log -1 --format=%H --grep="^$p\$")
      git diff $c~1 $c > ../agent-pkgs/overlays/pi/$p.patch
    done
