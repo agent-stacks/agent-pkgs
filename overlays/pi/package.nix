@@ -52,8 +52,6 @@ let
     "resources-command.patch"
   ];
 
-  nodejs = nodejs_22;
-
   nativeTargets = {
     aarch64-darwin = "darwin-arm64";
     aarch64-linux = "linux-arm64";
@@ -90,7 +88,7 @@ stdenv.mkDerivation {
     importNpmLock.npmConfigHook
     jq
     makeWrapper
-    nodejs
+    nodejs_22
   ]
   ++ lib.optional stdenv.hostPlatform.isLinux formatelf
   ++ lib.optional stdenv.hostPlatform.isDarwin rcodesign;
