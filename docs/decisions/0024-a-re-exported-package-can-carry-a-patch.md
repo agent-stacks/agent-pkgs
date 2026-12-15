@@ -114,6 +114,61 @@ The codex build's check also runs the command, and fails when it
 prints no instructions, so a codex bump that moves them is caught by
 Hydra's build.
 
+## Amended 2026-12-15
+
+agent-deck gets a patch too, `agent-deck-home.patch`, applied the
+same way. `agent-stacks launch agent-deck` seeds a config in a
+private folder and starts agent-deck with `AGENT_DECK_HOME` naming
+it, but upstream agent-deck resolves every path from the XDG dirs
+only, so the seeded config was ignored.
+
+With the patch, an absolute `AGENT_DECK_HOME` holds agent-deck's
+config, data and cache side by side, in the flat layout of
+`~/.agent-deck`, and neither the XDG dirs nor `~/.agent-deck` are
+read. An empty or relative value is ignored. agent-deck refuses a
+home that someone else could write to: one not owned by the user,
+or writable by its group or by others.
+
+Unlike codex's, this change serves every agent-deck user who runs
+two decks on one machine, and agent-deck's maintainer has opened it
+upstream as
+[agent-deck pull request #3616](https://github.com/asheshgoplani/agent-deck/pull/3616),
+from
+[discussion #2941](https://github.com/asheshgoplani/agent-deck/discussions/2941).
+The patch is that pull request's diff, taken whole and unchanged,
+and is dropped once a release carries it.
+
+The agent-deck build runs a check that `agent-deck --help` reports
+its config file in `AGENT_DECK_HOME` when it is set, and in
+`XDG_CONFIG_HOME` when it is not, so a bump that breaks the patch
+fails Hydra's build. agent-deck no longer comes from
+`cache.numtide.com` either, and Hydra runs its test suite on every
+bump.
+
+The overlay also patches terminal-browser, until a release carries
+the fix proposed upstream as
+[zenbu-labs/terminal-browser#493](https://github.com/zenbu-labs/terminal-browser/pull/493).
+Through tmux, its engine re-sends each whole frame under the same
+image id, so the terminal drops the shown image before the new one is
+in, and a tmux split blinks while scrolling. agent-stacks sessions run
+in tmux under agent-deck, so every user of the package there sees it.
+
+terminal-browser is packaged from the prebuilt release, so the
+overlay rebuilds only its `pixel.node` engine from the release's
+source with the patch and swaps it in. Unlike codex, this patch is
+temporary: the overlay pins the source to 0.19.0 and asserts that
+version, so a bump fails to evaluate until someone checks for #493
+and drops the patch or moves it.
+
+- `-` The rebuilt engine has only an ad-hoc signature, so on darwin
+  the overlay drops upstream's `codesignCheckHook`, which wants
+  zenbu-labs' Developer ID on every Mach-O. Electron loads the
+  engine. `versionCheckHook` isn't used there either: launching the
+  app from `$out` left the bundle with flags the Nix daemon could not
+  clear. An install check that the package ships the rebuilt engine
+  runs on every system.
+- `-` terminal-browser no longer comes from `cache.numtide.com`.
+
 ---
 
 Extends [0008](0008-re-export-llm-agents-nix.md).

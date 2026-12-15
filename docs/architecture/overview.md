@@ -125,16 +125,21 @@ and warns. The re-exported packages are not in `checks`, only in
 [decisions/0008](../decisions/0008-re-export-llm-agents-nix.md).
 
 An overlay, `overlays/llm-agents.nix`, patches the llm-agents set
-before it is re-exported. It patches codex, so
-`agent-stacks launch` can pass it skills, and plugins once launch
-uses `CODEX_FLOX_PLUGIN_ROOT`, and read the instructions codex gives
-a model it does not know with `codex debug base-instructions`, for
-the model catalog it hands codex for a local model gateway
+before it is re-exported. It patches codex and agent-deck. codex is
+patched so `agent-stacks launch` can pass it skills, and plugins
+once launch uses `CODEX_FLOX_PLUGIN_ROOT`, and read the instructions
+codex gives a model it does not know with
+`codex debug base-instructions`, for the model catalog it hands codex
+for a local model gateway. agent-deck is patched so it keeps all its
+config, data and cache in `AGENT_DECK_HOME`, where launch seeds its
+config
 ([decisions/0024](../decisions/0024-a-re-exported-package-can-carry-a-patch.md)).
 It replaces pi with a build from pi's git tag, pinned by the
 `pi-src` input, with the patches `agent-stacks launch pi` needs
 ([decisions/0033](../decisions/0033-pi-is-built-from-its-git-tag-with-agent-stacks-patches.md),
 [reference/pi.md](../reference/pi.md)).
+Until a release carries the fix, it also rebuilds terminal-browser's
+engine so a tmux split stops blinking while scrolling.
 
 Spec conformance is not a separate check. `buildAgentPlugin` runs
 `agent-stacks check-plugin` on every plugin it builds, so a tree that

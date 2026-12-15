@@ -65,5 +65,154 @@ final: prev: {
       inherit (llm-agents.inputs.nixpkgs.legacyPackages.${final.stdenv.hostPlatform.system}) bun;
       inherit (prev.llm-agents) formatelf versionCheckHomeHook;
     };
+
+    # Adds AGENT_DECK_HOME: an absolute path there holds all of
+    # agent-deck's config, data and cache, and the XDG dirs and
+    # ~/.agent-deck are not read. `agent-stacks launch agent-deck` seeds
+    # a config there, which upstream agent-deck ignores. The patch is
+    # https://github.com/asheshgoplani/agent-deck/pull/3616 whole (its
+    # diff from 5d5bce3d to 8943e3df), proposed in
+    # https://github.com/asheshgoplani/agent-deck/discussions/2941.
+    # Drop the patch once that pull request is merged and released.
+    #
+    # builtins.path for the same reason as codex's patch above.
+    agent-deck = prev.llm-agents.agent-deck.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [
+        (builtins.path {
+          path = ./agent-deck-home.patch;
+          name = "agent-deck-home.patch";
+        })
+      ];
+
+      # Fail the build if agent-deck no longer takes its config from
+      # AGENT_DECK_HOME, or no longer takes it from XDG_CONFIG_HOME
+      # without the variable. agent-stacks tells a deck that reads
+      # AGENT_DECK_HOME by finding the name in the binary, so fail the
+      # build if the binary no longer holds it.
+      postInstallCheck = (old.postInstallCheck or "") + ''
+        if ! grep -q AGENT_DECK_HOME $out/bin/agent-deck; then
+          echo "agent-deck's binary does not name AGENT_DECK_HOME" >&2
+          exit 1
+        fi
+        deck_home=$(mktemp -d)
+        xdg=$(mktemp -d)
+        config_file() {
+          env HOME=$(mktemp -d) XDG_CONFIG_HOME=$xdg/config \
+            XDG_DATA_HOME=$xdg/data XDG_CACHE_HOME=$xdg/cache \
+            XDG_STATE_HOME=$xdg/state "$@" \
+            $out/bin/agent-deck --help < /dev/null | grep 'Config file:'
+        }
+        with_home=$(config_file AGENT_DECK_HOME=$deck_home)
+        without_home=$(config_file)
+        if [[ $with_home != *" $deck_home/config.toml" ]]; then
+          echo "agent-deck did not read its config from AGENT_DECK_HOME:" >&2
+          echo "$with_home" >&2
+          exit 1
+        fi
+        if [[ $without_home != *" $xdg/config/agent-deck/config.toml" ]]; then
+          echo "agent-deck did not read its config from XDG_CONFIG_HOME:" >&2
+          echo "$without_home" >&2
+          exit 1
+        fi
+      '';
+    });
+
+    # Through tmux, terminal-browser re-sends each whole frame under the
+    # same image id, so the terminal shows nothing until the new image is
+    # in and a tmux split blinks while scrolling. Upstream fix:
+    # https://github.com/zenbu-labs/terminal-browser/pull/493 (issue #490).
+    # Rebuilds the pixel.node engine from the release's source with that
+    # change. Drop this once a release carries #493.
+    #
+    # Known gap, raised in #493's review: the alternate image id is the
+    # first one with its low bit flipped, and the first comes from the
+    # process id, so two tmux browsers whose process ids are neighbours
+    # can draw over, or delete, each other's frame.
+    terminal-browser =
+      let
+        old = prev.llm-agents.terminal-browser;
+        inherit (prev.stdenv) hostPlatform;
+        # The source hash is for this version. A terminal-browser bump fails
+        # here on purpose: check whether the release has #493, then drop
+        # this override or move the hash and patch to the new version.
+        src = prev.fetchFromGitHub {
+          owner = "zenbu-labs";
+          repo = "terminal-browser";
+          rev = "v0.19.0";
+          hash = "sha256-RBMQCo9hG7rdXdw9byTPr/wPo9E+FQ0Q4U/Ype5IaWE=";
+        };
+        engine = prev.rustPlatform.buildRustPackage {
+          pname = "terminal-browser-pixel-node";
+          inherit (old) version;
+          inherit src;
+          sourceRoot = "${src.name}/pixel/engine";
+          patches = [
+            (builtins.path {
+              path = ./terminal-browser-tmux-double-buffer.patch;
+              name = "terminal-browser-tmux-double-buffer.patch";
+            })
+          ];
+          cargoHash = "sha256-V9RUnnE5SBjjrIYR1wDqTE0jcrY+1PCndFuDmMlPRDE=";
+          cargoBuildFlags = [
+            "-p"
+            "pixel-node"
+          ];
+          doCheck = false;
+          installPhase = ''
+            runHook preInstall
+            install -Dm755 target/*/release/libpixel_node${hostPlatform.extensions.sharedLibrary} $out/lib/pixel.node
+            runHook postInstall
+          '';
+        };
+        platform =
+          if hostPlatform.isDarwin then
+            "darwin-${if hostPlatform.isAarch64 then "arm64" else "x64"}"
+          else
+            "linux-${if hostPlatform.isAarch64 then "arm64" else "x64"}";
+        native = "lib/terminal-browser/browser/node_modules/@zenbu-labs/pixel-native-${platform}/pixel.node";
+      in
+      assert old.version == "0.19.0";
+      old.overrideAttrs (prevAttrs: {
+        postInstall = (prevAttrs.postInstall or "") + ''
+          test -f $out/${native}
+          install -m755 ${engine}/lib/pixel.node $out/${native}
+        '';
+        # codesignCheckHook wants zenbu-labs' Developer ID on every Mach-O.
+        # The rebuilt engine carries only an ad-hoc signature, which Electron
+        # loads fine, so drop that hook on darwin. Not versionCheckHook
+        # either: launching the app from $out leaves the .app bundle with
+        # flags the Nix daemon may not clear ("clearing flags of path ...
+        # Operation not permitted"). postInstallCheck below still runs.
+        nativeInstallCheckInputs =
+          if hostPlatform.isDarwin then [ ] else prevAttrs.nativeInstallCheckInputs or [ ];
+        # On Linux the fixup phase patchelfs and strips the shipped copy
+        # again, so only its code is compared there.
+        postInstallCheck =
+          (prevAttrs.postInstallCheck or "")
+          + (
+            if hostPlatform.isLinux then
+              ''
+                code() {
+                  $OBJCOPY -O binary --only-section=.text "$1" "$2"
+                }
+                code ${engine}/lib/pixel.node built.text
+                code $out/${native} shipped.text
+              ''
+            else
+              ''
+                ln -s ${engine}/lib/pixel.node built.text
+                ln -s $out/${native} shipped.text
+              ''
+          )
+          + ''
+            cmp -s built.text shipped.text || {
+              echo "terminal-browser does not ship the rebuilt pixel.node" >&2
+              exit 1
+            }
+          '';
+        passthru = (prevAttrs.passthru or { }) // {
+          pixel-node = engine;
+        };
+      });
   };
 }
