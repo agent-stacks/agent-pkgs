@@ -54,9 +54,11 @@ final: prev: {
     # Adds AGENT_DECK_HOME: an absolute path there holds all of
     # agent-deck's config, data and cache, and the XDG dirs and
     # ~/.agent-deck are not read. `agent-stacks launch agent-deck` seeds
-    # a config there, which upstream agent-deck ignores. Proposed upstream
-    # in https://github.com/asheshgoplani/agent-deck/discussions/2941;
-    # drop the patch once agent-deck ships it.
+    # a config there, which upstream agent-deck ignores. The patch is
+    # https://github.com/asheshgoplani/agent-deck/pull/3616 whole (its
+    # diff from 5d5bce3d to 8943e3df), proposed in
+    # https://github.com/asheshgoplani/agent-deck/discussions/2941.
+    # Drop the patch once that pull request is merged and released.
     #
     # builtins.path for the same reason as codex's patch above.
     agent-deck = prev.llm-agents.agent-deck.overrideAttrs (old: {
