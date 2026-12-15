@@ -31,6 +31,16 @@
     # take that pin away.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    # pi's own source at a release tag. overlays/llm-agents.nix builds
+    # pi from it with the patches agent-stacks needs, in place of
+    # llm-agents.nix's build from the npm tarball. The tag is the
+    # version, and it moves only by editing it here in a reviewed pull
+    # request, never with the hourly update. ADR 0033.
+    pi-src = {
+      url = "github:earendil-works/pi/v1.10.0";
+      flake = false;
+    };
+
     # What pkgs/skillspector and pkgs/omlx are built with: uv2nix
     # turns a uv.lock into a Python package set, pyproject-nix builds
     # that set, and pyproject-build-systems supplies the build
@@ -55,7 +65,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, llm-agents, pyproject-nix, uv2nix, pyproject-build-systems }:
+  outputs = { self, nixpkgs, llm-agents, pi-src, pyproject-nix, uv2nix, pyproject-build-systems }:
     let
       # Every system this set is built, cached and published for.
       # x86_64-darwin is absent: Intel Macs are not a target.
@@ -97,7 +107,7 @@
         config.allowUnfree = true;
         overlays = [
           llm-agents.overlays.shared-nixpkgs
-          (import ./overlays/llm-agents.nix)
+          (import ./overlays/llm-agents.nix { inherit llm-agents pi-src; })
         ];
       };
 

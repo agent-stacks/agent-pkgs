@@ -1,0 +1,178 @@
+diff --git a/packages/coding-agent/src/core/collisions.ts b/packages/coding-agent/src/core/collisions.ts
+new file mode 100644
+index 000000000..6479186a0
+--- /dev/null
++++ b/packages/coding-agent/src/core/collisions.ts
+@@ -0,0 +1,66 @@
++/**
++ * Name clashes among what a run loads, reported as startup warnings.
++ *
++ * pi keeps the first skill, prompt template, or theme of a name and records the rest as `collision`
++ * diagnostics; MCP config files of higher rank shadow same-named servers. Print and RPC mode print each
++ * clash to stderr, and the interactive startup lists them, so a resource someone expected is never
++ * hidden without a word.
++ *
++ * Only what comes from flags, settings, and files is checked: what an extension adds once a session
++ * binds (`resources_discover`, `pi.registerMcpServer()`) is not.
++ */
++
++import { loadMcpConfig, type McpServerCollision } from "../extensions/mcp/config.ts";
++import type { AgentSessionRuntimeDiagnostic } from "./agent-session-services.ts";
++import type { ResourceCollision } from "./diagnostics.ts";
++import type { ResourceLoader } from "./resource-loader.ts";
++import type { SettingsManager } from "./settings-manager.ts";
++
++const MCP_EXTENSION_PATH = "builtin:mcp";
++
++/** Skill, prompt template, and theme clashes the loader recorded. */
++export function getResourceCollisions(loader: ResourceLoader): ResourceCollision[] {
++	return [loader.getSkills().diagnostics, loader.getPrompts().diagnostics, loader.getThemes().diagnostics]
++		.flat()
++		.flatMap((diagnostic) => (diagnostic.type === "collision" && diagnostic.collision ? [diagnostic.collision] : []));
++}
++
++/** MCP servers shadowed by a same-named server of a higher-ranked config, when built-in MCP is loaded. */
++export function getMcpCollisions(options: {
++	loader: ResourceLoader;
++	settingsManager: SettingsManager;
++	agentDir: string;
++	cwd: string;
++}): McpServerCollision[] {
++	const mcpLoaded = options.loader
++		.getExtensions()
++		.extensions.some((extension) => extension.path === MCP_EXTENSION_PATH);
++	if (!mcpLoaded) return [];
++	return (
++		loadMcpConfig({
++			agentDir: options.agentDir,
++			cwd: options.cwd,
++			projectTrusted: options.settingsManager.isProjectTrusted(),
++		}).collisions ?? []
++	);
++}
++
++export function formatResourceCollision(collision: ResourceCollision): string {
++	return `${collision.resourceType} "${collision.name}" from ${collision.loserPath} is skipped: ${collision.winnerPath} has the same name`;
++}
++
++export function formatMcpCollision(collision: McpServerCollision): string {
++	return `MCP server "${collision.name}" from ${collision.loser.source} (${collision.loser.scope}) is skipped: ${collision.winner.source} (${collision.winner.scope}) has the same name`;
++}
++
++/**
++ * Each clash as a warning. `includeResources: false` leaves out skill, prompt, and theme clashes, which
++ * the interactive startup header already lists.
++ */
++export function getCollisionDiagnostics(
++	options: Parameters<typeof getMcpCollisions>[0] & { includeResources: boolean },
++): AgentSessionRuntimeDiagnostic[] {
++	const resources = options.includeResources ? getResourceCollisions(options.loader).map(formatResourceCollision) : [];
++	const servers = getMcpCollisions(options).map(formatMcpCollision);
++	return [...resources, ...servers].map((message) => ({ type: "warning", message }));
++}
+diff --git a/packages/coding-agent/src/main.ts b/packages/coding-agent/src/main.ts
+index 3fd9611da..aa73805ae 100644
+--- a/packages/coding-agent/src/main.ts
++++ b/packages/coding-agent/src/main.ts
+@@ -46,6 +46,7 @@ import {
+ } from "./core/agent-session-services.ts";
+ import { formatNoModelsAvailableMessage } from "./core/auth-guidance.ts";
+ import { AuthStorage, ReadOnlyAuthStorage } from "./core/auth-storage.ts";
++import { getCollisionDiagnostics } from "./core/collisions.ts";
+ import { exportFromFile } from "./core/export-html/index.ts";
+ import type { InlineExtension } from "./core/extensions/types.ts";
+ import { applyHttpProxySettings, configureHttpDispatcher } from "./core/http-dispatcher.ts";
+@@ -1022,6 +1023,16 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+ 	}
+ 
+ 	time("resolveModelScope");
++	// Name clashes, once appMode is final. The interactive startup header lists resource clashes itself.
++	startupDiagnostics.push(
++		...getCollisionDiagnostics({
++			loader: resourceLoader,
++			settingsManager,
++			agentDir,
++			cwd: session.sessionManager.getCwd(),
++			includeResources: appMode !== "interactive",
++		}),
++	);
+ 	if (appMode !== "interactive" || hasRuntimeErrors) {
+ 		writeDiagnosticsToStderr(startupDiagnostics);
+ 	}
+diff --git a/packages/coding-agent/test/agentstacks-collisions.test.ts b/packages/coding-agent/test/agentstacks-collisions.test.ts
+new file mode 100644
+index 000000000..428178755
+--- /dev/null
++++ b/packages/coding-agent/test/agentstacks-collisions.test.ts
+@@ -0,0 +1,71 @@
++import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import { getCollisionDiagnostics } from "../src/core/collisions.ts";
++import { DefaultResourceLoader } from "../src/core/resource-loader.ts";
++import { SettingsManager } from "../src/core/settings-manager.ts";
++import { setCliMcpConfigPaths } from "../src/extensions/mcp/config.ts";
++import mcpExtension from "../src/extensions/mcp/index.ts";
++
++describe("collision warnings", () => {
++	let tempDir: string;
++	let agentDir: string;
++	let cwd: string;
++
++	beforeEach(() => {
++		tempDir = mkdtempSync(join(tmpdir(), "pi-collisions-"));
++		agentDir = join(tempDir, "agent");
++		cwd = join(tempDir, "project");
++		mkdirSync(cwd, { recursive: true });
++		mkdirSync(join(agentDir, "skills", "dupskill"), { recursive: true });
++		mkdirSync(join(tempDir, "stack", "dupskill"), { recursive: true });
++		for (const dir of [join(agentDir, "skills", "dupskill"), join(tempDir, "stack", "dupskill")]) {
++			writeFileSync(join(dir, "SKILL.md"), "---\nname: dupskill\ndescription: probe\n---\nprobe\n");
++		}
++		writeFileSync(join(agentDir, "mcp.json"), JSON.stringify({ mcpServers: { probe: { command: "user" } } }));
++		writeFileSync(join(tempDir, "stack.json"), JSON.stringify({ mcpServers: { probe: { command: "stack" } } }));
++		setCliMcpConfigPaths([join(tempDir, "stack.json")]);
++	});
++
++	afterEach(() => {
++		setCliMcpConfigPaths([]);
++		rmSync(tempDir, { recursive: true, force: true });
++	});
++
++	async function load(withMcp: boolean) {
++		const settingsManager = SettingsManager.create(cwd, agentDir);
++		const loader = new DefaultResourceLoader({
++			cwd,
++			agentDir,
++			settingsManager,
++			additionalSkillPaths: [join(tempDir, "stack", "dupskill")],
++			extensionFactories: withMcp ? [{ name: "mcp", factory: mcpExtension, builtin: true }] : [],
++			additionalExtensionPaths: withMcp ? ["builtin:mcp"] : [],
++		});
++		await loader.reload();
++		return { loader, settingsManager };
++	}
++
++	it("warns about a skill clash and an MCP server clash", async () => {
++		const { loader, settingsManager } = await load(true);
++		const messages = getCollisionDiagnostics({ loader, settingsManager, agentDir, cwd, includeResources: true }).map(
++			(diagnostic) => diagnostic.message,
++		);
++		expect(messages).toEqual([
++			`skill "dupskill" from ${join(agentDir, "skills", "dupskill", "SKILL.md")} is skipped: ${join(tempDir, "stack", "dupskill", "SKILL.md")} has the same name`,
++			`MCP server "probe" from ${join(agentDir, "mcp.json")} (global) is skipped: ${join(tempDir, "stack.json")} (cli) has the same name`,
++		]);
++	});
++
++	it("leaves out resource clashes for the interactive header, and MCP ones without built-in MCP", async () => {
++		const withMcp = await load(true);
++		expect(
++			getCollisionDiagnostics({ ...withMcp, agentDir, cwd, includeResources: false }).map((d) => d.message),
++		).toEqual([expect.stringContaining('MCP server "probe"')]);
++		const withoutMcp = await load(false);
++		expect(
++			getCollisionDiagnostics({ ...withoutMcp, agentDir, cwd, includeResources: true }).map((d) => d.message),
++		).toEqual([expect.stringContaining('skill "dupskill"')]);
++	});
++});

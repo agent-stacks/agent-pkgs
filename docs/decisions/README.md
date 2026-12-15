@@ -61,3 +61,4 @@ on one of those links to it rather than restating it.
 | [0030](0030-a-servers-dependencies-are-their-own-package.md) | A server's dependencies are their own package |
 | [0031](0031-a-stack-links-its-models-and-wraps-its-gateway.md) | A stack links its models and wraps its gateway |
 | [0032](0032-the-cuda-gateway-is-a-package-of-its-own.md) | The CUDA gateway is a package of its own |
+| [0033](0033-pi-is-built-from-its-git-tag-with-agent-stacks-patches.md) | pi is built from its git tag with agent-stacks' patches |
