@@ -122,12 +122,10 @@ final: prev: {
     # in and a tmux split blinks while scrolling. Upstream fix:
     # https://github.com/zenbu-labs/terminal-browser/pull/493 (issue #490).
     # Rebuilds the pixel.node engine from the release's source with that
-    # change. Drop this once a release carries #493.
-    #
-    # Known gap, raised in #493's review: the alternate image id is the
-    # first one with its low bit flipped, and the first comes from the
-    # process id, so two tmux browsers whose process ids are neighbours
-    # can draw over, or delete, each other's frame.
+    # change. The patch is #493's diff from f21b080 to 8407bde, taken
+    # relative to pixel/engine. It includes the fix for the clash raised in
+    # #493's review, where two tmux browsers with neighbouring process ids
+    # shared a frame buffer. Drop this once a release carries #493.
     terminal-browser =
       let
         old = prev.llm-agents.terminal-browser;
