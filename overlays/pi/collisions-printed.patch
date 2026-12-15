@@ -1,9 +1,9 @@
 diff --git a/packages/coding-agent/src/core/collisions.ts b/packages/coding-agent/src/core/collisions.ts
 new file mode 100644
-index 000000000..fa314bd8f
+index 000000000..6479186a0
 --- /dev/null
 +++ b/packages/coding-agent/src/core/collisions.ts
-@@ -0,0 +1,63 @@
+@@ -0,0 +1,66 @@
 +/**
 + * Name clashes among what a run loads, reported as startup warnings.
 + *
@@ -11,6 +11,9 @@ index 000000000..fa314bd8f
 + * diagnostics; MCP config files of higher rank shadow same-named servers. Print and RPC mode print each
 + * clash to stderr, and the interactive startup lists them, so a resource someone expected is never
 + * hidden without a word.
++ *
++ * Only what comes from flags, settings, and files is checked: what an extension adds once a session
++ * binds (`resources_discover`, `pi.registerMcpServer()`) is not.
 + */
 +
 +import { loadMcpConfig, type McpServerCollision } from "../extensions/mcp/config.ts";

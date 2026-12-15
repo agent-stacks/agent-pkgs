@@ -21,10 +21,10 @@ index 2264114ac..3655ed31f 100644
  ${chalk.bold("Options:")}
 diff --git a/packages/coding-agent/src/core/resources-report.ts b/packages/coding-agent/src/core/resources-report.ts
 new file mode 100644
-index 000000000..5b0285b21
+index 000000000..14b5c9ecf
 --- /dev/null
 +++ b/packages/coding-agent/src/core/resources-report.ts
-@@ -0,0 +1,174 @@
+@@ -0,0 +1,178 @@
 +/**
 + * `pi resources --json`: what a run with the same flags would load, without starting a session.
 + *
@@ -32,6 +32,10 @@ index 000000000..5b0285b21
 + * (its source and scope) and the same-named entries it shadows. Nothing calls a model and no MCP
 + * server is started, so it needs no login. Tools that wrap pi read it to report what a run loads and
 + * what hides what.
++ *
++ * It sees what comes from flags, settings, and files. It does not see what an extension adds once a
++ * session binds: skills, prompt templates, and themes from `resources_discover`, and MCP servers from
++ * `pi.registerMcpServer()`. Neither do the startup clash warnings (collisions.ts).
 + */
 +
 +import { getCliMcpConfigPaths, loadMcpConfig } from "../extensions/mcp/config.ts";

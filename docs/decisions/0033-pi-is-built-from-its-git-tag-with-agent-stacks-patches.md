@@ -121,6 +121,10 @@ flags and the bump procedure are in
   patched build. The flags change nothing unless given, except the
   ranking of `--skill`, `--prompt-template` and `--theme`, which the
   help and the reference describe.
+- `-` The clash report and `pi resources --json` see what pi reads
+  from flags, settings and files. A skill, prompt, theme or MCP server
+  an extension adds once a session starts (`resources_discover`,
+  `pi.registerMcpServer()`) is in neither.
 - `-` The build fetches the model catalog from pi.dev by its pinned
   hash, as upstream's does.
 - `-` `pi-acp`, `kandev` and `orbi-cli` keep upstream's unpatched pi.

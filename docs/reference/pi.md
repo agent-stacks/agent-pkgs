@@ -92,6 +92,8 @@ project server replacing the user's server of the same name, which
 upstream pi does silently. A project entry that only overrides
 `enabled`, `exposure` or `toolExposure` changes the user's server and
 hides nothing, so it is not a clash.
+What an extension adds once a session starts is not checked (see
+`pi resources --json` below).
 
 - In print, JSON and RPC mode, each clash is a `Warning:` line on
   stderr, also when the run then stops for want of a model:
@@ -120,6 +122,12 @@ login. Extensions do load, so their factories run, as with
 `pi --help -e <path>`. Warnings go to stderr. `--json` must come
 right after `resources`. Otherwise, `pi resources` alone included,
 the words are a prompt, as upstream reads them.
+
+The report holds what comes from flags, settings and files. It does
+not hold what an extension adds once a session starts: skills, prompt
+templates and themes it returns from `resources_discover`, and MCP
+servers it adds with `pi.registerMcpServer()`. The clash warnings
+below have the same limit.
 
 ```json
 {
