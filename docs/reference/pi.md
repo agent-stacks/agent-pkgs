@@ -81,7 +81,8 @@ resources, together with the resources of `-e` packages, which
 upstream already ranks there. The first resource of a name wins, so a
 stack's skill beats the user's skill of the same name, and the user's
 is recorded as a `collision` diagnostic. Upstream loads these paths
-last, so there the user's silently wins.
+last, so there the user's silently wins. `pi --help` says so under
+each of the three flags.
 
 ### Clashes are reported
 

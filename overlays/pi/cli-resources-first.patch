@@ -1,3 +1,21 @@
+diff --git a/packages/coding-agent/src/cli/args.ts b/packages/coding-agent/src/cli/args.ts
+index 99bde69c9..2264114ac 100644
+--- a/packages/coding-agent/src/cli/args.ts
++++ b/packages/coding-agent/src/cli/args.ts
+@@ -395,10 +395,13 @@ ${chalk.bold("Options:")}
+                                  Its servers win over same-named ones in mcp.json, and it loads
+                                  built-in MCP even with -ne or "-builtin:mcp"; only --no-mcp stops it
+   --skill <path>                 Load a skill file or directory (can be used multiple times)
++                                 It wins over a same-named skill from the user's or the project's
+   --no-skills, -ns               Disable skills discovery and loading
+   --prompt-template <path>       Load a prompt template file or directory (can be used multiple times)
++                                 It wins over a same-named prompt template from the user's or the project's
+   --no-prompt-templates, -np     Disable prompt template discovery and loading
+   --theme <path>                 Load a theme file or directory (can be used multiple times)
++                                 It wins over a same-named theme from the user's or the project's
+   --use-theme <name[/name]>      Set the initial interactive theme for this run
+   --no-themes                    Disable theme discovery and loading
+   --no-context-files, -nc        Disable AGENTS.md and CLAUDE.md discovery and loading
 diff --git a/packages/coding-agent/src/core/resource-loader.ts b/packages/coding-agent/src/core/resource-loader.ts
 index 38b6ce97f..c27409b79 100644
 --- a/packages/coding-agent/src/core/resource-loader.ts

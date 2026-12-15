@@ -221,6 +221,16 @@ stdenv.mkDerivation {
       exit 1
     fi
 
+    # cli-resources-first.patch: the help says the three flags rank first.
+    fresh_home
+    help=$($out/bin/pi --help < /dev/null)
+    for kind in skill "prompt template" theme; do
+      if ! grep -q "wins over a same-named $kind" <<< "$help"; then
+        echo "pi --help does not say the stack's $kind ranks first" >&2
+        exit 1
+      fi
+    done
+
     # cli-resources-first.patch: a --skill skill wins over the user's
     # skill of the same name.
     fresh_home
