@@ -88,19 +88,22 @@ What may go in the patch:
 - a command-line flag or subcommand that lets `agent-stacks launch pi`
   hand pi a stack for one process, or report what pi loads;
 - the ranking of command-line resources above the user's, so the
-  stack wins a clash, and the report of every clash.
+  stack wins a clash, and the report of every clash;
+- a line at the top of `pi --help` saying this is agent-stacks' build,
+  so a user can tell it from upstream's.
 
 What may not:
 
 - a change to what pi writes under the user's `~/.pi`, or to the
   user's settings;
-- a change that acts without its flag being given, other than the two
-  above;
+- a change that acts without its flag being given, other than the
+  last two above;
 - anything every pi user would want: that is proposed upstream
   instead, and the patch drops it once a release has it.
 
-Each patch adds its own tests to pi's suite and its own case to the
-install check. The full list of flags and the bump procedure are in
+Each patch adds its own case to the install check, and its own tests
+to pi's suite where its code can be tested there. The full list of
+flags and the bump procedure are in
 [reference/pi.md](../reference/pi.md).
 
 ## Consequences
