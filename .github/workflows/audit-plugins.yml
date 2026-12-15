@@ -12,8 +12,8 @@ name: "Audit plugins"
 #                     a plugin shipping a server's node_modules when
 #                     that tree or how it is laid out changed (ADR
 #                     0030); every package when the scoring changed:
-#                     SkillSpector (pkgs/skillspector or the
-#                     skillspector-src input in flake.lock), the
+#                     SkillSpector (pkgs/skillspector, whose
+#                     source.json pins its source), the
 #                     pinned agent-stacks (pkgs/agent-stacks/default.json)
 #                     or the baseline (scripts/audit-baseline.yaml)
 #   schedule          every package, nightly: the CVE data SkillSpector
@@ -45,10 +45,6 @@ on:
       # The dashboard: publish only, nothing is audited.
       - "scripts/audit-dashboard.py"
       - "scripts/audit-dashboard.html"
-      # Hourly, for nixpkgs. gather reads whether skillspector-src moved
-      # and audits nothing when it did not; that costs one runner
-      # without nix.
-      - "flake.lock"
   schedule:
     # Nightly, off the hour, and away from :17 and :37, where the other
     # two workflows that push main run.
@@ -156,11 +152,6 @@ jobs:
             done
           }
 
-          skillspector_rev() {
-            git show "$1:flake.lock" 2>/dev/null \
-              | jq -r '.nodes["skillspector-src"].locked.rev // empty' || true
-          }
-
           # Whether the dashboard itself changed, so publish runs even
           # when nothing is audited. Not for a push without a usable
           # before: that audits every package, and record's push
@@ -188,8 +179,7 @@ jobs:
               if ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
                 all > packages.txt
               elif git diff --quiet "$BEFORE" HEAD -- pkgs/skillspector pkgs/agent-stacks/default.json \
-                  scripts/audit-baseline.yaml \
-                && [ "$(skillspector_rev "$BEFORE")" = "$(skillspector_rev HEAD)" ]; then
+                  scripts/audit-baseline.yaml; then
                 {
                   git diff --name-only "$BEFORE" HEAD -- 'pkgs/agent-plugin-*/default.json' 'pkgs/agent-plugin-*/source.json'
                   # A hand-written package has no call file to change (ADR 0027).

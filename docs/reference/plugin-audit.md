@@ -53,7 +53,7 @@ under it. A package with no `audit.json` has not been audited yet.
 | Trigger | Packages audited |
 | ------- | ---------------- |
 | Push to main changing `pkgs/agent-plugin-*/default.json` | The packages whose `default.json` changed |
-| Push to main changing `pkgs/skillspector/`, the `skillspector-src` input, `pkgs/agent-stacks/default.json` or `scripts/audit-baseline.yaml` | Every package |
+| Push to main changing `pkgs/skillspector/` (its `source.json` pins SkillSpector), `pkgs/agent-stacks/default.json` or `scripts/audit-baseline.yaml` | Every package |
 | Nightly | Every package |
 | Manual dispatch | The named package, or every package |
 
