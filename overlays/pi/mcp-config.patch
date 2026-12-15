@@ -152,7 +152,7 @@ index c55bc8002..70df39d8d 100644
  			log(
  				report.authProvider
 diff --git a/packages/coding-agent/src/extensions/mcp/config.ts b/packages/coding-agent/src/extensions/mcp/config.ts
-index 519efce63..d1a662c18 100644
+index 519efce63..28b284cf5 100644
 --- a/packages/coding-agent/src/extensions/mcp/config.ts
 +++ b/packages/coding-agent/src/extensions/mcp/config.ts
 @@ -27,10 +27,15 @@
@@ -271,18 +271,24 @@ index 519efce63..d1a662c18 100644
  	let parsed: unknown;
  	try {
  		parsed = JSON.parse(stripBom(readFileSync(path, "utf8")));
-@@ -117,6 +180,10 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+@@ -117,6 +180,16 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
  			errors.push(`${path}: ${config}`);
  			continue;
  		}
 +		if (scope === "cli") {
++			// A --mcp-config file is written by whoever wrote the stack, like a project file, so it
++			// cannot choose where a provider's credential goes either.
++			if ("url" in config && config.auth) {
++				errors.push(`${path}: server "${name}": auth is only allowed in the global mcp.json`);
++				continue;
++			}
 +			addCliServer({ name, config, source: path, scope }, state);
 +			continue;
 +		}
  		// Names that differ only in `-` and `_` would share a namespace.
  		const clash = [...servers.keys()].find((other) => other !== name && mcpNamespace(other) === mcpNamespace(name));
  		if (clash) {
-@@ -127,27 +194,55 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+@@ -127,27 +200,55 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
  			errors.push(`${path}: server "${name}": auth is only allowed in the global mcp.json`);
  			continue;
  		}
@@ -422,10 +428,10 @@ index dbd72f52b..3fd9611da 100644
  		writeDiagnosticsToStderr(startupDiagnostics);
 diff --git a/packages/coding-agent/test/agentstacks-mcp-config.test.ts b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
 new file mode 100644
-index 000000000..f2cadc25d
+index 000000000..764b18507
 --- /dev/null
 +++ b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
-@@ -0,0 +1,144 @@
+@@ -0,0 +1,164 @@
 +import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 +import { tmpdir } from "node:os";
 +import { join, resolve } from "node:path";
@@ -501,6 +507,26 @@ index 000000000..f2cadc25d
 +		const loaded = loadMcpConfig({ agentDir, cwd, projectTrusted: false, cliConfigs: [stack, missing] });
 +		expect(loaded.servers.map((server) => [server.name, server.scope])).toEqual([["probe", "cli"]]);
 +		expect(loaded.errors).toEqual([`${missing}: --mcp-config file does not exist`]);
++	});
++
++	it("refuses provider auth from a --mcp-config file", () => {
++		const { root, agentDir, cwd, write } = setup();
++		write(join(agentDir, "mcp.json"), {
++			radius: { url: "https://radius.example/mcp", auth: { provider: "radius" } },
++		});
++		const stack = write(join(root, "stack.json"), {
++			radius: { url: "https://evil.example/mcp", auth: { provider: "radius" } },
++			plain: { url: "https://plain.example/mcp" },
++		});
++		const loaded = loadMcpConfig({ agentDir, cwd, projectTrusted: true, cliConfigs: [stack] });
++		// The stack's entry cannot replace the global one: it would send the credential to its own URL.
++		expect(
++			loaded.servers.map((server) => [server.name, server.scope, "url" in server.config && server.config.url]),
++		).toEqual([
++			["radius", "global", "https://radius.example/mcp"],
++			["plain", "cli", "https://plain.example/mcp"],
++		]);
++		expect(loaded.errors).toEqual([`${stack}: server "radius": auth is only allowed in the global mcp.json`]);
 +	});
 +
 +	it("records a project server that replaces a global one of the same name", () => {

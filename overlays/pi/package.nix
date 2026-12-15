@@ -229,6 +229,19 @@ stdenv.mkDerivation {
       exit 1
     fi
 
+    # mcp-config.patch: a --mcp-config server cannot use a provider's
+    # auth, which only the global mcp.json may, as for a project file.
+    fresh_home
+    echo '{"mcpServers":{"radius":{"url":"https://radius.example/mcp","auth":{"provider":"anthropic"}}}}' \
+      > $HOME/auth.json
+    if $out/bin/pi -p --offline --mcp-config $HOME/auth.json hi \
+        < /dev/null 2> $HOME/stderr > /dev/null \
+        || ! grep -q 'server "radius": auth is only allowed in the global mcp.json' $HOME/stderr; then
+      echo "print mode took provider auth from a --mcp-config file:" >&2
+      cat $HOME/stderr >&2
+      exit 1
+    fi
+
     # mcp-config.patch: --mcp-config loads built-in MCP past -ne and a
     # "-builtin:mcp" setting, and --no-mcp still turns it off.
     fresh_home

@@ -63,6 +63,10 @@ Repeatable. The file has the `mcpServers` shape of `mcp.json`.
   line or `"-builtin:mcp"` in the settings. Only `--no-mcp` turns it
   off.
 - It is read whether or not the project is trusted.
+- A server in it cannot set `auth`. As for a project's `.pi/mcp.json`,
+  only the user's own `mcp.json` may send a provider's credential, so
+  a file the stack's author wrote cannot choose where it goes. Such a
+  server is an error.
 - A file that does not exist, or that pi cannot read as an
   `mcp.json`, is an error in every mode: pi prints it on stderr and
   exits 1, as it does when an extension fails to load. The run never
