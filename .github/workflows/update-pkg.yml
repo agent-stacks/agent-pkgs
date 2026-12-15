@@ -145,13 +145,17 @@ jobs:
               echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
             fi
-            # The same change on the same main is already in the open
-            # pull request, and was built before it was pushed. One
-            # that differs, as a lock does when a dependency released
-            # since, is built and pushed again.
-            head="$(gh api --method GET "repos/$GH_REPO/commits/$(jq -r .headRefOid <<<"$open")" \
-              --jq '[.parents[0].sha, .commit.tree.sha] | @tsv')"
-            if [ "$head" = "$base"$'\t'"$tree" ]; then
+            # The same change is already in the open pull request, and
+            # was built before it was pushed, whatever main it sits on:
+            # moving it onto each new main would force-push it daily.
+            # Compared by patch id, which ignores the base. One that
+            # differs, as a lock does when a dependency released since,
+            # is built and pushed again.
+            git fetch -q --depth=2 origin "refs/heads/$PR_BRANCH"
+            ours="$(git diff --cached --binary | git patch-id --stable | cut -d' ' -f1)"
+            theirs="$(git diff --binary FETCH_HEAD^ FETCH_HEAD -- \
+              "pkgs/$PACKAGE" flake.nix flake.lock | git patch-id --stable | cut -d' ' -f1)"
+            if [ "$ours" = "$theirs" ]; then
               echo "the open pull request from $PR_BRANCH already carries this change"
               echo "changed=false" >> "$GITHUB_OUTPUT"
               exit 0
