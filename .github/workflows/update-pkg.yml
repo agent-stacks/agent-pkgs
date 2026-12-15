@@ -262,9 +262,11 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
 
+      # Full history, so the base can be checked against main below.
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
         with:
-          ref: ${{ needs.prepare.outputs.base }}
+          ref: main
+          fetch-depth: 0
           persist-credentials: false
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -272,15 +274,28 @@ jobs:
           name: update-${{ inputs.package }}
           path: ${{ runner.temp }}/update
 
-      # The patch came from a job that ran upstream code, so it is
-      # checked before anything here commits it: it touches only the
-      # package's directory and the flake's own files, and gives the
-      # tree every build built.
+      # The patch and prepare's outputs came from a job that ran
+      # upstream code, so they are checked before anything here commits
+      # them: the base is a commit on main, the title is this package's,
+      # the patch touches only the package's directory and the flake's
+      # own files, and it gives the tree every build built.
       - name: "Apply and check the change"
         env:
+          BASE: ${{ needs.prepare.outputs.base }}
           TREE: ${{ needs.prepare.outputs.tree }}
+          TITLE: ${{ needs.prepare.outputs.title }}
         run: |
           set -euo pipefail
+          if ! [[ "$BASE" =~ ^[0-9a-f]{40}$ ]] ||
+            ! git merge-base --is-ancestor "$BASE" origin/main; then
+            echo "::error::base $BASE is not a commit on main"
+            exit 1
+          fi
+          if [[ "$TITLE" != "chore($PACKAGE): "* ]]; then
+            echo "::error::title '$TITLE' is not one of $PACKAGE's"
+            exit 1
+          fi
+          git checkout -q --detach "$BASE"
           git apply --index "$RUNNER_TEMP/update/change.patch"
           bad=0
           while IFS= read -r -d '' path; do
