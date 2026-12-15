@@ -174,3 +174,69 @@ login. Extensions do load, so their factories run, as with
   without arguments, headers or environment.
 - `errors` holds problems found while loading: missing paths, invalid
   files, extensions that failed to load, MCP config errors.
+
+## The pin, and how to bump it
+
+pi is pinned to one release tag, the `pi-src` input in `flake.nix`.
+Evaluation fails for a tag below 0.99.0, the first with the built-in
+MCP extension and `pi.registerMcpServer`. The hourly lock update names
+the inputs it moves and leaves `pi-src` alone, so pi changes only in a
+reviewed pull request. pi releases about twice a week; bump when a
+release brings something a stack needs, or a fix, not on every one.
+
+To change the patches without changing the tag, edit them as in steps
+2 and 3 below and raise `patchLevel` in `package.nix` by one.
+
+To bump the tag:
+
+1. Read pi's `CHANGELOG.md` between the pinned tag and the new one for
+   changes where the patches sit: `src/cli/args.ts`, `src/main.ts`,
+   `src/core/resource-loader.ts` and `src/extensions/mcp/` in
+   `packages/coding-agent`.
+2. Apply the patches to a clone of the new tag, in the order
+   `package.nix` lists them, committing each, then write each back as
+   the diff of its own commit:
+
+   ```sh
+   git clone --branch v<new> https://github.com/earendil-works/pi
+   cd pi
+   for p in help-names-the-build mcp-config cli-resources-first \
+            collisions-printed resources-command; do
+     git apply --3way ../agent-pkgs/overlays/pi/$p.patch || break
+     git add -A && git commit -qm $p
+   done
+   # after fixing any that failed, committed with the same message:
+   for p in help-names-the-build mcp-config cli-resources-first \
+            collisions-printed resources-command; do
+     c=$(git log -1 --format=%H --grep="^$p\$")
+     git diff $c~1 $c > ../agent-pkgs/overlays/pi/$p.patch
+   done
+   ```
+
+   A patch that no longer applies names the change to redo. Keep each
+   change in its own patch.
+3. Build and test the clone as pi's maintainers do. With Node 22,
+   fd, ripgrep and git on `PATH`, and a throwaway `HOME`:
+
+   ```sh
+   npm ci --ignore-scripts
+   curl -fsSo /tmp/catalog.json \
+     "https://pi.dev/api/models/revisions/$(jq -r .revision nix/model-catalog.json)?types=chat,image,classifier"
+   node packages/ai/scripts/hydrate-model-catalog.ts /tmp/catalog.json
+   npm run build:offline
+   npx tsc --noEmit
+   (cd packages/coding-agent && npx vitest --run)
+   ```
+
+   The patches bring their own tests, `test/agentstacks-*.test.ts`.
+   A failure in pi's other tests that the unpatched tag shares is
+   upstream's; one that it doesn't is the patches'.
+4. In this repository, change the tag of `pi-src` in `flake.nix`, run
+   `nix flake update pi-src`, and set `patchLevel` back to 1.
+5. `nix build .#pi`. The install check runs each patch's behaviour
+   against the built binary and fails the build when one is lost.
+6. Run agent-stacks' conformance suite for pi against the result,
+   once agent-stacks has one: it checks each flag the way
+   `agent-stacks launch pi` uses it.
+7. Open the pull request with the new version in its title, and update
+   the version in the example output above if it changed.

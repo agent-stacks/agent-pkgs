@@ -78,7 +78,28 @@ We will build pi from its git tag with the patches applied, in
 - The build's install check runs each patch's behaviour, so a patch
   that applies and compiles but stops working fails the build.
 
-The full list of flags and the bump procedure are in
+pi is pinned to one release tag, 0.99.0 or later, the first with the
+built-in MCP extension. A bump rebases the patches, runs pi's own
+tests with them, and passes agent-stacks' conformance suite for pi.
+
+What may go in the patch:
+
+- a command-line flag or subcommand that lets `agent-stacks launch pi`
+  hand pi a stack for one process, or report what pi loads;
+- the ranking of command-line resources above the user's, so the
+  stack wins a clash, and the report of every clash.
+
+What may not:
+
+- a change to what pi writes under the user's `~/.pi`, or to the
+  user's settings;
+- a change that acts without its flag being given, other than the two
+  above;
+- anything every pi user would want: that is proposed upstream
+  instead, and the patch drops it once a release has it.
+
+Each patch adds its own tests to pi's suite and its own case to the
+install check. The full list of flags and the bump procedure are in
 [reference/pi.md](../reference/pi.md).
 
 ## Consequences

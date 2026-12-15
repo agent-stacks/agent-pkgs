@@ -35,6 +35,10 @@ let
   upstreamVersion = (lib.importJSON (src + "/packages/coding-agent/package.json")).version;
   version = "${upstreamVersion}+agentstacks.${toString patchLevel}";
 
+  # agent-stacks needs pi's built-in MCP extension and
+  # pi.registerMcpServer, which arrived in 0.99.0.
+  minimumVersion = "0.99.0";
+
   # One file per change, applied in this order. A bump whose rebase
   # fails names the change that no longer applies.
   patches = map (name: builtins.path {
@@ -70,6 +74,8 @@ let
     sha256 = lib.removePrefix "sha256-" modelCatalogPin.revision;
   };
 in
+assert lib.assertMsg (lib.versionAtLeast upstreamVersion minimumVersion)
+  "pi-src is pi ${upstreamVersion}; agent-stacks needs ${minimumVersion} or later";
 stdenv.mkDerivation {
   pname = "pi";
   inherit version src patches;
