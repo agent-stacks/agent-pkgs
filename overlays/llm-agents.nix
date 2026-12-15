@@ -108,6 +108,11 @@ final: prev: {
     # https://github.com/zenbu-labs/terminal-browser/pull/493 (issue #490).
     # Rebuilds the pixel.node engine from the release's source with that
     # change. Drop this once a release carries #493.
+    #
+    # Known gap, raised in #493's review: the alternate image id is the
+    # first one with its low bit flipped, and the first comes from the
+    # process id, so two tmux browsers whose process ids are neighbours
+    # can draw over, or delete, each other's frame.
     terminal-browser =
       let
         old = prev.llm-agents.terminal-browser;
@@ -165,12 +170,31 @@ final: prev: {
         # Operation not permitted"). postInstallCheck below still runs.
         nativeInstallCheckInputs =
           if hostPlatform.isDarwin then [ ] else prevAttrs.nativeInstallCheckInputs or [ ];
-        postInstallCheck = (prevAttrs.postInstallCheck or "") + ''
-          cmp -s ${engine}/lib/pixel.node $out/${native} || {
-            echo "terminal-browser does not ship the rebuilt pixel.node" >&2
-            exit 1
-          }
-        '';
+        # On Linux the fixup phase patchelfs and strips the shipped copy
+        # again, so only its code is compared there.
+        postInstallCheck =
+          (prevAttrs.postInstallCheck or "")
+          + (
+            if hostPlatform.isLinux then
+              ''
+                code() {
+                  $OBJCOPY -O binary --only-section=.text "$1" "$2"
+                }
+                code ${engine}/lib/pixel.node built.text
+                code $out/${native} shipped.text
+              ''
+            else
+              ''
+                ln -s ${engine}/lib/pixel.node built.text
+                ln -s $out/${native} shipped.text
+              ''
+          )
+          + ''
+            cmp -s built.text shipped.text || {
+              echo "terminal-browser does not ship the rebuilt pixel.node" >&2
+              exit 1
+            }
+          '';
         passthru = (prevAttrs.passthru or { }) // {
           pixel-node = engine;
         };
