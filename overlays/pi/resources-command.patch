@@ -200,7 +200,7 @@ index 000000000..5b0285b21
 +	};
 +}
 diff --git a/packages/coding-agent/src/main.ts b/packages/coding-agent/src/main.ts
-index aa73805ae..db30ef0ed 100644
+index aa73805ae..b019e7059 100644
 --- a/packages/coding-agent/src/main.ts
 +++ b/packages/coding-agent/src/main.ts
 @@ -55,6 +55,7 @@ import { ModelRuntime } from "./core/model-runtime.ts";
@@ -228,20 +228,21 @@ index aa73805ae..db30ef0ed 100644
  		return SessionManager.inMemory(cwd, parsed.sessionId !== undefined ? { id: parsed.sessionId } : undefined);
  	}
  
-@@ -677,7 +679,11 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+@@ -677,7 +679,12 @@ export async function main(cliArgs: string[], options?: MainOptions) {
  		return;
  	}
  
 -	const parsed = parseArgs(args);
-+	// `pi resources --json [options]` takes the options of a normal run. Without --json, `pi resources`
-+	// stays a prompt, as it was.
-+	const resourcesCommand = args[0] === "resources" && args.includes("--json");
-+	const parsed = parseArgs(resourcesCommand ? args.slice(1).filter((arg) => arg !== "--json") : args);
++	// `pi resources --json [options]` takes the options of a normal run. Anything else, `pi resources`
++	// alone included, stays a prompt, as it was. Only the second argument is read as --json, so a
++	// --json further on (a message, a flag's value) is left as it is.
++	const resourcesCommand = args[0] === "resources" && args[1] === "--json";
++	const parsed = parseArgs(resourcesCommand ? args.slice(2) : args);
 +	parsed.resources = resourcesCommand || undefined;
  	if (parsed.diagnostics.length > 0) {
  		for (const d of parsed.diagnostics) {
  			const color = d.type === "error" ? chalk.red : chalk.yellow;
-@@ -731,7 +737,13 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+@@ -731,7 +738,13 @@ export async function main(cliArgs: string[], options?: MainOptions) {
  
  	// Experimental first-time setup: analytics opt-in.
  	// Runs before any runtime services are created so the chosen settings apply everywhere.
@@ -256,7 +257,7 @@ index aa73805ae..db30ef0ed 100644
  		await showFirstTimeSetup(startupSettingsManager);
  		time("firstTimeSetup");
  	}
-@@ -792,7 +804,8 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+@@ -792,7 +805,8 @@ export async function main(cliArgs: string[], options?: MainOptions) {
  		parsed.projectTrustOverride === undefined && !hasTrustRequiringProjectResources(sessionCwd)
  			? sessionCwd
  			: undefined;
@@ -266,7 +267,7 @@ index aa73805ae..db30ef0ed 100644
  	const projectTrustByCwd = new Map<string, boolean>();
  
  	// --mcp-config names servers explicitly, so it loads built-in MCP the way `-e builtin:mcp` does,
-@@ -995,6 +1008,19 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+@@ -995,6 +1009,19 @@ export async function main(cliArgs: string[], options?: MainOptions) {
  		process.exit(0);
  	}
  

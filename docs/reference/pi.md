@@ -117,8 +117,9 @@ since otherwise no server connects. The lines are for people;
 would load, prints it as JSON on stdout and exits 0. It starts no
 session, connects no MCP server and calls no model, so it needs no
 login. Extensions do load, so their factories run, as with
-`pi --help -e <path>`. Warnings go to stderr. Without `--json`,
-`pi resources` is a prompt, as upstream reads it.
+`pi --help -e <path>`. Warnings go to stderr. `--json` must come
+right after `resources`. Otherwise, `pi resources` alone included,
+the words are a prompt, as upstream reads them.
 
 ```json
 {
