@@ -45,7 +45,7 @@ index 62112849f..99bde69c9 100644
    --no-skills, -ns               Disable skills discovery and loading
    --prompt-template <path>       Load a prompt template file or directory (can be used multiple times)
 diff --git a/packages/coding-agent/src/extensions/mcp/cli.ts b/packages/coding-agent/src/extensions/mcp/cli.ts
-index c55bc8002..37208e7ed 100644
+index c55bc8002..70df39d8d 100644
 --- a/packages/coding-agent/src/extensions/mcp/cli.ts
 +++ b/packages/coding-agent/src/extensions/mcp/cli.ts
 @@ -6,7 +6,7 @@
@@ -100,12 +100,16 @@ index c55bc8002..37208e7ed 100644
  	enabled: boolean;
  	exposure: string;
  	transport: string;
-@@ -231,14 +237,29 @@ export async function runMcpCommand(args: string[], options: McpCommandOptions):
+@@ -231,14 +237,33 @@ export async function runMcpCommand(args: string[], options: McpCommandOptions):
  		return 0;
  	}
  
++	// Only options before `--` are pi's: what follows is the server's own
++	// command line, for add, and may carry a flag of the same name.
 +	const cliConfigs: string[] = [];
-+	for (let index = rest.indexOf("--mcp-config"); index !== -1; index = rest.indexOf("--mcp-config")) {
++	const ownArgsEnd = () => (rest.includes("--") ? rest.indexOf("--") : rest.length);
++	const nextCliConfig = () => rest.slice(0, ownArgsEnd()).indexOf("--mcp-config");
++	for (let index = nextCliConfig(); index !== -1; index = nextCliConfig()) {
 +		const value = rest[index + 1];
 +		if (value === undefined || value.startsWith("-")) {
 +			error(`--mcp-config needs a file.\n${HELP_HINT}`);
@@ -131,7 +135,7 @@ index c55bc8002..37208e7ed 100644
  	const untrustedNote =
  		!projectTrusted && existsSync(projectConfig)
  			? `${projectConfig} is ignored because the project is not trusted. Start ${APP_NAME} in the project to trust it.`
-@@ -524,6 +545,7 @@ async function list(
+@@ -524,6 +549,7 @@ async function list(
  				scope: entry.scope ?? "global",
  				source: entry.source,
  				...(entry.override ? { override: entry.override } : {}),
@@ -139,7 +143,7 @@ index c55bc8002..37208e7ed 100644
  				enabled: entry.config.enabled !== false,
  				exposure: entry.config.exposure ?? "codemode",
  				transport: describeTransport(entry),
-@@ -576,6 +598,7 @@ async function list(
+@@ -576,6 +602,7 @@ async function list(
  		log(`${report.name}: ${state} (${report.exposure}, ${report.scope})`);
  		log(`  ${report.transport}`);
  		if (report.override) log(`  project override: ${report.override}`);
@@ -372,11 +376,11 @@ index dbd72f52b..1671ef356 100644
  	const resolvedThemePaths = resolveCliPaths(cwd, parsed.themes);
 diff --git a/packages/coding-agent/test/agentstacks-mcp-config.test.ts b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
 new file mode 100644
-index 000000000..90b46d481
+index 000000000..f4ebc15b6
 --- /dev/null
 +++ b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
-@@ -0,0 +1,95 @@
-+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+@@ -0,0 +1,110 @@
++import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 +import { tmpdir } from "node:os";
 +import { join, resolve } from "node:path";
 +import { afterEach, describe, expect, it } from "vitest";
@@ -469,5 +473,20 @@ index 000000000..90b46d481
 +			error: (line) => output.push(line),
 +		});
 +		expect(refused).toBe(1);
++	});
++
++	it("pi mcp add leaves a server's own --mcp-config after -- alone", async () => {
++		const { root, agentDir } = setup();
++		const errors: string[] = [];
++		const exitCode = await runMcpCommand(["add", "proxy", "--", "mcp-proxy", "--mcp-config", "servers.json"], {
++			cwd: root,
++			agentDir,
++			log: () => {},
++			error: (line) => errors.push(line),
++		});
++		expect(errors).toEqual([]);
++		expect(exitCode).toBe(0);
++		const saved = JSON.parse(readFileSync(join(agentDir, "mcp.json"), "utf8"));
++		expect(saved.mcpServers.proxy.args).toEqual(["--mcp-config", "servers.json"]);
 +	});
 +});
