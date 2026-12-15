@@ -50,5 +50,56 @@ final: prev: {
         fi
       '';
     });
+
+    # Adds AGENT_DECK_HOME: an absolute path there holds all of
+    # agent-deck's config, data and cache, and the XDG dirs and
+    # ~/.agent-deck are not read. `agent-stacks launch agent-deck` seeds
+    # a config there, which upstream agent-deck ignores. The patch is
+    # https://github.com/asheshgoplani/agent-deck/pull/3616 whole (its
+    # diff from 5d5bce3d to 8943e3df), proposed in
+    # https://github.com/asheshgoplani/agent-deck/discussions/2941.
+    # Drop the patch once that pull request is merged and released.
+    #
+    # builtins.path for the same reason as codex's patch above.
+    agent-deck = prev.llm-agents.agent-deck.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [
+        (builtins.path {
+          path = ./agent-deck-home.patch;
+          name = "agent-deck-home.patch";
+        })
+      ];
+
+      # Fail the build if agent-deck no longer takes its config from
+      # AGENT_DECK_HOME, or no longer takes it from XDG_CONFIG_HOME
+      # without the variable. agent-stacks tells a deck that reads
+      # AGENT_DECK_HOME by finding the name in the binary, so fail the
+      # build if the binary no longer holds it.
+      postInstallCheck = (old.postInstallCheck or "") + ''
+        if ! grep -q AGENT_DECK_HOME $out/bin/agent-deck; then
+          echo "agent-deck's binary does not name AGENT_DECK_HOME" >&2
+          exit 1
+        fi
+        deck_home=$(mktemp -d)
+        xdg=$(mktemp -d)
+        config_file() {
+          env HOME=$(mktemp -d) XDG_CONFIG_HOME=$xdg/config \
+            XDG_DATA_HOME=$xdg/data XDG_CACHE_HOME=$xdg/cache \
+            XDG_STATE_HOME=$xdg/state "$@" \
+            $out/bin/agent-deck --help < /dev/null | grep 'Config file:'
+        }
+        with_home=$(config_file AGENT_DECK_HOME=$deck_home)
+        without_home=$(config_file)
+        if [[ $with_home != *" $deck_home/config.toml" ]]; then
+          echo "agent-deck did not read its config from AGENT_DECK_HOME:" >&2
+          echo "$with_home" >&2
+          exit 1
+        fi
+        if [[ $without_home != *" $xdg/config/agent-deck/config.toml" ]]; then
+          echo "agent-deck did not read its config from XDG_CONFIG_HOME:" >&2
+          echo "$without_home" >&2
+          exit 1
+        fi
+      '';
+    });
   };
 }

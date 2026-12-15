@@ -114,6 +114,37 @@ The codex build's check also runs the command, and fails when it
 prints no instructions, so a codex bump that moves them is caught by
 Hydra's build.
 
+## Amended 2026-12-15
+
+agent-deck gets a patch too, `agent-deck-home.patch`, applied the
+same way. `agent-stacks launch agent-deck` seeds a config in a
+private folder and starts agent-deck with `AGENT_DECK_HOME` naming
+it, but upstream agent-deck resolves every path from the XDG dirs
+only, so the seeded config was ignored.
+
+With the patch, an absolute `AGENT_DECK_HOME` holds agent-deck's
+config, data and cache side by side, in the flat layout of
+`~/.agent-deck`, and neither the XDG dirs nor `~/.agent-deck` are
+read. An empty or relative value is ignored. agent-deck refuses a
+home that someone else could write to: one not owned by the user,
+or writable by its group or by others.
+
+Unlike codex's, this change serves every agent-deck user who runs
+two decks on one machine, and agent-deck's maintainer has opened it
+upstream as
+[agent-deck pull request #3616](https://github.com/asheshgoplani/agent-deck/pull/3616),
+from
+[discussion #2941](https://github.com/asheshgoplani/agent-deck/discussions/2941).
+The patch is that pull request's diff, taken whole and unchanged,
+and is dropped once a release carries it.
+
+The agent-deck build runs a check that `agent-deck --help` reports
+its config file in `AGENT_DECK_HOME` when it is set, and in
+`XDG_CONFIG_HOME` when it is not, so a bump that breaks the patch
+fails Hydra's build. agent-deck no longer comes from
+`cache.numtide.com` either, and Hydra runs its test suite on every
+bump.
+
 ---
 
 Extends [0008](0008-re-export-llm-agents-nix.md).

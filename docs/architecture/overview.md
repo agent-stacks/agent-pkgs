@@ -125,11 +125,14 @@ and warns. The re-exported packages are not in `checks`, only in
 [decisions/0008](../decisions/0008-re-export-llm-agents-nix.md).
 
 An overlay, `overlays/llm-agents.nix`, patches the llm-agents set
-before it is re-exported. Today that is only codex, so
-`agent-stacks launch` can pass it skills, and plugins once launch
-uses `CODEX_FLOX_PLUGIN_ROOT`, and read the instructions codex gives
-a model it does not know with `codex debug base-instructions`, for
-the model catalog it hands codex for a local model gateway
+before it is re-exported. Today that is codex and agent-deck. codex
+is patched so `agent-stacks launch` can pass it skills, and plugins
+once launch uses `CODEX_FLOX_PLUGIN_ROOT`, and read the instructions
+codex gives a model it does not know with
+`codex debug base-instructions`, for the model catalog it hands codex
+for a local model gateway. agent-deck is patched so it keeps all its
+config, data and cache in `AGENT_DECK_HOME`, where launch seeds its
+config
 ([decisions/0024](../decisions/0024-a-re-exported-package-can-carry-a-patch.md)).
 
 Spec conformance is not a separate check. `buildAgentPlugin` runs
