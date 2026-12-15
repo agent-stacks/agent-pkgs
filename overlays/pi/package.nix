@@ -221,6 +221,27 @@ stdenv.mkDerivation {
       exit 1
     fi
 
+    # mcp-config.patch: --mcp-config loads built-in MCP past -ne and a
+    # "-builtin:mcp" setting, and --no-mcp still turns it off.
+    fresh_home
+    echo '{"mcpServers":{"probe":{"command":"stack-probe"}}}' > $HOME/stack.json
+    echo '{"extensions":["-builtin:mcp"]}' > $PI_CODING_AGENT_DIR/settings.json
+    mcp_loaded() {
+      $out/bin/pi resources --json --offline "$@" < /dev/null 2> /dev/null | jq -e .mcp.loaded
+    }
+    if ! mcp_loaded -ne --mcp-config $HOME/stack.json > /dev/null; then
+      echo "--mcp-config did not load built-in MCP past -ne and -builtin:mcp" >&2
+      exit 1
+    fi
+    if [[ $(mcp_loaded --no-mcp --mcp-config $HOME/stack.json || true) != false ]]; then
+      echo "--no-mcp did not turn off built-in MCP loaded by --mcp-config" >&2
+      exit 1
+    fi
+    if [[ $(mcp_loaded || true) != false ]]; then
+      echo "a -builtin:mcp setting no longer turns off built-in MCP without --mcp-config" >&2
+      exit 1
+    fi
+
     # cli-resources-first.patch: the help says the three flags rank first.
     fresh_home
     help=$($out/bin/pi --help < /dev/null)
