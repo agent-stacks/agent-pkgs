@@ -71,8 +71,14 @@ final: prev: {
 
       # Fail the build if agent-deck no longer takes its config from
       # AGENT_DECK_HOME, or no longer takes it from XDG_CONFIG_HOME
-      # without the variable.
+      # without the variable. agent-stacks tells a deck that reads
+      # AGENT_DECK_HOME by finding the name in the binary, so fail the
+      # build if the binary no longer holds it.
       postInstallCheck = (old.postInstallCheck or "") + ''
+        if ! grep -q AGENT_DECK_HOME $out/bin/agent-deck; then
+          echo "agent-deck's binary does not name AGENT_DECK_HOME" >&2
+          exit 1
+        fi
         deck_home=$(mktemp -d)
         xdg=$(mktemp -d)
         config_file() {
