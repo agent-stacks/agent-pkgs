@@ -1,0 +1,49 @@
+diff --git a/crates/pixel-kitty/src/lib.rs b/crates/pixel-kitty/src/lib.rs
+index 0d45ad2..4885fdd 100644
+--- a/crates/pixel-kitty/src/lib.rs
++++ b/crates/pixel-kitty/src/lib.rs
+@@ -264,6 +264,10 @@ impl Kitty {
+         self.payloads.remove_all();
+         let delete = crate::kitty::kitty_delete(self.image_id, self.wrapper);
+         let _ = self.io.out().write_all(&delete);
++        if self.wrapper.relayed() {
++            // the other buffer of the relayed full presenter
++            let _ = self.io.out().write_all(&crate::kitty::kitty_delete(self.image_id ^ 1, self.wrapper));
++        }
+         let _ = self.io.out().flush();
+     }
+ 
+diff --git a/crates/pixel-kitty/src/present/full.rs b/crates/pixel-kitty/src/present/full.rs
+index bf7f12b..1eee08a 100644
+--- a/crates/pixel-kitty/src/present/full.rs
++++ b/crates/pixel-kitty/src/present/full.rs
+@@ -31,8 +31,19 @@ impl Kitty {
+                 web.forget_images(&mut self.patches.ids);
+             }
+         }
++        // Through tmux the frame lands on a virtual placement shown by
++        // placeholder cells. Re-sending the image under the same id makes the
++        // terminal drop the shown image before the new one is in, so the pane
++        // blinks. Double-buffer instead: send the frame to the other of two
++        // ids, repoint the placeholder cells at it, then delete the old one.
++        let mut retired = None;
+         let placement = if self.wrapper.relayed() {
+             let (cols, rows) = self.grid_for(canvas);
++            if self.placeholders.is_some() {
++                retired = Some(self.image_id);
++                self.image_id ^= 1;
++                self.placeholders = None;
++            }
+             Placement::Cells { cols, rows }
+         } else {
+             if self.identity.deletes_before_replace() {
+@@ -54,6 +65,9 @@ impl Kitty {
+             out.extend_from_slice(&crate::kitty::placeholder_grid(self.image_id, cols, rows));
+             self.placeholders = Some((cols, rows));
+         }
++        if let Some(old) = retired {
++            out.extend_from_slice(&crate::kitty::kitty_delete(old, self.wrapper));
++        }
+         if self.highlight_transmits {
+             self.flash(out, Rect::sized(canvas.width, canvas.height), true);
+         }
