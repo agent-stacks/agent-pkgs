@@ -152,7 +152,7 @@ index c55bc8002..70df39d8d 100644
  			log(
  				report.authProvider
 diff --git a/packages/coding-agent/src/extensions/mcp/config.ts b/packages/coding-agent/src/extensions/mcp/config.ts
-index 519efce63..59410625d 100644
+index 519efce63..d1a662c18 100644
 --- a/packages/coding-agent/src/extensions/mcp/config.ts
 +++ b/packages/coding-agent/src/extensions/mcp/config.ts
 @@ -27,10 +27,15 @@
@@ -228,7 +228,7 @@ index 519efce63..59410625d 100644
  /** The fields a project entry without `command`, `url`, or `type` may override. */
  export const OVERRIDE_KEYS = ["enabled", "exposure", "toolExposure"];
  
-@@ -79,11 +113,39 @@ interface McpConfigState {
+@@ -79,11 +113,40 @@ interface McpConfigState {
  	servers: Map<string, McpServerEntry>;
  	autoEnableCodemode?: boolean;
  	errors: string[];
@@ -254,7 +254,8 @@ index 519efce63..59410625d 100644
 +		}
 +		const loser = shadowedBy(existing);
 +		collisions.push({ name: entry.name, winner, loser });
-+		shadows.push(loser);
++		// What the replaced entry already hid stays hidden, now by this one.
++		shadows.push(loser, ...(existing.shadows ?? []));
 +		servers.delete(name);
 +	}
 +	servers.set(entry.name, shadows.length > 0 ? { ...entry, shadows } : entry);
@@ -270,7 +271,7 @@ index 519efce63..59410625d 100644
  	let parsed: unknown;
  	try {
  		parsed = JSON.parse(stripBom(readFileSync(path, "utf8")));
-@@ -117,6 +179,10 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+@@ -117,6 +180,10 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
  			errors.push(`${path}: ${config}`);
  			continue;
  		}
@@ -281,7 +282,22 @@ index 519efce63..59410625d 100644
  		// Names that differ only in `-` and `_` would share a namespace.
  		const clash = [...servers.keys()].find((other) => other !== name && mcpNamespace(other) === mcpNamespace(name));
  		if (clash) {
-@@ -132,22 +198,40 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+@@ -127,27 +194,55 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+ 			errors.push(`${path}: server "${name}": auth is only allowed in the global mcp.json`);
+ 			continue;
+ 		}
++		// A whole project entry replaces a global one of the same name. Upstream does that silently;
++		// record it, as a cli entry's shadowing is.
++		const replaced = scope === "project" ? servers.get(name) : undefined;
++		if (replaced) {
++			const entry: McpServerEntry = { name, config, source: path, scope };
++			const loser = shadowedBy(replaced);
++			state.collisions.push({ name, winner: shadowedBy(entry), loser });
++			servers.set(name, { ...entry, shadows: [loser] });
++			continue;
++		}
+ 		servers.set(name, { name, config, source: path, scope });
+ 	}
  }
  
  /**
@@ -406,10 +422,10 @@ index dbd72f52b..3fd9611da 100644
  		writeDiagnosticsToStderr(startupDiagnostics);
 diff --git a/packages/coding-agent/test/agentstacks-mcp-config.test.ts b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
 new file mode 100644
-index 000000000..4d3cb5b83
+index 000000000..f2cadc25d
 --- /dev/null
 +++ b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
-@@ -0,0 +1,123 @@
+@@ -0,0 +1,144 @@
 +import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 +import { tmpdir } from "node:os";
 +import { join, resolve } from "node:path";
@@ -463,10 +479,16 @@ index 000000000..4d3cb5b83
 +		expect(probe).toMatchObject({ scope: "cli", source: stack, config: { command: "stack" } });
 +		expect(probe?.shadows).toEqual([
 +			{ source: project, scope: "project" },
++			{ source: join(agentDir, "mcp.json"), scope: "global" },
 +			{ source: second, scope: "cli" },
 +		]);
 +		expect(loaded.servers.find((server) => server.name === "other")?.scope).toBe("global");
 +		expect(loaded.collisions).toEqual([
++			{
++				name: "probe",
++				winner: { source: project, scope: "project" },
++				loser: { source: join(agentDir, "mcp.json"), scope: "global" },
++			},
 +			{ name: "probe", winner: { source: stack, scope: "cli" }, loser: { source: project, scope: "project" } },
 +			{ name: "probe", winner: { source: stack, scope: "cli" }, loser: { source: second, scope: "cli" } },
 +		]);
@@ -479,6 +501,21 @@ index 000000000..4d3cb5b83
 +		const loaded = loadMcpConfig({ agentDir, cwd, projectTrusted: false, cliConfigs: [stack, missing] });
 +		expect(loaded.servers.map((server) => [server.name, server.scope])).toEqual([["probe", "cli"]]);
 +		expect(loaded.errors).toEqual([`${missing}: --mcp-config file does not exist`]);
++	});
++
++	it("records a project server that replaces a global one of the same name", () => {
++		const { agentDir, cwd, write } = setup();
++		const global = write(join(agentDir, "mcp.json"), { probe: { command: "user" }, kept: { command: "user" } });
++		const project = write(join(cwd, ".pi", "mcp.json"), { probe: { command: "project" }, kept: { enabled: false } });
++		const loaded = loadMcpConfig({ agentDir, cwd, projectTrusted: true, cliConfigs: [] });
++		expect(loaded.servers.find((server) => server.name === "probe")).toMatchObject({
++			scope: "project",
++			shadows: [{ source: global, scope: "global" }],
++		});
++		// An override changes a global server; it hides nothing.
++		expect(loaded.collisions).toEqual([
++			{ name: "probe", winner: { source: project, scope: "project" }, loser: { source: global, scope: "global" } },
++		]);
 +	});
 +
 +	it("reports what is wrong with the --mcp-config files alone", () => {

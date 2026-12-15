@@ -86,7 +86,11 @@ last, so there the user's silently wins.
 ### Clashes are reported
 
 When two skills, prompt templates, themes or MCP servers share a name,
-the one that loses is reported once at startup:
+the one that loses is reported once at startup. That includes a
+project server replacing the user's server of the same name, which
+upstream pi does silently. A project entry that only overrides
+`enabled`, `exposure` or `toolExposure` changes the user's server and
+hides nothing, so it is not a clash.
 
 - In print, JSON and RPC mode, each clash is a `Warning:` line on
   stderr, also when the run then stops for want of a model:
