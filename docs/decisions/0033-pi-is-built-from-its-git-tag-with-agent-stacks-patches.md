@@ -51,10 +51,11 @@ We will build pi from its git tag with the patches applied, in
 `overlays/pi/`, and put it in the llm-agents set in place of upstream's
 `pi`, through `overlays/llm-agents.nix`.
 
-- The source is the flake input `pi-src`, at a release tag. It moves
-  only by editing the tag in a reviewed pull request, as
-  `skillspector-src` does (ADR 0020); the hourly lock update names
-  its inputs and leaves this one alone.
+- The source is the flake input `pi-src`, at a release tag named in
+  its URL. It moves only by editing the tag in a reviewed pull
+  request. The hourly lock update runs `nix flake update` on every
+  input, but the tag still names the same commit, so pi stays put.
+  Only a tag upstream moved after the release would change it.
 - The workspace is installed from the tag's lockfile with
   `importNpmLock` and built with upstream's `npm run build:offline`,
   after the model catalog the tag pins is fetched and hydrated, as

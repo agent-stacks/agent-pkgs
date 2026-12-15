@@ -187,10 +187,12 @@ the words are a prompt, as upstream reads them.
 
 pi is pinned to one release tag, the `pi-src` input in `flake.nix`.
 Evaluation fails for a tag below 0.99.0, the first with the built-in
-MCP extension and `pi.registerMcpServer`. The hourly lock update names
-the inputs it moves and leaves `pi-src` alone, so pi changes only in a
-reviewed pull request. pi releases about twice a week; bump when a
-release brings something a stack needs, or a fix, not on every one.
+MCP extension and `pi.registerMcpServer`. The tag is in the input's
+URL, so the hourly lock update, which runs `nix flake update` on every
+input, resolves it to the same commit and leaves pi alone: pi changes
+only in a reviewed pull request that edits the tag. pi releases about
+twice a week; bump when a release brings something a stack needs, or a
+fix, not on every one.
 
 To change the patches without changing the tag, edit them as in steps
 2 and 3 below and raise `patchLevel` in `package.nix` by one.
