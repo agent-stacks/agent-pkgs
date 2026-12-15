@@ -210,6 +210,17 @@ stdenv.mkDerivation {
       exit 1
     fi
 
+    # mcp-config.patch: a --mcp-config file pi cannot read is an error
+    # on stderr in print mode, and the run stops.
+    fresh_home
+    if $out/bin/pi -p --offline --mcp-config $HOME/missing.json hi \
+        < /dev/null 2> $HOME/stderr > /dev/null \
+        || ! grep -q "missing.json: --mcp-config file does not exist" $HOME/stderr; then
+      echo "print mode did not report a missing --mcp-config file:" >&2
+      cat $HOME/stderr >&2
+      exit 1
+    fi
+
     # cli-resources-first.patch: a --skill skill wins over the user's
     # skill of the same name.
     fresh_home

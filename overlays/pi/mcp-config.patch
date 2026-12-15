@@ -152,7 +152,7 @@ index c55bc8002..70df39d8d 100644
  			log(
  				report.authProvider
 diff --git a/packages/coding-agent/src/extensions/mcp/config.ts b/packages/coding-agent/src/extensions/mcp/config.ts
-index 519efce63..b4bb0c8a4 100644
+index 519efce63..59410625d 100644
 --- a/packages/coding-agent/src/extensions/mcp/config.ts
 +++ b/packages/coding-agent/src/extensions/mcp/config.ts
 @@ -27,10 +27,15 @@
@@ -281,7 +281,7 @@ index 519efce63..b4bb0c8a4 100644
  		// Names that differ only in `-` and `_` would share a namespace.
  		const clash = [...servers.keys()].find((other) => other !== name && mcpNamespace(other) === mcpNamespace(name));
  		if (clash) {
-@@ -132,18 +198,26 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+@@ -132,22 +198,40 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
  }
  
  /**
@@ -312,6 +312,20 @@ index 519efce63..b4bb0c8a4 100644
  		...(projectConfig ? { projectConfig } : {}),
  	};
  }
+ 
++/**
++ * What is wrong with the `--mcp-config` files themselves: a missing file, invalid JSON, a bad entry.
++ * The MCP extension shows these only as a TUI notice, so startup reports them in every mode.
++ */
++export function getCliMcpConfigErrors(): string[] {
++	const state: McpConfigState = { servers: new Map(), errors: [], collisions: [] };
++	for (const path of cliConfigPaths) readConfigFile(path, "cli", state);
++	return state.errors;
++}
++
+ /** Settings `/mcp` changes. `enabled: true` and `exposure: "codemode"` are the defaults and remove the key. */
+ export interface McpServerConfigPatch {
+ 	enabled?: boolean;
 diff --git a/packages/coding-agent/src/extensions/mcp/index.ts b/packages/coding-agent/src/extensions/mcp/index.ts
 index 4deb7f09f..2ed58fb8a 100644
 --- a/packages/coding-agent/src/extensions/mcp/index.ts
@@ -347,14 +361,14 @@ index 4deb7f09f..2ed58fb8a 100644
  					value: exposure,
  					label: `${exposure === current ? "✓ " : "  "}${exposure}`,
 diff --git a/packages/coding-agent/src/main.ts b/packages/coding-agent/src/main.ts
-index dbd72f52b..1671ef356 100644
+index dbd72f52b..3fd9611da 100644
 --- a/packages/coding-agent/src/main.ts
 +++ b/packages/coding-agent/src/main.ts
 @@ -68,6 +68,7 @@ import { printTimings, resetTimings, time } from "./core/timings.ts";
  import { hasTrustRequiringProjectResources, ProjectTrustStore } from "./core/trust-manager.ts";
  import { builtInExtensions } from "./extensions/index.ts";
  import { loadMcpCommand } from "./extensions/mcp/cli.lazy.ts";
-+import { setCliMcpConfigPaths } from "./extensions/mcp/config.ts";
++import { getCliMcpConfigErrors, setCliMcpConfigPaths } from "./extensions/mcp/config.ts";
  import { runMigrations, showDeprecationWarnings } from "./migrations.ts";
  import { writeDiagnosticsToStderr } from "./modes/diagnostics-stderr.ts";
  import { InteractiveMode, runPrintMode, runRpcMode } from "./modes/index.ts";
@@ -374,19 +388,35 @@ index dbd72f52b..1671ef356 100644
  	const resolvedSkillPaths = resolveCliPaths(cwd, parsed.skills);
  	const resolvedPromptTemplatePaths = resolveCliPaths(cwd, parsed.promptTemplates);
  	const resolvedThemePaths = resolveCliPaths(cwd, parsed.themes);
+@@ -968,7 +976,14 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+ 		...startupSettingsDiagnostics,
+ 		...runtime.takeUnreportedDiagnostics(),
+ 	]);
+-	const hasRuntimeErrors = runtime.diagnostics.some((diagnostic) => diagnostic.type === "error");
++	// A --mcp-config file pi cannot read leaves the run without the servers it names: an error in every
++	// mode, not only the TUI notice the MCP extension shows.
++	if (resolvedMcpConfigPaths && !parsed.noMcp) {
++		startupDiagnostics.push(...getCliMcpConfigErrors().map((message) => ({ type: "error" as const, message })));
++	}
++	const hasRuntimeErrors =
++		runtime.diagnostics.some((diagnostic) => diagnostic.type === "error") ||
++		startupDiagnostics.some((diagnostic) => diagnostic.type === "error");
+ 
+ 	if (parsed.help) {
+ 		writeDiagnosticsToStderr(startupDiagnostics);
 diff --git a/packages/coding-agent/test/agentstacks-mcp-config.test.ts b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
 new file mode 100644
-index 000000000..f4ebc15b6
+index 000000000..4d3cb5b83
 --- /dev/null
 +++ b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
-@@ -0,0 +1,110 @@
+@@ -0,0 +1,123 @@
 +import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 +import { tmpdir } from "node:os";
 +import { join, resolve } from "node:path";
 +import { afterEach, describe, expect, it } from "vitest";
 +import { parseArgs } from "../src/cli/args.ts";
 +import { runMcpCommand } from "../src/extensions/mcp/cli.ts";
-+import { loadMcpConfig } from "../src/extensions/mcp/config.ts";
++import { getCliMcpConfigErrors, loadMcpConfig, setCliMcpConfigPaths } from "../src/extensions/mcp/config.ts";
 +
 +const FIXTURE = resolve(import.meta.dirname, "../../mcp/test/fixtures/stdio-server.mjs");
 +
@@ -449,6 +479,19 @@ index 000000000..f4ebc15b6
 +		const loaded = loadMcpConfig({ agentDir, cwd, projectTrusted: false, cliConfigs: [stack, missing] });
 +		expect(loaded.servers.map((server) => [server.name, server.scope])).toEqual([["probe", "cli"]]);
 +		expect(loaded.errors).toEqual([`${missing}: --mcp-config file does not exist`]);
++	});
++
++	it("reports what is wrong with the --mcp-config files alone", () => {
++		const { root, agentDir, write } = setup();
++		writeFileSync(join(agentDir, "mcp.json"), "{ not json");
++		const good = write(join(root, "stack.json"), { fixture: { command: "true" } });
++		const missing = join(root, "missing.json");
++		setCliMcpConfigPaths([good, missing]);
++		try {
++			expect(getCliMcpConfigErrors()).toEqual([`${missing}: --mcp-config file does not exist`]);
++		} finally {
++			setCliMcpConfigPaths([]);
++		}
 +	});
 +
 +	it("pi mcp list takes --mcp-config and labels the cli scope", async () => {

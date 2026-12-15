@@ -63,8 +63,10 @@ Repeatable. The file has the `mcpServers` shape of `mcp.json`.
   line or `"-builtin:mcp"` in the settings. Only `--no-mcp` turns it
   off.
 - It is read whether or not the project is trusted.
-- A file that does not exist is a config error, reported as other
-  `mcp.json` errors are.
+- A file that does not exist, or that pi cannot read as an
+  `mcp.json`, is an error in every mode: pi prints it on stderr and
+  exits 1, as it does when an extension fails to load. The run never
+  goes on without the servers the stack names.
 - `/mcp` changes to a `cli` server last for the session. pi never
   writes the file.
 - `pi mcp list`, `login` and `logout` take it too, and label its
