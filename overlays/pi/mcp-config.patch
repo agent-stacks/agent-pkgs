@@ -148,7 +148,7 @@ index c55bc8002..37208e7ed 100644
  			log(
  				report.authProvider
 diff --git a/packages/coding-agent/src/extensions/mcp/config.ts b/packages/coding-agent/src/extensions/mcp/config.ts
-index 8e8553c23..7e0b98930 100644
+index 519efce63..b4bb0c8a4 100644
 --- a/packages/coding-agent/src/extensions/mcp/config.ts
 +++ b/packages/coding-agent/src/extensions/mcp/config.ts
 @@ -27,10 +27,15 @@
@@ -221,10 +221,10 @@ index 8e8553c23..7e0b98930 100644
 +	return [...cliConfigPaths];
 +}
 +
- const OVERRIDE_KEYS = ["enabled", "exposure", "toolExposure"];
+ /** The fields a project entry without `command`, `url`, or `type` may override. */
+ export const OVERRIDE_KEYS = ["enabled", "exposure", "toolExposure"];
  
- function isRecord(value: unknown): value is Record<string, unknown> {
-@@ -78,11 +112,39 @@ interface McpConfigState {
+@@ -79,11 +113,39 @@ interface McpConfigState {
  	servers: Map<string, McpServerEntry>;
  	autoEnableCodemode?: boolean;
  	errors: string[];
@@ -266,7 +266,7 @@ index 8e8553c23..7e0b98930 100644
  	let parsed: unknown;
  	try {
  		parsed = JSON.parse(stripBom(readFileSync(path, "utf8")));
-@@ -116,6 +178,10 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+@@ -117,6 +179,10 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
  			errors.push(`${path}: ${config}`);
  			continue;
  		}
@@ -277,7 +277,7 @@ index 8e8553c23..7e0b98930 100644
  		// Names that differ only in `-` and `_` would share a namespace.
  		const clash = [...servers.keys()].find((other) => other !== name && mcpNamespace(other) === mcpNamespace(name));
  		if (clash) {
-@@ -131,18 +197,26 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
+@@ -132,18 +198,26 @@ function readConfigFile(path: string, scope: "global" | "project", state: McpCon
  }
  
  /**
@@ -309,10 +309,10 @@ index 8e8553c23..7e0b98930 100644
  	};
  }
 diff --git a/packages/coding-agent/src/extensions/mcp/index.ts b/packages/coding-agent/src/extensions/mcp/index.ts
-index d3ef248b4..01f0a0bbc 100644
+index 4deb7f09f..2ed58fb8a 100644
 --- a/packages/coding-agent/src/extensions/mcp/index.ts
 +++ b/packages/coding-agent/src/extensions/mcp/index.ts
-@@ -659,7 +659,8 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
+@@ -736,7 +736,8 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
  		const saveConfig = (server: McpServer, patch: McpServerConfigPatch, inProject = false): string | undefined => {
  			const override = inProject ? projectConfig : server.entry.override;
  			const entry = override ? { ...server.entry, override } : server.entry;
@@ -322,7 +322,7 @@ index d3ef248b4..01f0a0bbc 100644
  				try {
  					updateConfig(entry, patch);
  				} catch (error) {
-@@ -818,7 +819,7 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
+@@ -901,7 +902,7 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
  			}
  			const { entry, connection } = server;
  			const saved =
@@ -331,7 +331,7 @@ index d3ef248b4..01f0a0bbc 100644
  					? "for this session"
  					: entry.override
  						? "saved to the project mcp.json"
-@@ -901,7 +902,9 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
+@@ -984,7 +985,9 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
  				details:
  					server.entry.scope === "extension"
  						? `Applies to this session; the server is registered by ${server.entry.source}.`

@@ -37,7 +37,7 @@
     # version, and it moves only by editing it here in a reviewed pull
     # request, never with the hourly update. ADR 0033.
     pi-src = {
-      url = "github:earendil-works/pi/v1.7.0";
+      url = "github:earendil-works/pi/v1.10.0";
       flake = false;
     };
 

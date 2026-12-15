@@ -23,7 +23,7 @@ puts fd and ripgrep on `PATH`.
 ## Version
 
 `pi --version` prints `<version>+agentstacks.<N>`, for example
-`1.7.0+agentstacks.1`. `<version>` is the tag's. `<N>` is
+`1.10.0+agentstacks.1`. `<version>` is the tag's. `<N>` is
 `patchLevel` in `package.nix`: it starts at 1 for each tag and is
 raised by one whenever the patches change and the tag does not.
 agent-stacks reads the suffix to know this build's flags are there.
@@ -115,7 +115,7 @@ login. Extensions do load, so their factories run, as with
 
 ```json
 {
-  "version": "1.7.0+agentstacks.1",
+  "version": "1.10.0+agentstacks.1",
   "cwd": "/path/to/project",
   "projectTrusted": true,
   "skills": [
