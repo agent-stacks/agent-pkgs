@@ -78,17 +78,20 @@ jobs:
       # bash, so a script committed without its executable bit still
       # runs. Its output goes into the pull request. GITHUB_TOKEN is
       # this job's read-only token, for the release lookups' rate limit.
+      # The tools are fetched first, outside the log, so Nix's download
+      # lines stay in the job log and out of the pull request.
       - name: "Run update.sh"
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          tools=(nixpkgs#uv nixpkgs#python313 nixpkgs#curl nixpkgs#git)
+          nix shell --inputs-from . "${tools[@]}" -c true
           args=()
           if [ "$MODE" = relock ]; then
             args=(--relock)
           fi
-          nix shell --inputs-from . \
-            nixpkgs#uv nixpkgs#python313 nixpkgs#curl nixpkgs#git \
+          nix shell --inputs-from . "${tools[@]}" \
             -c bash "pkgs/$PACKAGE/update.sh" ${args[@]+"${args[@]}"} 2>&1 |
             tee "$RUNNER_TEMP/update.log"
 
