@@ -37,7 +37,7 @@ The derivation's `version` is the same string.
 | ---- | --------------- |
 | `help-names-the-build.patch` | `pi --help` names this build |
 | `mcp-config.patch` | adds `--mcp-config <file>` |
-| `cli-resources-first.patch` | `--skill`, `--prompt-template` and `--theme` rank first |
+| `cli-resources-first.patch` | skills, prompts, themes from flags rank first |
 | `collisions-printed.patch` | name clashes are reported at startup |
 | `resources-command.patch` | adds `pi resources --json` |
 
