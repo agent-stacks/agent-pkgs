@@ -134,6 +134,8 @@ for a local model gateway. agent-deck is patched so it keeps all its
 config, data and cache in `AGENT_DECK_HOME`, where launch seeds its
 config
 ([decisions/0024](../decisions/0024-a-re-exported-package-can-carry-a-patch.md)).
+Until a release carries the fix, it also rebuilds terminal-browser's
+engine so a tmux split stops blinking while scrolling.
 
 Spec conformance is not a separate check. `buildAgentPlugin` runs
 `agent-stacks check-plugin` on every plugin it builds, so a tree that
