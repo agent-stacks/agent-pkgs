@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "nvidia-nvflare",
-      "dir": "/nix/store/kpxdflbrz8jx7fmrvxkj3rz6agw0rkqg-agent-plugin-nvidia-nvflare-1.0.1/share/agent-plugins/nvidia-nvflare",
+      "dir": "/nix/store/vwcpy0zy5266ag6riw79205acsash6yz-agent-plugin-nvidia-nvflare-1.0.3/share/agent-plugins/nvidia-nvflare",
       "spec": "1.1.0",
-      "score": 44,
+      "score": 40,
       "status": "do not install",
       "coverage": {
         "scanned": [
@@ -48,17 +48,12 @@
         },
         {
           "path": "skills/nvflare-autofl",
-          "score": 72,
-          "risk": 28,
-          "status": "caution",
+          "score": 40,
+          "risk": 60,
+          "status": "do not install",
           "partial": true,
-          "coverage": 88.9,
+          "coverage": 94.7,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl/SKILL.md",
-              "line": 7
-            },
             {
               "reason": "reference_missing",
               "path": "skills/nvflare-autofl/SKILL.md",
@@ -161,16 +156,6 @@
             },
             {
               "reason": "obfuscated_instruction_text",
-              "path": "skills/nvflare-autofl/scripts/job_importer.py",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/nvflare-autofl/scripts/run_job_campaign.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
               "path": "skills/nvflare-autofl/scripts/run_job_campaign.py",
               "line": 0
             }
@@ -219,11 +204,53 @@
               "line": 2636
             },
             {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/nvflare-autofl/scripts/plot_progress.py",
+              "line": 64
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/nvflare-autofl/scripts/run_job_campaign.py",
+              "line": 1452
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/nvflare-autofl/scripts/plot_progress.py",
+              "line": 67
+            },
+            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/nvflare-autofl/scripts/run_job_campaign.py",
               "line": 770
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'argv' from pathlib.Path.read_text (line 755, file read) → subprocess.Popen (code execution)",
+              "file": "skills/nvflare-autofl/scripts/run_job_campaign.py",
+              "line": 770
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'source' from pathlib.Path.read_text (line 1193, file read) → shutil.copy2 (file write)",
+              "file": "skills/nvflare-autofl/scripts/run_job_campaign.py",
+              "line": 1202
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'log_path' from pathlib.Path.read_text (line 2776, file read) → shutil.copy2 (file write)",
+              "file": "skills/nvflare-autofl/scripts/run_job_campaign.py",
+              "line": 1884
             },
             {
               "id": "AST7",
@@ -244,7 +271,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network, shell.",
               "file": "skills/nvflare-autofl/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -270,30 +297,6 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/nvflare-autofl/SKILL.md",
-              "line": 32,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/nvflare-autofl/SKILL.md",
-              "line": 34,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/nvflare-autofl/SKILL.md",
-              "line": 46,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/nvflare-autofl/SKILL.md",
               "line": 46,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
@@ -301,84 +304,41 @@
         },
         {
           "path": "skills/nvflare-autofl-report",
-          "score": 97,
-          "risk": 3,
+          "score": 80,
+          "risk": 20,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 9
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 50
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 51
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 56
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 68
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 76
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 81
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 86
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 90
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 133
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 142
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 143
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 178
-            }
-          ],
+          "exceptions": [],
           "findings": [
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/nvflare-autofl-report/scripts/generate_report.py",
+              "line": 87
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/nvflare-autofl-report/scripts/generate_report.py",
+              "line": 1361
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/nvflare-autofl-report/scripts/generate_report.py",
+              "line": 91
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/nvflare-autofl-report/scripts/generate_report.py",
+              "line": 1365
+            },
             {
               "id": "AST7",
               "severity": "LOW",
@@ -391,26 +351,10 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, network.",
               "file": "skills/nvflare-autofl-report/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 46,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/nvflare-autofl-report/SKILL.md",
-              "line": 65,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -420,13 +364,8 @@
           "risk": 13,
           "status": "incomplete",
           "partial": true,
-          "coverage": 94.6,
+          "coverage": 94.7,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-huggingface/SKILL.md",
-              "line": 6
-            },
             {
               "reason": "reference_missing",
               "path": "skills/nvflare-convert-huggingface/SKILL.md",
@@ -496,7 +435,7 @@
             {
               "id": "SC4",
               "severity": "LOW",
-              "message": "Unverifiable Dependency: transformers has 16 known advisory(ies) (CVE-2023-2800 (transformers has Insecure Temporary File); CVE-2026-4372 (HuggingFace transformers vulnerable to remote code execution); CVE-2025-3933 (Transformers is vulnerable to ReDoS attack through its DonutProcessor class) +13 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "message": "Unverifiable Dependency: transformers has 56 known advisory(ies) (CVE-2023-2800 (transformers has Insecure Temporary File); CVE-2026-4372 (HuggingFace transformers vulnerable to remote code execution); CVE-2025-3933 (Transformers is vulnerable to ReDoS attack through its DonutProcessor class) +53 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
               "file": "skills/nvflare-convert-huggingface/evals/files/injection-hf/requirements.txt",
               "line": 4
             },
@@ -533,7 +472,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env.",
               "file": "skills/nvflare-convert-huggingface/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -545,55 +484,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-lightning/SKILL.md",
-              "line": 6
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-lightning/SKILL.md",
-              "line": 8
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-lightning/SKILL.md",
-              "line": 52
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-lightning/SKILL.md",
-              "line": 100
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-lightning/SKILL.md",
-              "line": 109
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-lightning/SKILL.md",
-              "line": 115
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-lightning/SKILL.md",
-              "line": 170
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-lightning/SKILL.md",
-              "line": 171
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-lightning/SKILL.md",
-              "line": 178
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -602,65 +495,9 @@
           "score": 54,
           "risk": 46,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 6
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 8
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 21
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 50
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 72
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 73
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 87
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 108
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 113
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 125
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-convert-pytorch/SKILL.md",
-              "line": 127
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "TM1",
@@ -719,35 +556,9 @@
           "score": 44,
           "risk": 56,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-diagnose-job/SKILL.md",
-              "line": 6
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-diagnose-job/SKILL.md",
-              "line": 8
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-diagnose-job/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-diagnose-job/SKILL.md",
-              "line": 46
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-diagnose-job/SKILL.md",
-              "line": 47
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -792,65 +603,9 @@
           "score": 44,
           "risk": 56,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 6
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 8
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 88
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 102
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 113
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 125
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 126
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 131
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 164
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 177
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-fed-stats/SKILL.md",
-              "line": 186
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "SC2",
@@ -885,7 +640,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, shell.",
               "file": "skills/nvflare-fed-stats/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -897,20 +652,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-orient/SKILL.md",
-              "line": 6
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-orient/SKILL.md",
-              "line": 8
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -919,35 +663,24 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-shared/SKILL.md",
-              "line": 6
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nvflare-shared/SKILL.md",
-              "line": 8
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         }
       ]
     }
   ],
-  "score": 44,
+  "score": 40,
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-01T07:21:01Z"
+      "checkedAt": "2026-12-16T03:02:22Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
