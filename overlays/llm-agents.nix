@@ -75,12 +75,21 @@ final: prev: {
     # https://github.com/asheshgoplani/agent-deck/discussions/2941.
     # Drop the patch once that pull request is merged and released.
     #
+    # agent-deck-home-tests.patch makes nine of that pull request's tests
+    # skip in the linux sandbox, where / is owned by the overflow uid
+    # 65534 and agent-deck refuses every AGENT_DECK_HOME below it. Drop
+    # it once the pull request's tests pass there.
+    #
     # builtins.path for the same reason as codex's patch above.
     agent-deck = prev.llm-agents.agent-deck.overrideAttrs (old: {
       patches = (old.patches or [ ]) ++ [
         (builtins.path {
           path = ./agent-deck-home.patch;
           name = "agent-deck-home.patch";
+        })
+        (builtins.path {
+          path = ./agent-deck-home-tests.patch;
+          name = "agent-deck-home-tests.patch";
         })
       ];
 
@@ -102,9 +111,13 @@ final: prev: {
             XDG_STATE_HOME=$xdg/state "$@" \
             $out/bin/agent-deck --help < /dev/null | grep 'Config file:'
         }
-        with_home=$(config_file AGENT_DECK_HOME=$deck_home)
+        # In the linux sandbox / is owned by the overflow uid 65534, so
+        # agent-deck refuses every AGENT_DECK_HOME there, naming it. That
+        # refusal also shows the binary reads the variable.
+        with_home=$(config_file AGENT_DECK_HOME=$deck_home 2>&1) || true
         without_home=$(config_file)
-        if [[ $with_home != *" $deck_home/config.toml" ]]; then
+        refused="AGENT_DECK_HOME $deck_home: directory / is owned by uid 65534,"
+        if [[ $with_home != *" $deck_home/config.toml" && $with_home != *"$refused"* ]]; then
           echo "agent-deck did not read its config from AGENT_DECK_HOME:" >&2
           echo "$with_home" >&2
           exit 1
