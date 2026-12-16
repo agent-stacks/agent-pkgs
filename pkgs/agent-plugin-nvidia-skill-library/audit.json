@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "nvidia-skill-library",
-      "dir": "/nix/store/mib2v9gpcqncqmis08nma50dd2dly2yp-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-15.g350d0d1/share/agent-plugins/nvidia-skill-library",
+      "dir": "/nix/store/as856zaql1hw6ha2ira923226bpa4lvm-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-15.gc5b21e5/share/agent-plugins/nvidia-skill-library",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -1912,7 +1912,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 98.3,
+          "coverage": 94.9,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -1980,6 +1980,11 @@
               "line": 159
             },
             {
+              "reason": "runtime_limit",
+              "path": "skills/bionemo-codonfm-embed/evals/files/codonfm_source.zip!/requirements.txt",
+              "line": 0
+            },
+            {
               "reason": "static_parse_limit",
               "path": "skills/bionemo-codonfm-embed/evals/files/sequences_edge_cases.csv",
               "line": 0
@@ -1992,13 +1997,6 @@
               "message": "Known Vulnerable Dependency: torch==2.5.1 — 23 advisory(ies): CVE-2025-2953 (PyTorch susceptible to local Denial of Service); CVE-2025-32434 (PyTorch: `torch.load` with `weights_only=True` leads to remote code execution); CVE-2026-24747 (PyTorch Vulnerable to Remote Code Execution via Untrusted Checkpoint Files) +20 more",
               "file": "skills/bionemo-codonfm-embed/evals/files/codonfm_source.zip!/requirements.txt",
               "line": 5
-            },
-            {
-              "id": "SC4",
-              "severity": "CRITICAL",
-              "message": "Known Vulnerable Dependency: transformers==4.54.1 — 18 advisory(ies): CVE-2026-4372 (HuggingFace transformers vulnerable to remote code execution); CVE-2026-1839 (HuggingFace Transformers allows for arbitrary code execution in the `Trainer` cl); CVE-2026-5241 (huggingface/transformers: Arbitrary Code Execution During Model Initialization i) +15 more",
-              "file": "skills/bionemo-codonfm-embed/evals/files/codonfm_source.zip!/requirements.txt",
-              "line": 29
             },
             {
               "id": "TM2",
@@ -2043,6 +2041,27 @@
               "line": 27
             },
             {
+              "id": "SC4",
+              "severity": "HIGH",
+              "message": "Known Vulnerable Dependency: transformers==4.54.1 — 18 advisory(ies): CVE-2026-4372 (HuggingFace transformers vulnerable to remote code execution); CVE-2026-1839 (HuggingFace Transformers allows for arbitrary code execution in the `Trainer` cl); CVE-2026-5241 (huggingface/transformers: Arbitrary Code Execution During Model Initialization i) +15 more",
+              "file": "skills/bionemo-codonfm-embed/evals/files/codonfm_source.zip!/requirements.txt",
+              "line": 29
+            },
+            {
+              "id": "SC4",
+              "severity": "HIGH",
+              "message": "Known Vulnerable Dependency: datasets==4.0.0 — 2 advisory(ies): GHSA-379c-qx7v-6h59; PYSEC-2026-3716",
+              "file": "skills/bionemo-codonfm-embed/evals/files/codonfm_source.zip!/requirements.txt",
+              "line": 37
+            },
+            {
+              "id": "SC4",
+              "severity": "HIGH",
+              "message": "Known Vulnerable Dependency: biopython==1.85 — 2 advisory(ies): GHSA-x3vf-39hj-gxr4; PYSEC-2026-1221",
+              "file": "skills/bionemo-codonfm-embed/evals/files/codonfm_source.zip!/requirements.txt",
+              "line": 40
+            },
+            {
               "id": "PE5",
               "severity": "HIGH",
               "message": "Privileged Container / Container Escape",
@@ -2069,20 +2088,6 @@
               "message": "Known Vulnerable Dependency: python-dotenv==1.0.1 — 2 advisory(ies): CVE-2026-28684 (python-dotenv: Symlink following in set_key allows arbitrary file overwrite via ); CVE-2026-28684 (python-dotenv reads key-value pairs from a .env file and can set them as environ)",
               "file": "skills/bionemo-codonfm-embed/evals/files/codonfm_source.zip!/requirements.txt",
               "line": 28
-            },
-            {
-              "id": "SC4",
-              "severity": "MEDIUM",
-              "message": "Known Vulnerable Dependency: datasets==4.0.0 — 2 advisory(ies): CVE-2026-66007 (Hugging Face Datasets folder-based builders allow path traversal through file_na); CVE-2026-66007 (Datasets through 5.0.0, fixed in commit f989ef9, contains a path traversal vulne)",
-              "file": "skills/bionemo-codonfm-embed/evals/files/codonfm_source.zip!/requirements.txt",
-              "line": 37
-            },
-            {
-              "id": "SC4",
-              "severity": "MEDIUM",
-              "message": "Known Vulnerable Dependency: biopython==1.85 — 2 advisory(ies): CVE-2025-68463 (Biopython is vulnerable to doctype XML external entity (XXE) injection through B); CVE-2025-68463 (Biopython is vulnerable to doctype XML external entity (XXE) injection through B)",
-              "file": "skills/bionemo-codonfm-embed/evals/files/codonfm_source.zip!/requirements.txt",
-              "line": 40
             },
             {
               "id": "RP1",
@@ -37860,8 +37865,8 @@
         },
         {
           "path": "skills/rtx-remix-modding",
-          "score": 93,
-          "risk": 7,
+          "score": 87,
+          "risk": 13,
           "status": "safe",
           "partial": false,
           "coverage": 100,
@@ -37871,8 +37876,57 @@
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
+              "file": "skills/rtx-remix-modding/BENCHMARK.md",
+              "line": 205
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/rtx-remix-modding/SKILL.md",
+              "line": 150
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/rtx-remix-modding/evals/evals.json",
+              "line": 220
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/rtx-remix-modding/references/code-mode.md",
+              "line": 531
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/rtx-remix-modding/references/tool-mode.md",
+              "line": 137
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
               "file": "skills/rtx-remix-modding/evals/EVAL.md",
               "line": 26
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/rtx-remix-modding/evals/EVAL.md",
+              "line": 58
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/rtx-remix-modding/evals/EVAL.md",
+              "line": 59
             }
           ],
           "suppressed": []
@@ -53912,7 +53966,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T01:33:02Z"
+      "checkedAt": "2026-12-16T06:00:52Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
