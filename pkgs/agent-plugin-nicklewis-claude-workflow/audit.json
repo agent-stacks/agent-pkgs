@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "nicklewis-claude-workflow",
-      "dir": "/nix/store/vx8fq6i1969c8fxqz5ab0b3syd9l8fk1-agent-plugin-nicklewis-claude-workflow-0.0.0-unstable.2026-10-01.g9596b2e/share/agent-plugins/nicklewis-claude-workflow",
+      "dir": "/nix/store/fg6qq74lm5han9fwmqb77xrkmbynnp43-agent-plugin-nicklewis-claude-workflow-0.0.0-unstable.2026-10-01.g9596b2e/share/agent-plugins/nicklewis-claude-workflow",
       "spec": "1.1.0",
-      "score": 93,
+      "score": 90,
       "status": "incomplete",
       "coverage": {
         "scanned": [
@@ -31,13 +31,20 @@
       "components": [
         {
           "path": "skills/acceptance-pass",
-          "score": 93,
-          "risk": 7,
+          "score": 90,
+          "risk": 10,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
           "findings": [
+            {
+              "id": "TR2",
+              "severity": "MEDIUM",
+              "message": "Shadow Command Trigger",
+              "file": "skills/acceptance-pass/SKILL.md",
+              "line": 1
+            },
             {
               "id": "TR2",
               "severity": "MEDIUM",
@@ -50,11 +57,11 @@
         },
         {
           "path": "skills/pr-audit",
-          "score": 94,
-          "risk": 6,
+          "score": 100,
+          "risk": 0,
           "status": "incomplete",
           "partial": true,
-          "coverage": 80,
+          "coverage": 60,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -93,35 +100,35 @@
             },
             {
               "reason": "static_parse_limit",
+              "path": "skills/pr-audit/tracker/FORMAT.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
               "path": "skills/pr-audit/tracker/index.html",
               "line": 0
             }
           ],
-          "findings": [
+          "findings": [],
+          "suppressed": [
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
               "file": "skills/pr-audit/SKILL.md",
-              "line": 149
+              "line": 409,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
-          ],
-          "suppressed": []
+          ]
         },
         {
           "path": "skills/pr-overview-doc",
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/pr-overview-doc/SKILL.md",
-              "line": 9
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -130,35 +137,24 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/write-ticket/SKILL.md",
-              "line": 82
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/write-ticket/SKILL.md",
-              "line": 134
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         }
       ]
     }
   ],
-  "score": 93,
+  "score": 90,
   "status": "incomplete",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T19:28:03Z"
+      "checkedAt": "2026-12-15T23:09:34Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

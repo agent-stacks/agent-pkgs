@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "sound-studio-skills",
-      "dir": "/nix/store/3n2aydhp1syk9ybbfbj8sal0vkv3ivmh-agent-plugin-sound-studio-skills-0.0.0-unstable.2026-12-14.gb9674d9/share/agent-plugins/sound-studio-skills",
+      "dir": "/nix/store/3s1lg9rzq49y8prfi4l9j238fj85q904-agent-plugin-sound-studio-skills-0.0.0-unstable.2026-12-13.gbd5d426/share/agent-plugins/sound-studio-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -32,7 +32,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 92.6,
+          "coverage": 97.1,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -111,27 +111,12 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/sound-studio/scripts/sound.py",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/sound-studio/scripts/studio/sampler.py",
+              "path": "skills/sound-studio/scripts/studio/align.py",
               "line": 0
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/sound-studio/scripts/studio/sources/net.py",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/sound-studio/scripts/test/test_engine.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/sound-studio/scripts/test/test_mix_deliver.py",
+              "path": "skills/sound-studio/scripts/studio/libs.py",
               "line": 0
             }
           ],
@@ -228,6 +213,34 @@
               "line": 67
             },
             {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'cmd' from os.environ.get (line 64, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/sound-studio/scripts/studio/ff.py",
+              "line": 67
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'part' from os.environ.get (line 572, credential/environment) → open (file write)",
+              "file": "skills/sound-studio/scripts/studio/libs.py",
+              "line": 287
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'part' from os.environ.get (line 384, credential/environment) → open (file write)",
+              "file": "skills/sound-studio/scripts/studio/libs.py",
+              "line": 385
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'target' from os.environ.get (line 619, credential/environment) → open (file write)",
+              "file": "skills/sound-studio/scripts/studio/libs.py",
+              "line": 622
+            },
+            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
@@ -316,7 +329,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network, shell.",
               "file": "skills/sound-studio/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -330,11 +343,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-13T17:07:51Z"
+      "checkedAt": "2026-12-15T23:02:50Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

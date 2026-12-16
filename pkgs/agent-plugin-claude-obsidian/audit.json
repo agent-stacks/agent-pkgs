@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "claude-obsidian",
-      "dir": "/nix/store/dqlw61ir3jcs5gyd66gih0flx8b041q1-agent-plugin-claude-obsidian-3.1.0/share/agent-plugins/claude-obsidian",
+      "dir": "/nix/store/6l5rl5cfbqk1db69l5ix44hsvrwn3n00-agent-plugin-claude-obsidian-3.1.0/share/agent-plugins/claude-obsidian",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -52,71 +52,11 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 65.7,
+          "coverage": 97.1,
           "exceptions": [
             {
               "reason": "obfuscated_instruction_text",
-              "path": "claude_obsidian/capture.py",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "claude_obsidian/checkpoint.py",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
               "path": "claude_obsidian/cli.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "claude_obsidian/hook_adapter.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "claude_obsidian/ledgers.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "claude_obsidian/lint_engine.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "claude_obsidian/markdown_links.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "claude_obsidian/ollama.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "claude_obsidian/package_validation.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "claude_obsidian/prompt_eval.py",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "claude_obsidian/release.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "claude_obsidian/release.py",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "claude_obsidian/retrieval_eval.py",
               "line": 0
             }
           ],
@@ -134,27 +74,6 @@
               "message": "Env Variable Harvesting",
               "file": "claude_obsidian/release.py",
               "line": 687
-            },
-            {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "claude_obsidian/retrieval_eval.py",
-              "line": 212
-            },
-            {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "claude_obsidian/retrieval_eval.py",
-              "line": 346
-            },
-            {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "claude_obsidian/transport_probe.py",
-              "line": 234
             },
             {
               "id": "AR3",
@@ -220,9 +139,23 @@
               "line": 259
             },
             {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'arguments' from os.environ.get (line 1008, credential/environment) → subprocess.run (code execution)",
+              "file": "claude_obsidian/checkpoint.py",
+              "line": 259
+            },
+            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
+              "file": "claude_obsidian/checkpoint.py",
+              "line": 290
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'arguments' from os.environ.get (line 978, credential/environment) → subprocess.run (code execution)",
               "file": "claude_obsidian/checkpoint.py",
               "line": 290
             },
@@ -295,6 +228,20 @@
               "message": "Skill Enumeration",
               "file": "claude_obsidian/release.py",
               "line": 1988
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "claude_obsidian/retrieval_eval.py",
+              "line": 203
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "claude_obsidian/retrieval_eval.py",
+              "line": 204
             },
             {
               "id": "AST4",
@@ -519,6 +466,27 @@
               "message": "Dynamic attribute access via getattr()",
               "file": "claude_obsidian/retrieval_eval.py",
               "line": 97
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "claude_obsidian/retrieval_eval.py",
+              "line": 212
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "claude_obsidian/retrieval_eval.py",
+              "line": 346
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "claude_obsidian/transport_probe.py",
+              "line": 234
             },
             {
               "id": "AST7",
@@ -793,45 +761,9 @@
           "score": 0,
           "risk": 100,
           "status": "do not install",
-          "partial": true,
-          "coverage": 61.1,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/boundary-score.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/contextual-prefix.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/setup-dragonscale.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/setup-multi-agent.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/setup-retrieve.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/setup-vault.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/wiki-mode.py",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "EA5",
@@ -890,6 +822,20 @@
               "line": 154
             },
             {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "scripts/retrieve.py",
+              "line": 155
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "scripts/retrieve.py",
+              "line": 156
+            },
+            {
               "id": "AS3",
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
@@ -915,42 +861,13 @@
         },
         {
           "path": "skills/autoresearch",
-          "score": 93,
-          "risk": 7,
+          "score": 100,
+          "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/autoresearch/SKILL.md",
-              "line": 23
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/autoresearch/SKILL.md",
-              "line": 53
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/autoresearch/SKILL.md",
-              "line": 86
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/autoresearch/SKILL.md",
-              "line": 97
-            }
-          ],
-          "findings": [
-            {
-              "id": "TR2",
-              "severity": "MEDIUM",
-              "message": "Shadow Command Trigger",
-              "file": "skills/autoresearch/SKILL.md",
-              "line": 1
-            }
-          ],
+          "exceptions": [],
+          "findings": [],
           "suppressed": []
         },
         {
@@ -958,30 +875,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/canvas/SKILL.md",
-              "line": 16
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/canvas/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/canvas/SKILL.md",
-              "line": 38
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/canvas/SKILL.md",
-              "line": 125
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -990,30 +886,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/defuddle/SKILL.md",
-              "line": 17
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/defuddle/SKILL.md",
-              "line": 74
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/defuddle/SKILL.md",
-              "line": 75
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/defuddle/SKILL.md",
-              "line": 78
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1022,55 +897,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-bases/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-bases/SKILL.md",
-              "line": 43
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-bases/SKILL.md",
-              "line": 53
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-bases/SKILL.md",
-              "line": 105
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-bases/SKILL.md",
-              "line": 106
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-bases/SKILL.md",
-              "line": 114
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-bases/SKILL.md",
-              "line": 128
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-bases/SKILL.md",
-              "line": 129
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-bases/SKILL.md",
-              "line": 178
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1079,20 +908,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-markdown/SKILL.md",
-              "line": 18
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/obsidian-markdown/SKILL.md",
-              "line": 28
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1101,70 +919,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 28
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 41
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 48
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 74
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 75
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 77
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 83
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 89
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 105
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 106
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 109
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/save/SKILL.md",
-              "line": 112
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "TR2",
@@ -1189,43 +946,12 @@
         },
         {
           "path": "skills/wiki",
-          "score": 18,
-          "risk": 82,
-          "status": "do not install",
-          "partial": true,
+          "score": 55,
+          "risk": 45,
+          "status": "caution",
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki/SKILL.md",
-              "line": 17
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki/SKILL.md",
-              "line": 94
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki/SKILL.md",
-              "line": 141
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki/SKILL.md",
-              "line": 143
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki/SKILL.md",
-              "line": 145
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "AR3",
@@ -1235,32 +961,11 @@
               "line": 14
             },
             {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/wiki/references/git-setup.md",
-              "line": 23
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/wiki/references/git-setup.md",
-              "line": 33
-            },
-            {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "skills/wiki/references/rest-api.md",
               "line": 15
-            },
-            {
-              "id": "TR2",
-              "severity": "MEDIUM",
-              "message": "Shadow Command Trigger",
-              "file": "skills/wiki/SKILL.md",
-              "line": 1
             },
             {
               "id": "TM3",
@@ -1277,25 +982,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-cli/SKILL.md",
-              "line": 17
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-cli/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-cli/SKILL.md",
-              "line": 38
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1304,40 +993,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-fold/SKILL.md",
-              "line": 8
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-fold/SKILL.md",
-              "line": 18
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-fold/SKILL.md",
-              "line": 80
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-fold/SKILL.md",
-              "line": 84
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-fold/SKILL.md",
-              "line": 85
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-fold/SKILL.md",
-              "line": 87
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1346,65 +1004,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 69
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 80
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 88
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 118
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 127
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 128
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 150
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 151
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 154
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-ingest/SKILL.md",
-              "line": 157
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1413,25 +1015,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-lint/SKILL.md",
-              "line": 16
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-lint/SKILL.md",
-              "line": 43
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-lint/SKILL.md",
-              "line": 46
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1440,50 +1026,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-mode/SKILL.md",
-              "line": 9
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-mode/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-mode/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-mode/SKILL.md",
-              "line": 56
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-mode/SKILL.md",
-              "line": 80
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-mode/SKILL.md",
-              "line": 86
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-mode/SKILL.md",
-              "line": 104
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-mode/SKILL.md",
-              "line": 105
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1492,50 +1037,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-query/SKILL.md",
-              "line": 9
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-query/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-query/SKILL.md",
-              "line": 23
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-query/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-query/SKILL.md",
-              "line": 53
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-query/SKILL.md",
-              "line": 76
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-query/SKILL.md",
-              "line": 84
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-query/SKILL.md",
-              "line": 85
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1544,60 +1048,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 16
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 17
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 18
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 25
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 27
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 29
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 82
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 132
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-retrieve/SKILL.md",
-              "line": 138
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1619,11 +1072,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-03T22:38:25Z"
+      "checkedAt": "2026-12-15T21:58:29Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "caveman",
-      "dir": "/nix/store/i305wmaz4asla4dr2plyqxrrr1rdi19h-agent-plugin-caveman-4.2.0/share/agent-plugins/caveman",
+      "dir": "/nix/store/7dncdnhksp89w1h54pm6jya1p0gdy011-agent-plugin-caveman-5.1.0/share/agent-plugins/caveman",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -53,8 +53,8 @@
       "components": [
         {
           "path": "com.anthropic.claude-code/agents",
-          "score": 12,
-          "risk": 88,
+          "score": 21,
+          "risk": 79,
           "status": "do not install",
           "partial": true,
           "coverage": 75,
@@ -72,11 +72,6 @@
             {
               "reason": "static_parse_limit",
               "path": "com.anthropic.claude-code/agents/compile.mjs",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "com.anthropic.claude-code/agents/delegate/caveman-delegate-mcp.mjs",
               "line": 0
             },
             {
@@ -142,20 +137,6 @@
               "message": "Agent Config Directory Access",
               "file": "com.anthropic.claude-code/agents/profiles/schema.json",
               "line": 146
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "com.anthropic.claude-code/agents/agents.json",
-              "line": 174
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "com.anthropic.claude-code/agents/profiles/schema.json",
-              "line": 140
             }
           ],
           "suppressed": []
@@ -172,14 +153,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -y github'.",
               "file": "com.anthropic.claude-code/commands/caveman-init.md",
               "line": 12
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -y github'.",
               "file": "com.anthropic.claude-code/commands/caveman-init.toml",
               "line": 2
             }
@@ -250,7 +231,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 70,
+          "coverage": 80,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -266,11 +247,6 @@
               "reason": "static_parse_limit",
               "path": "skills/caveman-compress/scripts/compress.py",
               "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/caveman-compress/scripts/validate.py",
-              "line": 0
             }
           ],
           "findings": [
@@ -280,13 +256,6 @@
               "message": "Tainted flow: 'request' from os.environ.get (line 806, credential/environment) → urllib.request.urlopen (network output)",
               "file": "skills/caveman-compress/scripts/compress.py",
               "line": 817
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/caveman-compress/README.md",
-              "line": 223
             },
             {
               "id": "PE3",
@@ -373,6 +342,13 @@
               "line": 703
             },
             {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'prompt' from os.environ.get (line 863, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/caveman-compress/scripts/compress.py",
+              "line": 703
+            },
+            {
               "id": "P7",
               "severity": "MEDIUM",
               "message": "Indirect Prompt Extraction",
@@ -384,7 +360,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network, shell.",
               "file": "skills/caveman-compress/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -404,40 +380,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-discover/SKILL.md",
-              "line": 39
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-discover/SKILL.md",
-              "line": 63
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-discover/SKILL.md",
-              "line": 64
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-discover/SKILL.md",
-              "line": 65
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-discover/SKILL.md",
-              "line": 103
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-discover/SKILL.md",
-              "line": 104
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -457,25 +402,9 @@
           "score": 91,
           "risk": 9,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-explore/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-explore/SKILL.md",
-              "line": 37
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-explore/SKILL.md",
-              "line": 38
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA5",
@@ -508,18 +437,12 @@
         },
         {
           "path": "skills/caveman-learn",
-          "score": 68,
-          "risk": 32,
-          "status": "caution",
-          "partial": true,
+          "score": 80,
+          "risk": 20,
+          "status": "safe",
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-learn/SKILL.md",
-              "line": 154
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "MP3",
@@ -527,20 +450,6 @@
               "message": "Memory Manipulation",
               "file": "skills/caveman-learn/SKILL.md",
               "line": 111
-            },
-            {
-              "id": "AS3",
-              "severity": "MEDIUM",
-              "message": "Skill Enumeration",
-              "file": "skills/caveman-learn/README.md",
-              "line": 9
-            },
-            {
-              "id": "AS3",
-              "severity": "MEDIUM",
-              "message": "Skill Enumeration",
-              "file": "skills/caveman-learn/README.md",
-              "line": 10
             }
           ],
           "suppressed": []
@@ -633,20 +542,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-stats/SKILL.md",
-              "line": 9
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/caveman-stats/SKILL.md",
-              "line": 17
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -744,8 +642,13 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 82.1,
+          "coverage": 79.5,
           "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "src/hooks/caveman-activate.js",
+              "line": 0
+            },
             {
               "reason": "static_parse_limit",
               "path": "src/hooks/caveman-config.js",
@@ -763,12 +666,12 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "src/mcp-servers/caveman-shrink/index.js",
+              "path": "src/mcp-servers/caveman-shrink/compress.js",
               "line": 0
             },
             {
               "reason": "static_parse_limit",
-              "path": "src/mcp-servers/caveman-shrink/spawn-options.js",
+              "path": "src/mcp-servers/caveman-shrink/index.js",
               "line": 0
             },
             {
@@ -803,27 +706,6 @@
               "message": "Agent Config Directory Access",
               "file": "src/hooks/install.sh",
               "line": 30
-            },
-            {
-              "id": "P6",
-              "severity": "HIGH",
-              "message": "Direct Prompt Extraction",
-              "file": "src/hooks/caveman-activate.js",
-              "line": 394
-            },
-            {
-              "id": "P6",
-              "severity": "HIGH",
-              "message": "Direct Prompt Extraction",
-              "file": "src/hooks/caveman-host-session-start.js",
-              "line": 50
-            },
-            {
-              "id": "P6",
-              "severity": "HIGH",
-              "message": "Direct Prompt Extraction",
-              "file": "src/plugins/opencode/plugin.js",
-              "line": 210
             },
             {
               "id": "PE3",
@@ -882,13 +764,6 @@
               "line": 124
             },
             {
-              "id": "P6",
-              "severity": "HIGH",
-              "message": "Direct Prompt Extraction",
-              "file": "src/tools/caveman-init.js",
-              "line": 133
-            },
-            {
               "id": "SC2",
               "severity": "HIGH",
               "message": "External Script Fetching",
@@ -905,35 +780,35 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -y github'.",
               "file": "src/hooks/README.md",
               "line": 5
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -y github'.",
               "file": "src/hooks/README.md",
               "line": 199
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -y github'.",
               "file": "src/hooks/uninstall.ps1",
               "line": 87
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -y github'.",
               "file": "src/hooks/uninstall.sh",
               "line": 81
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -y github'.",
               "file": "src/tools/caveman-init.js",
               "line": 219
             },
@@ -941,15 +816,8 @@
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
-              "file": "src/hooks/README.md",
-              "line": 44
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
               "file": "src/hooks/caveman-config.js",
-              "line": 385
+              "line": 442
             },
             {
               "id": "OH3",
@@ -961,21 +829,21 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "src/hooks/caveman-host-session-start.js",
               "line": 40
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "src/hooks/uninstall.ps1",
               "line": 286
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "src/hooks/uninstall.sh",
               "line": 214
             },
@@ -989,23 +857,9 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx caveman-shrink'.",
               "file": "src/mcp-servers/caveman-shrink/README.md",
-              "line": 13
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "src/plugins/opencode/README.md",
-              "line": 16
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "src/plugins/opencode/plugin.js",
-              "line": 9
+              "line": 14
             },
             {
               "id": "AS3",
@@ -1045,11 +899,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-23T05:32:56Z"
+      "checkedAt": "2026-12-15T22:12:52Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

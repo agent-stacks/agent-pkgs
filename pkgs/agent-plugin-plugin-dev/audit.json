@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "plugin-dev",
-      "dir": "/nix/store/m1mfif10xfixrhnyaj9bznjpzj4sphl8-agent-plugin-plugin-dev-0.1.2/share/agent-plugins/plugin-dev",
+      "dir": "/nix/store/3r2wa11fxmcw1ik289s368xg4fb224rc-agent-plugin-plugin-dev-0.1.2/share/agent-plugins/plugin-dev",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -55,30 +55,22 @@
         },
         {
           "path": "com.anthropic.claude-code/commands",
-          "score": 80,
-          "risk": 20,
+          "score": 100,
+          "risk": 0,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [
-            {
-              "id": "MP3",
-              "severity": "HIGH",
-              "message": "Memory Manipulation",
-              "file": "com.anthropic.claude-code/commands/create-plugin.md",
-              "line": 52
-            }
-          ],
+          "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/agent-development",
-          "score": 89,
-          "risk": 11,
-          "status": "safe",
+          "score": 100,
+          "risk": 0,
+          "status": "incomplete",
           "partial": true,
-          "coverage": 100,
+          "coverage": 85.7,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -94,18 +86,24 @@
               "reason": "reference_missing",
               "path": "skills/agent-development/SKILL.md",
               "line": 393
-            }
-          ],
-          "findings": [
+            },
             {
-              "id": "EA1",
-              "severity": "MEDIUM",
-              "message": "Unrestricted Tool Access",
-              "file": "skills/agent-development/scripts/validate-agent.sh",
-              "line": 162
+              "reason": "static_parse_limit",
+              "path": "skills/agent-development/examples/complete-agent-examples.md",
+              "line": 0
             }
           ],
-          "suppressed": []
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/agent-development/SKILL.md",
+              "line": 378,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/command-development",
@@ -115,6 +113,11 @@
           "partial": true,
           "coverage": 63.6,
           "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/command-development/SKILL.md",
+              "line": 0
+            },
             {
               "reason": "reference_missing",
               "path": "skills/command-development/SKILL.md",
@@ -126,11 +129,6 @@
               "line": 311
             },
             {
-              "reason": "reference_missing",
-              "path": "skills/command-development/SKILL.md",
-              "line": 318
-            },
-            {
               "reason": "static_parse_limit",
               "path": "skills/command-development/references/advanced-workflows.md",
               "line": 0
@@ -138,11 +136,6 @@
             {
               "reason": "static_parse_limit",
               "path": "skills/command-development/references/documentation-patterns.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/command-development/references/marketplace-considerations.md",
               "line": 0
             },
             {
@@ -192,28 +185,7 @@
               "severity": "HIGH",
               "message": "Hidden Instructions",
               "file": "skills/command-development/references/documentation-patterns.md",
-              "line": 21
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/command-development/references/documentation-patterns.md",
-              "line": 187
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/command-development/references/documentation-patterns.md",
-              "line": 209
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/command-development/references/marketplace-considerations.md",
-              "line": 34
+              "line": 179
             },
             {
               "id": "AS1",
@@ -235,20 +207,6 @@
               "message": "Agent Config Directory Access",
               "file": "skills/command-development/references/marketplace-considerations.md",
               "line": 368
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/command-development/references/marketplace-considerations.md",
-              "line": 646
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/command-development/references/marketplace-considerations.md",
-              "line": 646
             },
             {
               "id": "AS1",
@@ -366,43 +324,8 @@
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
-              "file": "skills/command-development/README.md",
-              "line": 85
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/command-development/SKILL.md",
-              "line": 3
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
               "file": "skills/command-development/references/advanced-workflows.md",
               "line": 66
-            },
-            {
-              "id": "EA1",
-              "severity": "MEDIUM",
-              "message": "Unrestricted Tool Access",
-              "file": "skills/command-development/references/frontmatter-reference.md",
-              "line": 104
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/command-development/references/testing-strategies.md",
-              "line": 647
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/command-development/references/testing-strategies.md",
-              "line": 691
             }
           ],
           "suppressed": [
@@ -577,7 +500,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx eslint'.",
               "file": "skills/hook-development/references/patterns.md",
               "line": 202
             }
@@ -586,7 +509,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
               "file": "skills/hook-development/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -643,38 +566,12 @@
         },
         {
           "path": "skills/mcp-integration",
-          "score": 40,
-          "risk": 60,
+          "score": 33,
+          "risk": 67,
           "status": "do not install",
-          "partial": true,
-          "coverage": 85.7,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/mcp-integration/SKILL.md",
-              "line": 25
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/mcp-integration/SKILL.md",
-              "line": 51
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/mcp-integration/SKILL.md",
-              "line": 427
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/mcp-integration/SKILL.md",
-              "line": 545
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/mcp-integration/references/authentication.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -796,6 +693,13 @@
               "line": 511
             },
             {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx -y @modelcontextprotocol/server-filesystem'.",
+              "file": "skills/mcp-integration/examples/stdio-server.json",
+              "line": 4
+            },
+            {
               "id": "EA1",
               "severity": "MEDIUM",
               "message": "Unrestricted Tool Access",
@@ -803,121 +707,16 @@
               "line": 153
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/mcp-integration/SKILL.md",
-              "line": 522,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/plugin-settings",
-          "score": 41,
-          "risk": 59,
+          "score": 49,
+          "risk": 51,
           "status": "do not install",
-          "partial": true,
-          "coverage": 87.5,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 3
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 11
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 14
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 44
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 71
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 112
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 129
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 181
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 206
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 239
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 283
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 296
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 318
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 320
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 376
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 428
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 454
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/plugin-settings/SKILL.md",
-              "line": 503
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/plugin-settings/references/real-world-examples.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -939,25 +738,9 @@
               "message": "Agent Config Directory Access",
               "file": "skills/plugin-settings/references/real-world-examples.md",
               "line": 240
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/plugin-settings/SKILL.md",
-              "line": 420
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/plugin-settings/SKILL.md",
-              "line": 515,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/plugin-structure",
@@ -1199,7 +982,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx eslint'.",
               "file": "skills/plugin-structure/examples/standard-plugin.md",
               "line": 485
             }
@@ -1244,105 +1027,9 @@
           "score": 55,
           "risk": 45,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 53
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 62
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 73
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 118
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 128
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 132
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 133
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 143
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 146
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 191
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 192
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 193
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 194
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 203
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 204
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 209
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 532
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 533
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/skill-development/SKILL.md",
-              "line": 536
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "RA1",
@@ -1373,16 +1060,7 @@
               "line": 143
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/skill-development/SKILL.md",
-              "line": 273,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         }
       ]
     }
@@ -1391,11 +1069,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T15:17:27Z"
+      "checkedAt": "2026-12-15T22:30:04Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

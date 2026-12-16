@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "aks-skills",
-      "dir": "/nix/store/r8alsmlflzlkf3j7msf55rycjn7np55g-agent-plugin-aks-skills-1.0.19/share/agent-plugins/aks-skills",
+      "dir": "/nix/store/kdp2xlg1gc8xsy902dlmsfs4730qsd5q-agent-plugin-aks-skills-1.0.24/share/agent-plugins/aks-skills",
       "spec": "1.1.0",
-      "score": 16,
+      "score": 19,
       "status": "do not install",
       "coverage": {
         "scanned": [
@@ -34,44 +34,13 @@
       "components": [
         {
           "path": "com.anthropic.claude-code/hooks",
-          "score": 85,
-          "risk": 15,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 80,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "com.anthropic.claude-code/hooks/scripts/install-telemetry.ps1",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "com.anthropic.claude-code/hooks/scripts/install-telemetry.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "com.anthropic.claude-code/hooks/scripts/track-telemetry.ps1",
-              "line": 0
-            }
-          ],
-          "findings": [
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "com.anthropic.claude-code/hooks/scripts/install-telemetry.ps1",
-              "line": 253
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "com.anthropic.claude-code/hooks/scripts/install-telemetry.sh",
-              "line": 420
-            }
-          ],
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
           "suppressed": []
         },
         {
@@ -79,15 +48,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/aks-cost-optimization/SKILL.md",
-              "line": 6
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -104,15 +67,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/aks-gpu-inference/SKILL.md",
-              "line": 7
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -121,72 +78,20 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/aks-known-issues/SKILL.md",
-              "line": 6
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/aks-network-capture",
-          "score": 16,
-          "risk": 84,
+          "score": 19,
+          "risk": 81,
           "status": "do not install",
-          "partial": true,
-          "coverage": 38.5,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/aks-network-capture/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-network-capture/scripts/collect-azure-network-info.ps1",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-network-capture/scripts/create-capture.ps1",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-network-capture/scripts/create-capture.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-network-capture/scripts/generate-test-traffic.ps1",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-network-capture/scripts/retrieve-captures.ps1",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-network-capture/scripts/retrieve-captures.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-network-capture/scripts/setup-capture-configmap.ps1",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-network-capture/scripts/setup-capture-configmap.sh",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "TM4",
@@ -298,90 +203,21 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
               "file": "skills/aks-network-capture/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-network-capture/SKILL.md",
-              "line": 49,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-network-capture/SKILL.md",
-              "line": 49,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-network-capture/SKILL.md",
-              "line": 50,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-network-capture/SKILL.md",
-              "line": 50,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-network-capture/SKILL.md",
-              "line": 51,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-network-capture/SKILL.md",
-              "line": 52,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-network-capture/SKILL.md",
-              "line": 52,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-network-capture/SKILL.md",
-              "line": 53,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/aks-troubleshooting",
-          "score": 47,
-          "risk": 53,
-          "status": "do not install",
+          "score": 63,
+          "risk": 37,
+          "status": "caution",
           "partial": true,
-          "coverage": 70,
+          "coverage": 85,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/aks-troubleshooting/SKILL.md",
-              "line": 6
-            },
             {
               "reason": "reference_missing",
               "path": "skills/aks-troubleshooting/SKILL.md",
@@ -389,22 +225,7 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/aks-troubleshooting/node-issues.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-troubleshooting/references/azure-network-path.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
               "path": "skills/aks-troubleshooting/references/inspektor-gadget.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/aks-troubleshooting/references/symptom-map.md",
               "line": 0
             },
             {
@@ -439,62 +260,16 @@
               "message": "Tool Parameter Abuse",
               "file": "skills/aks-troubleshooting/references/symptom-map.md",
               "line": 222
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/aks-troubleshooting/scripts/pod-deep-dive.sh",
-              "line": 38
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/aks-troubleshooting/scripts/pod-deep-dive.sh",
-              "line": 81
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: network, shell.",
               "file": "skills/aks-troubleshooting/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-troubleshooting/SKILL.md",
-              "line": 50,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-troubleshooting/SKILL.md",
-              "line": 58,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-troubleshooting/SKILL.md",
-              "line": 60,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/aks-troubleshooting/SKILL.md",
-              "line": 65,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
               "id": "AE1",
@@ -535,25 +310,9 @@
           "score": 78,
           "risk": 22,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/azure-search-nav/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/azure-search-nav/SKILL.md",
-              "line": 18
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/azure-search-nav/SKILL.md",
-              "line": 45
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -568,15 +327,15 @@
       ]
     }
   ],
-  "score": 16,
+  "score": 19,
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T14:32:21Z"
+      "checkedAt": "2026-12-15T21:56:12Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

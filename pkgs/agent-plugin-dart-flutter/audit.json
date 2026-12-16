@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "dart-flutter",
-      "dir": "/nix/store/1g28hm94hrf4cajirs2325w919zy3kb1-agent-plugin-dart-flutter-1.0.7/share/agent-plugins/dart-flutter",
+      "dir": "/nix/store/bg9bcd86iksddf3dak2adnljxynhm2pq-agent-plugin-dart-flutter-1.0.7/share/agent-plugins/dart-flutter",
       "spec": "1.1.0",
       "score": 68,
       "status": "caution",
@@ -87,33 +87,42 @@
           "path": "skills/code-documentation",
           "score": 100,
           "risk": 0,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 75,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/code-documentation/references/dart.md",
+              "line": 0
+            }
+          ],
           "findings": [],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/code-documentation/SKILL.md",
+              "line": 67,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/code-review",
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/code-review/SKILL.md",
-              "line": 90
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
               "file": "skills/code-review/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -125,25 +134,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-add-unit-test/SKILL.md",
-              "line": 21
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-add-unit-test/SKILL.md",
-              "line": 47
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-add-unit-test/SKILL.md",
-              "line": 97
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -152,130 +145,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 37
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 38
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 39
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 40
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 43
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 72
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 90
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 93
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 94
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 108
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 116
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 117
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 121
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 141
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 169
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 170
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 201
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 205
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 207
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 224
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 226
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 233
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-build-cli-app/SKILL.md",
-              "line": 238
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -283,41 +155,10 @@
           "path": "skills/dart-collect-coverage",
           "score": 92,
           "risk": 8,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 0,
-          "exceptions": [
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/dart-collect-coverage/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-collect-coverage/SKILL.md",
-              "line": 66
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-collect-coverage/SKILL.md",
-              "line": 89
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-collect-coverage/SKILL.md",
-              "line": 97
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-collect-coverage/SKILL.md",
-              "line": 102
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-collect-coverage/SKILL.md",
-              "line": 103
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -334,15 +175,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-fix-runtime-errors/SKILL.md",
-              "line": 27
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -351,60 +186,9 @@
           "score": 92,
           "risk": 8,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 21
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 26
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 37
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 55
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 57
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 58
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 73
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 80
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 103
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-generate-test-mocks/SKILL.md",
-              "line": 113
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "E1",
@@ -472,100 +256,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 25
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 26
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 32
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 42
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 43
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 53
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 55
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 56
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 65
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 68
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 74
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 79
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 81
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 92
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 99
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 101
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-resolve-package-conflicts/SKILL.md",
-              "line": 110
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -574,45 +267,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-run-static-analysis/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-run-static-analysis/SKILL.md",
-              "line": 25
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-run-static-analysis/SKILL.md",
-              "line": 31
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-run-static-analysis/SKILL.md",
-              "line": 34
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-run-static-analysis/SKILL.md",
-              "line": 42
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-run-static-analysis/SKILL.md",
-              "line": 55
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-run-static-analysis/SKILL.md",
-              "line": 62
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -621,185 +278,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 3
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 23
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 39
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 40
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 50
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 51
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 54
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 68
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 83
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 96
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 99
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 144
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 155
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 168
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 176
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 177
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 181
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 183
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 207
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 209
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 252
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 257
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 258
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 259
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 263
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 271
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 305
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 325
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 326
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 350
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 383
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 389
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 393
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-setup-ffi-assets/SKILL.md",
-              "line": 407
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE2",
@@ -826,136 +307,10 @@
           "path": "skills/dart-use-ffigen",
           "score": 92,
           "risk": 8,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 0,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 24
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 25
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 27
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 28
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 81
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 89
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 90
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 94
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 95
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 98
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 104
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 122
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 138
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 143
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 156
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 169
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 170
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 171
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 190
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 204
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 208
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 209
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-ffigen/SKILL.md",
-              "line": 215
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -972,149 +327,14 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 32
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 34
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 35
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 37
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 42
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 69
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 82
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 92
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 152
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 171
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 173
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 180
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 196
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 199
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-path-package/SKILL.md",
-              "line": 200
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/dart-use-pattern-matching",
-          "score": 100,
-          "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 50,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/dart-use-pattern-matching/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-pattern-matching/SKILL.md",
-              "line": 30
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-pattern-matching/SKILL.md",
-              "line": 142
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-pattern-matching/SKILL.md",
-              "line": 143
-            }
-          ],
-          "findings": [],
-          "suppressed": []
-        },
-        {
-          "path": "skills/dart-use-primary-constructors",
-          "score": 100,
-          "risk": 0,
-          "status": "safe",
-          "partial": true,
-          "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-primary-constructors/SKILL.md",
-              "line": 16
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dart-use-primary-constructors/SKILL.md",
-              "line": 53
-            }
-          ],
-          "findings": [],
-          "suppressed": []
-        },
-        {
-          "path": "skills/dart-write-documentation",
           "score": 100,
           "risk": 0,
           "status": "safe",
@@ -1125,84 +345,41 @@
           "suppressed": []
         },
         {
+          "path": "skills/dart-use-primary-constructors",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "skills/dart-write-documentation",
+          "score": 100,
+          "risk": 0,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 0,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/dart-write-documentation/SKILL.md",
+              "line": 0
+            }
+          ],
+          "findings": [],
+          "suppressed": []
+        },
+        {
           "path": "skills/flutter-add-integration-test",
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 27
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 59
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 63
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 65
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 68
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 76
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 84
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 86
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 88
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 93
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 128
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-integration-test/SKILL.md",
-              "line": 136
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1211,20 +388,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-widget-preview/SKILL.md",
-              "line": 37
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-widget-preview/SKILL.md",
-              "line": 45
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1233,35 +399,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-widget-test/SKILL.md",
-              "line": 21
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-widget-test/SKILL.md",
-              "line": 23
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-widget-test/SKILL.md",
-              "line": 45
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-widget-test/SKILL.md",
-              "line": 66
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-add-widget-test/SKILL.md",
-              "line": 118
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1281,30 +421,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-build-responsive-layout/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-build-responsive-layout/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-build-responsive-layout/SKILL.md",
-              "line": 49
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-build-responsive-layout/SKILL.md",
-              "line": 61
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1350,75 +469,9 @@
           "score": 89,
           "risk": 11,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 3
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 35
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 100
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 103
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 104
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 105
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 106
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 110
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 116
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 123
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 129
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 142
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-declarative-routing/SKILL.md",
-              "line": 166
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "RA2",
@@ -1442,60 +495,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 3
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 25
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 27
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 37
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 49
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 56
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 71
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 94
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 106
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-setup-localization/SKILL.md",
-              "line": 177
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1504,35 +506,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-use-http-package/SKILL.md",
-              "line": 29
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-use-http-package/SKILL.md",
-              "line": 31
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-use-http-package/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-use-http-package/SKILL.md",
-              "line": 46
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/flutter-use-http-package/SKILL.md",
-              "line": 71
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1541,35 +517,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/grill-with-docs/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/grill-with-docs/SKILL.md",
-              "line": 52
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/grill-with-docs/SKILL.md",
-              "line": 58
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/grill-with-docs/SKILL.md",
-              "line": 74
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/grill-with-docs/SKILL.md",
-              "line": 76
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1604,15 +554,9 @@
           "score": 68,
           "risk": 32,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/unix-cli-best-practices/SKILL.md",
-              "line": 23
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "TM2",
@@ -1652,11 +596,11 @@
   "status": "caution",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-14T19:56:16Z"
+      "checkedAt": "2026-12-15T22:01:12Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

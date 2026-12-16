@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "posthog-skills",
-      "dir": "/nix/store/fd6l9qcfgqam4bkh04n78m25f8wycn04-agent-plugin-posthog-skills-0.0.0-unstable.2026-12-03.ga80f5e9/share/agent-plugins/posthog-skills",
+      "dir": "/nix/store/qfpqxr344v0hp74b5x4b0ar1frxzzkfj-agent-plugin-posthog-skills-0.0.0-unstable.2026-12-13.gcc3d8ef/share/agent-plugins/posthog-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -70,8 +70,8 @@
         },
         {
           "path": "skills/impersonation-toolkit",
-          "score": 27,
-          "risk": 73,
+          "score": 38,
+          "risk": 62,
           "status": "do not install",
           "partial": true,
           "coverage": 75,
@@ -88,7 +88,7 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/impersonation-toolkit/scripts/redact-test.sh",
+              "path": "skills/impersonation-toolkit/scripts/redact.sh",
               "line": 0
             }
           ],
@@ -131,65 +131,23 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @posthog/wizard'.",
               "file": "skills/impersonation-toolkit/README.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @posthog/wizard'.",
               "file": "skills/impersonation-toolkit/scripts/impersonate-audit.sh",
               "line": 6
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/impersonation-toolkit/README.md",
-              "line": 28
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/impersonation-toolkit/README.md",
-              "line": 101
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/impersonation-toolkit/SKILL.md",
-              "line": 86
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/impersonation-toolkit/SKILL.md",
-              "line": 136
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/impersonation-toolkit/scripts/impersonate-audit.sh",
-              "line": 16
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/impersonation-toolkit/scripts/impersonate-audit.sh",
-              "line": 144
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: network.",
               "file": "skills/impersonation-toolkit/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -209,15 +167,9 @@
           "score": 97,
           "risk": 3,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/inbound-lead/SKILL.md",
-              "line": 30
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA3",
@@ -286,8 +238,13 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 64.7,
+          "coverage": 76.5,
           "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/posthog-customer-deep-dive/README.md",
+              "line": 0
+            },
             {
               "reason": "manifest_parse_error",
               "path": "skills/posthog-customer-deep-dive/SKILL.md",
@@ -311,21 +268,6 @@
             {
               "reason": "static_parse_limit",
               "path": "skills/posthog-customer-deep-dive/references/queries-account.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/posthog-customer-deep-dive/references/queries-products.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/posthog-customer-deep-dive/scripts/phq.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/posthog-customer-deep-dive/scripts/site-scan.sh",
               "line": 0
             }
           ],
@@ -429,13 +371,6 @@
               "line": 203
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/posthog-customer-deep-dive/README.md",
-              "line": 131
-            },
-            {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
@@ -464,20 +399,6 @@
               "line": 196
             },
             {
-              "id": "AS3",
-              "severity": "MEDIUM",
-              "message": "Skill Enumeration",
-              "file": "skills/posthog-customer-deep-dive/README.md",
-              "line": 144
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/posthog-customer-deep-dive/README.md",
-              "line": 217
-            },
-            {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
@@ -485,13 +406,6 @@
               "line": 229
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/posthog-customer-deep-dive/SKILL.md",
-              "line": 8
-            },
-            {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
@@ -503,7 +417,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/posthog-customer-deep-dive/SKILL.md",
-              "line": 38
+              "line": 42
             },
             {
               "id": "OH3",
@@ -538,56 +452,7 @@
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/posthog-customer-deep-dive/scripts/site-scan.sh",
-              "line": 39
-            },
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/posthog-customer-deep-dive/scripts/site-scan.sh",
               "line": 69
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/posthog-customer-deep-dive/scripts/site-scan.sh",
-              "line": 131
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/posthog-customer-deep-dive/scripts/site-scan.sh",
-              "line": 132
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/posthog-customer-deep-dive/scripts/site-scan.sh",
-              "line": 132
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/posthog-customer-deep-dive/scripts/site-scan.sh",
-              "line": 139
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/posthog-customer-deep-dive/scripts/site-scan.sh",
-              "line": 145
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/posthog-customer-deep-dive/scripts/site-scan.sh",
-              "line": 145
             }
           ],
           "suppressed": [
@@ -612,14 +477,6 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/posthog-customer-deep-dive/SKILL.md",
-              "line": 24,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/posthog-customer-deep-dive/SKILL.md",
               "line": 30,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
@@ -628,23 +485,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/posthog-customer-deep-dive/SKILL.md",
-              "line": 34,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/posthog-customer-deep-dive/SKILL.md",
-              "line": 35,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/posthog-customer-deep-dive/SKILL.md",
-              "line": 38,
+              "line": 44,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -670,6 +511,14 @@
               "file": "skills/posthog-customer-deep-dive/SKILL.md",
               "line": 88,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/posthog-customer-deep-dive/SKILL.md",
+              "line": 263,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -678,85 +527,9 @@
           "score": 72,
           "risk": 28,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 195
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 196
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 217
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 218
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 221
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 222
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 223
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 272
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 352
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 367
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 386
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 410
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 529
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 530
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-debugger/SKILL.md",
-              "line": 531
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "AR3",
@@ -780,15 +553,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/posthog-onboarding/SKILL.md",
-              "line": 168
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -822,16 +589,10 @@
           "path": "skills/transition-leads",
           "score": 80,
           "risk": 20,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 80,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/transition-leads/references/outreach-hooks-first-invoice.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "AR2",
@@ -841,16 +602,7 @@
               "line": 17
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/transition-leads/SKILL.md",
-              "line": 242,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/user-deep-dive",
@@ -892,11 +644,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-03T07:03:24Z"
+      "checkedAt": "2026-12-15T22:47:09Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "claude-seo",
-      "dir": "/nix/store/x1v9v5n4p47mzk528dpfbh5c9h08hama-agent-plugin-claude-seo-2.7.1/share/agent-plugins/claude-seo",
+      "dir": "/nix/store/is2kn17r925ih9giszbn12zb2djw80bm-agent-plugin-claude-seo-3.0.0/share/agent-plugins/claude-seo",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -67,15 +67,9 @@
           "score": 65,
           "risk": 35,
           "status": "caution",
-          "partial": true,
-          "coverage": 95,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "com.anthropic.claude-code/agents/seo-performance.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "P6",
@@ -117,17 +111,12 @@
         },
         {
           "path": "com.anthropic.claude-code/hooks",
-          "score": 42,
-          "risk": 58,
+          "score": 35,
+          "risk": 65,
           "status": "do not install",
           "partial": true,
-          "coverage": 50,
+          "coverage": 75,
           "exceptions": [
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "com.anthropic.claude-code/hooks/pretool-guard.py",
-              "line": 0
-            },
             {
               "reason": "static_parse_limit",
               "path": "com.anthropic.claude-code/hooks/run-python-hook.js",
@@ -171,31 +160,33 @@
               "line": 342
             },
             {
-              "id": "RA2",
+              "id": "AST3",
               "severity": "MEDIUM",
-              "message": "Session Persistence",
+              "message": "Dynamic import via __import__()",
               "file": "com.anthropic.claude-code/hooks/pretool-guard.py",
-              "line": 19
+              "line": 439
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "com.anthropic.claude-code/hooks/pretool-guard.py",
+              "line": 440
             }
           ],
           "suppressed": []
         },
         {
           "path": "com.openai/assets",
-          "score": 91,
-          "risk": 9,
+          "score": 100,
+          "risk": 0,
           "status": "incomplete",
           "partial": true,
-          "coverage": 62.5,
+          "coverage": 68.8,
           "exceptions": [
             {
-              "reason": "static_parse_limit",
-              "path": "com.openai/assets/cover.svg",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "com.openai/assets/readme/screen.svg",
+              "reason": "runtime_limit",
+              "path": "com.openai/assets/readme/v3/hero.svg",
               "line": 0
             },
             {
@@ -210,6 +201,11 @@
             },
             {
               "reason": "static_parse_limit",
+              "path": "com.openai/assets/readme/v3/map.svg",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
               "path": "com.openai/assets/readme/v3/shop.svg",
               "line": 0
             },
@@ -219,15 +215,7 @@
               "line": 0
             }
           ],
-          "findings": [
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "com.openai/assets/readme/v3/install.svg",
-              "line": 1
-            }
-          ],
+          "findings": [],
           "suppressed": []
         },
         {
@@ -236,21 +224,11 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 76.7,
+          "coverage": 95.9,
           "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/agentic_check.py",
-              "line": 0
-            },
             {
               "reason": "obfuscated_instruction_text",
               "path": "scripts/agentic_fix.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/browser_proxy.py",
               "line": 0
             },
             {
@@ -260,67 +238,7 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "scripts/crawl_site.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/fetch_page.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/google_report.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/keyword_discover.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/lighthouse_agentic.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/page_checks.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/shopify_crawl.py",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "scripts/shopify_env.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/sync_flow.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
               "path": "scripts/unlighthouse_http_proxy.cjs",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/unlighthouse_run.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/url_safety.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "scripts/validate_audit_data.py",
               "line": 0
             }
           ],
@@ -328,14 +246,14 @@
             {
               "id": "TT3",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'headers' from os.environ.get (line 388, credential/environment) → requests.post (network output)",
+              "message": "Tainted flow: 'headers' from os.environ.get (line 279, credential/environment) → requests.post (network output)",
               "file": "scripts/dataforseo_merchant.py",
               "line": 120
             },
             {
               "id": "TT3",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'headers' from os.environ.get (line 388, credential/environment) → requests.get (network output)",
+              "message": "Tainted flow: 'url' from os.environ.get (line 140, credential/environment) → requests.get (network output)",
               "file": "scripts/dataforseo_merchant.py",
               "line": 151
             },
@@ -424,20 +342,6 @@
               "line": 8849
             },
             {
-              "id": "P6",
-              "severity": "HIGH",
-              "message": "Direct Prompt Extraction",
-              "file": "scripts/lighthouse_agentic.py",
-              "line": 185
-            },
-            {
-              "id": "P6",
-              "severity": "HIGH",
-              "message": "Direct Prompt Extraction",
-              "file": "scripts/page_checks.py",
-              "line": 567
-            },
-            {
               "id": "E2",
               "severity": "HIGH",
               "message": "Env Variable Harvesting",
@@ -450,13 +354,6 @@
               "message": "Env Variable Harvesting",
               "file": "scripts/unlighthouse_run.py",
               "line": 260
-            },
-            {
-              "id": "P6",
-              "severity": "HIGH",
-              "message": "Direct Prompt Extraction",
-              "file": "scripts/transport_check.py",
-              "line": 637
             },
             {
               "id": "SSRF1",
@@ -695,6 +592,13 @@
               "message": "subprocess module call",
               "file": "scripts/consistency_check.py",
               "line": 51
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'api_key' from sys.stdin.read (line 337, user input) → requests.post (network output)",
+              "file": "scripts/crux_history.py",
+              "line": 96
             },
             {
               "id": "TT2",
@@ -949,44 +853,51 @@
               "line": 154
             },
             {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'headers' from sys.stdin.readline (line 387, user input) → requests.get (network output)",
+              "file": "scripts/lighthouse_agentic.py",
+              "line": 389
+            },
+            {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx are'.",
               "file": "scripts/lighthouse_agentic.py",
               "line": 423
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx are'.",
               "file": "scripts/unlighthouse_run.py",
               "line": 87
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx or'.",
               "file": "scripts/lighthouse_agentic.py",
               "line": 426
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx or'.",
               "file": "scripts/unlighthouse_run.py",
               "line": 90
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx not'.",
               "file": "scripts/lighthouse_agentic.py",
               "line": 428
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx not'.",
               "file": "scripts/unlighthouse_run.py",
               "line": 92
             },
@@ -1014,14 +925,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx invocation'.",
               "file": "scripts/lighthouse_agentic.py",
               "line": 539
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx invocation'.",
               "file": "scripts/unlighthouse_run.py",
               "line": 277
             },
@@ -1031,6 +942,20 @@
               "message": "Tainted flow: 'grantee' from os.environ.get (line 126, credential/environment) → subprocess.run (code execution)",
               "file": "scripts/matomo_auth.py",
               "line": 129
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'key' from sys.stdin.read (line 103, user input) → requests.post (network output)",
+              "file": "scripts/nlp_analyze.py",
+              "line": 131
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'key' from sys.stdin.read (line 103, user input) → requests.post (network output)",
+              "file": "scripts/nlp_analyze.py",
+              "line": 187
             },
             {
               "id": "AS3",
@@ -1054,6 +979,20 @@
               "line": 152
             },
             {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'headers' from sys.stdin.read (line 133, user input) → requests.get (network output)",
+              "file": "scripts/pagespeed_check.py",
+              "line": 136
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'api_key' from sys.stdin.read (line 569, user input) → requests.post (network output)",
+              "file": "scripts/pagespeed_check.py",
+              "line": 377
+            },
+            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
@@ -1068,9 +1007,23 @@
               "line": 289
             },
             {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'env' from os.environ.get (line 366, credential/environment) → subprocess.run (code execution)",
+              "file": "scripts/runtime.py",
+              "line": 289
+            },
+            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
+              "file": "scripts/runtime.py",
+              "line": 461
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'status' from os.environ.get (line 457, credential/environment) → subprocess.run (code execution)",
               "file": "scripts/runtime.py",
               "line": 461
             },
@@ -1084,7 +1037,7 @@
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'path' from os.environ.get (line 210, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'path' from os.environ.get (line 434, credential/environment) → subprocess.run (code execution)",
               "file": "scripts/shopify_env.py",
               "line": 335
             },
@@ -1098,7 +1051,7 @@
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'path' from os.environ.get (line 210, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'path' from os.environ.get (line 434, credential/environment) → subprocess.run (code execution)",
               "file": "scripts/shopify_env.py",
               "line": 338
             },
@@ -1140,7 +1093,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx cache.'.",
               "file": "scripts/unlighthouse_run.py",
               "line": 47
             },
@@ -1193,71 +1146,10 @@
           "path": "skills/seo",
           "score": 92,
           "risk": 8,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 89.5,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/seo/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 9
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 23
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 91
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 106
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 107
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 285
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 296
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 300
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 346
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo/SKILL.md",
-              "line": 349
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/seo/references/maps-geo-grid.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "E1",
@@ -1295,16 +1187,7 @@
               "line": 120
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/seo/SKILL.md",
-              "line": 223,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/seo-agentic",
@@ -1314,11 +1197,6 @@
           "partial": true,
           "coverage": 87.5,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-agentic/SKILL.md",
-              "line": 16
-            },
             {
               "reason": "reference_missing",
               "path": "skills/seo-agentic/SKILL.md",
@@ -1408,150 +1286,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 9
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 16
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 17
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 23
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 24
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 25
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 26
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 27
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 31
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 32
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 53
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 54
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 75
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 76
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 77
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 78
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 80
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 82
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 86
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 91
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 176
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 177
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 179
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 202
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 215
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 238
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-audit/SKILL.md",
-              "line": 243
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1560,20 +1297,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-backlinks/SKILL.md",
-              "line": 10
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-backlinks/SKILL.md",
-              "line": 252
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1582,112 +1308,20 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-bing/SKILL.md",
-              "line": 8
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-bing/SKILL.md",
-              "line": 9
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-bing/SKILL.md",
-              "line": 23
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/seo-cluster",
-          "score": 23,
-          "risk": 77,
+          "score": 29,
+          "risk": 71,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 14
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 45
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 46
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 47
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 60
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 97
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 101
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 215
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 256
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 309
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 322
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 323
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 324
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 325
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-cluster/SKILL.md",
-              "line": 328
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "RA1",
@@ -1725,13 +1359,6 @@
               "line": 121
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/seo-cluster/SKILL.md",
-              "line": 215
-            },
-            {
               "id": "AS3",
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
@@ -1753,25 +1380,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-competitor-pages/SKILL.md",
-              "line": 14
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-competitor-pages/SKILL.md",
-              "line": 196
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-competitor-pages/SKILL.md",
-              "line": 201
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1780,20 +1391,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-content/SKILL.md",
-              "line": 13
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-content/SKILL.md",
-              "line": 219
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1802,15 +1402,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-content-brief/SKILL.md",
-              "line": 16
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1819,35 +1413,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-dataforseo/SKILL.md",
-              "line": 16
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-dataforseo/SKILL.md",
-              "line": 31
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-dataforseo/SKILL.md",
-              "line": 59
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-dataforseo/SKILL.md",
-              "line": 60
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-dataforseo/SKILL.md",
-              "line": 396
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1856,75 +1424,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 15
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 41
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 42
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 43
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 44
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 45
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 46
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 47
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 48
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 49
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 50
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 51
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-drift/SKILL.md",
-              "line": 178
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "TM3",
@@ -1941,60 +1443,9 @@
           "score": 94,
           "risk": 6,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 14
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 69
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 248
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 257
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 275
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 303
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 332
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 349
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 356
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-ecommerce/SKILL.md",
-              "line": 375
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "OH3",
@@ -2011,60 +1462,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 14
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 54
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 111
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 133
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 135
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 150
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 193
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 200
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-firecrawl/SKILL.md",
-              "line": 202
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -2073,25 +1473,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-flow/SKILL.md",
-              "line": 14
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-flow/SKILL.md",
-              "line": 135
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-flow/SKILL.md",
-              "line": 136
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -2100,75 +1484,9 @@
           "score": 92,
           "risk": 8,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 13
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 27
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 159
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 167
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 234
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 243
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 245
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 259
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 260
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 342
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 346
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 418
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-geo/SKILL.md",
-              "line": 422
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "AS3",
@@ -2182,43 +1500,12 @@
         },
         {
           "path": "skills/seo-google",
-          "score": 38,
-          "risk": 62,
+          "score": 43,
+          "risk": 57,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-google/SKILL.md",
-              "line": 15
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-google/SKILL.md",
-              "line": 35
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-google/SKILL.md",
-              "line": 321
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-google/SKILL.md",
-              "line": 328
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-google/SKILL.md",
-              "line": 365
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-google/SKILL.md",
-              "line": 370
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -2260,21 +1547,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/seo-google/references/auth-setup.md",
-              "line": 33
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/seo-google/references/auth-setup.md",
-              "line": 140
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/seo-google/references/keyword-planner-api.md",
-              "line": 7
+              "line": 72
             }
           ],
           "suppressed": []
@@ -2283,78 +1556,21 @@
           "path": "skills/seo-hreflang",
           "score": 100,
           "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 83.3,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/seo-hreflang/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-hreflang/SKILL.md",
-              "line": 13
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-hreflang/SKILL.md",
-              "line": 175
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-hreflang/SKILL.md",
-              "line": 220
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/seo-image-gen",
-          "score": 41,
-          "risk": 59,
+          "score": 47,
+          "risk": 53,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-image-gen/SKILL.md",
-              "line": 10
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-image-gen/SKILL.md",
-              "line": 27
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-image-gen/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-image-gen/SKILL.md",
-              "line": 95
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-image-gen/SKILL.md",
-              "line": 142
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-image-gen/SKILL.md",
-              "line": 146
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-image-gen/SKILL.md",
-              "line": 147
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA5",
@@ -2404,13 +1620,6 @@
               "message": "Sudo/Root Execution",
               "file": "skills/seo-image-gen/references/post-processing.md",
               "line": 14
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/seo-image-gen/references/seo-image-presets.md",
-              "line": 124
             }
           ],
           "suppressed": []
@@ -2419,121 +1628,10 @@
           "path": "skills/seo-images",
           "score": 88,
           "risk": 12,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 50,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 15
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 24
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 28
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 38
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 83
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 91
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 92
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 93
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 110
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 124
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 127
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 152
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 162
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 172
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 175
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 178
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 182
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 258
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 324
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 370
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-images/SKILL.md",
-              "line": 373
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "PE2",
@@ -2578,11 +1676,6 @@
               "reason": "obfuscated_instruction_text",
               "path": "skills/seo-local/SKILL.md",
               "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-local/SKILL.md",
-              "line": 13
             }
           ],
           "findings": [],
@@ -2593,15 +1686,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-maps/SKILL.md",
-              "line": 17
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -2610,40 +1697,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-matomo/SKILL.md",
-              "line": 5
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-matomo/SKILL.md",
-              "line": 6
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-matomo/SKILL.md",
-              "line": 18
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-matomo/SKILL.md",
-              "line": 78
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-matomo/SKILL.md",
-              "line": 80
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-matomo/SKILL.md",
-              "line": 92
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -2652,20 +1708,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-page/SKILL.md",
-              "line": 11
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-page/SKILL.md",
-              "line": 169
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -2674,40 +1719,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-plan/SKILL.md",
-              "line": 14
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-plan/SKILL.md",
-              "line": 95
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-plan/SKILL.md",
-              "line": 96
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-plan/SKILL.md",
-              "line": 97
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-plan/SKILL.md",
-              "line": 98
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-plan/SKILL.md",
-              "line": 99
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -2716,35 +1730,9 @@
           "score": 92,
           "risk": 8,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-posthog/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-posthog/SKILL.md",
-              "line": 8
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-posthog/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-posthog/SKILL.md",
-              "line": 59
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-posthog/SKILL.md",
-              "line": 82
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -2761,80 +1749,21 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-programmatic/SKILL.md",
-              "line": 14
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/seo-publish",
-          "score": 78,
-          "risk": 22,
-          "status": "caution",
-          "partial": true,
+          "score": 85,
+          "risk": 15,
+          "status": "safe",
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-publish/SKILL.md",
-              "line": 17
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-publish/SKILL.md",
-              "line": 122
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-publish/SKILL.md",
-              "line": 123
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-publish/SKILL.md",
-              "line": 124
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-publish/SKILL.md",
-              "line": 125
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-publish/SKILL.md",
-              "line": 145
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-publish/SKILL.md",
-              "line": 184
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-publish/SKILL.md",
-              "line": 185
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-publish/SKILL.md",
-              "line": 219
-            }
-          ],
+          "exceptions": [],
           "findings": [
-            {
-              "id": "TR2",
-              "severity": "MEDIUM",
-              "message": "Shadow Command Trigger",
-              "file": "skills/seo-publish/SKILL.md",
-              "line": 1
-            },
             {
               "id": "EA2",
               "severity": "MEDIUM",
@@ -2857,50 +1786,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-schema/SKILL.md",
-              "line": 11
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-schema/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-schema/SKILL.md",
-              "line": 34
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-schema/SKILL.md",
-              "line": 75
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-schema/SKILL.md",
-              "line": 159
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-schema/SKILL.md",
-              "line": 167
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-schema/SKILL.md",
-              "line": 245
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-schema/SKILL.md",
-              "line": 246
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -2909,90 +1797,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 6
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 29
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 30
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 41
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 70
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 81
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 105
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 128
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 133
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 136
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 138
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 147
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 148
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 154
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 165
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-shopify/SKILL.md",
-              "line": 166
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -3001,70 +1808,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 12
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 31
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 35
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 49
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 50
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 139
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 150
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 166
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 174
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 179
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sitemap/SKILL.md",
-              "line": 180
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -3073,15 +1819,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-sxo/SKILL.md",
-              "line": 13
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -3090,45 +1830,9 @@
           "score": 78,
           "risk": 22,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-technical/SKILL.md",
-              "line": 13
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-technical/SKILL.md",
-              "line": 32
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-technical/SKILL.md",
-              "line": 100
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-technical/SKILL.md",
-              "line": 116
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-technical/SKILL.md",
-              "line": 125
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-technical/SKILL.md",
-              "line": 292
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-technical/SKILL.md",
-              "line": 298
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -3152,45 +1856,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-unlighthouse/SKILL.md",
-              "line": 5
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-unlighthouse/SKILL.md",
-              "line": 6
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-unlighthouse/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-unlighthouse/SKILL.md",
-              "line": 29
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-unlighthouse/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-unlighthouse/SKILL.md",
-              "line": 46
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seo-unlighthouse/SKILL.md",
-              "line": 47
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         }
@@ -3201,11 +1869,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-15T00:11:53Z"
+      "checkedAt": "2026-12-15T22:10:57Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

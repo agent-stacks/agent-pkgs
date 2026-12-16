@@ -7,10 +7,10 @@
   "plugins": [
     {
       "name": "accessibility-compliance",
-      "dir": "/nix/store/9gg4a1rzhk7cncs0whz5gx9qx2zhv68b-agent-plugin-accessibility-compliance-1.2.4/share/agent-plugins/accessibility-compliance",
+      "dir": "/nix/store/kqycfgddbrmpy4cx36wsybvlgkgjsr7i-agent-plugin-accessibility-compliance-1.2.5/share/agent-plugins/accessibility-compliance",
       "spec": "1.1.0",
-      "score": 64,
-      "status": "caution",
+      "score": 90,
+      "status": "incomplete",
       "coverage": {
         "scanned": [
           "com.anthropic.claude-code/agents",
@@ -37,8 +37,8 @@
         },
         {
           "path": "com.anthropic.claude-code/commands",
-          "score": 100,
-          "risk": 0,
+          "score": 90,
+          "risk": 10,
           "status": "incomplete",
           "partial": true,
           "coverage": 0,
@@ -49,7 +49,22 @@
               "line": 0
             }
           ],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx wait-on'.",
+              "file": "com.anthropic.claude-code/commands/accessibility-audit.md",
+              "line": 445
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx pa11y'.",
+              "file": "com.anthropic.claude-code/commands/accessibility-audit.md",
+              "line": 451
+            }
+          ],
           "suppressed": []
         },
         {
@@ -65,38 +80,24 @@
         },
         {
           "path": "skills/wcag-audit-patterns",
-          "score": 64,
-          "risk": 36,
-          "status": "caution",
+          "score": 90,
+          "risk": 10,
+          "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
           "findings": [
             {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/wcag-audit-patterns/references/details.md",
-              "line": 21
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/wcag-audit-patterns/references/details.md",
-              "line": 219
-            },
-            {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @axe-core/cli'.",
               "file": "skills/wcag-audit-patterns/references/details.md",
               "line": 396
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx pa11y'.",
               "file": "skills/wcag-audit-patterns/references/details.md",
               "line": 397
             }
@@ -106,15 +107,15 @@
       ]
     }
   ],
-  "score": 64,
-  "status": "caution",
+  "score": 90,
+  "status": "incomplete",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T17:28:23Z"
+      "checkedAt": "2026-12-15T21:53:05Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

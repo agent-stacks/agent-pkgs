@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "nanobanana",
-      "dir": "/nix/store/cvnnrnfi3br19vcl6m7ppzyczcx5axk5-agent-plugin-nanobanana-1.0.0/share/agent-plugins/nanobanana",
+      "dir": "/nix/store/7v1gdlq6hg4fykmzi3v1r1axsbnaj49g-agent-plugin-nanobanana-1.0.0/share/agent-plugins/nanobanana",
       "spec": "1.1.0",
-      "score": 100,
+      "score": 92,
       "status": "safe",
       "coverage": {
         "scanned": [
@@ -28,49 +28,26 @@
       "components": [
         {
           "path": "skills/nanobanana",
-          "score": 100,
-          "risk": 0,
+          "score": 92,
+          "risk": 8,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
+          "exceptions": [],
+          "findings": [
             {
-              "reason": "reference_missing",
-              "path": "skills/nanobanana/SKILL.md",
-              "line": 93
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nanobanana/SKILL.md",
-              "line": 106
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nanobanana/SKILL.md",
-              "line": 114
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nanobanana/SKILL.md",
-              "line": 115
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nanobanana/SKILL.md",
-              "line": 124
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/nanobanana/SKILL.md",
-              "line": 201
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'output_path' from os.environ.get (line 108, credential/environment) → open (file write)",
+              "file": "skills/nanobanana/scripts/generate.py",
+              "line": 191
             }
           ],
-          "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
               "file": "skills/nanobanana/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -80,15 +57,15 @@
       ]
     }
   ],
-  "score": 100,
+  "score": 92,
   "status": "safe",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T20:16:05Z"
+      "checkedAt": "2026-12-15T23:09:36Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

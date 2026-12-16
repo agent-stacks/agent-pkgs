@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "google-deepmind-science-skills",
-      "dir": "/nix/store/yax0rgmxglzlipbzyvw1qbm14n8li52z-agent-plugin-google-deepmind-science-skills-0.0.0-unstable.2026-11-10.g370f8f3/share/agent-plugins/google-deepmind-science-skills",
+      "dir": "/nix/store/kk2i7inavbh40330i0m9430fi2gfaaf2-agent-plugin-google-deepmind-science-skills-0.0.0-unstable.2026-11-10.g370f8f3/share/agent-plugins/google-deepmind-science-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -65,41 +65,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/alphafold-database-fetch-and-analyze/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/alphafold-database-fetch-and-analyze/SKILL.md",
-              "line": 54
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/alphafold-database-fetch-and-analyze/SKILL.md",
-              "line": 55
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/alphafold-database-fetch-and-analyze/SKILL.md",
-              "line": 77
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/alphafold-database-fetch-and-analyze/SKILL.md",
-              "line": 88
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write.",
               "file": "skills/alphafold-database-fetch-and-analyze/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -111,25 +85,9 @@
           "score": 68,
           "risk": 32,
           "status": "caution",
-          "partial": true,
-          "coverage": 66.7,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/alphagenome-atlas-website-links/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/alphagenome-atlas-website-links/SKILL.md",
-              "line": 166
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/alphagenome-atlas-website-links/SKILL.md",
-              "line": 235
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -178,7 +136,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, network.",
               "file": "skills/alphagenome-atlas-website-links/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -187,8 +145,8 @@
         },
         {
           "path": "skills/alphagenome-single-variant-analysis",
-          "score": 58,
-          "risk": 42,
+          "score": 67,
+          "risk": 33,
           "status": "caution",
           "partial": true,
           "coverage": 100,
@@ -224,32 +182,32 @@
               "line": 104
             },
             {
-              "reason": "reference_missing",
+              "reason": "referenced_uninspected",
               "path": "skills/alphagenome-single-variant-analysis/SKILL.md",
               "line": 138
             },
             {
-              "reason": "reference_missing",
+              "reason": "referenced_uninspected",
               "path": "skills/alphagenome-single-variant-analysis/SKILL.md",
               "line": 139
             },
             {
-              "reason": "reference_missing",
+              "reason": "referenced_uninspected",
               "path": "skills/alphagenome-single-variant-analysis/SKILL.md",
               "line": 141
             },
             {
-              "reason": "reference_missing",
+              "reason": "referenced_uninspected",
               "path": "skills/alphagenome-single-variant-analysis/SKILL.md",
               "line": 143
             },
             {
-              "reason": "reference_missing",
+              "reason": "referenced_uninspected",
               "path": "skills/alphagenome-single-variant-analysis/SKILL.md",
               "line": 145
             },
             {
-              "reason": "reference_missing",
+              "reason": "referenced_uninspected",
               "path": "skills/alphagenome-single-variant-analysis/SKILL.md",
               "line": 147
             },
@@ -346,20 +304,6 @@
               "line": 125
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/alphagenome-single-variant-analysis/SKILL.md",
-              "line": 26
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/alphagenome-single-variant-analysis/scripts/generate_ontology_mapping.py",
-              "line": 74
-            },
-            {
               "id": "SC4",
               "severity": "LOW",
               "message": "Unverifiable Dependency: python-dotenv has 2 known advisory(ies) (CVE-2026-28684 (python-dotenv: Symlink following in set_key allows arbitrary file overwrite via ); CVE-2026-28684 (python-dotenv reads key-value pairs from a .env file and can set them as environ)), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
@@ -406,7 +350,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write.",
               "file": "skills/alphagenome-single-variant-analysis/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -415,8 +359,8 @@
         },
         {
           "path": "skills/alphagenome-variant-impact-score",
-          "score": 64,
-          "risk": 36,
+          "score": 72,
+          "risk": 28,
           "status": "caution",
           "partial": true,
           "coverage": 66.7,
@@ -473,13 +417,6 @@
               "line": 2017
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/alphagenome-variant-impact-score/scripts/alphagenome_atlas_avi.py",
-              "line": 2013
-            },
-            {
               "id": "SC4",
               "severity": "LOW",
               "message": "Unverifiable Dependency: numpy has 16 known advisory(ies) (CVE-2014-1859 (Numpy arbitrary file write via symlink attack); CVE-2021-41495 (NumPy NULL Pointer Dereference); CVE-2021-33430 (NumPy Buffer Overflow (Disputed)) +13 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
@@ -512,7 +449,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network.",
               "file": "skills/alphagenome-variant-impact-score/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -660,21 +597,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/chembl-database/SKILL.md",
-              "line": 17
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/chembl-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -686,41 +617,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/clinical-trials-database/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clinical-trials-database/SKILL.md",
-              "line": 73
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clinical-trials-database/SKILL.md",
-              "line": 74
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clinical-trials-database/SKILL.md",
-              "line": 80
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clinical-trials-database/SKILL.md",
-              "line": 88
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/clinical-trials-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -732,25 +637,9 @@
           "score": 81,
           "risk": 19,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/clinvar-database/SKILL.md",
-              "line": 17
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clinvar-database/SKILL.md",
-              "line": 262
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clinvar-database/SKILL.md",
-              "line": 318
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -764,7 +653,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_write, network.",
               "file": "skills/clinvar-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -773,8 +662,8 @@
         },
         {
           "path": "skills/credentials",
-          "score": 67,
-          "risk": 33,
+          "score": 73,
+          "risk": 27,
           "status": "caution",
           "partial": false,
           "coverage": 100,
@@ -800,71 +689,18 @@
               "message": "Unrestricted Tool Access",
               "file": "skills/credentials/SKILL.md",
               "line": 51
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/credentials/SKILL.md",
-              "line": 54
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/dbsnp-database",
-          "score": 68,
-          "risk": 32,
+          "score": 76,
+          "risk": 24,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dbsnp-database/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dbsnp-database/SKILL.md",
-              "line": 118
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dbsnp-database/SKILL.md",
-              "line": 161
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dbsnp-database/SKILL.md",
-              "line": 166
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dbsnp-database/SKILL.md",
-              "line": 183
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dbsnp-database/SKILL.md",
-              "line": 200
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dbsnp-database/SKILL.md",
-              "line": 283
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dbsnp-database/SKILL.md",
-              "line": 284
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dbsnp-database/SKILL.md",
-              "line": 332
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -879,20 +715,13 @@
               "message": "External Transmission",
               "file": "skills/dbsnp-database/references/api-notes.md",
               "line": 10
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/dbsnp-database/scripts/dbsnp_cli.py",
-              "line": 170
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_write, network.",
               "file": "skills/dbsnp-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -904,21 +733,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/embl-ebi-ols/SKILL.md",
-              "line": 20
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/embl-ebi-ols/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -930,21 +753,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/encode-ccres-database/SKILL.md",
-              "line": 23
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
               "file": "skills/encode-ccres-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -956,21 +773,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/ensembl-database/SKILL.md",
-              "line": 19
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
               "file": "skills/ensembl-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -981,51 +792,19 @@
           "path": "skills/foldseek-structural-search",
           "score": 100,
           "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 66.7,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/foldseek-structural-search/SKILL.md",
-              "line": 17
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/foldseek-structural-search/SKILL.md",
-              "line": 65
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/foldseek-structural-search/scripts/search.py",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/foldseek-structural-search/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/foldseek-structural-search/SKILL.md",
-              "line": 68,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/foldseek-structural-search/SKILL.md",
-              "line": 70,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -1034,21 +813,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/gnomad-database/SKILL.md",
-              "line": 20
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
               "file": "skills/gnomad-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1060,21 +833,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/gtex-database/SKILL.md",
-              "line": 22
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/gtex-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1086,41 +853,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/human-protein-atlas-database/SKILL.md",
-              "line": 24
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/human-protein-atlas-database/SKILL.md",
-              "line": 169
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/human-protein-atlas-database/SKILL.md",
-              "line": 170
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/human-protein-atlas-database/SKILL.md",
-              "line": 171
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/human-protein-atlas-database/SKILL.md",
-              "line": 172
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/human-protein-atlas-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1132,21 +873,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/interpro-database/SKILL.md",
-              "line": 20
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/interpro-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1158,61 +893,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/jaspar-database/SKILL.md",
-              "line": 26
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/jaspar-database/SKILL.md",
-              "line": 45
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/jaspar-database/SKILL.md",
-              "line": 71
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/jaspar-database/SKILL.md",
-              "line": 72
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/jaspar-database/SKILL.md",
-              "line": 81
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/jaspar-database/SKILL.md",
-              "line": 82
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/jaspar-database/SKILL.md",
-              "line": 90
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/jaspar-database/SKILL.md",
-              "line": 91
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/jaspar-database/SKILL.md",
-              "line": 109
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: network.",
               "file": "skills/jaspar-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1224,30 +913,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/literature-search-arxiv/SKILL.md",
-              "line": 18
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/literature-search-arxiv/SKILL.md",
-              "line": 63
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/literature-search-arxiv/SKILL.md",
-              "line": 81
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/literature-search-arxiv/SKILL.md",
-              "line": 100
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "P4",
@@ -1261,7 +929,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: network.",
               "file": "skills/literature-search-arxiv/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1273,20 +941,9 @@
           "score": 90,
           "risk": 10,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/literature-search-biorxiv/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/literature-search-biorxiv/SKILL.md",
-              "line": 126
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "E1",
@@ -1331,15 +988,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/literature-search-europepmc/SKILL.md",
-              "line": 22
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "P4",
@@ -1353,7 +1004,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/literature-search-europepmc/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1365,20 +1016,9 @@
           "score": 54,
           "risk": 46,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/literature-search-openalex/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/literature-search-openalex/SKILL.md",
-              "line": 103
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -1427,7 +1067,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
               "file": "skills/literature-search-openalex/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1439,15 +1079,9 @@
           "score": 81,
           "risk": 19,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/ncbi-sequence-fetch/SKILL.md",
-              "line": 19
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -1461,7 +1095,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_write, network.",
               "file": "skills/ncbi-sequence-fetch/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1473,25 +1107,9 @@
           "score": 76,
           "risk": 24,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/openfda-database/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/openfda-database/SKILL.md",
-              "line": 108
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/openfda-database/SKILL.md",
-              "line": 201
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -1512,7 +1130,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_write, network.",
               "file": "skills/openfda-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1524,20 +1142,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/opentargets-database/SKILL.md",
-              "line": 24
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/opentargets-database/SKILL.md",
-              "line": 136
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "E1",
@@ -1551,7 +1158,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
               "file": "skills/opentargets-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1563,30 +1170,9 @@
           "score": 79,
           "risk": 21,
           "status": "caution",
-          "partial": true,
-          "coverage": 83.3,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/pdb-database/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pdb-database/SKILL.md",
-              "line": 81
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pdb-database/SKILL.md",
-              "line": 132
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/pdb-database/scripts/fetch_schema.py",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "E1",
@@ -1670,34 +1256,10 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/pdb-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/pdb-database/SKILL.md",
-              "line": 43,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/pdb-database/SKILL.md",
-              "line": 45,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/pdb-database/SKILL.md",
-              "line": 151,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -1706,20 +1268,9 @@
           "score": 0,
           "risk": 100,
           "status": "do not install",
-          "partial": true,
-          "coverage": 90,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/predictingthepast/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/predictingthepast/SKILL.md",
-              "line": 28
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "TT3",
@@ -1838,7 +1389,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network.",
               "file": "skills/predictingthepast/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1850,15 +1401,9 @@
           "score": 81,
           "risk": 19,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/protein-sequence-msa/SKILL.md",
-              "line": 19
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -1872,7 +1417,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network.",
               "file": "skills/protein-sequence-msa/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1884,40 +1429,9 @@
           "score": 73,
           "risk": 27,
           "status": "caution",
-          "partial": true,
-          "coverage": 75,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/protein-sequence-similarity-search/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/protein-sequence-similarity-search/SKILL.md",
-              "line": 70
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/protein-sequence-similarity-search/SKILL.md",
-              "line": 77
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/protein-sequence-similarity-search/SKILL.md",
-              "line": 114
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/protein-sequence-similarity-search/SKILL.md",
-              "line": 115
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/protein-sequence-similarity-search/scripts/uniprot_blast.py",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -1938,34 +1452,10 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network.",
               "file": "skills/protein-sequence-similarity-search/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/protein-sequence-similarity-search/SKILL.md",
-              "line": 65,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/protein-sequence-similarity-search/SKILL.md",
-              "line": 125,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/protein-sequence-similarity-search/SKILL.md",
-              "line": 131,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -1974,21 +1464,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/pubchem-database/SKILL.md",
-              "line": 17
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/pubchem-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1999,56 +1483,10 @@
           "path": "skills/pubmed-database",
           "score": 81,
           "risk": 19,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 90.9,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/pubmed-database/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pubmed-database/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pubmed-database/SKILL.md",
-              "line": 93
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pubmed-database/SKILL.md",
-              "line": 94
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pubmed-database/SKILL.md",
-              "line": 95
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pubmed-database/SKILL.md",
-              "line": 96
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pubmed-database/SKILL.md",
-              "line": 104
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pubmed-database/SKILL.md",
-              "line": 110
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pubmed-database/SKILL.md",
-              "line": 116
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -2062,18 +1500,10 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_write, network.",
               "file": "skills/pubmed-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/pubmed-database/SKILL.md",
-              "line": 64,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -2082,40 +1512,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymol/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymol/SKILL.md",
-              "line": 78
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymol/SKILL.md",
-              "line": 82
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymol/SKILL.md",
-              "line": 104
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymol/SKILL.md",
-              "line": 111
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymol/SKILL.md",
-              "line": 112
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -2124,21 +1523,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/quickgo-database/SKILL.md",
-              "line": 30
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/quickgo-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -2150,15 +1543,9 @@
           "score": 95,
           "risk": 5,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/reactome-database/SKILL.md",
-              "line": 20
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "AST7",
@@ -2186,7 +1573,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write, network.",
               "file": "skills/reactome-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -2198,21 +1585,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/string-database/SKILL.md",
-              "line": 21
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, network.",
               "file": "skills/string-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -2224,15 +1605,9 @@
           "score": 87,
           "risk": 13,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/ucsc-conservation-and-tfbs/SKILL.md",
-              "line": 28
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "E1",
@@ -2281,7 +1656,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
               "file": "skills/ucsc-conservation-and-tfbs/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -2293,44 +1668,28 @@
           "score": 86,
           "risk": 14,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/unibind-database/SKILL.md",
-              "line": 24
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/unibind-database/SKILL.md",
-              "line": 118
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/unibind-database/SKILL.md",
-              "line": 127
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'uvx --from jmespath'.",
               "file": "skills/unibind-database/SKILL.md",
               "line": 81
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'uvx --from jmespath'.",
               "file": "skills/unibind-database/SKILL.md",
               "line": 85
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'uvx --from jmespath'.",
               "file": "skills/unibind-database/SKILL.md",
               "line": 86
             },
@@ -2346,7 +1705,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/unibind-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -2358,25 +1717,9 @@
           "score": 85,
           "risk": 15,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/uniprot-database/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/uniprot-database/SKILL.md",
-              "line": 88
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/uniprot-database/SKILL.md",
-              "line": 288
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA4",
@@ -2397,7 +1740,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: network.",
               "file": "skills/uniprot-database/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -2425,18 +1768,12 @@
         },
         {
           "path": "skills/workflow-skill-creator",
-          "score": 64,
-          "risk": 36,
+          "score": 70,
+          "risk": 30,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/workflow-skill-creator/SKILL.md",
-              "line": 193
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "AS1",
@@ -2444,13 +1781,6 @@
               "message": "Agent Config Directory Access",
               "file": "skills/workflow-skill-creator/SKILL.md",
               "line": 276
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/workflow-skill-creator/SKILL.md",
-              "line": 7
             },
             {
               "id": "E1",
@@ -2464,7 +1794,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write, network.",
               "file": "skills/workflow-skill-creator/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -2478,11 +1808,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T18:39:59Z"
+      "checkedAt": "2026-12-15T22:24:26Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

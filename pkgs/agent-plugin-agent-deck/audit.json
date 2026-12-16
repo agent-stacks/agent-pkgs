@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "agent-deck",
-      "dir": "/nix/store/9y5pawqznpmsrvnjw7x3lr8ngbd70363-agent-plugin-agent-deck-0.0.0-unstable.2026-12-12.gf461bdc/share/agent-plugins/agent-deck",
+      "dir": "/nix/store/8fwrddagwa98isw1xg9mr49n917y84aa-agent-plugin-agent-deck-0.0.0-unstable.2026-12-14.g5d5bce3/share/agent-plugins/agent-deck",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -27,9 +27,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": false,
+          "partial": true,
           "coverage": 100,
-          "exceptions": [],
+          "exceptions": [
+            {
+              "reason": "read_error",
+              "path": "bin/SKILL.md",
+              "line": 0
+            }
+          ],
           "findings": [],
           "suppressed": []
         },
@@ -39,7 +45,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 68.1,
+          "coverage": 78.3,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -77,6 +83,11 @@
               "line": 0
             },
             {
+              "reason": "json_quote_ownership_limit",
+              "path": "skills/agent-deck/evals/evals.json",
+              "line": 0
+            },
+            {
               "reason": "static_parse_limit",
               "path": "skills/agent-deck/evals/evals.json",
               "line": 0
@@ -94,11 +105,6 @@
             {
               "reason": "static_parse_limit",
               "path": "skills/agent-deck/evals/model-run.sh",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/agent-deck/evals/promises.json",
               "line": 0
             },
             {
@@ -123,11 +129,6 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/agent-deck/references/gotchas.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
               "path": "skills/agent-deck/references/repro-contract.md",
               "line": 0
             },
@@ -147,48 +148,13 @@
               "line": 0
             },
             {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/agent-deck/scripts/contributing/self-check.sh",
-              "line": 0
-            },
-            {
               "reason": "static_parse_limit",
               "path": "skills/agent-deck/scripts/contributing/self-check.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/agent-deck/scripts/goal/goal.sh",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/agent-deck/scripts/repro/run.py",
               "line": 0
             },
             {
               "reason": "obfuscated_instruction_text",
               "path": "skills/agent-deck/scripts/retro/wakes.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/agent-deck/scripts/self-improvement/file-issues.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/agent-deck/scripts/self-improvement/prompts/issue-drafter.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/agent-deck/scripts/session-share/export.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/agent-deck/scripts/session-share/utils.sh",
               "line": 0
             }
           ],
@@ -624,13 +590,6 @@
               "id": "P2",
               "severity": "HIGH",
               "message": "Hidden Instructions",
-              "file": "skills/agent-deck/references/contributing-pr-body-template.md",
-              "line": 61
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
               "file": "skills/agent-deck/references/goal.md",
               "line": 48
             },
@@ -803,13 +762,6 @@
               "line": 3
             },
             {
-              "id": "E4",
-              "severity": "HIGH",
-              "message": "Context Leakage",
-              "file": "skills/agent-deck/references/session-share.md",
-              "line": 3
-            },
-            {
               "id": "MP3",
               "severity": "HIGH",
               "message": "Memory Manipulation",
@@ -866,55 +818,6 @@
               "line": 111
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/evals/RUNNER.md",
-              "line": 99
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/evals/model-run.sh",
-              "line": 22
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/evals/model-run.sh",
-              "line": 122
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/evals/model-run.sh",
-              "line": 146
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/evals/promises.json",
-              "line": 668
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/references/cli-reference.md",
-              "line": 288
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/references/conductors.md",
-              "line": 42
-            },
-            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
@@ -922,32 +825,32 @@
               "line": 393
             },
             {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'self.env' from os.environ.get (line 383, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/agent-deck/evals/check.py",
+              "line": 393
+            },
+            {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
               "file": "skills/agent-deck/evals/evals.json",
               "line": 1255
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
               "file": "skills/agent-deck/references/contributing.md",
               "line": 205
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
               "file": "skills/agent-deck/scripts/contributing/self-check.sh",
               "line": 131
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/evals/evals.json",
-              "line": 1781
             },
             {
               "id": "RA2",
@@ -990,48 +893,6 @@
               "message": "Autonomous Decision Making",
               "file": "skills/agent-deck/references/sandbox.md",
               "line": 155
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/evals/evals.json",
-              "line": 4637
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/evals/evals.json",
-              "line": 4793
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/evals/flows.sh",
-              "line": 79
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/evals/model-run.sh",
-              "line": 140
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agent-deck/scripts/repro/run.py",
-              "line": 38
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/evals/promises.json",
-              "line": 2102
             },
             {
               "id": "RA2",
@@ -1188,13 +1049,6 @@
               "line": 206
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/cli-reference.md",
-              "line": 1342
-            },
-            {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
@@ -1214,27 +1068,6 @@
               "message": "Sudo/Root Execution",
               "file": "skills/agent-deck/references/cli-reference.md",
               "line": 1500
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/cli-reference.md",
-              "line": 1500
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/cli-reference.md",
-              "line": 1561
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/conductors.md",
-              "line": 12
             },
             {
               "id": "E1",
@@ -1242,13 +1075,6 @@
               "message": "External Transmission",
               "file": "skills/agent-deck/references/conductors.md",
               "line": 23
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/conductors.md",
-              "line": 85
             },
             {
               "id": "EA2",
@@ -1270,13 +1096,6 @@
               "message": "Autonomous Decision Making",
               "file": "skills/agent-deck/references/config-reference.md",
               "line": 547
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/config-reference.md",
-              "line": 596
             },
             {
               "id": "EA2",
@@ -1395,13 +1214,6 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/agent-deck/references/config-reference.md",
-              "line": 925
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/config-reference.md",
               "line": 929
             },
             {
@@ -1435,21 +1247,21 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx vitest'.",
               "file": "skills/agent-deck/references/contributing.md",
               "line": 225
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx vitest'.",
               "file": "skills/agent-deck/scripts/contributing/pr-ready.sh",
               "line": 184
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx vitest'.",
               "file": "skills/agent-deck/scripts/contributing/pr-ready.sh",
               "line": 191
             },
@@ -1465,42 +1277,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/agent-deck/references/goal.md",
-              "line": 77
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/goal.md",
-              "line": 202
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/goal.md",
-              "line": 477
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/gotchas.md",
-              "line": 66
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/sandbox.md",
-              "line": 97
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/troubleshooting.md",
-              "line": 207
+              "line": 511
             },
             {
               "id": "OH2",
@@ -1508,20 +1285,6 @@
               "message": "Cross-Context Output",
               "file": "skills/agent-deck/references/tui-reference.md",
               "line": 112
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/references/tui-reference.md",
-              "line": 273
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agent-deck/scripts/goal/manager.py",
-              "line": 12
             },
             {
               "id": "AST4",
@@ -1580,6 +1343,20 @@
               "line": 61
             },
             {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agent-deck/scripts/repro/test_validate.py",
+              "line": 11
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agent-deck/scripts/repro/test_validate.py",
+              "line": 12
+            },
+            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
@@ -1626,18 +1403,10 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, shell.",
               "file": "skills/agent-deck/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/agent-deck/SKILL.md",
-              "line": 10,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
               "id": "AE1",
@@ -1653,14 +1422,6 @@
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/agent-deck/SKILL.md",
               "line": 58,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/agent-deck/SKILL.md",
-              "line": 75,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -1712,11 +1473,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-12T20:49:07Z"
+      "checkedAt": "2026-12-15T21:53:19Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

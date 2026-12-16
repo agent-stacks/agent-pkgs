@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "logo-creator",
-      "dir": "/nix/store/8s96fwfry7iivbml1glagrgry4fi4jb2-agent-plugin-logo-creator-1.0.0/share/agent-plugins/logo-creator",
+      "dir": "/nix/store/xp8jjkfcf9rg3zqgrbfbhv4pyjb6j6yx-agent-plugin-logo-creator-1.0.0/share/agent-plugins/logo-creator",
       "spec": "1.1.0",
-      "score": 57,
+      "score": 62,
       "status": "caution",
       "coverage": {
         "scanned": [
@@ -28,8 +28,8 @@
       "components": [
         {
           "path": "skills/logo-creator",
-          "score": 57,
-          "risk": 43,
+          "score": 62,
+          "risk": 38,
           "status": "caution",
           "partial": true,
           "coverage": 81.8,
@@ -51,13 +51,6 @@
             }
           ],
           "findings": [
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/logo-creator/examples/images/logo-01.png",
-              "line": 116
-            },
             {
               "id": "AST4",
               "severity": "MEDIUM",
@@ -113,13 +106,20 @@
               "message": "subprocess module call",
               "file": "skills/logo-creator/scripts/vectorize.py",
               "line": 84
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'download_cmd' from os.environ.get (line 83, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/logo-creator/scripts/vectorize.py",
+              "line": 84
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, shell.",
               "file": "skills/logo-creator/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -145,15 +145,15 @@
       ]
     }
   ],
-  "score": 57,
+  "score": 62,
   "status": "caution",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T20:30:40Z"
+      "checkedAt": "2026-12-15T22:12:25Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

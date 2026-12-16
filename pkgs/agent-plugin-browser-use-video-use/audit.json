@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "browser-use-video-use",
-      "dir": "/nix/store/gih2142m15al22wbyrn6fx2q2r4ii04z-agent-plugin-browser-use-video-use-0.0.0-unstable.2026-10-08.g43cfc56/share/agent-plugins/browser-use-video-use",
+      "dir": "/nix/store/fksm7yz7m4mfpkrm0n6bvnbajhy7qq4g-agent-plugin-browser-use-video-use-0.0.0-unstable.2026-10-08.g43cfc56/share/agent-plugins/browser-use-video-use",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -32,40 +32,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/manim-video/SKILL.md",
-              "line": 58
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/manim-video/SKILL.md",
-              "line": 59
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/manim-video/SKILL.md",
-              "line": 61
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/manim-video/SKILL.md",
-              "line": 135
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/manim-video/SKILL.md",
-              "line": 177
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/manim-video/SKILL.md",
-              "line": 178
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -75,7 +44,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 84.6,
+          "coverage": 76.9,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -139,6 +108,11 @@
             },
             {
               "reason": "static_parse_limit",
+              "path": "skills/video-use/install.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
               "path": "skills/video-use/poster.html",
               "line": 0
             },
@@ -149,6 +123,13 @@
             }
           ],
           "findings": [
+            {
+              "id": "TT3",
+              "severity": "CRITICAL",
+              "message": "Tainted flow: 'api_key' from os.environ.get (line 178, credential/environment) → requests.post (network output)",
+              "file": "skills/video-use/helpers/transcribe.py",
+              "line": 102
+            },
             {
               "id": "PE3",
               "severity": "HIGH",
@@ -220,58 +201,44 @@
               "line": 61
             },
             {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/video-use/poster.html",
-              "line": 28
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/video-use/SKILL.md",
-              "line": 33
-            },
-            {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx --yes hyperframes'.",
               "file": "skills/video-use/SKILL.md",
               "line": 67
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx --yes hyperframes'.",
               "file": "skills/video-use/SKILL.md",
               "line": 214
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx --yes hyperframes'.",
               "file": "skills/video-use/install.md",
               "line": 160
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx create-video'.",
               "file": "skills/video-use/SKILL.md",
               "line": 67
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx create-video'.",
               "file": "skills/video-use/SKILL.md",
               "line": 216
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx create-video'.",
               "file": "skills/video-use/install.md",
               "line": 160
             },
@@ -416,13 +383,6 @@
               "line": 54
             },
             {
-              "id": "AS3",
-              "severity": "MEDIUM",
-              "message": "Skill Enumeration",
-              "file": "skills/video-use/install.md",
-              "line": 22
-            },
-            {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
@@ -451,25 +411,11 @@
               "line": 68
             },
             {
-              "id": "AS3",
-              "severity": "MEDIUM",
-              "message": "Skill Enumeration",
-              "file": "skills/video-use/install.md",
-              "line": 77
-            },
-            {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/video-use/install.md",
-              "line": 77
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/video-use/install.md",
-              "line": 113
+              "line": 78
             },
             {
               "id": "SC4",
@@ -481,21 +427,21 @@
             {
               "id": "SC4",
               "severity": "LOW",
-              "message": "Unverifiable Dependency: pillow has 16 known advisory(ies) (CVE-2026-112390 (Pillow: Infinite loop in MIC n_frames when the embedded TIFF); CVE-2026-96638 (Pillow: BMP RLE decoder memory-amplification DoS via unbounded delta escape / ab); CVE-2026-112391 (Pillow: PdfParser can recurse without limit in get_value() and linearize_page_tr) +13 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "message": "Unverifiable Dependency: pillow has 64 known advisory(ies) (CVE-2026-112390 (Pillow: Infinite loop in MIC n_frames when the embedded TIFF); CVE-2026-96638 (Pillow: BMP RLE decoder memory-amplification DoS via unbounded delta escape / ab); CVE-2026-112391 (Pillow: PdfParser can recurse without limit in get_value() and linearize_page_tr) +61 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
               "file": "skills/video-use/pyproject.toml",
               "line": 11
             },
             {
               "id": "SC4",
               "severity": "LOW",
-              "message": "Unverifiable Dependency: numpy has 16 known advisory(ies) (CVE-2014-1859 (Numpy arbitrary file write via symlink attack); CVE-2021-41495 (NumPy NULL Pointer Dereference); CVE-2021-33430 (NumPy Buffer Overflow (Disputed)) +13 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "message": "Unverifiable Dependency: numpy has 16 known advisory(ies) (GHSA-2fc2-6r4j-p65h; GHSA-5545-2q6w-2gh6; GHSA-6p56-wp2h-9hxr +13 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
               "file": "skills/video-use/pyproject.toml",
               "line": 12
             },
             {
               "id": "SC4",
               "severity": "LOW",
-              "message": "Unverifiable Dependency: setuptools has 11 known advisory(ies) (CVE-2013-1633 (Setuptools vulnerable to Man-in-the-middle attacks); CVE-2025-47273 (setuptools has a path traversal vulnerability in PackageIndex.download that lead); CVE-2024-6345 (setuptools vulnerable to Command Injection via package URL) +8 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "message": "Unverifiable Dependency: setuptools has 11 known advisory(ies) (GHSA-27x4-j476-jp5f; GHSA-5rjg-fvgr-3xxf; GHSA-cx63-2mw6-8hw5 +8 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
               "file": "skills/video-use/pyproject.toml",
               "line": 19
             }
@@ -504,10 +450,18 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network, shell.",
               "file": "skills/video-use/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/video-use/SKILL.md",
+              "line": 60,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         }
@@ -518,11 +472,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T17:33:24Z"
+      "checkedAt": "2026-12-15T22:05:22Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
