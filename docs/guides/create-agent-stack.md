@@ -299,7 +299,7 @@ agent-stacks audit ./result
 ```
 
 That runs a security audit by NVIDIA SkillSpector on each plugin in
-the stack. It needs an agent-stacks carrying agent-stacks-cli #186,
+the stack. It needs agent-stacks 0.10.0 or later,
 `skillspector` on PATH and network access to `api.osv.dev`.
 `doctor`'s `Audit` line says whether SkillSpector is installed. See
 [mkAgentStack](../reference/mk-agent-stack.md#auditing-a-stack).

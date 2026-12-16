@@ -12,12 +12,12 @@ each plugin under the stack's `share/agent-plugins/`, with the tools
 in `audit.tools` (default: `mappings/audit-tools.nix`) on its PATH and
 `--threshold` from `audit.threshold`.
 
-`agent-stacks audit` is becoming a security audit by NVIDIA
-SkillSpector of one plugin (agent-stacks-cli #186, open). A further
-change (agent-stacks-cli #187, open) lets it take a directory holding
+`agent-stacks audit` is a security audit by NVIDIA SkillSpector
+of one plugin, and it takes a directory holding
 `share/agent-plugins/*`, such as a built stack's `./result`, and
-audit every plugin there. With both, the script is the CLI run on
-the stack's output, nothing more.
+audits every plugin there (both since agent-stacks 0.10.0). With
+both, the script is the CLI run on the stack's output, nothing
+more.
 
 The script ran on the user's machine, once per user per stack, and
 kept nothing of what it found. Auditing the plugins of this
@@ -39,10 +39,9 @@ rather than with Nix's "called with unexpected argument". The
 has only `out`.
 
 A built stack is audited with the CLI:
-`agent-stacks audit ./result` once the agent-stacks in use carries
-#187, and plugin by plugin,
-`agent-stacks audit ./result/share/agent-plugins/<name>`, with one
-carrying only #186.
+`agent-stacks audit ./result`, and plugin by plugin,
+`agent-stacks audit ./result/share/agent-plugins/<name>`, both with
+agent-stacks 0.10.0 or later.
 
 ## Consequences
 
@@ -55,8 +54,5 @@ carrying only #186.
 - `-` `nix build .#<stack>^audit` no longer exists, and a stack no
   longer carries its audit tools: the user needs `skillspector` on
   PATH to audit.
-- `-` Until the pinned agent-stacks carries #187,
-  `agent-stacks audit ./result` does not exist; audit a plugin with
-  `agent-stacks audit ./result/share/agent-plugins/<name>` once the
-  pin carries #186. Before #186 there is no SkillSpector audit to
-  run at all.
+- `-` With an agent-stacks older than 0.10.0 there is no
+  SkillSpector audit to run at all.

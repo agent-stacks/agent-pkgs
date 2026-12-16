@@ -418,8 +418,8 @@ let
     (ADR 0021). A stack no longer builds an audit script. Audit the
     built stack with agent-stacks instead:
       agent-stacks audit ./result
-    with an agent-stacks carrying agent-stacks-cli #187, or plugin by
-    plugin with one carrying #186:
+    with agent-stacks 0.10.0 or later, or plugin by plugin with the
+    same:
       agent-stacks audit ./result/share/agent-plugins/<name>
     Drop `audit` from the call.
   '';

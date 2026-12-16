@@ -17,12 +17,12 @@
 # AUDIT_SCAN_TIMEOUT bounds each component's scan (default 20m, a
 # number with its unit). Large skills run past the CLI's own 5m default on a CI
 # runner. It is passed as --scan-timeout only to a CLI whose
-# `audit --help` lists that flag (agent-stacks-cli #192); an older one
+# `audit --help` lists that flag (agent-stacks 0.10.0); an older one
 # keeps its fixed 5 minutes.
 # AUDIT_BASELINE names the SkillSpector baseline the scores leave out
 # (default: scripts/audit-baseline.yaml beside this script; empty for
 # none). It is passed as --baseline only to a CLI whose `audit --help`
-# lists that flag (agent-stacks-cli #212); an older one scores every
+# lists that flag (agent-stacks 0.10.0); an older one scores every
 # finding. ADR 0029.
 # AUDIT_OSV_RETRY_DELAYS is how long to wait, in seconds, before each
 # retry of an audit that found api.osv.dev unreachable (default
@@ -81,7 +81,7 @@ trap 'rm -rf "$work"' EXIT
 # The plugin directory inside the package: share/agent-plugins/<name>,
 # the one directory there holding plugin.json. Handed to the CLI as the
 # plugin itself rather than as the package, which an agent-stacks
-# without package-shaped targets (before agent-stacks-cli #187) reads
+# without package-shaped targets (before agent-stacks 0.10.0) reads
 # too. Always linked as ./result, so the document's `target` is the
 # same on every machine and every run.
 plugins=()
