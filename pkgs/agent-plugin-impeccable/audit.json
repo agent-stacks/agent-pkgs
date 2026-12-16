@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "impeccable",
-      "dir": "/nix/store/x1xhp7g49an9alpcaa87jzlzk83s6zlc-agent-plugin-impeccable-4.13.8/share/agent-plugins/impeccable",
+      "dir": "/nix/store/lwxg8c6ql6bqbb92yzng8x26kyl1ij39-agent-plugin-impeccable-4.13.16/share/agent-plugins/impeccable",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -110,7 +110,17 @@
           "exceptions": [
             {
               "reason": "static_parse_limit",
+              "path": "skills/impeccable/SKILL.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
               "path": "skills/impeccable/reference/harden.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/impeccable/reference/live-setup.md",
               "line": 0
             },
             {
@@ -120,17 +130,12 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/impeccable/scripts/data/font-index.json",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
               "path": "skills/impeccable/scripts/impeccable",
               "line": 0
             },
             {
-              "reason": "static_parse_limit",
-              "path": "skills/impeccable/scripts/live-browser-ignores.js",
+              "reason": "runtime_limit",
+              "path": "skills/impeccable/scripts/live-browser.js",
               "line": 0
             },
             {
@@ -186,13 +191,6 @@
               "line": 10
             },
             {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/impeccable/reference/live.md",
-              "line": 167
-            },
-            {
               "id": "MP3",
               "severity": "HIGH",
               "message": "Memory Manipulation",
@@ -211,7 +209,7 @@
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "skills/impeccable/scripts/live-browser.js",
-              "line": 8406
+              "line": 8438
             },
             {
               "id": "EA2",
@@ -314,16 +312,16 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx impeccable'.",
               "file": "skills/impeccable/reference/doctor.md",
               "line": 5
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx impeccable'.",
               "file": "skills/impeccable/reference/hooks.md",
-              "line": 45
+              "line": 44
             },
             {
               "id": "EA2",
@@ -335,9 +333,9 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx on'.",
               "file": "skills/impeccable/scripts/impeccable",
-              "line": 158
+              "line": 167
             },
             {
               "id": "MP1",
@@ -365,35 +363,35 @@
               "severity": "MEDIUM",
               "message": "Internal Network Request",
               "file": "skills/impeccable/scripts/live-browser.js",
-              "line": 7437
+              "line": 7469
             },
             {
               "id": "SSRF2",
               "severity": "MEDIUM",
               "message": "Internal Network Request",
               "file": "skills/impeccable/scripts/live-browser.js",
-              "line": 7576
+              "line": 7608
             },
             {
               "id": "SSRF2",
               "severity": "MEDIUM",
               "message": "Internal Network Request",
               "file": "skills/impeccable/scripts/live-browser.js",
-              "line": 8109
+              "line": 8141
             },
             {
               "id": "SSRF2",
               "severity": "MEDIUM",
               "message": "Internal Network Request",
               "file": "skills/impeccable/scripts/live-browser.js",
-              "line": 11962
+              "line": 11995
             },
             {
               "id": "SSRF2",
               "severity": "MEDIUM",
               "message": "Internal Network Request",
               "file": "skills/impeccable/scripts/live-browser.js",
-              "line": 11974
+              "line": 12007
             },
             {
               "id": "SSRF2",
@@ -442,28 +440,28 @@
               "severity": "MEDIUM",
               "message": "Internal Network Request",
               "file": "skills/impeccable/scripts/live-browser.js",
-              "line": 9079
+              "line": 9111
             },
             {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/impeccable/scripts/live-browser.js",
-              "line": 7437
+              "line": 7469
             },
             {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/impeccable/scripts/live-browser.js",
-              "line": 7576
+              "line": 7608
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network, shell.",
               "file": "skills/impeccable/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -473,7 +471,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/impeccable/SKILL.md",
-              "line": 51,
+              "line": 53,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -485,11 +483,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-10T22:51:43Z"
+      "checkedAt": "2026-12-16T14:54:39Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
