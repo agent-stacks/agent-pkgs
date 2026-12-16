@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "aws-agents",
-      "dir": "/nix/store/j4mcdgy8sna7770samz0s1w2622rzf5d-agent-plugin-aws-agents-1.0.0/share/agent-plugins/aws-agents",
+      "dir": "/nix/store/ys7xr3glwzq4azdmsfncib1gn4x5fkn9-agent-plugin-aws-agents-1.0.0/share/agent-plugins/aws-agents",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -55,13 +55,8 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 100,
+          "coverage": 92.9,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-build/SKILL.md",
-              "line": 25
-            },
             {
               "reason": "reference_missing",
               "path": "skills/agents-build/SKILL.md",
@@ -81,6 +76,11 @@
               "reason": "reference_missing",
               "path": "skills/agents-build/SKILL.md",
               "line": 138
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/agents-build/references/integrate.md",
+              "line": 0
             }
           ],
           "findings": [
@@ -134,13 +134,6 @@
               "line": 401
             },
             {
-              "id": "SC2",
-              "severity": "HIGH",
-              "message": "External Script Fetching",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 458
-            },
-            {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
@@ -150,14 +143,14 @@
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "MCP Least Privilege",
+              "message": "Code capability 'env' detected in scripts/process_payment_tool.py but not covered by declared permissions.",
               "file": "skills/agents-build/scripts/process_payment_tool.py",
               "line": 1
             },
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "MCP Least Privilege",
+              "message": "Code capability 'network' detected in scripts/process_payment_tool.py but not covered by declared permissions.",
               "file": "skills/agents-build/scripts/process_payment_tool.py",
               "line": 1
             },
@@ -199,94 +192,44 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx cdk'.",
               "file": "skills/agents-build/references/teardown.md",
               "line": 76
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx ts-node'.",
               "file": "skills/agents-build/references/teardown.md",
               "line": 76
+            },
+            {
+              "id": "SC2",
+              "severity": "LOW",
+              "message": "Inline Program Reads Download as Data",
+              "file": "skills/agents-build/references/payments.md",
+              "line": 458
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/agents-build/SKILL.md",
+              "line": 94,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/agents-connect",
           "score": 95,
           "risk": 5,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 63
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 106
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 140
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 147
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 180
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 215
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 271
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 378
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 413
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 424
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 468
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-connect/SKILL.md",
-              "line": 507
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "E1",
@@ -303,105 +246,9 @@
           "score": 54,
           "risk": 46,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 105
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 274
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 299
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 301
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 319
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 321
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 437
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 440
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 608
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 703
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 704
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 705
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 706
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 707
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 708
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 711
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 712
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-debug/SKILL.md",
-              "line": 717
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -446,50 +293,9 @@
           "score": 85,
           "risk": 15,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-deploy/SKILL.md",
-              "line": 15
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-deploy/SKILL.md",
-              "line": 52
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-deploy/SKILL.md",
-              "line": 78
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-deploy/SKILL.md",
-              "line": 89
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-deploy/SKILL.md",
-              "line": 95
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-deploy/SKILL.md",
-              "line": 199
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-deploy/SKILL.md",
-              "line": 207
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-deploy/SKILL.md",
-              "line": 248
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -501,7 +307,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx cdk'.",
               "file": "skills/agents-deploy/SKILL.md",
               "line": 176
             }
@@ -513,55 +319,9 @@
           "score": 49,
           "risk": 51,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-get-started/SKILL.md",
-              "line": 18
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-get-started/SKILL.md",
-              "line": 38
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-get-started/SKILL.md",
-              "line": 66
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-get-started/SKILL.md",
-              "line": 76
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-get-started/SKILL.md",
-              "line": 212
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-get-started/SKILL.md",
-              "line": 216
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-get-started/SKILL.md",
-              "line": 237
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-get-started/SKILL.md",
-              "line": 238
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-get-started/SKILL.md",
-              "line": 240
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -606,11 +366,6 @@
               "reason": "static_parse_limit",
               "path": "skills/agents-harden/SKILL.md",
               "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-harden/SKILL.md",
-              "line": 21
             },
             {
               "reason": "reference_missing",
@@ -721,25 +476,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-optimize/SKILL.md",
-              "line": 18
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-optimize/SKILL.md",
-              "line": 57
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-optimize/SKILL.md",
-              "line": 59
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -749,13 +488,8 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 87.5,
+          "coverage": 90.6,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-pay/SKILL.md",
-              "line": 21
-            },
             {
               "reason": "reference_missing",
               "path": "skills/agents-pay/SKILL.md",
@@ -798,39 +532,27 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/agents-pay/packages/openclaw/src/payments.ts",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
               "path": "skills/agents-pay/packages/openclaw/src/x402.ts",
               "line": 0
             },
             {
-              "reason": "static_parse_limit",
-              "path": "skills/agents-pay/scripts/agents_pay_admin.py",
+              "reason": "output_limit",
+              "path": "skills/agents-pay/requirements.txt",
               "line": 0
             }
           ],
           "findings": [
             {
-              "id": "SC4",
-              "severity": "CRITICAL",
-              "message": "Known Vulnerable Dependency: certifi==2026.7.22 — 2 advisory(ies): CVE-2026-144304 (certifi bundles emSign root CAs with compromised intermediate CA keys); CVE-2026-144304 (certifi bundles emSign root CAs with compromised intermediate CA keys)",
-              "file": "skills/agents-pay/requirements.txt",
-              "line": 6
-            },
-            {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "MCP Least Privilege",
+              "message": "Code capability 'env' detected in packages/openclaw/src/bridge.ts but not covered by declared permissions.",
               "file": "skills/agents-pay/packages/openclaw/src/bridge.ts",
               "line": 1
             },
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "MCP Least Privilege",
+              "message": "Code capability 'network' detected in packages/openclaw/src/index.ts but not covered by declared permissions.",
               "file": "skills/agents-pay/packages/openclaw/src/index.ts",
               "line": 1
             },
@@ -886,7 +608,7 @@
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "MCP Least Privilege",
+              "message": "Code capability 'file_write' detected in packages/openclaw/test/test_setup_openclaw.py but not covered by declared permissions.",
               "file": "skills/agents-pay/packages/openclaw/test/test_setup_openclaw.py",
               "line": 1
             },
@@ -907,7 +629,14 @@
             {
               "id": "SC4",
               "severity": "HIGH",
-              "message": "Known Vulnerable Dependency: urllib3==2.7.0 — 6 advisory(ies): CVE-2026-97687 (urllib3: HTTPS proxy TLS configuration may be ignored or overridden); CVE-2026-97688 (urllib3: Chunked Deflate streaming can enter an infinite loop); CVE-2026-97689 (urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size li) +3 more",
+              "message": "Known Vulnerable Dependency: certifi==2026.7.22 — 2 advisory(ies): GHSA-6q48-6c7w-9gw2; PYSEC-2026-4320",
+              "file": "skills/agents-pay/requirements.txt",
+              "line": 6
+            },
+            {
+              "id": "SC4",
+              "severity": "HIGH",
+              "message": "Known Vulnerable Dependency: urllib3==2.7.0 — 6 advisory(ies): GHSA-8988-9cw3-xx77; GHSA-gh4c-6fx4-qh6g; GHSA-vxq7-64xx-v4gw +3 more",
               "file": "skills/agents-pay/requirements.txt",
               "line": 20
             },
@@ -933,34 +662,6 @@
               "line": 1063
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agents-pay/SKILL.md",
-              "line": 102
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agents-pay/packages/openclaw/skills/agents-pay/SKILL.md",
-              "line": 102
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agents-pay/SKILL.md",
-              "line": 254
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agents-pay/packages/openclaw/skills/agents-pay/SKILL.md",
-              "line": 254
-            },
-            {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
@@ -975,11 +676,25 @@
               "line": 407
             },
             {
-              "id": "RA2",
+              "id": "AST3",
               "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agents-pay/packages/openclaw/README.md",
-              "line": 49
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-pay/packages/openclaw/test/test_agentcore_bridge.py",
+              "line": 15
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-pay/packages/openclaw/test/test_setup_openclaw.py",
+              "line": 22
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-pay/packages/openclaw/test/test_agentcore_bridge.py",
+              "line": 16
             },
             {
               "id": "AST4",
@@ -989,18 +704,11 @@
               "line": 173
             },
             {
-              "id": "RA2",
+              "id": "AST3",
               "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agents-pay/references/openclaw-setup.md",
-              "line": 36
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agents-pay/references/operator-guide.md",
-              "line": 96
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-pay/packages/openclaw/test/test_setup_openclaw.py",
+              "line": 23
             },
             {
               "id": "EA1",
@@ -1010,25 +718,11 @@
               "line": 290
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agents-pay/references/setup.md",
-              "line": 88
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agents-pay/references/troubleshooting.md",
-              "line": 109
-            },
-            {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/agents-pay/scripts/agents_pay_admin.py",
-              "line": 12
+              "line": 24
             },
             {
               "id": "TM3",
@@ -1038,51 +732,16 @@
               "line": 222
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/agents-pay/scripts/agents_pay_admin.py",
-              "line": 304
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agents-pay/scripts/agents_pay_admin.py",
-              "line": 397
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agents-pay/scripts/x402_policy.py",
-              "line": 172
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agents-pay/scripts/agents_pay_admin.py",
-              "line": 399
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/agents-pay/scripts/x402_policy.py",
-              "line": 188
-            },
-            {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/agents-pay/scripts/test_portability.py",
               "line": 10
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/agents-pay/scripts/test_portability.py",
               "line": 116
             },
@@ -1113,6 +772,34 @@
               "message": "Unsafe Defaults",
               "file": "skills/agents-pay/scripts/test_x402_policy.py",
               "line": 69
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-pay/scripts/test_x402_policy.py",
+              "line": 315
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-pay/scripts/test_x402_policy.py",
+              "line": 460
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-pay/scripts/test_x402_policy.py",
+              "line": 316
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-pay/scripts/test_x402_policy.py",
+              "line": 461
             },
             {
               "id": "TM3",
@@ -1159,7 +846,7 @@
             {
               "id": "SC4",
               "severity": "LOW",
-              "message": "Unverifiable Dependency: openclaw has 16 known advisory(ies) (CVE-2026-53846 (OpenClaw: Workspace .env npm_execpath could influence bundled runtime dependency); CVE-2026-32064 (OpenClaw's andbox browser noVNC observer lacked VNC authentication); CVE-2026-32006 (OpenClaw has a BlueBubbles group allowlist mismatch via DM pairing-store fallbac) +13 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "message": "Unverifiable Dependency: openclaw has 64 known advisory(ies) (CVE-2026-53846 (OpenClaw: Workspace .env npm_execpath could influence bundled runtime dependency); CVE-2026-32064 (OpenClaw's andbox browser noVNC observer lacked VNC authentication); CVE-2026-32006 (OpenClaw has a BlueBubbles group allowlist mismatch via DM pairing-store fallbac) +61 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
               "file": "skills/agents-pay/packages/openclaw/package.json",
               "line": 18
             },
@@ -1171,64 +858,7 @@
               "line": 189
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/agents-pay/SKILL.md",
-              "line": 107,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/agents-pay/SKILL.md",
-              "line": 204,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/agents-pay/SKILL.md",
-              "line": 259,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/agents-pay/SKILL.md",
-              "line": 293,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/agents-pay/SKILL.md",
-              "line": 307,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/agents-pay/SKILL.md",
-              "line": 332,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/agents-pay/SKILL.md",
-              "line": 464,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         }
       ]
     }
@@ -1237,11 +867,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-03T21:08:58Z"
+      "checkedAt": "2026-12-16T03:58:07Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

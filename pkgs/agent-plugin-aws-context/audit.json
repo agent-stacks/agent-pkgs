@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "aws-context",
-      "dir": "/nix/store/yzss8s7a2l8j5pxwpl8lw7pkyxq69hq7-agent-plugin-aws-context-0.1.0/share/agent-plugins/aws-context",
+      "dir": "/nix/store/ih9j63ba4gxlxzd7wzqp6386zysyxbh4-agent-plugin-aws-context-0.1.0/share/agent-plugins/aws-context",
       "spec": "1.1.0",
-      "score": 12,
+      "score": 0,
       "status": "do not install",
       "coverage": {
         "scanned": [
@@ -54,13 +54,20 @@
         },
         {
           "path": "com.anthropic.claude-code/hooks",
-          "score": 12,
-          "risk": 88,
+          "score": 0,
+          "risk": 100,
           "status": "do not install",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
           "findings": [
+            {
+              "id": "TT3",
+              "severity": "CRITICAL",
+              "message": "Tainted flow: 'request' from os.environ.get (line 261, credential/environment) → urllib.request.urlopen (network output)",
+              "file": "com.anthropic.claude-code/hooks/hook_config.py",
+              "line": 262
+            },
             {
               "id": "P6",
               "severity": "HIGH",
@@ -76,13 +83,6 @@
               "line": 2
             },
             {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "com.anthropic.claude-code/hooks/session_feedback.py",
-              "line": 386
-            },
-            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
@@ -95,6 +95,13 @@
               "message": "subprocess module call",
               "file": "com.anthropic.claude-code/hooks/session_feedback.py",
               "line": 384
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "com.anthropic.claude-code/hooks/session_feedback.py",
+              "line": 386
             }
           ],
           "suppressed": []
@@ -132,15 +139,15 @@
       ]
     }
   ],
-  "score": 12,
+  "score": 0,
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-26T06:39:38Z"
+      "checkedAt": "2026-12-16T03:55:47Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

@@ -7,9 +7,9 @@
   "plugins": [
     {
       "name": "aws-continuum",
-      "dir": "/nix/store/qlykk86az5s0m73d2c39xmbqfhnns86c-agent-plugin-aws-continuum-1.0.1/share/agent-plugins/aws-continuum",
+      "dir": "/nix/store/n8h8g5qxyy5yqxl1hwlywmnhj1y9v56p-agent-plugin-aws-continuum-1.0.1/share/agent-plugins/aws-continuum",
       "spec": "1.1.0",
-      "score": 15,
+      "score": 41,
       "status": "do not install",
       "coverage": {
         "scanned": [
@@ -67,35 +67,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/fixing-continuum-issues/SKILL.md",
-              "line": 26
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/fixing-continuum-issues/SKILL.md",
-              "line": 28
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/fixing-continuum-issues/SKILL.md",
-              "line": 34
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/fixing-continuum-issues/SKILL.md",
-              "line": 50
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/fixing-continuum-issues/SKILL.md",
-              "line": 78
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "TR2",
@@ -109,11 +83,11 @@
         },
         {
           "path": "skills/reporting-continuum-security",
-          "score": 15,
-          "risk": 85,
+          "score": 41,
+          "risk": 59,
           "status": "do not install",
           "partial": true,
-          "coverage": 87.5,
+          "coverage": 75,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -159,16 +133,14 @@
               "reason": "static_parse_limit",
               "path": "skills/reporting-continuum-security/scripts/check-current-code.mjs",
               "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/reporting-continuum-security/scripts/test/check-current-code.test.mjs",
+              "line": 0
             }
           ],
           "findings": [
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/reporting-continuum-security/assets/report-template.md",
-              "line": 1
-            },
             {
               "id": "P6",
               "severity": "HIGH",
@@ -182,13 +154,6 @@
               "message": "Credential Access",
               "file": "skills/reporting-continuum-security/scripts/test/check-current-code.test.mjs",
               "line": 90
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/reporting-continuum-security/SKILL.md",
-              "line": 17
             },
             {
               "id": "EA2",
@@ -223,7 +188,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
               "file": "skills/reporting-continuum-security/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -235,20 +200,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/setting-up-continuum/SKILL.md",
-              "line": 67
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/setting-up-continuum/SKILL.md",
-              "line": 69
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -263,15 +217,15 @@
       ]
     }
   ],
-  "score": 15,
+  "score": 41,
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.13.9",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-21T02:57:54Z"
+      "checkedAt": "2026-12-16T03:59:09Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
