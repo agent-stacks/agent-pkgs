@@ -45,10 +45,21 @@ rustPlatform.buildRustPackage {
   # permitted"). The designer removal-and-apply test waits for a reply
   # that never comes in the darwin sandbox and fails after 60 seconds;
   # it passes on Linux.
-  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-    "--skip=loop_install::tests::mac::"
-    "--skip=designer::imp::tests::a_removal_and_an_apply_reach_the_agent_and_their_applied_reaches_loop"
-  ];
+  #
+  # The stale-PATH-binary tests plant fake engines under the build dir,
+  # but the engine runs a PATH binary only when every directory above it
+  # is owned by the user or root. In the linux sandbox / is owned by the
+  # overflow uid 65534, so the fakes are never probed and both tests find
+  # nothing.
+  checkFlags =
+    lib.optionals stdenv.hostPlatform.isDarwin [
+      "--skip=loop_install::tests::mac::"
+      "--skip=designer::imp::tests::a_removal_and_an_apply_reach_the_agent_and_their_applied_reaches_loop"
+    ]
+    ++ lib.optionals stdenv.hostPlatform.isLinux [
+      "--skip=engine_cleanup::tests::finds_stale_path_binaries_safely_and_skips_current_newer_relative_and_hanging"
+      "--skip=engine_cleanup::tests::cached_path_probe_skips_reprobing_when_unchanged_and_invalidates_on_change"
+    ];
 
   # The launcher execs the sibling slot without asking its version, so
   # a commit whose engine and VERSION disagree fails here instead.
