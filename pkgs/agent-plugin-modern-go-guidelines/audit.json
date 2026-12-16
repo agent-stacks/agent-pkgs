@@ -7,10 +7,10 @@
   "plugins": [
     {
       "name": "modern-go-guidelines",
-      "dir": "/nix/store/28jn4ypr5fhn03j05x5w9ji3vzcn84nq-agent-plugin-modern-go-guidelines-1.1.1/share/agent-plugins/modern-go-guidelines",
+      "dir": "/nix/store/5yd2g2i1khsw2hf242k75pf7cq288dip-agent-plugin-modern-go-guidelines-1.1.1/share/agent-plugins/modern-go-guidelines",
       "spec": "1.1.0",
       "score": 100,
-      "status": "safe",
+      "status": "incomplete",
       "coverage": {
         "scanned": [
           "skills/use-modern-go"
@@ -30,10 +30,21 @@
           "path": "skills/use-modern-go",
           "score": 100,
           "risk": 0,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 75,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/use-modern-go/SKILL.md",
+              "line": 31
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/use-modern-go/scripts/run-tool.sh",
+              "line": 0
+            }
+          ],
           "findings": [],
           "suppressed": []
         }
@@ -41,14 +52,14 @@
     }
   ],
   "score": 100,
-  "status": "safe",
+  "status": "incomplete",
   "tool": {
     "name": "skillspector",
-    "version": "2.13.9",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T01:30:23Z"
+      "checkedAt": "2026-12-16T08:40:52Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

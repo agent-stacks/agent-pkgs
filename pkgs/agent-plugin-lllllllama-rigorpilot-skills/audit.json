@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "lllllllama-rigorpilot-skills",
-      "dir": "/nix/store/ha3skxmarhgka2xkbrknr127kh1sqvkw-agent-plugin-lllllllama-rigorpilot-skills-0.0.0-unstable.2026-11-21.g4703664/share/agent-plugins/lllllllama-rigorpilot-skills",
+      "dir": "/nix/store/rrnbjbni632bk73xnmfal8sv1gzabl6s-agent-plugin-lllllllama-rigorpilot-skills-0.0.0-unstable.2026-11-21.g4703664/share/agent-plugins/lllllllama-rigorpilot-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -122,20 +122,6 @@
               "line": 88
             },
             {
-              "id": "AST3",
-              "severity": "MEDIUM",
-              "message": "Dynamic import via __import__()",
-              "file": "skills/ai-research-explore/scripts/passes/execution_feasibility.py",
-              "line": 33
-            },
-            {
-              "id": "AST3",
-              "severity": "MEDIUM",
-              "message": "Dynamic import via __import__()",
-              "file": "skills/ai-research-explore/scripts/write_outputs.py",
-              "line": 21
-            },
-            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
@@ -169,6 +155,13 @@
               "message": "Dynamic import via __import__()",
               "file": "skills/ai-research-explore/scripts/write_outputs.py",
               "line": 20
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-explore/scripts/write_outputs.py",
+              "line": 21
             }
           ],
           "suppressed": [
@@ -544,11 +537,16 @@
           "risk": 9,
           "status": "incomplete",
           "partial": true,
-          "coverage": 87.5,
+          "coverage": 75,
           "exceptions": [
             {
               "reason": "static_parse_limit",
               "path": "skills/env-and-assets-bootstrap/scripts/bootstrap_env.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/env-and-assets-bootstrap/scripts/bootstrap_env.sh",
               "line": 0
             }
           ],
@@ -576,6 +574,14 @@
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/env-and-assets-bootstrap/SKILL.md",
               "line": 53,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/env-and-assets-bootstrap/SKILL.md",
+              "line": 54,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -806,11 +812,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.13.9",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T01:22:08Z"
+      "checkedAt": "2026-12-16T08:33:43Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

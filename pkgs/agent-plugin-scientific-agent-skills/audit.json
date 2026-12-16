@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "scientific-agent-skills",
-      "dir": "/nix/store/30m2vmahl2dn6vlg5f04fi6lc5iv9iz6-agent-plugin-scientific-agent-skills-2.72.0/share/agent-plugins/scientific-agent-skills",
+      "dir": "/nix/store/804661zc10zr918ds2kbyv2kqppls8y7-agent-plugin-scientific-agent-skills-2.72.0/share/agent-plugins/scientific-agent-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -236,7 +236,7 @@
           "risk": 8,
           "status": "incomplete",
           "partial": true,
-          "coverage": 0,
+          "coverage": 50,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -262,11 +262,6 @@
               "reason": "reference_missing",
               "path": "skills/adaptyv/SKILL.md",
               "line": 200
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/adaptyv/references/api-endpoints.md",
-              "line": 0
             }
           ],
           "findings": [
@@ -278,16 +273,7 @@
               "line": 129
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/adaptyv/SKILL.md",
-              "line": 21,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/aeon",
@@ -441,31 +427,10 @@
           "path": "skills/arboreto",
           "score": 100,
           "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 80,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/arboreto/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/arboreto/SKILL.md",
-              "line": 42
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/arboreto/SKILL.md",
-              "line": 117
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/arboreto/SKILL.md",
-              "line": 155
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -674,7 +639,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
+              "message": "Docker image referenced without tag or digest: 'docker run nipreps/fmriprep:'.",
               "file": "skills/bids/references/core_workflows.md",
               "line": 531
             }
@@ -706,20 +671,9 @@
           "score": 41,
           "risk": 59,
           "status": "do not install",
-          "partial": true,
-          "coverage": 87.5,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/bioservices/SKILL.md",
-              "line": 153
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/bioservices/references/services_reference.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "LP1",
@@ -743,16 +697,7 @@
               "line": 1
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/bioservices/SKILL.md",
-              "line": 25,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/bulk-rnaseq",
@@ -811,8 +756,8 @@
         },
         {
           "path": "skills/cellprofiler",
-          "score": 22,
-          "risk": 78,
+          "score": 30,
+          "risk": 70,
           "status": "do not install",
           "partial": false,
           "coverage": 100,
@@ -845,13 +790,6 @@
               "message": "Self-Modification",
               "file": "skills/cellprofiler/assets/nuclei.cppipe",
               "line": 112
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
-              "file": "skills/cellprofiler/references/runtime-and-qc.md",
-              "line": 28
             },
             {
               "id": "AST4",
@@ -2720,14 +2658,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run -it'.",
+              "message": "Docker image referenced without tag or digest: 'docker run rbgcsail/diffdock'.",
               "file": "skills/diffdock/SKILL.md",
               "line": 45
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run -it'.",
+              "message": "Docker image referenced without tag or digest: 'docker run rbgcsail/diffdock'.",
               "file": "skills/diffdock/scripts/setup_check.py",
               "line": 204
             },
@@ -2768,13 +2706,8 @@
           "risk": 21,
           "status": "caution",
           "partial": true,
-          "coverage": 83.3,
+          "coverage": 91.7,
           "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/dnanexus-integration/SKILL.md",
-              "line": 0
-            },
             {
               "reason": "reference_missing",
               "path": "skills/dnanexus-integration/SKILL.md",
@@ -3314,46 +3247,10 @@
           "path": "skills/folklore-variant-evidence",
           "score": 91,
           "risk": 9,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 50,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/folklore-variant-evidence/SKILL.md",
-              "line": 43
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/folklore-variant-evidence/SKILL.md",
-              "line": 49
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/folklore-variant-evidence/SKILL.md",
-              "line": 117
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/folklore-variant-evidence/SKILL.md",
-              "line": 119
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/folklore-variant-evidence/SKILL.md",
-              "line": 146
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/folklore-variant-evidence/SKILL.md",
-              "line": 162
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/folklore-variant-evidence/references/mcp-contract.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "E1",
@@ -3398,24 +3295,7 @@
               "line": 25
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/folklore-variant-evidence/SKILL.md",
-              "line": 50,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/folklore-variant-evidence/SKILL.md",
-              "line": 109,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/generate-image",
@@ -5489,8 +5369,8 @@
         },
         {
           "path": "skills/markitdown",
-          "score": 40,
-          "risk": 60,
+          "score": 47,
+          "risk": 53,
           "status": "do not install",
           "partial": false,
           "coverage": 100,
@@ -5516,13 +5396,6 @@
               "message": "External Transmission",
               "file": "skills/markitdown/references/cloud_and_ocr.md",
               "line": 72
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
-              "file": "skills/markitdown/references/mcp_and_plugins.md",
-              "line": 108
             },
             {
               "id": "EA2",
@@ -5650,45 +5523,9 @@
           "score": 44,
           "risk": 56,
           "status": "do not install",
-          "partial": true,
-          "coverage": 92.3,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/modal/SKILL.md",
-              "line": 69
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/modal/SKILL.md",
-              "line": 119
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/modal/SKILL.md",
-              "line": 358
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/modal/SKILL.md",
-              "line": 399
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/modal/SKILL.md",
-              "line": 459
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/modal/SKILL.md",
-              "line": 460
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/modal/references/volumes.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -5747,24 +5584,7 @@
               "line": 151
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/modal/SKILL.md",
-              "line": 209,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/modal/SKILL.md",
-              "line": 470,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/molecular-dynamics",
@@ -7225,7 +7045,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
+              "message": "Docker image referenced without tag or digest: 'docker run pi-sandbox'.",
               "file": "skills/pi-agent/references/containerization.md",
               "line": 55
             },
@@ -8014,45 +7834,9 @@
           "score": 52,
           "risk": 48,
           "status": "caution",
-          "partial": true,
-          "coverage": 93.3,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymatgen/SKILL.md",
-              "line": 65
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymatgen/SKILL.md",
-              "line": 153
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymatgen/SKILL.md",
-              "line": 251
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymatgen/SKILL.md",
-              "line": 304
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymatgen/SKILL.md",
-              "line": 320
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/pymatgen/SKILL.md",
-              "line": 321
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/pymatgen/references/io_formats.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "LP1",
@@ -8118,24 +7902,7 @@
               "line": 285
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/pymatgen/SKILL.md",
-              "line": 219,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/pymatgen/SKILL.md",
-              "line": 421,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/pymc",
@@ -8409,20 +8176,13 @@
         },
         {
           "path": "skills/qiime2-amplicon",
-          "score": 79,
-          "risk": 21,
-          "status": "caution",
+          "score": 87,
+          "risk": 13,
+          "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
           "findings": [
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
-              "file": "skills/qiime2-amplicon/references/runtime-and-interpretation.md",
-              "line": 22
-            },
             {
               "id": "AST4",
               "severity": "MEDIUM",
@@ -8453,56 +8213,10 @@
           "path": "skills/qiskit",
           "score": 93,
           "risk": 7,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 73.3,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/qiskit/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qiskit/SKILL.md",
-              "line": 27
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qiskit/SKILL.md",
-              "line": 28
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qiskit/SKILL.md",
-              "line": 191
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qiskit/SKILL.md",
-              "line": 194
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qiskit/SKILL.md",
-              "line": 234
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/qiskit/references/migration.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/qiskit/references/patterns.md",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/qiskit/references/primitives.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -8512,123 +8226,16 @@
               "line": 58
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/qiskit/SKILL.md",
-              "line": 84,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/qiskit/SKILL.md",
-              "line": 197,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/qiskit/SKILL.md",
-              "line": 228,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/qiskit/SKILL.md",
-              "line": 231,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/qiskit/SKILL.md",
-              "line": 234,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/qutip",
           "score": 87,
           "risk": 13,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 92.3,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 24
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 50
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 53
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 91
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 126
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 127
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 219
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 254
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 258
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 288
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 289
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qutip/SKILL.md",
-              "line": 292
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/qutip/references/time_evolution.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "EA4",
@@ -8660,22 +8267,6 @@
               "file": "skills/qutip/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/qutip/SKILL.md",
-              "line": 192,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/qutip/SKILL.md",
-              "line": 311,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -9818,11 +9409,6 @@
               "line": 0
             },
             {
-              "reason": "static_parse_limit",
-              "path": "skills/scikit-survival/SKILL.md",
-              "line": 0
-            },
-            {
               "reason": "reference_missing",
               "path": "skills/scikit-survival/SKILL.md",
               "line": 264
@@ -9931,102 +9517,12 @@
           "path": "skills/scvi-tools",
           "score": 100,
           "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 88.9,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 10
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 28
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 29
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 30
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 31
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 32
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 34
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 35
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 36
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 37
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 56
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 78
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 88
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/scvi-tools/SKILL.md",
-              "line": 164
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/scvi-tools/references/models-multimodal.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/scvi-tools/SKILL.md",
-              "line": 48,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/seaborn",
@@ -10996,11 +10492,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.13.9",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T02:45:28Z"
+      "checkedAt": "2026-12-16T09:43:42Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

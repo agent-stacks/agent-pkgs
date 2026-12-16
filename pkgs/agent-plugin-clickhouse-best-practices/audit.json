@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "clickhouse-best-practices",
-      "dir": "/nix/store/4xkclfydf9cra2647asas2m94hvz8zgl-agent-plugin-clickhouse-best-practices-0.5.0/share/agent-plugins/clickhouse-best-practices",
+      "dir": "/nix/store/7qd2ksvhax4855160kp403prz2h1q1v1-agent-plugin-clickhouse-best-practices-0.5.0/share/agent-plugins/clickhouse-best-practices",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -37,36 +37,10 @@
           "path": "skills/chdb-datastore",
           "score": 93,
           "risk": 7,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 85.7,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/chdb-datastore/SKILL.md",
-              "line": 12
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/chdb-datastore/SKILL.md",
-              "line": 65
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/chdb-datastore/SKILL.md",
-              "line": 102
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/chdb-datastore/SKILL.md",
-              "line": 118
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/chdb-datastore/examples/examples.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "RP1",
@@ -76,32 +50,7 @@
               "line": 8
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/chdb-datastore/SKILL.md",
-              "line": 50,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/chdb-datastore/SKILL.md",
-              "line": 112,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/chdb-datastore/SKILL.md",
-              "line": 140,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/chdb-sql",
@@ -372,14 +321,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run -e`,'.",
+              "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/clickstack-otel-collector/SKILL.md",
               "line": 46
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run --env-file`'.",
+              "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/clickstack-otel-collector/SKILL.md",
               "line": 121
             },
@@ -400,28 +349,21 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run\n#'.",
-              "file": "skills/clickstack-otel-collector/SKILL.md",
-              "line": 484
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run -d'.",
+              "message": "Docker image referenced without tag or digest: 'docker run clickhouse/clickstack-otel-collector:latest'.",
               "file": "skills/clickstack-otel-collector/SKILL.md",
               "line": 514
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run -d'.",
+              "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/clickstack-otel-collector/SKILL.md",
               "line": 543
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
+              "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/clickstack-otel-collector/SKILL.md",
               "line": 696
             }
@@ -484,8 +426,8 @@
         },
         {
           "path": "skills/infra-postgres",
-          "score": 17,
-          "risk": 83,
+          "score": 24,
+          "risk": 76,
           "status": "do not install",
           "partial": false,
           "coverage": 100,
@@ -518,13 +460,6 @@
               "message": "Credential Access",
               "file": "skills/infra-postgres/metadata.json",
               "line": 5
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run --rm'.",
-              "file": "skills/infra-postgres/ref/migrate.md",
-              "line": 50
             }
           ],
           "suppressed": []
@@ -536,11 +471,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.13.9",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T01:14:53Z"
+      "checkedAt": "2026-12-16T08:27:28Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

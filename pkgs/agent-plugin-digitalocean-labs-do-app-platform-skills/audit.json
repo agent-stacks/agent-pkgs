@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "digitalocean-labs-do-app-platform-skills",
-      "dir": "/nix/store/110z824c7d3qbbjph04y34w0d4aiprmc-agent-plugin-digitalocean-labs-do-app-platform-skills-1.0.0/share/agent-plugins/digitalocean-labs-do-app-platform-skills",
+      "dir": "/nix/store/zs8yssx2f4qmvlwdg9jgz90zk8q83xi9-agent-plugin-digitalocean-labs-do-app-platform-skills-1.0.0/share/agent-plugins/digitalocean-labs-do-app-platform-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -1067,7 +1067,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 85.7,
+          "coverage": 71.4,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -1123,6 +1123,11 @@
               "reason": "reference_missing",
               "path": "skills/devcontainers/SKILL.md",
               "line": 211
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/devcontainers/reference/cli-workflow.md",
+              "line": 0
             },
             {
               "reason": "static_parse_limit",
@@ -1267,21 +1272,21 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run -d'.",
+              "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/devcontainers/reference/cli-workflow.md",
               "line": 25
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run -d'.",
+              "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/devcontainers/reference/cli-workflow.md",
               "line": 30
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run -d'.",
+              "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/devcontainers/reference/cli-workflow.md",
               "line": 148
             },
@@ -1315,6 +1320,14 @@
               "file": "skills/devcontainers/SKILL.md",
               "line": 223,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/devcontainers/SKILL.md",
+              "line": 225,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -1322,10 +1335,21 @@
           "path": "skills/managed-db-services",
           "score": 90,
           "risk": 10,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 85.7,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/managed-db-services/SKILL.md",
+              "line": 4
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/managed-db-services/reference/kafka.md",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "E1",
@@ -1363,7 +1387,40 @@
               "line": 72
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/managed-db-services/SKILL.md",
+              "line": 22,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/managed-db-services/SKILL.md",
+              "line": 90,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/managed-db-services/SKILL.md",
+              "line": 222,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/managed-db-services/SKILL.md",
+              "line": 302,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/migration",
@@ -1371,7 +1428,7 @@
           "risk": 50,
           "status": "caution",
           "partial": true,
-          "coverage": 76.5,
+          "coverage": 82.4,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -1454,11 +1511,6 @@
               "line": 0
             },
             {
-              "reason": "static_parse_limit",
-              "path": "skills/migration/reference/workflow-examples.md",
-              "line": 0
-            },
-            {
               "reason": "obfuscated_instruction_text",
               "path": "skills/migration/scripts/analyze_architecture.py",
               "line": 0
@@ -1487,7 +1539,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Docker image referenced without tag or digest: 'docker run -p'.",
+              "message": "Docker image referenced without tag or digest: 'docker run test'.",
               "file": "skills/migration/reference/code-refactoring.md",
               "line": 228
             },
@@ -1534,14 +1586,6 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/migration/SKILL.md",
-              "line": 114,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/migration/SKILL.md",
               "line": 194,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
@@ -1559,14 +1603,6 @@
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/migration/SKILL.md",
               "line": 213,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/migration/SKILL.md",
-              "line": 214,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -2163,11 +2199,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.13.9",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T01:08:17Z"
+      "checkedAt": "2026-12-16T08:22:34Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
