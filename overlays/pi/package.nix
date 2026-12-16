@@ -163,6 +163,10 @@ stdenv.mkDerivation {
     rcodesign sign --code-signature-flags linker-signed $out/libexec/pi/pi
   '';
 
+  # bun build --compile appends pi's bundle to the bun runtime; strip on
+  # Linux drops it, leaving a binary that answers as bun itself.
+  dontStrip = true;
+
   doInstallCheck = true;
   nativeInstallCheckInputs = [
     jq
