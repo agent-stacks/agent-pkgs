@@ -318,9 +318,8 @@ nix build .#my-stack
 agent-stacks audit ./result
 ```
 
-A built stack as the target needs an agent-stacks carrying
-agent-stacks-cli #187. One carrying only #186, the SkillSpector
-audit, takes one plugin at a time:
+A built stack as the target needs agent-stacks 0.10.0 or later,
+which also takes one plugin at a time:
 
 ```sh
 agent-stacks audit ./result/share/agent-plugins/<name>

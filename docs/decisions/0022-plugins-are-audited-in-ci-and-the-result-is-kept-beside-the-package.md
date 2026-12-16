@@ -14,12 +14,12 @@ leaves no record anywhere of what a plugin in this set scores: nobody
 can see it before building a stack, and nothing shows a score moving
 when a plugin or SkillSpector changes.
 
-`agent-stacks audit` is becoming a security audit by NVIDIA
-SkillSpector (agent-stacks-cli #186, open). Its `--json` document
+`agent-stacks audit` is a security audit by NVIDIA SkillSpector
+(since agent-stacks 0.10.0). Its `--json` document
 carries the score, every finding and the tool block (SkillSpector's
 version, the mode, when osv.dev answered) that makes two results
-comparable. Taking a built package's `./result` as the target is a
-further change (agent-stacks-cli #187, open). The score of an
+comparable. It takes a built package's `./result` as the target
+too. The score of an
 unchanged plugin still moves when SkillSpector changes, when the CLI's
 scoring changes, or when the CVE data it checks against does.
 
@@ -43,7 +43,7 @@ it as `pkgs/agent-plugin-<name>/audit.json`:
 
 Each package is built, and the repository's pinned `agent-stacks`
 (wrapped with this set's `skillspector`, ADR 0020) audits its plugin
-directory, which needs only #186. A score, good or bad, is written as
+directory. A score, good or bad, is written as
 the CLI printed it. A plugin that cannot be audited for a reason of
 its own (nothing to audit, not an agent plugin, unreadable) gets a
 small record saying so. Neither fails the run. Every other failure is
@@ -77,6 +77,6 @@ package builds, is published, or is offered.
 - `-` There is no gate yet: a plugin scoring "do not install" is
   still built and published. Gating on the score is a separate
   decision.
-- `-` The workflow depends on agent-stacks-cli #186, which is open.
-  Until the pinned agent-stacks carries it, every run skips with a
+- `-` The workflow depends on the SkillSpector audit of agent-stacks
+  0.10.0. With an older pinned agent-stacks, every run skips with a
   notice and records nothing.

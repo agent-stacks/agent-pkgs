@@ -54,9 +54,10 @@ the gateway cannot load.
 
 Auditing is not part of a stack
 ([ADR 0021](../decisions/0021-a-stack-has-no-audit-output.md)). A
-built stack is audited with the CLI, `agent-stacks audit ./result`
-(agent-stacks-cli #187), or one plugin at a time,
-`agent-stacks audit ./result/share/agent-plugins/<name>` (#186).
+built stack is audited with the CLI, `agent-stacks audit ./result`,
+or one plugin at a time,
+`agent-stacks audit ./result/share/agent-plugins/<name>`, both with
+agent-stacks 0.10.0 or later.
 
 ## Package discovery
 
