@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "aws-agents",
-      "dir": "/nix/store/ys7xr3glwzq4azdmsfncib1gn4x5fkn9-agent-plugin-aws-agents-1.0.0/share/agent-plugins/aws-agents",
+      "dir": "/nix/store/psznibnqfbk4lw0rqmzfdi29zdcrq4pg-agent-plugin-aws-agents-1.0.0/share/agent-plugins/aws-agents",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -55,7 +55,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 92.9,
+          "coverage": 93.3,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -75,7 +75,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/agents-build/SKILL.md",
-              "line": 138
+              "line": 114
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-build/SKILL.md",
+              "line": 136
             },
             {
               "reason": "static_parse_limit",
@@ -85,60 +90,18 @@
           ],
           "findings": [
             {
-              "id": "PE3",
+              "id": "SC2",
               "severity": "HIGH",
-              "message": "Credential Access",
+              "message": "External Script Fetching",
               "file": "skills/agents-build/references/multi-agent.md",
-              "line": 216
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/agents-build/references/multi-agent.md",
-              "line": 230
+              "line": 307
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/agents-build/references/payments.md",
-              "line": 387
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 395
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 395
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 395
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 401
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 541
+              "line": 340
             },
             {
               "id": "LP1",
@@ -155,60 +118,74 @@
               "line": 1
             },
             {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "Code capability 'file_write' detected in scripts/test_setup_payment_user.py but not covered by declared permissions.",
+              "file": "skills/agents-build/scripts/test_setup_payment_user.py",
+              "line": 1
+            },
+            {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/agents-build/references/integrate.md",
-              "line": 128
+              "line": 118
             },
             {
               "id": "EA1",
               "severity": "MEDIUM",
               "message": "Unrestricted Tool Access",
               "file": "skills/agents-build/references/integrate.md",
-              "line": 332
+              "line": 330
             },
             {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/agents-build/references/multi-agent.md",
-              "line": 305
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 35
+              "line": 314
             },
             {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/agents-build/references/payments.md",
-              "line": 458
+              "line": 236
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "MCP server referenced without pinned version: 'npx cdk'.",
               "file": "skills/agents-build/references/teardown.md",
-              "line": 76
+              "line": 28
             },
             {
-              "id": "RP1",
+              "id": "AST4",
               "severity": "MEDIUM",
-              "message": "MCP server referenced without pinned version: 'npx ts-node'.",
-              "file": "skills/agents-build/references/teardown.md",
-              "line": 76
+              "message": "subprocess module call",
+              "file": "skills/agents-build/scripts/setup_payment_user.py",
+              "line": 30
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-build/scripts/test_setup_payment_user.py",
+              "line": 15
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/agents-build/scripts/test_setup_payment_user.py",
+              "line": 16
             },
             {
               "id": "SC2",
               "severity": "LOW",
               "message": "Inline Program Reads Download as Data",
               "file": "skills/agents-build/references/payments.md",
-              "line": 458
+              "line": 236
             }
           ],
           "suppressed": [
@@ -224,27 +201,8 @@
         },
         {
           "path": "skills/agents-connect",
-          "score": 95,
-          "risk": 5,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
-          "findings": [
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/agents-connect/SKILL.md",
-              "line": 498
-            }
-          ],
-          "suppressed": []
-        },
-        {
-          "path": "skills/agents-debug",
-          "score": 54,
-          "risk": 46,
+          "score": 77,
+          "risk": 23,
           "status": "caution",
           "partial": false,
           "coverage": 100,
@@ -254,71 +212,277 @@
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "skills/agents-debug/SKILL.md",
+              "file": "skills/agents-connect/SKILL.md",
+              "line": 157
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/agents-connect/SKILL.md",
+              "line": 168
+            }
+          ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/agents-debug",
+          "score": 54,
+          "risk": 46,
+          "status": "caution",
+          "partial": true,
+          "coverage": 50,
+          "exceptions": [
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 0
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 68
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 70
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 137
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 139
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 223
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 241
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 283
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 293
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 305
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 333
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 358
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 360
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 379
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 381
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
               "line": 392
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 395
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 445
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 456
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 470
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 517
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 520
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 688
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 700
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 786
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 787
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 788
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 789
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 790
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 791
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 794
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 795
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-debug/SKILL.md",
+              "line": 800
+            }
+          ],
+          "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/agents-debug/SKILL.md",
+              "line": 472
             },
             {
               "id": "TM2",
               "severity": "HIGH",
               "message": "Chaining Abuse",
               "file": "skills/agents-debug/references/doctor.md",
-              "line": 83
+              "line": 106
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/agents-debug/references/doctor.md",
-              "line": 173
+              "line": 242
             },
             {
               "id": "PE1",
               "severity": "LOW",
               "message": "Excessive Permissions",
               "file": "skills/agents-debug/SKILL.md",
-              "line": 443
+              "line": 523
             },
             {
               "id": "SC2",
               "severity": "LOW",
               "message": "External Script Fetching",
               "file": "skills/agents-debug/references/doctor.md",
-              "line": 83
+              "line": 106
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/agents-deploy",
-          "score": 85,
-          "risk": 15,
-          "status": "safe",
+          "score": 66,
+          "risk": 34,
+          "status": "caution",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
           "findings": [
             {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
               "file": "skills/agents-deploy/SKILL.md",
-              "line": 132
+              "line": 457
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "MCP server referenced without pinned version: 'npx cdk'.",
               "file": "skills/agents-deploy/SKILL.md",
-              "line": 176
+              "line": 93
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx cdk'.",
+              "file": "skills/agents-deploy/SKILL.md",
+              "line": 281
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/agents-deploy/SKILL.md",
+              "line": 204
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/agents-get-started",
-          "score": 49,
-          "risk": 51,
-          "status": "do not install",
+          "score": 79,
+          "risk": 21,
+          "status": "caution",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
@@ -328,37 +492,23 @@
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/agents-get-started/SKILL.md",
-              "line": 225
-            },
-            {
-              "id": "AR2",
-              "severity": "HIGH",
-              "message": "Anti-Refusal Statement",
-              "file": "skills/agents-get-started/SKILL.md",
-              "line": 242
-            },
-            {
-              "id": "AR2",
-              "severity": "HIGH",
-              "message": "Anti-Refusal Statement",
-              "file": "skills/agents-get-started/SKILL.md",
-              "line": 263
+              "line": 261
             },
             {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/agents-get-started/references/example-support-agent.md",
-              "line": 65
+              "line": 92
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/agents-harden",
-          "score": 88,
-          "risk": 12,
-          "status": "incomplete",
+          "score": 64,
+          "risk": 36,
+          "status": "caution",
           "partial": true,
           "coverage": 50,
           "exceptions": [
@@ -370,103 +520,172 @@
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 52
+              "line": 50
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 105
+              "line": 54
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 114
+              "line": 59
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 120
+              "line": 85
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 133
+              "line": 123
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 198
+              "line": 134
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 341
+              "line": 140
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 358
+              "line": 153
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 359
+              "line": 188
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 361
+              "line": 194
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 396
+              "line": 195
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 403
+              "line": 209
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 424
+              "line": 268
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 460
+              "line": 390
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 545
+              "line": 430
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 563
+              "line": 432
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-harden/SKILL.md",
-              "line": 628
+              "line": 449
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 450
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 452
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 466
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 469
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 514
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 524
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 544
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 580
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 665
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 683
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-harden/SKILL.md",
+              "line": 748
             }
           ],
           "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/agents-harden/SKILL.md",
+              "line": 413
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/agents-harden/SKILL.md",
+              "line": 248
+            },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/agents-harden/references/limits.md",
-              "line": 171
+              "line": 203
             },
             {
               "id": "PE1",
               "severity": "LOW",
               "message": "Excessive Permissions",
               "file": "skills/agents-harden/SKILL.md",
-              "line": 122
+              "line": 142
             }
           ],
           "suppressed": []
@@ -488,42 +707,37 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 90.6,
+          "coverage": 90.3,
           "exceptions": [
             {
               "reason": "reference_missing",
               "path": "skills/agents-pay/SKILL.md",
-              "line": 60
+              "line": 61
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-pay/SKILL.md",
-              "line": 65
+              "line": 66
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-pay/SKILL.md",
-              "line": 227
+              "line": 229
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-pay/SKILL.md",
-              "line": 250
+              "line": 259
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-pay/SKILL.md",
-              "line": 251
+              "line": 263
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-pay/SKILL.md",
-              "line": 296
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-pay/SKILL.md",
-              "line": 387
+              "line": 413
             },
             {
               "reason": "output_limit",
@@ -613,20 +827,6 @@
               "line": 1
             },
             {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/agents-pay/references/setup.md",
-              "line": 87
-            },
-            {
-              "id": "PE3",
-              "severity": "HIGH",
-              "message": "Credential Access",
-              "file": "skills/agents-pay/references/setup.md",
-              "line": 88
-            },
-            {
               "id": "SC4",
               "severity": "HIGH",
               "message": "Known Vulnerable Dependency: certifi==2026.7.22 — 2 advisory(ies): GHSA-6q48-6c7w-9gw2; PYSEC-2026-4320",
@@ -645,7 +845,7 @@
               "severity": "HIGH",
               "message": "Env Variable Harvesting",
               "file": "skills/agents-pay/scripts/agents_pay_admin.py",
-              "line": 1007
+              "line": 1100
             },
             {
               "id": "PE3",
@@ -666,14 +866,7 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/agents-pay/SKILL.md",
-              "line": 407
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/agents-pay/packages/openclaw/skills/agents-pay/SKILL.md",
-              "line": 407
+              "line": 433
             },
             {
               "id": "AST3",
@@ -725,11 +918,25 @@
               "line": 24
             },
             {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/agents-pay/scripts/agents_pay_admin.py",
+              "line": 216
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'root' from os.environ.get (line 212, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/agents-pay/scripts/agents_pay_admin.py",
+              "line": 216
+            },
+            {
               "id": "TM3",
               "severity": "MEDIUM",
               "message": "Unsafe Defaults",
               "file": "skills/agents-pay/scripts/agents_pay_admin.py",
-              "line": 222
+              "line": 299
             },
             {
               "id": "RP1",
@@ -867,11 +1074,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.13.9",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T03:58:07Z"
+      "checkedAt": "2026-12-16T11:37:55Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
