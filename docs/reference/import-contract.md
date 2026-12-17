@@ -86,6 +86,15 @@ so an undeclared key is a build error by design:
     ]
   },
 
+  "pi": {
+    "root": "packages/pi",
+    "packageJson": { "name": "NAME", "pi": { "extensions": ["..."] } },
+    "lock": { "lockfileVersion": 3, "packages": { "...": {} } },
+    "extensions": ["./extensions/index.ts"],
+    "bundle": { "dist/index.js": "src/index.ts" },
+    "writesPiSettings": true
+  },
+
   "skills": {
     "skill-a": "path/inside/src/skill-a",
     "skill-b": "other/path/skill-b"
@@ -116,7 +125,30 @@ so an undeclared key is a build error by design:
 
 `src` is a pin, not a derivation — JSON cannot hold one, so
 `buildAgentPlugin` fetches it with `fetchFromGitHub` whenever it is an
-attrset carrying `owner` and `repo`. `skills` values are plain in-tree
+attrset carrying `owner` and `repo`. A pi package imported from npm
+(`agent-stacks import npm:<name>`) has an npm pin instead, in this
+order:
+
+```json
+"src": {
+  "npm": "@SCOPE/NAME",
+  "version": "1.2.3",
+  "url": "https://registry.npmjs.org/@SCOPE/NAME/-/NAME-1.2.3.tgz",
+  "hash": "sha512-..."
+}
+```
+
+`hash` is the registry's `dist.integrity`, the SRI hash import
+checked the tarball against, and the builder fetches `url` with
+`fetchurl` by it whenever `src` carries `npm` and `url`. The tarball's
+top directory, npm's `package/`, is the source root. `sourceUrl` and
+`meta.homepage` are the package's page,
+`https://www.npmjs.com/package/<name>`, and `import.input` is
+`npm:<name>`, or `npm:<name>@<version>` when a version was typed. A
+GitHub `src` is written as before
+(agent-stacks ADR 0083, *Import takes pi packages from npm*).
+`passthru.agentPlugin.rev` is null for an npm pin; `hash` is the
+integrity. `skills` values are plain in-tree
 path strings. A file written by an importer carrying agent-stacks's
 record "Import hands the builder the manifest and servers it checked"
 carries `manifest` in every case, and the builder writes it as
@@ -177,6 +209,8 @@ plugins written only for Codex*, proposed). Those two numbers, each
 time this page cites them, are in the series agent-stacks restarted
 on 2026-11-17, and so is ADR 0051 under
 [Shared files](#shared-files); all three are cited with their titles.
+So are ADR 0082 and ADR 0083, the pi package records, under `src`
+and `pi` below.
 The page's other agent-stacks citations predate the restart, so the
 hooks ADR 0051 below is not the model builder's.
 
@@ -226,6 +260,71 @@ binary pinned before it keeps the copied file's `modules` and
 `description` beside the empty event map. The `hooks` a generated
 `default.nix` binds is the `overrideAttrs` function, not this
 argument.
+
+`pi` is present when the plugin carries a pi package: a
+`package.json` with a `pi` key, naming pi's own extensions, prompts,
+themes and skills (agent-stacks ADR 0082, *A plugin carries a pi
+package in dev.pi/*). It follows `hooks`, before `meta`. Its keys:
+
+- `root`: the package directory, relative to `src`; `.` for the
+  root, and always `.` for an npm pin.
+- `packageJson`: the `package.json` to ship, trimmed by import: no
+  `devDependencies`, `scripts` or `workspaces`, no `pi.skills`, and
+  pi's own modules (`typebox`, `@sinclair/typebox`, and pi's
+  libraries under `@earendil-works/` and `@mariozechner/`) moved to
+  `"*"` peers.
+- `lock`: the `package-lock.json` npm wrote for the package's
+  `dependencies`, at import, with install scripts off; absent when
+  it has none.
+- `extensions`: the extensions pi loads from the package, relative
+  to `root`; absent when there are none.
+- `bundle`: an output file to the source entry it is bundled from,
+  both relative to `root`, for an extension git does not hold (a
+  `dist/` file); absent when empty.
+- `writesPiSettings`: `true` when the package's code changes the
+  user's pi settings; absent otherwise.
+
+The builder hands the block to `lib/build-pi-package.nix` with the
+fetched `src`, and copies what it builds into the plugin's `dev.pi/`
+(see [Output layout](#output-layout)). That build installs the
+dependencies from `lock` through nixpkgs' `importNpmLock`, with every
+install script off, and bundles each `bundle` entry with esbuild,
+pi's own modules left external. Without a `lock` there is no install
+and no Node.js in the build. It fails when one of pi's own modules is
+under `node_modules`, when a path the shipped `package.json` names is
+missing, or when the output references anything in the store.
+
+A pi package's skills are not in the block. They are in the plugin's
+`skills`, like any other skill, so every agent gets them, and
+`dev.pi/` holds no `skills/`. Its prompts, themes and extensions stay
+pi's: they are not turned into Claude commands, output styles or
+hooks. An npm pin always comes with a `pi` block, since import takes
+nothing but a pi package from npm. What import finds, trims, locks
+and warns about is in agent-stacks-cli's
+`docs/reference/import-command.md`, "pi packages" and "A pi package
+from npm".
+
+The plugin builder takes `piForCheck` from its call site, beside
+`agent-stacks`: a pi with `pi resources --json`. The flake passes
+this set's patched `pi` ([pi.md](pi.md)), and the pi package's
+install check then runs it on the package in a throwaway `HOME` and
+fails unless pi lists every entry of `extensions`. An extension that
+fails to load drops out of pi's list, so the build fails on it.
+Without `piForCheck` the check is skipped. A builder written by an
+agent-stacks without these records takes no `piForCheck`, and
+`callPackage` refuses an argument the function does not take, so the
+flake passes it only when the builder declares it; the
+`call-keys-declared` check expects the `pi` key on the same terms.
+
+`pi`, the npm pin and `dev.pi/` need an agent-stacks release that
+carries agent-stacks ADR 0082 and 0083, pinned in
+`pkgs/agent-stacks`. A builder from before it has no `pi` formal and
+cannot fetch an npm pin, and the check-plugin before it calls a
+plugin that is only a pi package empty and fails its build. So no
+pi package is imported into this repository until
+`update-agent-stacks.yml` has pinned such a release. Import locks a
+pi package's dependencies with npm, so both update workflows put
+`nodejs` from the flake's nixpkgs on `PATH` before they replay.
 
 `meta` carries `description` and `homepage`, and `license` only
 when the manifest spells its licence in a way the builder cannot
@@ -382,6 +481,10 @@ build with, whole, each starting with a `# Generated by agent-stacks
   [Model packages](#model-packages). An import by agent-stacks
   0.10.0-331 or later writes it, as the pinned build does; an older
   build leaves the file alone.
+- `lib/build-pi-package.nix`, the pi package builder, from the same
+  place (agent-stacks ADR 0082). `build-agent-plugin.nix` calls it
+  for a call with a `pi` block. An import by a release carrying
+  that record writes it; an older one leaves it alone.
 - `pkgs/agent-stacks/`, the binary that ran the import:
   `default.json` is that build's `hashes.json` from
   downloads.agent-stacks.org, and `default.nix` fetches it.
@@ -458,8 +561,29 @@ $out/share/agent-plugins/<name>/
 ├── bin/                        # pinned interpreters, beside upstream's
 ├── com.anthropic.claude-code/  # Claude's components
 ├── com.openai/                 # a Codex manifest's files, and their refs
+├── dev.pi/                     # the pi package, only with a `pi` block
 └── ...                         # other pluginRootPaths entries: scripts/
 ```
+
+`dev.pi/` is the directory `agent-stacks launch pi` hands pi with
+`-e` (agent-stacks ADR 0082). It holds:
+
+```text
+dev.pi/
+├── package.json        # the block's packageJson, not upstream's
+├── node_modules/       # the dependencies, only with a lock
+├── agent-stacks.json   # {"writesPiSettings": true}, only when set
+└── ...                 # the package directory as src has it, with
+                        #   each bundle output built in place
+```
+
+It never holds `skills/`, a `package-lock.json` or
+`node_modules/.bin`, nor any of pi's own modules or a native module
+(a `.node` file or `binding.gyp`). `agent-stacks.json` is written
+by the plugin builder when the block's `writesPiSettings` is `true`,
+and is read by launch, which warns that the package's code writes
+pi's settings. check-plugin holds `dev.pi/` to these rules, and a
+`dev.pi/` alone counts as something a plugin carries.
 
 ## Passthru schema
 

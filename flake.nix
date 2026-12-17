@@ -214,9 +214,26 @@
         # package and builds with its bare binary, passthru.unwrapped:
         # a plugin build assembles and checks, never audits, so it must
         # not depend on SkillSpector.
-        buildAgentPlugin = pkgs.callPackage ./lib/build-agent-plugin.nix {
-          agent-stacks = (mkPackages pkgs).agent-stacks;
-        };
+        #
+        # A builder that builds pi packages (agent-stacks ADR 0082, "A
+        # plugin carries a pi package in dev.pi/") takes
+        # this set's patched pi as piForCheck: a plugin's pi package
+        # then fails to build unless `pi resources --json` lists every
+        # extension import recorded. A builder written by an older
+        # import has no such formal, and callPackage refuses an
+        # argument the function does not take, so it is passed only
+        # when the builder declares it. The reference is lazy: only a
+        # plugin with a `pi` block builds pi.
+        buildAgentPlugin =
+          let
+            builder = ./lib/build-agent-plugin.nix;
+            takesPi = (builtins.functionArgs (import builder)) ? piForCheck;
+          in
+          pkgs.callPackage builder ({
+            agent-stacks = (mkPackages pkgs).agent-stacks;
+          } // nixpkgs.lib.optionalAttrs takesPi {
+            piForCheck = (llmAgentsPkgsFor pkgs.stdenv.hostPlatform.system).llm-agents.pi;
+          });
         # lib/build-agent-model.nix is written by import beside it, and
         # takes the same package: its bare binary writes each model's
         # model.json and checks it (agent-stacks ADR 0051, "A model
@@ -1150,11 +1167,15 @@
                 inherit pkgs;
                 agent-stacks = null;
               });
+              # `pi` joins with the builder that builds pi packages, the
+              # one taking piForCheck: an import older than it neither
+              # writes the key nor the builder that reads it.
+              takesPi = (builtins.functionArgs (import ./lib/build-agent-plugin.nix)) ? piForCheck;
               written = [
                 "name" "version" "src" "sourceUrl" "manifest" "skills" "requiredRuntimes"
                 "dependencies" "defaultDependencies" "pluginRootPaths" "ignoredPaths" "mcpServers"
                 "hooks" "meta" "import"
-              ];
+              ] ++ nixpkgs.lib.optional takesPi "pi";
               missing = builtins.filter (k: !(formals ? ${k})) written;
             in
             if missing != [ ] then
