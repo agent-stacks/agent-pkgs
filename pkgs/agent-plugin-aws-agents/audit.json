@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "aws-agents",
-      "dir": "/nix/store/psznibnqfbk4lw0rqmzfdi29zdcrq4pg-agent-plugin-aws-agents-1.0.0/share/agent-plugins/aws-agents",
+      "dir": "/nix/store/54xb49gzlqy55vg4db3z347b454agad1-agent-plugin-aws-agents-1.0.0/share/agent-plugins/aws-agents",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -55,13 +55,8 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 93.3,
+          "coverage": 90.9,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/agents-build/SKILL.md",
-              "line": 70
-            },
             {
               "reason": "reference_missing",
               "path": "skills/agents-build/SKILL.md",
@@ -75,16 +70,26 @@
             {
               "reason": "reference_missing",
               "path": "skills/agents-build/SKILL.md",
-              "line": 114
+              "line": 76
             },
             {
               "reason": "reference_missing",
               "path": "skills/agents-build/SKILL.md",
-              "line": 136
+              "line": 117
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/agents-build/SKILL.md",
+              "line": 139
             },
             {
               "reason": "static_parse_limit",
               "path": "skills/agents-build/references/integrate.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/agents-build/scripts/payments/checkout.html",
               "line": 0
             }
           ],
@@ -100,28 +105,49 @@
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 340
+              "file": "skills/agents-build/references/payments/microtransactions.md",
+              "line": 462
             },
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "Code capability 'env' detected in scripts/process_payment_tool.py but not covered by declared permissions.",
-              "file": "skills/agents-build/scripts/process_payment_tool.py",
+              "message": "Code capability 'env' detected in scripts/payments/checkout_backend.py but not covered by declared permissions.",
+              "file": "skills/agents-build/scripts/payments/checkout_backend.py",
               "line": 1
             },
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "Code capability 'network' detected in scripts/process_payment_tool.py but not covered by declared permissions.",
-              "file": "skills/agents-build/scripts/process_payment_tool.py",
+              "message": "Code capability 'network' detected in scripts/payments/checkout_backend.py but not covered by declared permissions.",
+              "file": "skills/agents-build/scripts/payments/checkout_backend.py",
               "line": 1
+            },
+            {
+              "id": "SSRF1",
+              "severity": "HIGH",
+              "message": "Cloud Metadata Access",
+              "file": "skills/agents-build/scripts/payments/test_process_payment_tool.py",
+              "line": 188
+            },
+            {
+              "id": "SSRF1",
+              "severity": "HIGH",
+              "message": "Cloud Metadata Access",
+              "file": "skills/agents-build/scripts/payments/test_process_payment_tool.py",
+              "line": 207
+            },
+            {
+              "id": "SSRF1",
+              "severity": "HIGH",
+              "message": "Cloud Metadata Access",
+              "file": "skills/agents-build/scripts/payments/test_process_payment_tool.py",
+              "line": 209
             },
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "Code capability 'file_write' detected in scripts/test_setup_payment_user.py but not covered by declared permissions.",
-              "file": "skills/agents-build/scripts/test_setup_payment_user.py",
+              "message": "Code capability 'file_write' detected in scripts/payments/test_setup_payment_user.py but not covered by declared permissions.",
+              "file": "skills/agents-build/scripts/payments/test_setup_payment_user.py",
               "line": 1
             },
             {
@@ -149,8 +175,22 @@
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 236
+              "file": "skills/agents-build/references/payments/microtransactions.md",
+              "line": 258
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/agents-build/references/payments/microtransactions.md",
+              "line": 692
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/agents-build/scripts/payments/process_payment_tool.py",
+              "line": 293
             },
             {
               "id": "RP1",
@@ -163,29 +203,36 @@
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
-              "file": "skills/agents-build/scripts/setup_payment_user.py",
-              "line": 30
+              "file": "skills/agents-build/scripts/payments/setup_payment_user.py",
+              "line": 39
+            },
+            {
+              "id": "EA4",
+              "severity": "MEDIUM",
+              "message": "Unbounded Resource Access",
+              "file": "skills/agents-build/scripts/payments/test_checkout_backend.py",
+              "line": 197
             },
             {
               "id": "AST3",
               "severity": "MEDIUM",
               "message": "Dynamic import via __import__()",
-              "file": "skills/agents-build/scripts/test_setup_payment_user.py",
+              "file": "skills/agents-build/scripts/payments/test_setup_payment_user.py",
               "line": 15
             },
             {
               "id": "AST3",
               "severity": "MEDIUM",
               "message": "Dynamic import via __import__()",
-              "file": "skills/agents-build/scripts/test_setup_payment_user.py",
+              "file": "skills/agents-build/scripts/payments/test_setup_payment_user.py",
               "line": 16
             },
             {
               "id": "SC2",
               "severity": "LOW",
               "message": "Inline Program Reads Download as Data",
-              "file": "skills/agents-build/references/payments.md",
-              "line": 236
+              "file": "skills/agents-build/references/payments/microtransactions.md",
+              "line": 258
             }
           ],
           "suppressed": [
@@ -194,7 +241,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/agents-build/SKILL.md",
-              "line": 94,
+              "line": 96,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -213,14 +260,14 @@
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/agents-connect/SKILL.md",
-              "line": 157
+              "line": 161
             },
             {
               "id": "PE3",
               "severity": "HIGH",
               "message": "Credential Access",
               "file": "skills/agents-connect/SKILL.md",
-              "line": 168
+              "line": 172
             }
           ],
           "suppressed": []
@@ -1078,7 +1125,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T11:37:55Z"
+      "checkedAt": "2026-12-17T02:50:34Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
