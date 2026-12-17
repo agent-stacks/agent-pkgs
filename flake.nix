@@ -71,6 +71,12 @@
       # x86_64-darwin is absent: Intel Macs are not a target.
       systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
 
+      # Whether lib/build-agent-plugin.nix builds pi packages: the
+      # builder that does takes piForCheck, and reads a call's `pi`
+      # key. A builder written by an older import has neither.
+      builderTakesPi =
+        (builtins.functionArgs (import ./lib/build-agent-plugin.nix)) ? piForCheck;
+
       # The predicate is scoped to the one pname rather than the whole
       # instance, so anything drifting into another package still fails
       # loudly. It governs only packages built through this flake; a
@@ -228,11 +234,10 @@
         buildAgentPlugin =
           let
             builder = ./lib/build-agent-plugin.nix;
-            takesPi = (builtins.functionArgs (import builder)) ? piForCheck;
           in
           pkgs.callPackage builder ({
             agent-stacks = (mkPackages pkgs).agent-stacks;
-          } // nixpkgs.lib.optionalAttrs takesPi {
+          } // nixpkgs.lib.optionalAttrs builderTakesPi {
             piForCheck = (llmAgentsPkgsFor pkgs.stdenv.hostPlatform.system).llm-agents.pi;
           });
         # lib/build-agent-model.nix is written by import beside it, and
@@ -1175,12 +1180,11 @@
               # `pi` joins with the builder that builds pi packages, the
               # one taking piForCheck: an import older than it neither
               # writes the key nor the builder that reads it.
-              takesPi = (builtins.functionArgs (import ./lib/build-agent-plugin.nix)) ? piForCheck;
               written = [
                 "name" "version" "src" "sourceUrl" "manifest" "skills" "requiredRuntimes"
                 "dependencies" "defaultDependencies" "pluginRootPaths" "ignoredPaths" "mcpServers"
                 "hooks" "meta" "import"
-              ] ++ nixpkgs.lib.optional takesPi "pi";
+              ] ++ nixpkgs.lib.optional builderTakesPi "pi";
               missing = builtins.filter (k: !(formals ? ${k})) written;
             in
             if missing != [ ] then
