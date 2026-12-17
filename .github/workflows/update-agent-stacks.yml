@@ -171,6 +171,17 @@ jobs:
           fi
           install -Dm755 "$(jq -r .storePath <<<"$got")" "$RUNNER_TEMP/bin/agent-stacks"
 
+      # Import locks a pi package's dependencies with npm, which must
+      # be on PATH (agent-stacks ADR 0082, "A plugin carries a pi
+      # package in dev.pi/"). nodejs from the flake's own nixpkgs,
+      # ahead of the runner's, as update-agent-plugins does.
+      - name: "Put npm on PATH"
+        if: ${{ steps.current.outputs.same == 'false' }}
+        run: |
+          set -euo pipefail
+          node="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#nodejs)"
+          echo "$node/bin" >> "$GITHUB_PATH"
+
       # The new binary's own import re-pins the set: every import rewrites
       # lib/build-agent-plugin.nix and pkgs/agent-stacks for the binary
       # that ran it, so one replay is enough. The first recorded input
