@@ -653,6 +653,16 @@
               touch $out
             '';
 
+          # lib/drop-launch-args.sh, which the k8s and apple sandboxes
+          # inline, called directly; their contract checks cover the rest.
+          drop-launch-args =
+            pkgs.runCommand "drop-launch-args"
+              { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.gnugrep ]; }
+              ''
+                bash ${./lib/drop-launch-args.test.sh} ${./lib/drop-launch-args.sh}
+                touch $out
+              '';
+
           # agent-sandbox-k8s runs the agent in an agent-sandbox Sandbox on
           # Kubernetes. Its options, the manifests its dry run prints, and
           # the live run against a stub kubectl are checked here; a real
