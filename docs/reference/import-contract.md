@@ -275,7 +275,8 @@ package in dev.pi/*). It follows `hooks`, before `meta`. Its keys:
   `"*"` peers.
 - `lock`: the `package-lock.json` npm wrote for the package's
   `dependencies`, at import, with install scripts off; absent when
-  it has none.
+  it has none. A replay keeps the recorded lock while `packageJson` and
+  `root` are unchanged, and locks again only when they change.
 - `extensions`: the extensions pi loads from the package, relative
   to `root`; absent when there are none.
 - `bundle`: an output file to the source entry it is bundled from,
@@ -290,9 +291,11 @@ fetched `src`, and copies what it builds into the plugin's `dev.pi/`
 dependencies from `lock` through nixpkgs' `importNpmLock`, with every
 install script off, and bundles each `bundle` entry with esbuild,
 pi's own modules left external. Without a `lock` there is no install
-and no Node.js in the build. It fails when one of pi's own modules is
-under `node_modules`, when a path the shipped `package.json` names is
-missing, or when the output references anything in the store.
+and Node.js never runs; `nodejs` is still an input of every build,
+through `disallowedReferences`, but never in the output. It fails
+when one of pi's own modules is under `node_modules`, when a path the
+shipped `package.json` names is missing, or when the output
+references anything in the store.
 
 A pi package's skills are not in the block. They are in the plugin's
 `skills`, like any other skill, so every agent gets them, and
