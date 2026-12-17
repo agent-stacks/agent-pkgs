@@ -248,7 +248,8 @@ fresh
 # arguments launch put in front of the user's.
 staged=$root/.flox/cache/agent-stacks/launch/claude/4242
 run --options '{"environment":"garbas/claude-sandbox","context":"kind-x"}' \
-  -- /some/store/bin/claude --plugin-dir="$staged/plugins/a" --version >out 2>err || fail "live run: $(cat err)"
+  -- /some/store/bin/claude --plugin-dir="$staged/plugins/a" --settings "$staged/settings.json" --version \
+  >out 2>err || fail "live run: $(cat err)"
 order=$(while read -r line; do
   case "$line" in
     *"get namespace"*) echo "get namespace" ;;

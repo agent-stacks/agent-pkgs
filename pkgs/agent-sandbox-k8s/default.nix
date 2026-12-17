@@ -5,8 +5,8 @@
 #
 #   agent-sandbox-k8s [--options '<json>'] -- <command> [args]
 #
-# The contract agent-stacks launch hands an agent to (agent-stacks-cli
-# ADR 0056). Options, all optional:
+# The contract agent-stacks launch hands an agent to (agent-stacks ADR
+# 0007, its sandbox contract). Options, all optional:
 #
 #   - environment: the FloxHub environment, owner/name[:generation];
 #   - context, namespace: where the Sandbox goes (current context,
@@ -23,7 +23,10 @@
 #     stderr.
 #
 # When the environment has flox-agent, the agent runs through
-# `flox-agent launch`, which gives it the stack's plugins.
+# `flox-agent launch`, which gives it the stack's plugins. Either way,
+# the --plugin-dir and --settings launch put in front of the user's
+# arguments are dropped first: they name files on this machine
+# (lib/drop-launch-args.sh).
 #
 # AGENT_SANDBOX_K8S_DRY_RUN=1 prints the manifests and the commands
 # instead of running them. AGENT_SANDBOX_K8S_KUBECTL names another

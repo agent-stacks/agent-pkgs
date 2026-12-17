@@ -310,6 +310,11 @@ dry -- claude --plugin-dir="$staged/plugins/a" --plugin-dir "$staged/plugins/b" 
   >out 2>err || fail "dry run with launch's arguments: $(cat err)"
 has '.command[1:] == ["claude", "--settings", "\($s)", "--settings", "mine.json", "--plugin-dir=\($c)", "-p", "hi"]' \
   --arg s "$staged/settings.json" --arg c "$staged/plugins/c"
+# Launch's --settings kept does not end its run: a --plugin-dir of
+# launch's after it goes too, whatever order launch passes them in.
+dry -- claude --settings "$staged/settings.json" --plugin-dir="$staged/plugins/a" -p hi >out 2>err ||
+  fail "dry run with launch's --settings first: $(cat err)"
+has '.command[1:] == ["claude", "--settings", "\($s)", "-p", "hi"]' --arg s "$staged/settings.json"
 dry -- claude --settings mine.json -p hi >out 2>err || fail "dry run with --settings: $(cat err)"
 has '.command[1:] == ["claude", "--settings", "mine.json", "-p", "hi"]'
 

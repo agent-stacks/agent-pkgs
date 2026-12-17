@@ -6,8 +6,8 @@
 #
 #   agent-sandbox-apple [--options '<json>'] -- <command> [args]
 #
-# The contract agent-stacks launch hands an agent to (agent-stacks-cli
-# ADR 0056). On each launch it:
+# The contract agent-stacks launch hands an agent to (agent-stacks ADR
+# 0007, its sandbox contract). On each launch it:
 #
 #   - mounts the project read-write at its own path, and inside it
 #     .git and .flox read-only, each as one mount (a worktree's .git
@@ -20,6 +20,10 @@
 #     in the project through `flox-agent launch` as uid 1000, with no
 #     capabilities and no new privileges. /nix is not writable by the
 #     agent;
+#   - drops the --plugin-dir launch put in front of the user's
+#     arguments, which name its staged copies on the Mac, and keeps its
+#     --settings (lib/drop-launch-args.sh, and where the command is
+#     built);
 #   - allows through the proxy (HTTPS CONNECT to host names only, no
 #     private addresses): Claude's hosts, every host an MCP server of
 #     the environment's plugins names (read in the VM, as root, before
