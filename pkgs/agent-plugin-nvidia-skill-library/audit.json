@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "nvidia-skill-library",
-      "dir": "/nix/store/as856zaql1hw6ha2ira923226bpa4lvm-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-15.gc5b21e5/share/agent-plugins/nvidia-skill-library",
+      "dir": "/nix/store/pnx4swa1w983v46q95gdb0axm793rnrn-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-17.g1c25de3/share/agent-plugins/nvidia-skill-library",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -136,6 +136,7 @@
           "skills/doca-compress",
           "skills/doca-container-deployment",
           "skills/doca-debug",
+          "skills/doca-devemu",
           "skills/doca-dma",
           "skills/doca-dms",
           "skills/doca-dpa",
@@ -238,6 +239,7 @@
           "skills/i4h-workflow-dataset-teleop",
           "skills/i4h-workflow-e2e",
           "skills/i4h-workflow-finetune",
+          "skills/i4h-workflow-profile",
           "skills/i4h-workflow-scene-edit",
           "skills/i4h-workflow-setup",
           "skills/i4h-workflow-train-rl",
@@ -407,6 +409,7 @@
           "skills/nvshmem-select-remote-transport",
           "skills/nvshmem-troubleshoot-and-report-bugs",
           "skills/nvshmem-tune-performance",
+          "skills/omniverse-cad-to-simready",
           "skills/omniverse-content-services",
           "skills/omniverse-realtime-viewer",
           "skills/omniverse-usd-performance-tuning",
@@ -13384,20 +13387,13 @@
         },
         {
           "path": "skills/doca-aes-gcm",
-          "score": 82,
-          "risk": 18,
+          "score": 86,
+          "risk": 14,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
           "findings": [
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/doca-aes-gcm/BENCHMARK.md",
-              "line": 117
-            },
             {
               "id": "EA2",
               "severity": "MEDIUM",
@@ -13410,15 +13406,15 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-aes-gcm/TASKS.md",
-              "line": 440
+              "line": 462
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/doca-argp",
-          "score": 90,
-          "risk": 10,
+          "score": 93,
+          "risk": 7,
           "status": "safe",
           "partial": false,
           "coverage": 100,
@@ -13428,15 +13424,8 @@
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
-              "file": "skills/doca-argp/BENCHMARK.md",
-              "line": 117
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
               "file": "skills/doca-argp/TASKS.md",
-              "line": 353
+              "line": 375
             }
           ],
           "suppressed": []
@@ -13466,7 +13455,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/doca-bare-metal-deployment/BENCHMARK.md",
-              "line": 118
+              "line": 111
             },
             {
               "id": "RA2",
@@ -13480,15 +13469,15 @@
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/doca-bare-metal-deployment/TASKS.md",
-              "line": 700
+              "line": 721
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/doca-bench",
-          "score": 92,
-          "risk": 8,
+          "score": 87,
+          "risk": 13,
           "status": "safe",
           "partial": false,
           "coverage": 100,
@@ -13499,7 +13488,21 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-bench/CAPABILITIES.md",
-              "line": 88
+              "line": 90
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-bench/TASKS.md",
+              "line": 57
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-bench/TASKS.md",
+              "line": 73
             }
           ],
           "suppressed": []
@@ -13559,35 +13562,28 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-comch/BENCHMARK.md",
-              "line": 115
+              "line": 111
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-comch/BENCHMARK.md",
-              "line": 116
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-comch/BENCHMARK.md",
-              "line": 117
+              "line": 112
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-comch/SKILL.md",
-              "line": 205
+              "line": 196
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-comch/TASKS.md",
-              "line": 337
+              "line": 400
             }
           ],
           "suppressed": []
@@ -13607,10 +13603,121 @@
           "path": "skills/doca-common",
           "score": 93,
           "risk": 7,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 87.5,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 8
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 12
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 71
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 118
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 183
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 184
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 212
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 227
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 228
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 229
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 251
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 253
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 256
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 258
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 264
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 270
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 275
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 281
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 288
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 295
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-common/SKILL.md",
+              "line": 299
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/doca-common/evals/evals.json",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "EA2",
@@ -13636,21 +13743,14 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-compress/BENCHMARK.md",
-              "line": 115
+              "line": 126
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-compress/BENCHMARK.md",
-              "line": 117
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/doca-compress/BENCHMARK.md",
-              "line": 119
+              "line": 128
             },
             {
               "id": "EA2",
@@ -13685,6 +13785,53 @@
           "suppressed": []
         },
         {
+          "path": "skills/doca-devemu",
+          "score": 88,
+          "risk": 12,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-devemu/CAPABILITIES.md",
+              "line": 392
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-devemu/CAPABILITIES.md",
+              "line": 392
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-devemu/SKILL.md",
+              "line": 195
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-devemu/TASKS.md",
+              "line": 150
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-devemu/references/details.md",
+              "line": 52
+            }
+          ],
+          "suppressed": []
+        },
+        {
           "path": "skills/doca-dma",
           "score": 88,
           "risk": 12,
@@ -13698,28 +13845,28 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-dma/BENCHMARK.md",
-              "line": 115
+              "line": 108
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-dma/BENCHMARK.md",
-              "line": 116
+              "line": 109
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-dma/BENCHMARK.md",
-              "line": 117
+              "line": 110
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-dma/TASKS.md",
-              "line": 353
+              "line": 384
             }
           ],
           "suppressed": []
@@ -13738,21 +13885,35 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/doca-dms/BENCHMARK.md",
-              "line": 112
+              "line": 108
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/doca-dms/BENCHMARK.md",
-              "line": 113
+              "line": 108
             },
             {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/doca-dms/BENCHMARK.md",
-              "line": 114
+              "line": 109
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/doca-dms/BENCHMARK.md",
+              "line": 110
+            },
+            {
+              "id": "RA2",
+              "severity": "MEDIUM",
+              "message": "Session Persistence",
+              "file": "skills/doca-dms/BENCHMARK.md",
+              "line": 110
             },
             {
               "id": "RA2",
@@ -13798,7 +13959,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 28
+              "line": 25
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-dpdk-bridge/SKILL.md",
+              "line": 62
             },
             {
               "reason": "reference_missing",
@@ -13808,47 +13974,52 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 68
+              "line": 115
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 130
+              "line": 125
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 140
+              "line": 171
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 186
+              "line": 172
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 187
+              "line": 173
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 188
+              "line": 174
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 189
+              "line": 176
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 191
+              "line": 209
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 224
+              "line": 212
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-dpdk-bridge/SKILL.md",
+              "line": 223
             },
             {
               "reason": "reference_missing",
@@ -13858,57 +14029,62 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 238
+              "line": 232
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 242
+              "line": 234
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 247
+              "line": 235
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 250
+              "line": 257
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 251
+              "line": 259
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 273
+              "line": 261
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 275
+              "line": 264
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 277
+              "line": 271
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 280
+              "line": 278
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 287
+              "line": 284
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 294
+              "line": 289
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-dpdk-bridge/SKILL.md",
+              "line": 293
             },
             {
               "reason": "reference_missing",
@@ -13918,27 +14094,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 305
+              "line": 306
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 309
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 316
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 322
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 327
+              "line": 311
             },
             {
               "reason": "static_parse_limit",
@@ -13951,27 +14112,6 @@
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
-              "file": "skills/doca-dpdk-bridge/BENCHMARK.md",
-              "line": 117
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-dpdk-bridge/SKILL.md",
-              "line": 220
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-dpdk-bridge/TASKS.md",
-              "line": 93
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
               "file": "skills/doca-dpdk-bridge/CAPABILITIES.md",
               "line": 264
             },
@@ -13979,8 +14119,22 @@
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
+              "file": "skills/doca-dpdk-bridge/SKILL.md",
+              "line": 205
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
               "file": "skills/doca-dpdk-bridge/TASKS.md",
-              "line": 457
+              "line": 92
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-dpdk-bridge/TASKS.md",
+              "line": 449
             }
           ],
           "suppressed": []
@@ -14020,7 +14174,7 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/doca-dts/TASKS.md",
-              "line": 509
+              "line": 520
             },
             {
               "id": "PE2",
@@ -14053,14 +14207,14 @@
               "severity": "MEDIUM",
               "message": "Indirect Prompt Extraction",
               "file": "skills/doca-erasure-coding/SKILL.md",
-              "line": 128
+              "line": 121
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-erasure-coding/TASKS.md",
-              "line": 459
+              "line": 509
             }
           ],
           "suppressed": []
@@ -14079,14 +14233,14 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-eth/BENCHMARK.md",
-              "line": 116
+              "line": 109
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-eth/BENCHMARK.md",
-              "line": 117
+              "line": 110
             },
             {
               "id": "PE2",
@@ -14100,35 +14254,35 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-eth/CAPABILITIES.md",
-              "line": 242
+              "line": 243
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-eth/CAPABILITIES.md",
-              "line": 324
+              "line": 327
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-eth/SKILL.md",
-              "line": 241
+              "line": 233
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-eth/TASKS.md",
-              "line": 41
+              "line": 47
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-eth/TASKS.md",
-              "line": 380
+              "line": 410
             }
           ],
           "suppressed": []
@@ -14147,14 +14301,14 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-firefly/TASKS.md",
-              "line": 51
+              "line": 54
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-firefly/TASKS.md",
-              "line": 62
+              "line": 65
             }
           ],
           "suppressed": []
@@ -14173,28 +14327,28 @@
               "severity": "MEDIUM",
               "message": "Docker image referenced without tag or digest: 'docker pull nvcr.io/nvidia/doca/doca:'.",
               "file": "skills/doca-flow/SKILL.md",
-              "line": 82
+              "line": 93
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "Docker image referenced without tag or digest: 'docker pull nvcr.io/nvidia/doca/doca:'.",
               "file": "skills/doca-flow/TASKS.md",
-              "line": 11
+              "line": 13
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/doca-flow/SKILL.md",
-              "line": 83
+              "line": 94
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/doca-flow/TASKS.md",
-              "line": 12
+              "line": 14
             }
           ],
           "suppressed": []
@@ -14220,107 +14374,57 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 30
+              "line": 27
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 100
+              "line": 43
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 102
+              "line": 44
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-flow-tune/SKILL.md",
+              "line": 69
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-flow-tune/SKILL.md",
+              "line": 145
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-flow-tune/SKILL.md",
+              "line": 146
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-flow-tune/SKILL.md",
+              "line": 177
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-flow-tune/SKILL.md",
+              "line": 179
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-flow-tune/SKILL.md",
+              "line": 180
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-flow-tune/SKILL.md",
+              "line": 181
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-flow-tune/SKILL.md",
               "line": 182
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 201
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 203
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 229
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 230
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 231
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 243
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 247
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 270
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 282
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 316
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 321
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 322
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 324
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 329
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 333
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 336
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-flow-tune/SKILL.md",
-              "line": 339
             }
           ],
           "findings": [
@@ -14329,21 +14433,21 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-flow-tune/BENCHMARK.md",
-              "line": 116
+              "line": 109
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-flow-tune/BENCHMARK.md",
-              "line": 117
+              "line": 110
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-flow-tune/TASKS.md",
-              "line": 183
+              "line": 197
             }
           ],
           "suppressed": []
@@ -14357,13 +14461,6 @@
           "coverage": 100,
           "exceptions": [],
           "findings": [
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-gpunetio/CAPABILITIES.md",
-              "line": 249
-            },
             {
               "id": "PE2",
               "severity": "MEDIUM",
@@ -14383,7 +14480,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-gpunetio/TASKS.md",
-              "line": 576
+              "line": 605
             }
           ],
           "suppressed": []
@@ -14402,35 +14499,21 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-hardware-safety/BENCHMARK.md",
-              "line": 115
+              "line": 108
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-hardware-safety/BENCHMARK.md",
-              "line": 116
+              "line": 109
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-hardware-safety/BENCHMARK.md",
-              "line": 117
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-hardware-safety/CAPABILITIES.md",
-              "line": 357
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-hardware-safety/CAPABILITIES.md",
-              "line": 362
+              "line": 111
             },
             {
               "id": "PE2",
@@ -14438,14 +14521,28 @@
               "message": "Sudo/Root Execution",
               "file": "skills/doca-hardware-safety/CAPABILITIES.md",
               "line": 368
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-hardware-safety/CAPABILITIES.md",
+              "line": 374
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-hardware-safety/CAPABILITIES.md",
+              "line": 381
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/doca-mgmt",
-          "score": 88,
-          "risk": 12,
+          "score": 92,
+          "risk": 8,
           "status": "safe",
           "partial": false,
           "coverage": 100,
@@ -14455,126 +14552,181 @@
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
-              "file": "skills/doca-mgmt/BENCHMARK.md",
-              "line": 117
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
               "file": "skills/doca-mgmt/TASKS.md",
-              "line": 66
+              "line": 67
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/doca-ngauge",
-          "score": 74,
-          "risk": 26,
-          "status": "caution",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
-          "findings": [
+          "score": 92,
+          "risk": 8,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 87.5,
+          "exceptions": [
             {
-              "id": "AE4",
-              "severity": "MEDIUM",
-              "message": "analysis-evasion",
-              "file": "skills/doca-ngauge/CAPABILITIES.md",
-              "line": 1
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 20
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-ngauge/CAPABILITIES.md",
-              "line": 123
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 41
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-ngauge/CAPABILITIES.md",
-              "line": 124
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 42
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-ngauge/SKILL.md",
-              "line": 29
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 43
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-ngauge/SKILL.md",
-              "line": 30
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 44
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-ngauge/TASKS.md",
-              "line": 82
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 45
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-ngauge/TASKS.md",
-              "line": 82
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 46
             },
             {
-              "id": "AE4",
-              "severity": "MEDIUM",
-              "message": "analysis-evasion",
-              "file": "skills/doca-ngauge/SKILL.md",
-              "line": 1
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 135
             },
             {
-              "id": "AE4",
-              "severity": "MEDIUM",
-              "message": "analysis-evasion",
-              "file": "skills/doca-ngauge/TASKS.md",
-              "line": 1
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 137
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-ngauge/TASKS.md",
-              "line": 261
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 138
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-ngauge/TASKS.md",
-              "line": 268
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 166
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-ngauge/TASKS.md",
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 196
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 197
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 198
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 199
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 200
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 201
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 221
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 235
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 266
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 270
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
               "line": 274
             },
             {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 278
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 282
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 283
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 287
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 291
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-ngauge/SKILL.md",
+              "line": 295
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/doca-ngauge/evals/evals.json",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-ngauge/TASKS.md",
-              "line": 280
+              "line": 228
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/doca-pcc",
-          "score": 88,
-          "risk": 12,
+          "score": 90,
+          "risk": 10,
           "status": "safe",
           "partial": false,
           "coverage": 100,
@@ -14585,14 +14737,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc/BENCHMARK.md",
-              "line": 111
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-pcc/BENCHMARK.md",
-              "line": 112
+              "line": 138
             },
             {
               "id": "PE2",
@@ -14618,14 +14763,14 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/BENCHMARK.md",
-              "line": 130
+              "line": 126
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/BENCHMARK.md",
-              "line": 131
+              "line": 127
             },
             {
               "id": "PE2",
@@ -14659,15 +14804,8 @@
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
-              "file": "skills/doca-pcc-counters/CAPABILITIES.md",
-              "line": 142
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/SKILL.md",
-              "line": 218
+              "line": 225
             },
             {
               "id": "PE2",
@@ -14695,42 +14833,56 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 42
+              "line": 134
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 194
+              "line": 136
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 263
+              "line": 203
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 263
+              "line": 276
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 264
+              "line": 277
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 265
+              "line": 278
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-pcc-counters/evals/evals.json",
+              "line": 6
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-pcc-counters/evals/evals.json",
+              "line": 17
             },
             {
               "id": "PE2",
@@ -14744,49 +14896,27 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 119
+              "line": 145
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 123
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 135
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-pcc-counters/TASKS.md",
-              "line": 197
+              "line": 207
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/doca-perftest",
-          "score": 93,
-          "risk": 7,
+          "score": 100,
+          "risk": 0,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/doca-perftest/TASKS.md",
-              "line": 77
-            }
-          ],
+          "findings": [],
           "suppressed": []
         },
         {
@@ -14803,21 +14933,21 @@
               "severity": "LOW",
               "message": "Scope Creep",
               "file": "skills/doca-pipeline-language-developer-tools/CAPABILITIES.md",
-              "line": 60
+              "line": 56
             },
             {
               "id": "EA3",
               "severity": "LOW",
               "message": "Scope Creep",
               "file": "skills/doca-pipeline-language-developer-tools/CAPABILITIES.md",
-              "line": 118
+              "line": 115
             },
             {
               "id": "EA3",
               "severity": "LOW",
               "message": "Scope Creep",
               "file": "skills/doca-pipeline-language-developer-tools/SKILL.md",
-              "line": 237
+              "line": 233
             }
           ],
           "suppressed": []
@@ -14836,14 +14966,14 @@
               "severity": "MEDIUM",
               "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/doca-programming-guide/BENCHMARK.md",
-              "line": 115
+              "line": 112
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "Docker image referenced without tag or digest: 'docker run'.",
               "file": "skills/doca-programming-guide/BENCHMARK.md",
-              "line": 115
+              "line": 112
             },
             {
               "id": "RP1",
@@ -14876,27 +15006,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 62
+              "line": 65
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 95
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 96
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 99
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 101
+              "line": 102
             },
             {
               "reason": "reference_missing",
@@ -14906,27 +15021,37 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 104
+              "line": 106
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 117
+              "line": 108
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 123
+              "line": 111
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 133
+              "line": 112
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 142
+              "line": 125
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-public-knowledge-map/SKILL.md",
+              "line": 131
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-public-knowledge-map/SKILL.md",
+              "line": 141
             },
             {
               "reason": "reference_missing",
@@ -14936,17 +15061,22 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 157
+              "line": 158
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 163
+              "line": 165
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-public-knowledge-map/SKILL.md",
-              "line": 213
+              "line": 171
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-public-knowledge-map/SKILL.md",
+              "line": 238
             }
           ],
           "findings": [],
@@ -14954,20 +15084,104 @@
         },
         {
           "path": "skills/doca-rdma",
-          "score": 89,
-          "risk": 11,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
-          "findings": [
+          "score": 93,
+          "risk": 7,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 87.5,
+          "exceptions": [
             {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/doca-rdma/BENCHMARK.md",
-              "line": 126
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 23
             },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 26
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 105
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 147
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 183
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 195
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 196
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 245
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 277
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 293
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 295
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 296
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 320
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 326
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 330
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 334
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-rdma/SKILL.md",
+              "line": 341
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/doca-rdma/TASKS.md",
+              "line": 0
+            }
+          ],
+          "findings": [
             {
               "id": "EA2",
               "severity": "MEDIUM",
@@ -14992,14 +15206,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-rmax/BENCHMARK.md",
-              "line": 116
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-rmax/BENCHMARK.md",
-              "line": 117
+              "line": 133
             },
             {
               "id": "PE2",
@@ -15020,7 +15227,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-rmax/SKILL.md",
-              "line": 284
+              "line": 273
             },
             {
               "id": "PE2",
@@ -15034,7 +15241,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-rmax/CAPABILITIES.md",
-              "line": 269
+              "line": 270
             }
           ],
           "suppressed": []
@@ -15043,17 +15250,93 @@
           "path": "skills/doca-setup",
           "score": 87,
           "risk": 13,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 90.9,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 8
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 33
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 35
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 147
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 183
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 184
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 185
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 192
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 231
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 239
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 240
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 241
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 242
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-setup/SKILL.md",
+              "line": 243
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/doca-setup/evals/evals.json",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "Docker image referenced without tag or digest: 'Docker pull recommendation:'.",
               "file": "skills/doca-setup/TASKS.md",
-              "line": 185
+              "line": 190
             },
             {
               "id": "RP1",
@@ -15088,20 +15371,13 @@
         },
         {
           "path": "skills/doca-sha",
-          "score": 89,
-          "risk": 11,
+          "score": 93,
+          "risk": 7,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
           "findings": [
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/doca-sha/BENCHMARK.md",
-              "line": 130
-            },
             {
               "id": "EA2",
               "severity": "MEDIUM",
@@ -15126,22 +15402,22 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-sha-offload-engine/BENCHMARK.md",
-              "line": 140
+              "line": 135
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-sha-offload-engine/BENCHMARK.md",
-              "line": 141
+              "line": 136
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/doca-socket-relay",
-          "score": 90,
-          "risk": 10,
+          "score": 93,
+          "risk": 7,
           "status": "safe",
           "partial": false,
           "coverage": 100,
@@ -15151,15 +15427,8 @@
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
-              "file": "skills/doca-socket-relay/BENCHMARK.md",
-              "line": 132
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
               "file": "skills/doca-socket-relay/CAPABILITIES.md",
-              "line": 213
+              "line": 217
             }
           ],
           "suppressed": []
@@ -15204,7 +15473,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-sta/SKILL.md",
-              "line": 26
+              "line": 23
             },
             {
               "reason": "reference_missing",
@@ -15349,11 +15618,11 @@
           ],
           "findings": [
             {
-              "id": "PE2",
+              "id": "EA2",
               "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-sta/BENCHMARK.md",
-              "line": 123
+              "message": "Autonomous Decision Making",
+              "file": "skills/doca-sta/CAPABILITIES.md",
+              "line": 51
             },
             {
               "id": "PE2",
@@ -15374,14 +15643,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-sta/TASKS.md",
-              "line": 437
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/doca-sta/CAPABILITIES.md",
-              "line": 51
+              "line": 488
             }
           ],
           "suppressed": []
@@ -15418,27 +15680,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 26
+              "line": 23
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 87
+              "line": 39
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 127
+              "line": 65
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 130
+              "line": 134
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 153
+              "line": 158
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry/SKILL.md",
+              "line": 161
             },
             {
               "reason": "reference_missing",
@@ -15448,102 +15715,37 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 177
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
               "line": 178
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 179
+              "line": 192
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 180
+              "line": 194
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 207
+              "line": 197
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 222
+              "line": 198
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 226
+              "line": 199
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-telemetry/SKILL.md",
-              "line": 250
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 263
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 265
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 273
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 289
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 291
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 298
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 311
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 321
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 328
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 334
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 338
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-telemetry/SKILL.md",
-              "line": 352
+              "line": 200
             },
             {
               "reason": "static_parse_limit",
@@ -15557,81 +15759,207 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-telemetry/TASKS.md",
-              "line": 481
+              "line": 493
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/doca-telemetry/SKILL.md",
+              "line": 186,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/doca-telemetry/SKILL.md",
+              "line": 188,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/doca-telemetry-exporter",
-          "score": 75,
-          "risk": 25,
+          "score": 77,
+          "risk": 23,
           "status": "caution",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "partial": true,
+          "coverage": 87.5,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/doca-telemetry-exporter/CAPABILITIES.md",
+              "line": 0
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 23
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 27
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 70
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 131
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 148
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 192
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 204
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 206
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 241
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 258
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 263
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 265
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 266
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 289
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 291
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 298
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 307
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 313
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 317
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 321
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 328
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-telemetry-exporter/SKILL.md",
+              "line": 334
+            }
+          ],
           "findings": [
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-telemetry-exporter/BENCHMARK.md",
-              "line": 116
-            },
-            {
-              "id": "EA2",
-              "severity": "MEDIUM",
-              "message": "Autonomous Decision Making",
-              "file": "skills/doca-telemetry-exporter/BENCHMARK.md",
-              "line": 117
+              "line": 110
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-telemetry-exporter/TASKS.md",
-              "line": 113
+              "line": 129
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-telemetry-exporter/CAPABILITIES.md",
-              "line": 225
+              "line": 237
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-telemetry-exporter/TASKS.md",
-              "line": 212
+              "line": 228
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-telemetry-exporter/TASKS.md",
-              "line": 419
+              "line": 455
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-telemetry-exporter/evals/evals.json",
+              "line": 35
             }
           ],
           "suppressed": []
         },
         {
           "path": "skills/doca-telemetry-traceback-application",
-          "score": 81,
-          "risk": 19,
+          "score": 88,
+          "risk": 12,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
           "findings": [
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/doca-telemetry-traceback-application/BENCHMARK.md",
-              "line": 123
-            },
             {
               "id": "PE2",
               "severity": "MEDIUM",
@@ -15658,28 +15986,21 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-telemetry-traceback-application/TASKS.md",
-              "line": 303
+              "line": 219
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-telemetry-traceback-application/TASKS.md",
-              "line": 203
+              "line": 235
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-telemetry-traceback-application/TASKS.md",
-              "line": 227
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-telemetry-traceback-application/TASKS.md",
-              "line": 372
+              "line": 312
             },
             {
               "id": "PE2",
@@ -15687,6 +16008,13 @@
               "message": "Sudo/Root Execution",
               "file": "skills/doca-telemetry-traceback-application/TASKS.md",
               "line": 378
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-telemetry-traceback-application/TASKS.md",
+              "line": 383
             }
           ],
           "suppressed": []
@@ -15716,21 +16044,14 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-upgrade/BENCHMARK.md",
-              "line": 112
+              "line": 121
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-upgrade/BENCHMARK.md",
-              "line": 113
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/doca-upgrade/BENCHMARK.md",
-              "line": 114
+              "line": 122
             },
             {
               "id": "PE2",
@@ -15751,35 +16072,70 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-upgrade/SKILL.md",
-              "line": 59
+              "line": 60
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-upgrade/SKILL.md",
-              "line": 73
+              "line": 81
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-upgrade/SKILL.md",
-              "line": 74
+              "line": 82
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-upgrade/TASKS.md",
-              "line": 221
+              "line": 264
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-upgrade/TASKS.md",
-              "line": 222
+              "line": 265
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-upgrade/evals/evals.json",
+              "line": 32
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-upgrade/evals/evals.json",
+              "line": 32
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-upgrade/evals/evals.json",
+              "line": 35
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-upgrade/evals/evals.json",
+              "line": 35
+            },
+            {
+              "id": "PE2",
+              "severity": "MEDIUM",
+              "message": "Sudo/Root Execution",
+              "file": "skills/doca-upgrade/evals/evals.json",
+              "line": 36
             }
           ],
           "suppressed": []
@@ -15798,14 +16154,14 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-urom/BENCHMARK.md",
-              "line": 118
+              "line": 135
             },
             {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/doca-urom/BENCHMARK.md",
-              "line": 119
+              "line": 136
             },
             {
               "id": "EA2",
@@ -15826,7 +16182,7 @@
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/doca-urom/CAPABILITIES.md",
-              "line": 299
+              "line": 298
             }
           ],
           "suppressed": []
@@ -15858,27 +16214,32 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 26
+              "line": 23
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 59
+              "line": 56
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 61
+              "line": 58
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 74
+              "line": 73
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 82
+              "line": 81
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/doca-verbs/SKILL.md",
+              "line": 86
             },
             {
               "reason": "reference_missing",
@@ -15888,17 +16249,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 88
+              "line": 93
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 94
+              "line": 114
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 115
+              "line": 127
             },
             {
               "reason": "reference_missing",
@@ -15913,12 +16274,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 130
+              "line": 168
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 169
+              "line": 196
             },
             {
               "reason": "reference_missing",
@@ -15948,12 +16309,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 202
+              "line": 203
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 204
+              "line": 227
             },
             {
               "reason": "reference_missing",
@@ -15963,12 +16324,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 229
+              "line": 240
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 241
+              "line": 243
             },
             {
               "reason": "reference_missing",
@@ -15978,7 +16339,7 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 245
+              "line": 264
             },
             {
               "reason": "reference_missing",
@@ -15998,77 +16359,72 @@
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 268
+              "line": 269
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 270
+              "line": 271
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 272
+              "line": 281
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 282
+              "line": 285
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 286
+              "line": 290
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 291
+              "line": 294
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 295
+              "line": 298
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 299
+              "line": 301
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 302
+              "line": 304
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 305
+              "line": 306
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 307
+              "line": 308
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 309
+              "line": 312
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 313
+              "line": 317
             },
             {
               "reason": "reference_missing",
               "path": "skills/doca-verbs/SKILL.md",
-              "line": 318
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/doca-verbs/SKILL.md",
-              "line": 322
+              "line": 321
             },
             {
               "reason": "static_parse_limit",
@@ -16081,19 +16437,33 @@
         },
         {
           "path": "skills/doca-version",
-          "score": 97,
-          "risk": 3,
-          "status": "safe",
+          "score": 70,
+          "risk": 30,
+          "status": "caution",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
           "findings": [
             {
+              "id": "YR4",
+              "severity": "HIGH",
+              "message": "YARA rule 'privilege_escalation_tools': Privilege escalation tools and techniques [hacktools]",
+              "file": "skills/doca-version/skill.oms.sig",
+              "line": 1
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/doca-version/SKILL.md",
+              "line": 119
+            },
+            {
               "id": "EA3",
               "severity": "LOW",
               "message": "Scope Creep",
               "file": "skills/doca-version/TASKS.md",
-              "line": 106
+              "line": 123
             }
           ],
           "suppressed": []
@@ -21195,13 +21565,28 @@
         },
         {
           "path": "skills/i4h-workflow",
-          "score": 100,
-          "risk": 0,
+          "score": 89,
+          "risk": 11,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/i4h-workflow/BENCHMARK.md",
+              "line": 111
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/i4h-workflow/BENCHMARK.md",
+              "line": 111
+            }
+          ],
           "suppressed": []
         },
         {
@@ -21327,6 +21712,17 @@
         },
         {
           "path": "skills/i4h-workflow-finetune",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "skills/i4h-workflow-profile",
           "score": 100,
           "risk": 0,
           "status": "safe",
@@ -33760,6 +34156,841 @@
           "coverage": 100,
           "exceptions": [],
           "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "skills/omniverse-cad-to-simready",
+          "score": 0,
+          "risk": 100,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 94.9,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/omniverse-cad-to-simready/SKILL.md",
+              "line": 37
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/omniverse-cad-to-simready/SKILL.md",
+              "line": 124
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/omniverse-cad-to-simready/SKILL.md",
+              "line": 201
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/mujoco-usd-converter/scripts/run.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/omniverse-cad-to-simready/references/convert-to-usd/scripts/run.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.sh",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/omniverse-cad-to-simready/references/simready-validate/scripts/run.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/omniverse-cad-to-simready/references/validate-usd-minimum/scripts/run.py",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/omniverse-cad-to-simready/shared/simready_package.py",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/omniverse-cad-to-simready/config/skillspector-baseline.yaml",
+              "line": 5
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/omniverse-cad-to-simready/config/skillspector-baseline.yaml",
+              "line": 9
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/omniverse-cad-to-simready/config/skillspector-baseline.yaml",
+              "line": 13
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 291
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 395
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 591
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/content-agents/agentic.md",
+              "line": 10
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/content-agents/references/content-workflow-material/README.md",
+              "line": 3
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/content-agents/agentic.md",
+              "line": 11
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/content-agents/references/content-workflow-physics/README.md",
+              "line": 3
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/content-agents/agentic.md",
+              "line": 12
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/content-agents/references/content-workflow-texture/README.md",
+              "line": 4
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/content-agents/agentic.md",
+              "line": 13
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/render-usd/README.md",
+              "line": 10
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/content-agents/agentic.md",
+              "line": 14
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/content-agents/agentic.md",
+              "line": 33
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/mujoco-usd-converter/scripts/run.py",
+              "line": 240
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/urdf-usd-converter/scripts/run.py",
+              "line": 162
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-gsplat/scripts/run.py",
+              "line": 311
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/openusd-exchange-sdk-usdex/README.md",
+              "line": 40
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-asset/README.md",
+              "line": 12
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-asset/README.md",
+              "line": 19
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-asset/scripts/run.py",
+              "line": 45
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-asset/scripts/run.py",
+              "line": 349
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'converter_executable' from os.environ.get (line 286, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-asset/scripts/run.py",
+              "line": 349
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/README.md",
+              "line": 12
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/README.md",
+              "line": 22
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/README.md",
+              "line": 214
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/scripts/run.py",
+              "line": 36
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/workflow.md",
+              "line": 80
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/README.md",
+              "line": 238
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/scripts/run.py",
+              "line": 249
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'command' from os.environ.get (line 239, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/scripts/run.py",
+              "line": 249
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/scripts/run.py",
+              "line": 508
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'command' from os.environ.get (line 448, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/scripts/run.py",
+              "line": 508
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-gsplat/README.md",
+              "line": 13
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-gsplat/README.md",
+              "line": 17
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/scripts/run.py",
+              "line": 274
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/scripts/run.py",
+              "line": 504
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/scripts/run.py",
+              "line": 649
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/scripts/run.py",
+              "line": 684
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'command' from os.environ.get (line 682, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/scripts/run.py",
+              "line": 684
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/scripts/run.py",
+              "line": 737
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'python' from os.environ.get (line 732, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/scripts/run.py",
+              "line": 737
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'report' from os.environ.get (line 968, credential/environment) → pathlib.Path.write_text (file write)",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/scripts/run.py",
+              "line": 928
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/nv-core-package-sample-validation/README.md",
+              "line": 19
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/nv-core-package-sample-validation/README.md",
+              "line": 22
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/nv-core-package-sample/README.md",
+              "line": 31
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/nv-core-package-sample/README.md",
+              "line": 34
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/omni-asset-validate/scripts/run.py",
+              "line": 203
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/shared/script_utils.py",
+              "line": 486
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 129
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 252
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'command' from os.environ.get (line 296, credential/environment) → subprocess.Popen (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 252
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 272
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'taskkill' from os.environ (line 271, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 272
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 298
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'command' from os.environ.get (line 1313, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 298
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 549
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'path' from os.environ.get (line 637, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 549
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 554
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'path' from os.environ.get (line 628, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 554
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 561
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'path' from os.environ.get (line 638, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 561
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'manifest_path' from os.environ.get (line 1468, credential/environment) → pathlib.Path.write_text (file write)",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 1470
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 74
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_000_CORE/README.md",
+              "line": 8
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_000_CORE/README.md",
+              "line": 12
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_000_CORE/README.md",
+              "line": 14
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 75
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 287
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_001_MINIMAL/README.md",
+              "line": 8
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_001_MINIMAL/README.md",
+              "line": 12
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_001_MINIMAL/README.md",
+              "line": 14
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_001_MINIMAL/scripts/run.py",
+              "line": 101
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/scripts/run.py",
+              "line": 42
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/scripts/run.py",
+              "line": 46
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 76
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 77
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_004_SIMULATE_MULTI_BODY_PHYSICS/README.md",
+              "line": 8
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_004_SIMULATE_MULTI_BODY_PHYSICS/README.md",
+              "line": 12
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_004_SIMULATE_MULTI_BODY_PHYSICS/README.md",
+              "line": 14
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/troubleshooting.md",
+              "line": 16
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 78
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 183
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_005_SIMULATE_GRASP_PHYSICS/README.md",
+              "line": 8
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_005_SIMULATE_GRASP_PHYSICS/README.md",
+              "line": 12
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/references/FET_005_SIMULATE_GRASP_PHYSICS/README.md",
+              "line": 14
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/troubleshooting.md",
+              "line": 15
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 79
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 80
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 81
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 82
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 83
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 263
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/scripts/run.py",
+              "line": 38
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/README.md",
+              "line": 274
+            },
+            {
+              "id": "AS3",
+              "severity": "MEDIUM",
+              "message": "Skill Enumeration",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/scripts/run.py",
+              "line": 39
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/scripts/run.py",
+              "line": 44
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/simready-conform-profile/scripts/run.py",
+              "line": 184
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/simready-validate/scripts/run.py",
+              "line": 686
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/simready-validate/scripts/run.py",
+              "line": 764
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/references/simready-validate/scripts/run.py",
+              "line": 788
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'run_command' from os.getenv (line 779, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/omniverse-cad-to-simready/references/simready-validate/scripts/run.py",
+              "line": 788
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/omniverse-cad-to-simready/shared/script_utils.py",
+              "line": 411
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/omniverse-cad-to-simready/shared/simready_package.py",
+              "line": 1107
+            },
+            {
+              "id": "PE1",
+              "severity": "LOW",
+              "message": "Excessive Permissions",
+              "file": "skills/omniverse-cad-to-simready/SKILL.md",
+              "line": 10
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "skills/omniverse-cad-to-simready/references/convert-to-usd/references/usd-convert-cad/scripts/run.py",
+              "line": 506
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "skills/omniverse-cad-to-simready/shared/simready_package.py",
+              "line": 1104
+            },
+            {
+              "id": "SC2",
+              "severity": "LOW",
+              "message": "External Script Fetching",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/README.md",
+              "line": 26
+            },
+            {
+              "id": "SC2",
+              "severity": "LOW",
+              "message": "External Script Fetching",
+              "file": "skills/omniverse-cad-to-simready/references/preflight/scripts/preflight.py",
+              "line": 88
+            }
+          ],
           "suppressed": []
         },
         {
@@ -53532,7 +54763,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T08:35:54Z"
+      "checkedAt": "2026-12-17T19:52:08Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
