@@ -90,7 +90,7 @@ so an undeclared key is a build error by design:
     "root": "packages/pi",
     "packageJson": { "name": "NAME", "pi": { "extensions": ["..."] } },
     "lock": { "lockfileVersion": 3, "packages": { "...": {} } },
-    "extensions": ["./extensions/index.ts"],
+    "extensions": ["extensions/index.ts"],
     "bundle": { "dist/index.js": "src/index.ts" },
     "writesPiSettings": true
   },
