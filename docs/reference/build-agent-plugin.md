@@ -14,7 +14,8 @@ that builds pi packages also takes `piForCheck`, a pi with
 `pi resources --json`: `flake.nix` passes this set's patched `pi`
 ([pi.md](pi.md)) only when the builder declares the formal, and the
 pi package's install check then fails unless pi lists every entry of
-the call's `pi.extensions`. Without it the check is skipped (see the
+the call's `pi.extensions`, or when pi reports an extension of the
+package failing to load. Without it the check is skipped (see the
 [import contract](import-contract.md#generated-files)).
 
 ## Arguments

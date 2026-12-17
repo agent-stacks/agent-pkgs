@@ -277,8 +277,10 @@ package in dev.pi/*). It follows `hooks`, before `meta`. Its keys:
   `dependencies`, at import, with install scripts off; absent when
   it has none. A replay keeps the recorded lock while `packageJson` and
   `root` are unchanged, and locks again only when they change.
-- `extensions`: the extensions pi loads from the package, relative
-  to `root`; absent when there are none.
+- `extensions`: the extension files pi loads from the package,
+  relative to `root`, resolved by pi's rules (globs expanded, folders
+  walked, `!`, `+` and `-` applied), then the files bundled; absent
+  when there are none.
 - `bundle`: an output file to the source entry it is bundled from,
   both relative to `root`, for an extension git does not hold (a
   `dist/` file); absent when empty.
@@ -311,8 +313,10 @@ The plugin builder takes `piForCheck` from its call site, beside
 `agent-stacks`: a pi with `pi resources --json`. The flake passes
 this set's patched `pi` ([pi.md](pi.md)), and the pi package's
 install check then runs it on the package in a throwaway `HOME` and
-fails unless pi lists every entry of `extensions`. An extension that
-fails to load drops out of pi's list, so the build fails on it.
+fails unless pi lists every entry of `extensions`, and when pi
+reports an error loading any extension under the package. An
+extension that fails to load drops out of pi's list, so the build
+fails on it.
 Without `piForCheck` the check is skipped. A builder written by an
 agent-stacks without these records takes no `piForCheck`, and
 `callPackage` refuses an argument the function does not take, so the
