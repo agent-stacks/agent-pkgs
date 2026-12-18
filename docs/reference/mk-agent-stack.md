@@ -67,10 +67,9 @@ note: /home/you/project/stack.json not read: AGENT_STACKS_STACK_FILE is none
 ```
 
 Everything in the file is skipped. The agent then runs without a
-sandbox the file names, and without its `model-url` and
-`default-model`. Only the file is skipped: variables the project's
-environment sets still reach launch. So a stack with no gateway of its
-own, and no such variable, sends the agent to its default provider.
+sandbox the file names, and the file's `model-url` and `default-model`
+no longer choose its model. Only the file is skipped: variables the
+project's environment sets still reach launch.
 
 Under `flox activate -r` started in a project folder, the active
 environment is not that project's own, and launch reads no stack.json
