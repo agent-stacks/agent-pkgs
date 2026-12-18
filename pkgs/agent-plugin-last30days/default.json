@@ -4,8 +4,8 @@
   "src": {
     "owner": "mvanhorn",
     "repo": "last30days-skill",
-    "rev": "736e2ea715d52645f14542f448980166d49d5a05",
-    "hash": "sha256-iASBXPHyFG9bvFl5UqRxqs+32Gda1msat9/nAuvU1fs="
+    "rev": "f82b1b7c867c9ea79a4918ce6c8a004d124b5bcf",
+    "hash": "sha256-y7AFermrmzn0K7814RLrM6BxnMJWQpccIU0Wndnyok4="
   },
   "sourceUrl": "https://github.com/mvanhorn/last30days-skill",
   "manifest": {
@@ -69,7 +69,8 @@
   "requiredRuntimes": [
     "bash",
     "node",
-    "python3"
+    "python3",
+    "sh"
   ],
   "defaultDependencies": [
     "bash",
@@ -81,7 +82,7 @@
       {
         "hooks": [
           {
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/capture_brief_hook.py\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/run-python.sh\" \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/capture_brief_hook.py\"",
             "timeout": 5,
             "type": "command"
           }
@@ -121,7 +122,7 @@
       },
       {
         "path": ".claude-plugin/hooks.json",
-        "message": "Claude Code runs this on Stop: python3 \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/capture_brief_hook.py\""
+        "message": "Claude Code runs this on Stop: sh \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/run-python.sh\" \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/capture_brief_hook.py\""
       },
       {
         "path": "skills/last30days/scripts/lib/__init__.py",
