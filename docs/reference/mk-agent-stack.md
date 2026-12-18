@@ -67,9 +67,7 @@ note: /home/you/project/stack.json not read: AGENT_STACKS_STACK_FILE is none
 ```
 
 Everything in the file is skipped, a sandbox it names included: the
-agent then runs without that sandbox. Variables the project's
-environment sets, such as `AGENT_STACKS_MODEL_URL` or
-`AGENT_STACKS_DEFAULT_MODEL`, still reach launch.
+agent then runs without that sandbox.
 
 The launcher sets the variable only when it is unset or empty. To give
 a built stack a file on purpose, name it by its absolute path:
@@ -445,8 +443,8 @@ Unlike `buildAgentPlugin`, which merges a caller-supplied `meta` over
 its own defaults, `mkAgentStack` has no `meta` argument: all four
 fields above are fixed, and a caller cannot override `description` or
 add a `homepage` or `license`. That is a deliberate omission, not an
-oversight — no stack under `pkgs/` needs one yet, so there is no
-caller to serve. A `meta` formal can be added when one needs it.
+oversight — the one stack under `pkgs/` does not need one, so there
+is no caller to serve. A `meta` formal can be added when one needs it.
 
 ## Stability
 

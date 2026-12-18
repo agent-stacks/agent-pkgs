@@ -315,8 +315,8 @@ for the full argument list.
 
 ### Where the stack lives
 
-Stacks are typically defined in a repository of your own. No
-directory under `pkgs/` calls `mkAgentStack`. A stack is a reusable
+Stacks are typically defined in a repository of your own. This repo
+ships one, `agent-stack-claude-qwen3-8b`, as an example. A stack is a reusable
 composition: your harness, at the version you want, with the plugins
 you happen to use for your team or organization.
 
@@ -431,8 +431,8 @@ Arguments you pass reach the agent verbatim — `./result/bin/caveman-stack
 --version` prints the pinned agent's version. `AGENT_STACKS_BIN` overrides the
 pinned agent-stacks, which is how you run a stack against a local build.
 
-`AGENT_STACKS_STACK_FILE=none`, set unless the variable already has a
-value, tells launch to skip an activated project's `stack.json`, since
+`AGENT_STACKS_STACK_FILE=none`, set when the variable is unset or
+empty, tells launch to skip an activated project's `stack.json`, since
 the stack already says what it runs. Launch prints a `note:` when it
 skips one. [A project's stack.json][stack-json] says how to name a
 file on purpose, and where the variable does not reach.
