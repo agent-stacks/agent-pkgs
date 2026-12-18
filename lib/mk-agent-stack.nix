@@ -140,10 +140,10 @@ let
   ''
   # A built stack already says what it runs, so it takes no settings
   # from the project's stack.json: `none` tells launch to read none
-  # (agent-stacks spec, Proposal 0007, rule 2.3). A value already set is
-  # kept, and an empty one counts as unset, as it does in agent-stacks.
-  # Launch reads stack.json from 0.10.0-654 on, which pkgs/agent-stacks
-  # pins; an older one ignores the variable.
+  # (agent-stacks spec, Proposal 0007, rules 2.2 and 2.3). A value
+  # already set is kept, and an empty one counts as unset, as it does in
+  # agent-stacks. Launch reads stack.json from 0.10.0-654 on, which
+  # pkgs/agent-stacks pins; an older one ignores the variable.
   + ''
     export AGENT_STACKS_STACK_FILE="''${AGENT_STACKS_STACK_FILE:-none}"
     exec ${agentStacksBin} \
@@ -488,7 +488,7 @@ stdenvNoCC.mkDerivation ({
     platforms = lib.platforms.all;
   };
 } // lib.optionalAttrs (checkedGateway != null) {
-  # A stack with a gateway also writes its gateway script to a file.
+  # Attributes a stack with no gateway does not have.
   inherit gatewayText;
   passAsFile = [ "launcherText" "gatewayText" ];
 } // lib.optionalAttrs (checkedGateway != null && buildCheckedModels != [ ]) {

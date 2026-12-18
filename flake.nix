@@ -902,9 +902,10 @@
               touch $out
             '');
 
-          # A built stack reads no project stack.json: its launcher tells
-          # launch to skip the file when the caller set no other, whatever
-          # else the launcher exports. A file the caller names is kept.
+          # A built stack's launcher tells launch to read no project
+          # stack.json: it sets AGENT_STACKS_STACK_FILE=none when the
+          # variable is unset or empty, and keeps any other value. The
+          # second stack has the launcher's other exports too.
           stack-skips-stack-file =
             let
               lib' = mkLib pkgs;
@@ -921,8 +922,9 @@
               stacks = [
                 (call { })
                 (call {
-                  harness = "${pkgs.writeShellScriptBin "claude" ""}/bin/claude";
+                  harness = pkgs.writeShellScriptBin "claude" "";
                   modelRoles = { default = "qwen3-8b"; };
+                  modelSampling = { qwen3-8b = { temperature = 0.6; }; };
                   inherit gateway;
                 })
               ];

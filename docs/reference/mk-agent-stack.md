@@ -59,12 +59,17 @@ project's environment is active (agent-stacks
 `docs/reference/stack-json.md`). A built stack already says what it
 runs, so its launcher exports `AGENT_STACKS_STACK_FILE=none`, which
 tells launch to read no stack.json (Proposal 0007 of the agent-stacks
-spec, rule 2.3). When launch skips the active project's file this way,
-it says so:
+spec, rules 2.2 and 2.3). When launch skips the active project's file
+this way, it says so:
 
 ```text
 note: /home/you/project/stack.json not read: AGENT_STACKS_STACK_FILE is none
 ```
+
+Everything in the file is skipped, a sandbox it names included: the
+agent then runs without that sandbox. Variables the project's
+environment sets, such as `AGENT_STACKS_MODEL_URL` or
+`AGENT_STACKS_DEFAULT_MODEL`, still reach launch.
 
 The launcher sets the variable only when it is unset or empty. To give
 a built stack a file on purpose, name it by its absolute path:
@@ -76,26 +81,20 @@ AGENT_STACKS_STACK_FILE="$PWD/stack.json" ./result/bin/my-stack
 A value the active environment sets, in its `[vars]` for example, is
 kept in the same way.
 
-Launch reads stack.json from agent-stacks 0.10.0-654 on, which the
-build pinned as `pkgs/agent-stacks` is. An older one, passed as
+Reading stack.json needs agent-stacks 0.10.0-654 or later. The build
+this set pins as `pkgs/agent-stacks` is one; an older one, passed as
 `agentStacks` or with `AGENT_STACKS_BIN`, reads no stack.json and
 ignores the variable.
 
-Only the file is skipped. Variables the project's environment sets,
-such as `AGENT_STACKS_MODEL_URL` or `AGENT_STACKS_DEFAULT_MODEL`,
-still reach launch.
+The variable stays set in the agent's environment. While it is `none`,
+an `agent-stacks` command that inherits it (launch, list, doctor)
+reads no stack.json either; only launch says which file it skipped. A
+server that a built stack starts, such as tmux, passes the variable to
+later sessions until it restarts.
 
-The variable reaches what the launcher starts, and stays set in the
-agent's environment, so an `agent-stacks` command (launch, list,
-doctor) started from inside the session reads no stack.json either,
-unless the agent keeps it from its shell commands, as Codex's
-`shell_environment_policy` can.
-
-A session started by a server that was already running, such as a
-shared tmux server or a desktop app that was already open, does not
-get the variable and can read a stack.json. A server that a built
-stack starts carries the variable to its later sessions until it
-restarts.
+A desktop app does not read the launcher's environment, and neither
+does a server that was already running. An `agent-stacks` command
+started from either can read a stack.json.
 
 ## Model roles
 
@@ -446,9 +445,8 @@ Unlike `buildAgentPlugin`, which merges a caller-supplied `meta` over
 its own defaults, `mkAgentStack` has no `meta` argument: all four
 fields above are fixed, and a caller cannot override `description` or
 add a `homepage` or `license`. That is a deliberate omission, not an
-oversight — no directory under `pkgs/` calls `mkAgentStack` yet, so
-there is no caller to serve. A `meta` formal can be added when one
-needs it.
+oversight — no stack under `pkgs/` needs one yet, so there is no
+caller to serve. A `meta` formal can be added when one needs it.
 
 ## Stability
 

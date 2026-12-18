@@ -430,6 +430,7 @@ has one on PATH, points it at its own `share`, and names the agent.
 Arguments you pass reach the agent verbatim — `./result/bin/caveman-stack
 --version` prints the pinned agent's version. `AGENT_STACKS_BIN` overrides the
 pinned agent-stacks, which is how you run a stack against a local build.
+
 `AGENT_STACKS_STACK_FILE=none`, set unless the variable already has a
 value, tells launch to skip an activated project's `stack.json`, since
 the stack already says what it runs. Launch prints a `note:` when it
@@ -438,7 +439,7 @@ file on purpose, and where the variable does not reach.
 
 [stack-json]: ../reference/mk-agent-stack.md#a-projects-stackjson
 
-Without a pinned harness that first line is absent.
+Without a pinned harness the `export PATH` line is absent.
 
 ### What reaches the agent
 
@@ -457,13 +458,10 @@ execs the agent pointed at it. Each adapter does that differently:
 To see what a stack holds without launching anything, run the
 `agent-stacks` from this repo against the stack's `share`. The stack
 carries its own copy for the launcher but does not put it on your PATH,
-so reach for it through `nix run`. Setting
-`AGENT_STACKS_STACK_FILE=none` as the launcher does keeps a project's
-`stack.json` out of the report:
+so reach for it through `nix run`:
 
 ```sh
-AGENT_STACKS_STACK_FILE=none \
-  nix run github:agent-stacks/agent-pkgs#agent-stacks -- \
+nix run github:agent-stacks/agent-pkgs#agent-stacks -- \
   --dir ./result/share doctor
 ```
 
