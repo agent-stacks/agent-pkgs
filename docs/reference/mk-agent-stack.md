@@ -70,15 +70,18 @@ Everything in the file is skipped, a sandbox it names included: the
 agent then runs without that sandbox. Only the file is skipped:
 variables the project's environment sets still reach launch.
 
-Under `flox activate -r`, alone or inside a project, the active
-environment is not the folder's own, and launch reads no stack.json
-anyway. There it warns that it does not read the folder's file, but
+Under `flox activate -r` started in a project folder, the active
+environment is not that project's own, and launch reads no stack.json
+anyway. There it warns that it does not read the project's file, but
 not when the variable is `none` (rule 2.7 of the same proposal), so a
 built stack says nothing.
 
 The launcher sets the variable only when it is unset or empty. To give
-a built stack a file on purpose, name it by its absolute path. Inside
-the project's activated environment, this names its own file:
+a built stack a file on purpose, name it by its absolute path; the file
+must be there, or launch stops. This is also the only way to have
+launch start a built stack in a sandbox, since the launcher hands every
+argument to the agent. Inside the project's activated environment,
+this names its own file:
 
 ```sh
 AGENT_STACKS_STACK_FILE="$FLOX_ENV_PROJECT/stack.json" ./result/bin/my-stack

@@ -97,9 +97,8 @@ decision is unchanged.
 
 ## Amended 2026-12-18
 
-Every stack's launcher now exports `AGENT_STACKS_STACK_FILE` (see
-[the mkAgentStack reference](../reference/mk-agent-stack.md#a-projects-stackjson)),
-so a stack without `models` and `gateway` is no longer the same
-derivation as before this record, and the stack checks' derivation
-paths changed with it. What this record adds is still behind a
-condition. The decision is unchanged.
+Every stack's launcher now also exports `AGENT_STACKS_STACK_FILE` (see
+[the mkAgentStack reference](../reference/mk-agent-stack.md#a-projects-stackjson)).
+That line is not behind this record's condition, so the stack checks'
+derivation paths changed with it. What this record adds still is. The
+decision is unchanged.

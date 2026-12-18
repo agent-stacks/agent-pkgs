@@ -460,8 +460,8 @@ To see what a stack holds without launching anything, run the
 `agent-stacks` from this repo against the stack's `share`. The stack
 carries its own copy for the launcher but does not put it on your PATH,
 so reach for it through `nix run`. Set `AGENT_STACKS_STACK_FILE` as
-the launcher does, so the report leaves out a project's `stack.json`
-just as the launch does:
+the launcher does, so the report reads the same `stack.json` as the
+launch: none, unless you set one:
 
 ```sh
 AGENT_STACKS_STACK_FILE="${AGENT_STACKS_STACK_FILE:-none}" \
@@ -473,7 +473,7 @@ AGENT_STACKS_STACK_FILE="${AGENT_STACKS_STACK_FILE:-none}" \
 agent-stacks 0.10.0 · flox extension not registered
 
 Plugins   1 installed, 22 skills
-          /home/you/project/result/share/agent-plugins
+          /home/you/caveman-stack/result/share/agent-plugins
 Config    .agent-stacks (outside a launched agent)
 
 Stack     none (AGENT_STACKS_STACK_FILE is none)
@@ -483,7 +483,7 @@ Stack     none (AGENT_STACKS_STACK_FILE is none)
           model-url        —
           model-api        —
           default-model    —
-          dir              /home/you/project/result/share (--dir)
+          dir              /home/you/caveman-stack/result/share (--dir)
 
 Agents
   agent-deck  —         not installed; install agent-stacks/agent-deck
