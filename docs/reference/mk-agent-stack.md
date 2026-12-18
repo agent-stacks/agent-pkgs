@@ -67,28 +67,40 @@ note: /home/you/project/stack.json not read: AGENT_STACKS_STACK_FILE is none
 ```
 
 Everything in the file is skipped, a sandbox it names included: the
-agent then runs without that sandbox.
+agent then runs without that sandbox. Only the file is skipped:
+variables the project's environment sets still reach launch.
+
+In a folder whose environment is not the active one, as under
+`flox activate -r` or a nested activation, launch reads no stack.json
+anyway. There it warns that it does not read the folder's file, but
+not when the variable is `none` (rule 2.7 of the same proposal), so a
+built stack says nothing.
 
 The launcher sets the variable only when it is unset or empty. To give
-a built stack a file on purpose, name it by its absolute path:
+a built stack a file on purpose, name it by its absolute path, such as
+the project's own:
 
 ```sh
-AGENT_STACKS_STACK_FILE="$PWD/stack.json" ./result/bin/my-stack
+AGENT_STACKS_STACK_FILE="$FLOX_ENV_PROJECT/stack.json" ./result/bin/my-stack
 ```
 
-A value the active environment sets, in its `[vars]` for example, is
-kept in the same way.
+The stack's agent still runs, whatever agent the file names. A value
+set before the launcher runs, by an environment's `[vars]` or your
+shell, is kept in the same way, and reaches every built stack you run
+there.
 
 Reading stack.json needs agent-stacks 0.10.0-654 or later. The build
-this set pins as `pkgs/agent-stacks` is one; an older one, passed as
-`agentStacks` or with `AGENT_STACKS_BIN`, reads no stack.json and
-ignores the variable.
+this set pins as `pkgs/agent-stacks` is one. An older one reads no
+stack.json and ignores the variable, however the launcher reaches it:
+bound with `agentStacks`, found on PATH when `agentStacks` is null, or
+named at run time with `AGENT_STACKS_BIN` or `FLOX_AGENT_BIN`.
 
 The variable stays set in the agent's environment. While it is `none`,
 an `agent-stacks` command that inherits it (launch, list, doctor)
 reads no stack.json either; only launch says which file it skipped. A
 server that a built stack starts, such as tmux, passes the variable to
-later sessions until it restarts.
+later sessions until it restarts, so a launch in any of them skips its
+project's file too.
 
 A desktop app does not read the launcher's environment, and neither
 does a server that was already running. An `agent-stacks` command

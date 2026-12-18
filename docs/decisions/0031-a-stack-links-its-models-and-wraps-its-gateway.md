@@ -100,5 +100,6 @@ decision is unchanged.
 Every stack's launcher now exports `AGENT_STACKS_STACK_FILE` (see
 [the mkAgentStack reference](../reference/mk-agent-stack.md#a-projects-stackjson)),
 so a stack without `models` and `gateway` is no longer the same
-derivation as before this record. What this record adds is still
-behind a condition. The decision is unchanged.
+derivation as before this record, and the stack checks' derivation
+paths changed with it. What this record adds is still behind a
+condition. The decision is unchanged.
