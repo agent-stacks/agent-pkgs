@@ -140,9 +140,10 @@ let
   ''
   # A built stack already says what it runs, so it takes no settings
   # from the project's stack.json: `none` tells launch to read none
-  # (agent-stacks spec, Proposal 0007, rules 2.2 and 2.3). A value
-  # already set is kept, and an empty one counts as unset, as it does in
-  # agent-stacks. Launch reads stack.json from 0.10.0-654 on, and the
+  # (agent-stacks spec, Proposal 0007, rules 2.2 and 2.3, and
+  # agent-stacks ADR 0075, both still open). A value already set is
+  # kept, and an empty one counts as unset, as it does in agent-stacks.
+  # Launch reads stack.json from 0.10.0-654 on, and the
   # build pkgs/agent-stacks pins is one; an older one ignores the
   # variable.
   + ''

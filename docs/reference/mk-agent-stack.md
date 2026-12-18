@@ -59,30 +59,31 @@ project's environment is active (agent-stacks
 `docs/reference/stack-json.md`). A built stack already says what it
 runs, so its launcher exports `AGENT_STACKS_STACK_FILE=none`, which
 tells launch to read no stack.json (Proposal 0007 of the agent-stacks
-spec, rules 2.2 and 2.3). When launch skips the active project's file
-this way, it says so:
+spec, rules 2.2 and 2.3, and agent-stacks ADR 0075, *A stack.json
+holds a stack's launch defaults*). Neither is settled: the record is
+Proposed, and the proposal's open question 6 asks whether a built
+stack should apply the project's file instead. When launch skips the
+active project's file this way, it says so:
 
 ```text
 note: /home/you/project/stack.json not read: AGENT_STACKS_STACK_FILE is none
 ```
 
-Everything in the file is skipped. The agent then runs without a
-sandbox the file names, and the file's `model-url` and `default-model`
-no longer choose its model. Only the file is skipped: variables the
-project's environment sets still reach launch.
+Everything in the file is skipped, its sandbox included. A built stack
+names no sandbox of its own, so when the project's stack.json names
+one, the agent runs with no sandbox at all, and that `note:` is the
+only sign. The file's `model-url` and `default-model` no longer choose
+its model either. Only the file is skipped: variables the project's
+environment sets still reach launch.
 
-Under `flox activate -r` started in a project folder, the active
-environment is not that project's own, and launch reads no stack.json
-anyway. There it warns that it does not read the project's file, but
-not when the variable is `none` (rule 2.7 of the same proposal), so a
-built stack says nothing.
-
-The launcher sets the variable only when it is unset or empty. To give
-a built stack a file on purpose, name it by its absolute path; the file
-must be there, or launch stops. This is also the only way to have
-launch start a built stack in a sandbox, since the launcher hands every
-argument to the agent. Inside the project's activated environment,
-this names its own file:
+To get the project's sandbox back, or anything else in its file, name
+the file in `AGENT_STACKS_STACK_FILE` by its absolute path. The
+launcher sets the variable only when it is unset or empty, so it keeps
+yours. The file must be there, or launch stops. This is the only way
+to have launch start a built stack in a sandbox, since the launcher
+hands every argument to the agent. Inside the project's own activated
+environment (not under `flox activate -r`, where `FLOX_ENV_PROJECT` is
+only the folder you started in), this names its file:
 
 ```sh
 AGENT_STACKS_STACK_FILE="$FLOX_ENV_PROJECT/stack.json" ./result/bin/my-stack
@@ -93,19 +94,31 @@ set before the launcher runs, by an environment's `[vars]` or your
 shell, is kept in the same way, and reaches every built stack you run
 there.
 
-Reading stack.json needs agent-stacks 0.10.0-654 or later. The build
-this set pins as `pkgs/agent-stacks` is one. An older one reads no
-stack.json and ignores the variable, however the launcher reaches it:
-bound with `agentStacks`, found on PATH when `agentStacks` is null, or
-named at run time with `AGENT_STACKS_BIN` or `FLOX_AGENT_BIN`.
+Under `flox activate -r` started in a project folder, the active
+environment is not that project's own, and launch reads no stack.json
+anyway. There it warns that it does not read the project's file, but
+not when the variable is `none` (rule 2.7 of the same proposal), so a
+built stack says nothing.
+
+Reading stack.json needs agent-stacks 0.10.0-654 or later.
+`agent-stacks --version` prints only `0.10.0`; the build number is in
+the package's name and store path, such as
+`agent-stacks-bin-0.10.0-832-…`. The build this set pins as
+`pkgs/agent-stacks` is one. An older one reads no stack.json and
+ignores the variable, however the launcher reaches it: bound with
+`agentStacks`, found on PATH when `agentStacks` is null, or named at
+run time with `AGENT_STACKS_BIN` or `FLOX_AGENT_BIN`.
 
 The variable stays set in the agent's environment. While it is `none`,
 an `agent-stacks` command that inherits it (launch, list, doctor)
-reads no stack.json either; only launch says which file it skipped. A
-server that a built stack starts, such as tmux, passes the variable to
-later sessions until it restarts, so a launch in any of them skips its
-project's file too. A path the caller set stays set the same way, so a
-launch in the session reads that file again.
+reads no stack.json either; only launch says which file it skipped. So
+a launch you start inside the session, in any project, runs without the
+sandbox that project's stack.json names, unless you name that file in
+`AGENT_STACKS_STACK_FILE` for that launch. A server that a built stack
+starts, such as tmux, passes the variable to later sessions until it
+restarts, with the same effect in each of them. A path the caller set
+stays set the same way, so a launch in the session reads that file
+again.
 
 A desktop app does not read the launcher's environment, and neither
 does a server that was already running. An `agent-stacks` command
@@ -460,7 +473,7 @@ Unlike `buildAgentPlugin`, which merges a caller-supplied `meta` over
 its own defaults, `mkAgentStack` has no `meta` argument: all four
 fields above are fixed, and a caller cannot override `description` or
 add a `homepage` or `license`. That is a deliberate omission, not an
-oversight — the one stack under `pkgs/` does not need one, so there
+oversight: the one stack under `pkgs/` does not need one, so there
 is no caller to serve. A `meta` formal can be added when one needs it.
 
 ## Stability

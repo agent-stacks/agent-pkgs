@@ -440,6 +440,13 @@ agent-stacks launch --sandbox nono --model-url http://127.0.0.1:9931/v1 claude
 A gateway on another machine is opened on its host alone in either:
 srt holds it to its port, nono opens that host on every port.
 
+The built `claude-qwen3-8b` takes no `--sandbox`: it hands every
+argument to Claude Code. It also skips the `stack.json` of the project
+you run it in, a sandbox that file names included. To run it in a
+sandbox, name a `stack.json` that names one in
+`AGENT_STACKS_STACK_FILE`
+([mkAgentStack reference](../reference/mk-agent-stack.md#a-projects-stackjson)).
+
 ## Where oMLX keeps its files
 
 oMLX keeps its settings, logs and the like under a base folder,

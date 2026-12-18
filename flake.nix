@@ -904,7 +904,8 @@
 
           # A built stack's launcher tells launch to read no project
           # stack.json: it sets AGENT_STACKS_STACK_FILE=none when the
-          # variable is unset or empty, and keeps any other value. The
+          # variable is unset or empty, and keeps any other value
+          # (agent-stacks ADR 0075; spec Proposal 0007, rule 2.3). The
           # second stack has the launcher's other exports too.
           stack-skips-stack-file =
             let

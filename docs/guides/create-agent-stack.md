@@ -454,6 +454,7 @@ execs the agent pointed at it. Each adapter does that differently:
 | `pi` | `--skill <staged>/skills/caveman` |
 | `codex` | staged to `<staged>/skills/caveman`, reached through the environment rather than a flag |
 | `opencode` | staged to `<staged>/skills/caveman`, same shape as codex |
+| `opencode2` | staged to `<staged>/skills/caveman` as for opencode, and listed in its inline config |
 | `agent-deck` | a seeded `config.toml` whose tool command is `agent-stacks launch claude --`, so it inherits claude's staging |
 
 To see what a stack holds without launching anything, run the
