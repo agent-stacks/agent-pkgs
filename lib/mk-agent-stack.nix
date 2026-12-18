@@ -139,10 +139,11 @@ let
     export AGENT_STACKS_GATEWAY=${lib.escapeShellArg gatewayBin}
   ''
   # A built stack already says what it runs, so it takes no settings
-  # from the project's stack.json: `none` tells launch to read none.
-  # A file the caller names on purpose is kept, and an empty value
-  # counts as unset, as it does in agent-stacks. An agent-stacks
-  # without stack.json support ignores the variable.
+  # from the project's stack.json: `none` tells launch to read none
+  # (agent-stacks spec, Proposal 0007, rule 2.3). A value already set is
+  # kept, and an empty one counts as unset, as it does in agent-stacks.
+  # Launch reads stack.json from 0.10.0-654 on, which pkgs/agent-stacks
+  # pins; an older one ignores the variable.
   + ''
     export AGENT_STACKS_STACK_FILE="''${AGENT_STACKS_STACK_FILE:-none}"
     exec ${agentStacksBin} \

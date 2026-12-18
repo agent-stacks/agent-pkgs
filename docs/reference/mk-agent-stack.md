@@ -53,16 +53,33 @@ AGENT_STACKS_BIN=./agent-stacks ./result/bin/my-stack
 
 ## A project's stack.json
 
-An agent-stacks with stack.json support lets a project keep default
-launch settings in `stack.json`, in the project folder beside `.flox`.
-`agent-stacks launch` reads that file while the project's environment
-is active. A built stack already says what it runs, so its launcher
-exports `AGENT_STACKS_STACK_FILE=none` when the caller has not set the
-variable, which tells launch to read no stack.json, so the project's
-file does not change what the launcher starts. A file the caller names
-on purpose is kept. An empty value counts as unset, as it does in
-agent-stacks. An agent-stacks without stack.json support ignores the
-variable.
+A project can keep default launch settings in a `stack.json` beside
+its `.flox` folder, and `agent-stacks launch` reads it while the
+project's environment is active (agent-stacks
+`docs/reference/stack-json.md`). A built stack already says what it
+runs, so its launcher exports `AGENT_STACKS_STACK_FILE=none`, which
+tells launch to read no stack.json (Proposal 0007 of the agent-stacks
+spec, rule 2.3). When launch skips the active project's file this way,
+it says so:
+
+```text
+note: /home/you/project/stack.json not read: AGENT_STACKS_STACK_FILE is none
+```
+
+The launcher sets the variable only when it is unset or empty. To give
+a built stack a file on purpose, name it by its absolute path:
+
+```sh
+AGENT_STACKS_STACK_FILE="$PWD/stack.json" ./result/bin/my-stack
+```
+
+A value the active environment sets, in its `[vars]` for example, is
+kept in the same way.
+
+Launch reads stack.json from agent-stacks 0.10.0-654 on, which the
+build pinned as `pkgs/agent-stacks` is. An older one, passed as
+`agentStacks` or with `AGENT_STACKS_BIN`, reads no stack.json and
+ignores the variable.
 
 Only the file is skipped. Variables the project's environment sets,
 such as `AGENT_STACKS_MODEL_URL` or `AGENT_STACKS_DEFAULT_MODEL`,
@@ -157,9 +174,9 @@ agent where the agent has a setting for them, saying in one line
 when it has none (agent-stacks `docs/reference/model-gateway.md`,
 "Sampling settings", and agent-stacks ADR 0076, *Launch hands the
 agent each model's sampling settings*). Today that is pi, over
-`openai-chat-completions`. A stack without `modelSampling` exports
-nothing. An agent-stacks that predates ADR 0076 ignores the
-variable.
+`openai-chat-completions`. A stack without `modelSampling` does not
+export `AGENT_STACKS_MODEL_SAMPLING`. An agent-stacks that predates
+ADR 0076 ignores the variable.
 
 Evaluation checks that each model's settings are an attribute set of
 those four names, each `null` or in the range launch holds it to: a

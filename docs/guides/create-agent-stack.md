@@ -430,12 +430,13 @@ has one on PATH, points it at its own `share`, and names the agent.
 Arguments you pass reach the agent verbatim — `./result/bin/caveman-stack
 --version` prints the pinned agent's version. `AGENT_STACKS_BIN` overrides the
 pinned agent-stacks, which is how you run a stack against a local build.
-`AGENT_STACKS_STACK_FILE=none`, set unless you name a file yourself,
-tells an agent-stacks that reads a project's `stack.json` to skip it,
-since the stack already says what it runs. An agent-stacks without
-stack.json support ignores the variable.
-The variable reaches what the launcher starts, not a server, such as
-tmux, that was already running.
+`AGENT_STACKS_STACK_FILE=none`, set unless the variable already has a
+value, tells launch to skip an activated project's `stack.json`, since
+the stack already says what it runs. Launch prints a `note:` when it
+skips one. [A project's stack.json][stack-json] says how to name a
+file on purpose, and where the variable does not reach.
+
+[stack-json]: ../reference/mk-agent-stack.md#a-projects-stackjson
 
 Without a pinned harness that first line is absent.
 

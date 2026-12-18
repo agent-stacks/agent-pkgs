@@ -991,7 +991,7 @@
           # modelSampling reaches launch as AGENT_STACKS_MODEL_SAMPLING, a
           # JSON object the launcher exports (agent-stacks ADR 0076,
           # "Launch hands the agent each model's sampling settings"); a
-          # stack with none exports nothing, and a setting launch does
+          # stack with none does not export it, and a setting launch does
           # not know fails evaluation.
           stack-model-sampling =
             let

@@ -42,10 +42,9 @@ the agent just in time; how that staging works is described in the
 agent-stacks repo, `docs/architecture/launch.md`.
 
 A built stack already says what it runs, so its launcher sets
-`AGENT_STACKS_STACK_FILE=none` unless the caller named a file. An
-agent-stacks that reads a project's `stack.json` then skips it, and one
-that does not ignores the variable. The variable reaches what the
-launcher starts, not a server that was already running.
+`AGENT_STACKS_STACK_FILE=none` unless the variable already has a value,
+and launch then skips an activated project's `stack.json`
+([reference](../reference/mk-agent-stack.md#a-projects-stackjson)).
 
 A stack can also carry models and name a model gateway
 ([ADR 0031][adr-0031]).
