@@ -433,7 +433,8 @@ pinned agent-stacks, which is how you run a stack against a local build;
 `FLOX_AGENT_BIN` is its deprecated name.
 
 `AGENT_STACKS_STACK_FILE=none`, set when the variable is unset or
-empty, tells launch to skip an activated project's `stack.json`, since
+empty, tells launch to skip the `stack.json` of an activated project
+or home environment, since
 the stack already says what it runs. Launch prints a `note:` when it
 skips one. [A project's stack.json][stack-json] says how to name a
 file on purpose, and where the variable does not reach.

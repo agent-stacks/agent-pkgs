@@ -62,8 +62,10 @@ tells launch to read no stack.json (Proposal 0007 of the agent-stacks
 spec, rules 2.2 and 2.3, and agent-stacks ADR 0075, *A stack.json
 holds a stack's launch defaults*). Neither is settled: the record is
 Proposed, and the proposal's open question 6 asks whether a built
-stack should apply the project's file instead. When launch skips the
-active project's file this way, it says so:
+stack should apply the project's file instead. The same goes for a
+home environment's `~/stack.json`, which launch reads in a shell that
+activated it at startup: a built stack skips that file too. When launch
+skips the active environment's file this way, it says so:
 
 ```text
 note: /home/you/project/stack.json not read: AGENT_STACKS_STACK_FILE is none
@@ -75,11 +77,14 @@ one, the agent runs in no sandbox that launch starts, and that `note:`
 is the only sign. (A stack whose harness is a desktop app runs under
 the app's own sandbox, and launch sets a file's sandbox aside for it
 either way.) The file's `model-url` and `default-model` no longer choose
-its model either. Only the file is skipped: variables the project's
+the agent's model either. Only the file is skipped: variables the project's
 environment sets still reach launch.
 
-To get the project's sandbox back, or anything else in its file, name
-the file in `AGENT_STACKS_STACK_FILE` by its absolute path. The
+To get the project's sandbox back, name the file in
+`AGENT_STACKS_STACK_FILE` by its absolute path. Launch then applies
+the file's launch values by its usual rules: the stack's agent still
+runs, so the file's `agent` is not used, and its `default-model` is set
+aside when that `agent` is another one. The
 launcher sets the variable only when it is unset or empty, so it keeps
 yours. The file must be there, or launch stops. For any harness but a
 desktop app, this is the only way to have launch start a built stack
@@ -90,6 +95,21 @@ started in), this names its file:
 
 ```sh
 AGENT_STACKS_STACK_FILE="$FLOX_ENV_PROJECT/stack.json" ./result/bin/my-stack
+```
+
+A named file's `model-url` ranks above the stack's own gateway and any
+remote model it declares (agent-stacks `docs/reference/model-gateway.md`,
+"Where the gateway is"). So a file that names a sandbox and a
+`model-url` sends the agent to that URL instead of the stack's model,
+and a stack whose `modelRoles` name a model that URL does not serve
+stops. To keep the stack's own model, name a file that sets only the
+sandbox:
+
+```json
+{
+  "$schema": "https://agent-stacks.org/schemas/stack-file/1.0.0/stack-file.schema.json",
+  "launch": { "sandbox": "nono" }
+}
 ```
 
 The stack's agent still runs, whatever agent the file names. A value
@@ -119,9 +139,14 @@ a launch you start inside the session, in any project, runs without the
 sandbox that project's stack.json names, unless you name that file in
 `AGENT_STACKS_STACK_FILE` for that launch. A server that a built stack
 starts, such as tmux, passes the variable to later sessions until it
-restarts, with the same effect in each of them. A path the caller set
-stays set the same way, so a launch in the session reads that file
-again.
+restarts, with the same effect in each of them.
+
+A path you name stays set for the whole session in the same way. A
+launch you start inside it, in any project, reads that named file and
+not its own project's, and says nothing about the one it skips, so
+another project's sandbox is lost without a word. For a launch in
+another project, unset `AGENT_STACKS_STACK_FILE` so launch reads that
+project's own file, or name it.
 
 A desktop app does not read the launcher's environment, and neither
 does a server that was already running. An `agent-stacks` command

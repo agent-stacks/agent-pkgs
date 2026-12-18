@@ -43,7 +43,8 @@ agent-stacks repo, `docs/architecture/launch.md`.
 
 A built stack already says what it runs, so its launcher sets
 `AGENT_STACKS_STACK_FILE=none` when the variable is unset or empty,
-and launch then skips an activated project's `stack.json`
+and launch then skips the `stack.json` of an activated project or
+home environment
 ([reference](../reference/mk-agent-stack.md#a-projects-stackjson)).
 
 A stack can also carry models and name a model gateway
