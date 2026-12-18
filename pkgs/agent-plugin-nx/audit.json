@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "nx",
-      "dir": "/nix/store/rb827gh034vqdvgbpvihgxx8yphcyh7a-agent-plugin-nx-0.2.36/share/agent-plugins/nx",
+      "dir": "/nix/store/vd9g1a48gjqs6lfv4aymcj9ls73sypmi-agent-plugin-nx-0.2.36/share/agent-plugins/nx",
       "spec": "1.1.0",
       "score": 58,
       "status": "caution",
@@ -16,6 +16,7 @@
           "com.anthropic.claude-code/agents",
           "skills/assess-ultracache-impact",
           "skills/ci-optimization",
+          "skills/debarrel",
           "skills/link-workspace-packages",
           "skills/monitor-ci",
           "skills/nx-cloud-api",
@@ -140,6 +141,56 @@
               "message": "MCP server referenced without pinned version: 'npx nx'.",
               "file": "skills/ci-optimization/references/atomization.md",
               "line": 156
+            }
+          ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/debarrel",
+          "score": 93,
+          "risk": 7,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 83.3,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/debarrel/SKILL.md",
+              "line": 13
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/debarrel/SKILL.md",
+              "line": 21
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/debarrel/SKILL.md",
+              "line": 22
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/debarrel/SKILL.md",
+              "line": 52
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/debarrel/SKILL.md",
+              "line": 61
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/debarrel/scripts/modules.mjs",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx nx'.",
+              "file": "skills/debarrel/SKILL.md",
+              "line": 21
             }
           ],
           "suppressed": []
@@ -638,7 +689,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-18T19:03:19Z"
+      "checkedAt": "2026-12-18T19:46:21Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
