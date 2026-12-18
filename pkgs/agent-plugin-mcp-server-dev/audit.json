@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "mcp-server-dev",
-      "dir": "/nix/store/bvy0lxqfxhxhwh9j19f6fjz41w62dk4z-agent-plugin-mcp-server-dev-0.0.0-unstable.2026-11-19.gd7d3279/share/agent-plugins/mcp-server-dev",
+      "dir": "/nix/store/pjrn8g4hdc7idgw2llszwqdhad1n7f7s-agent-plugin-mcp-server-dev-0.0.0-unstable.2026-12-15.g2495147/share/agent-plugins/mcp-server-dev",
       "spec": "1.1.0",
       "score": 23,
       "status": "do not install",
@@ -25,12 +25,17 @@
       "components": [
         {
           "path": "skills/build-mcp-app",
-          "score": 100,
-          "risk": 0,
+          "score": 93,
+          "risk": 7,
           "status": "incomplete",
           "partial": true,
-          "coverage": 71.4,
+          "coverage": 57.1,
           "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/build-mcp-app/SKILL.md",
+              "line": 0
+            },
             {
               "reason": "reference_missing",
               "path": "skills/build-mcp-app/SKILL.md",
@@ -40,11 +45,6 @@
               "reason": "reference_missing",
               "path": "skills/build-mcp-app/SKILL.md",
               "line": 99
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/build-mcp-app/SKILL.md",
-              "line": 102
             },
             {
               "reason": "reference_missing",
@@ -70,16 +70,6 @@
               "reason": "reference_missing",
               "path": "skills/build-mcp-app/SKILL.md",
               "line": 206
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/build-mcp-app/SKILL.md",
-              "line": 209
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/build-mcp-app/SKILL.md",
-              "line": 210
             },
             {
               "reason": "reference_missing",
@@ -137,7 +127,15 @@
               "line": 0
             }
           ],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx mcp-remote'.",
+              "file": "skills/build-mcp-app/SKILL.md",
+              "line": 356
+            }
+          ],
           "suppressed": [
             {
               "id": "AE1",
@@ -186,20 +184,9 @@
           "score": 58,
           "risk": 42,
           "status": "caution",
-          "partial": true,
-          "coverage": 88.9,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/build-mcp-server/SKILL.md",
-              "line": 79
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/build-mcp-server/references/remote-http-scaffold.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -211,23 +198,44 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx wrangler'.",
+              "file": "skills/build-mcp-server/references/deploy-cloudflare-workers.md",
+              "line": 94
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx wrangler'.",
               "file": "skills/build-mcp-server/references/deploy-cloudflare-workers.md",
               "line": 95
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx wrangler'.",
               "file": "skills/build-mcp-server/references/deploy-cloudflare-workers.md",
               "line": 100
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @modelcontextprotocol/inspector'.",
               "file": "skills/build-mcp-server/references/remote-http-scaffold.md",
               "line": 164
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx @modelcontextprotocol/inspector'.",
+              "file": "skills/build-mcp-server/references/remote-http-scaffold.md",
+              "line": 171
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx @modelcontextprotocol/inspector'.",
+              "file": "skills/build-mcp-server/references/remote-http-scaffold.md",
+              "line": 174
             },
             {
               "id": "EA2",
@@ -246,37 +254,12 @@
             {
               "id": "RP1",
               "severity": "LOW",
-              "message": "MCP Rug Pull",
+              "message": "MCP server dependency without pinned version: 'pip install fastmcp'.",
               "file": "skills/build-mcp-server/references/remote-http-scaffold.md",
               "line": 84
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/build-mcp-server/SKILL.md",
-              "line": 73,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/build-mcp-server/SKILL.md",
-              "line": 163,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/build-mcp-server/SKILL.md",
-              "line": 214,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/build-mcpb",
@@ -310,16 +293,6 @@
               "reason": "reference_missing",
               "path": "skills/build-mcpb/SKILL.md",
               "line": 69
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/build-mcpb/SKILL.md",
-              "line": 82
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/build-mcpb/SKILL.md",
-              "line": 83
             },
             {
               "reason": "reference_missing",
@@ -387,56 +360,56 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx esbuild'.",
               "file": "skills/build-mcpb/SKILL.md",
               "line": 137
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @anthropic-ai/mcpb'.",
               "file": "skills/build-mcpb/SKILL.md",
               "line": 139
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @anthropic-ai/mcpb'.",
               "file": "skills/build-mcpb/SKILL.md",
               "line": 148
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @anthropic-ai/mcpb'.",
               "file": "skills/build-mcpb/SKILL.md",
               "line": 177
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @anthropic-ai/mcpb'.",
               "file": "skills/build-mcpb/SKILL.md",
               "line": 183
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @anthropic-ai/mcpb'.",
               "file": "skills/build-mcpb/SKILL.md",
               "line": 184
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @anthropic-ai/mcpb'.",
               "file": "skills/build-mcpb/SKILL.md",
               "line": 187
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx @modelcontextprotocol/inspector'.",
               "file": "skills/build-mcpb/SKILL.md",
               "line": 180
             },
@@ -490,11 +463,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T15:16:28Z"
+      "checkedAt": "2026-12-16T08:29:46Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

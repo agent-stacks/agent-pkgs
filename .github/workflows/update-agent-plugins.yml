@@ -160,6 +160,16 @@ jobs:
 
       - uses: ./.github/actions/nix-setup
 
+      # Import locks a pi package's dependencies with npm, which must
+      # be on PATH (agent-stacks ADR 0082, "A plugin carries a pi
+      # package in dev.pi/"). nodejs from the flake's own nixpkgs,
+      # ahead of the runner's, so every shard locks with the same npm.
+      - name: "Put npm on PATH"
+        run: |
+          set -euo pipefail
+          node="$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#nodejs)"
+          echo "$node/bin" >> "$GITHUB_PATH"
+
       - name: "Replay this shard's upstreams"
         env:
           INPUTS: ${{ matrix.inputs }}

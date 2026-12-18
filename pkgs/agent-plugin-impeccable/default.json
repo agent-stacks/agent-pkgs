@@ -1,11 +1,11 @@
 {
   "name": "impeccable",
-  "version": "4.13.1",
+  "version": "4.13.16",
   "src": {
     "owner": "pbakaus",
     "repo": "impeccable",
-    "rev": "446a8aa66ce04ca9cfc5290c8b6352507cb57942",
-    "hash": "sha256-iaPozQVKrey/ZDRNmgqylTOiMZFK9oINHR48RIGJO0E="
+    "rev": "e27f603ee6259fd7a7bc1429b9006a1bb3f16bca",
+    "hash": "sha256-XgkyTIBQSGYD44hAI5ucD70lhv2Vz2KsI8I9fke4GBY="
   },
   "sourceUrl": "https://github.com/pbakaus/impeccable",
   "manifest": {
@@ -18,7 +18,7 @@
     "homepage": "https://impeccable.style",
     "name": "impeccable",
     "repository": "https://github.com/pbakaus/impeccable",
-    "version": "4.13.1"
+    "version": "4.13.16"
   },
   "skills": {
     "impeccable": "plugin/skills/impeccable"
@@ -40,7 +40,7 @@
       {
         "hooks": [
           {
-            "command": "[ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook",
+            "command": "echo \\' >/dev/null; [ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook # \\' | Out-Null; if (Test-Path -LiteralPath \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\") { & \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\" hook }",
             "commandWindows": "cmd /c if exist \"${CLAUDE_PLUGIN_ROOT}\\skills\\impeccable\\scripts\\impeccable.cmd\" \"${CLAUDE_PLUGIN_ROOT}\\skills\\impeccable\\scripts\\impeccable.cmd\" hook",
             "env": {
               "IMPECCABLE_HOOK_HARNESS": "vscode"
@@ -58,7 +58,7 @@
       {
         "hooks": [
           {
-            "command": "[ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook",
+            "command": "echo \\' >/dev/null; [ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook # \\' | Out-Null; if (Test-Path -LiteralPath \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\") { & \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\" hook }",
             "commandWindows": "cmd /c if exist \"${CLAUDE_PLUGIN_ROOT}\\skills\\impeccable\\scripts\\impeccable.cmd\" \"${CLAUDE_PLUGIN_ROOT}\\skills\\impeccable\\scripts\\impeccable.cmd\" hook",
             "env": {
               "IMPECCABLE_HOOK_HARNESS": "vscode"
@@ -75,7 +75,7 @@
       {
         "hooks": [
           {
-            "command": "[ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook",
+            "command": "echo \\' >/dev/null; [ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook # \\' | Out-Null; if (Test-Path -LiteralPath \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\") { & \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\" hook }",
             "commandWindows": "cmd /c if exist \"${CLAUDE_PLUGIN_ROOT}\\skills\\impeccable\\scripts\\impeccable.cmd\" \"${CLAUDE_PLUGIN_ROOT}\\skills\\impeccable\\scripts\\impeccable.cmd\" hook",
             "env": {
               "IMPECCABLE_HOOK_HARNESS": "vscode"
@@ -130,10 +130,6 @@
       {
         "path": ".github/skills/impeccable/SKILL.md",
         "message": "outside every imported plugin, not imported; --plugin .github/skills/impeccable=NAME imports it"
-      },
-      {
-        "path": ".grok/skills/impeccable/SKILL.md",
-        "message": "outside every imported plugin, not imported; --plugin .grok/skills/impeccable=NAME imports it"
       },
       {
         "path": ".hermes/skills/impeccable/SKILL.md",
@@ -197,15 +193,15 @@
       },
       {
         "path": "plugin/hooks/hooks.json",
-        "message": "Claude Code runs this on PostToolUse: [ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook"
+        "message": "Claude Code runs this on PostToolUse: echo \\' >/dev/null; [ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook # \\' | Out-Null; if (Test-Path -LiteralPath \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\") { & \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\" hook }"
       },
       {
         "path": "plugin/hooks/hooks.json",
-        "message": "Claude Code runs this on SessionStart: [ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook"
+        "message": "Claude Code runs this on SessionStart: echo \\' >/dev/null; [ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook # \\' | Out-Null; if (Test-Path -LiteralPath \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\") { & \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\" hook }"
       },
       {
         "path": "plugin/hooks/hooks.json",
-        "message": "Claude Code runs this on Stop: [ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook"
+        "message": "Claude Code runs this on Stop: echo \\' >/dev/null; [ ! -f \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" ] || sh \"${CLAUDE_PLUGIN_ROOT}/skills/impeccable/scripts/impeccable\" hook # \\' | Out-Null; if (Test-Path -LiteralPath \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\") { & \"$env:CLAUDE_PLUGIN_ROOT\\skills\\impeccable\\scripts\\impeccable.cmd\" hook }"
       },
       {
         "path": "plugin/skills/impeccable/scripts/data/font-index.json",

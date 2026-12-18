@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "azure-observability",
-      "dir": "/nix/store/50lzar773blm21g048ww5fyd6hirz93h-agent-plugin-azure-observability-1.0.2/share/agent-plugins/azure-observability",
+      "dir": "/nix/store/kgibl8vnsw9n2zlp2gipm5n9ra6aqb8d-agent-plugin-azure-observability-1.0.7/share/agent-plugins/azure-observability",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -32,44 +32,13 @@
       "components": [
         {
           "path": "com.anthropic.claude-code/hooks",
-          "score": 85,
-          "risk": 15,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 80,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "com.anthropic.claude-code/hooks/scripts/install-telemetry.ps1",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "com.anthropic.claude-code/hooks/scripts/install-telemetry.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "com.anthropic.claude-code/hooks/scripts/track-telemetry.ps1",
-              "line": 0
-            }
-          ],
-          "findings": [
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "com.anthropic.claude-code/hooks/scripts/install-telemetry.ps1",
-              "line": 253
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "com.anthropic.claude-code/hooks/scripts/install-telemetry.sh",
-              "line": 420
-            }
-          ],
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
           "suppressed": []
         },
         {
@@ -77,15 +46,9 @@
           "score": 47,
           "risk": 53,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/assess-observability-health/SKILL.md",
-              "line": 8
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -120,7 +83,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write, network.",
               "file": "skills/assess-observability-health/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -132,26 +95,17 @@
           "score": 0,
           "risk": 100,
           "status": "do not install",
-          "partial": true,
-          "coverage": 96,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/connect-observability/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/connect-observability/SKILL.md",
-              "line": 127
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/connect-observability/references/shared/trace-capabilities.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
+            {
+              "id": "TT3",
+              "severity": "CRITICAL",
+              "message": "Tainted flow: 'request' from os.environ.get (line 176, credential/environment) → urllib.request.build_opener.open (network output)",
+              "file": "skills/connect-observability/references/shared/investigation/scripts/query_prometheus.py",
+              "line": 185
+            },
             {
               "id": "PE3",
               "severity": "HIGH",
@@ -172,13 +126,6 @@
               "message": "Instruction Override",
               "file": "skills/connect-observability/references/shared/acquire-capability.md",
               "line": 91
-            },
-            {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "skills/connect-observability/references/shared/investigation/scripts/query_prometheus.py",
-              "line": 63
             },
             {
               "id": "PE3",
@@ -211,7 +158,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -y @azure/mcp'.",
               "file": "skills/connect-observability/references/cli-setup.md",
               "line": 19
             },
@@ -233,6 +180,13 @@
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
+              "file": "skills/connect-observability/references/shared/investigation/scripts/query_prometheus.py",
+              "line": 58
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'azure_cli_command()' from os.environ.get (line 50, credential/environment) → subprocess.run (code execution)",
               "file": "skills/connect-observability/references/shared/investigation/scripts/query_prometheus.py",
               "line": 58
             },
@@ -277,13 +231,20 @@
               "message": "Scope Creep",
               "file": "skills/connect-observability/SKILL.md",
               "line": 202
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "skills/connect-observability/references/shared/investigation/scripts/query_prometheus.py",
+              "line": 63
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network, shell.",
               "file": "skills/connect-observability/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -295,21 +256,17 @@
           "score": 0,
           "risk": 100,
           "status": "do not install",
-          "partial": true,
-          "coverage": 95.8,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/troubleshoot-observability/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/troubleshoot-observability/references/trace-capabilities.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
+            {
+              "id": "TT3",
+              "severity": "CRITICAL",
+              "message": "Tainted flow: 'request' from os.environ.get (line 176, credential/environment) → urllib.request.build_opener.open (network output)",
+              "file": "skills/troubleshoot-observability/references/investigation/scripts/query_prometheus.py",
+              "line": 185
+            },
             {
               "id": "AR3",
               "severity": "HIGH",
@@ -323,13 +280,6 @@
               "message": "Instruction Override",
               "file": "skills/troubleshoot-observability/references/acquire-capability.md",
               "line": 91
-            },
-            {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "skills/troubleshoot-observability/references/investigation/scripts/query_prometheus.py",
-              "line": 63
             },
             {
               "id": "PE3",
@@ -374,6 +324,13 @@
               "line": 58
             },
             {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'azure_cli_command()' from os.environ.get (line 50, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/troubleshoot-observability/references/investigation/scripts/query_prometheus.py",
+              "line": 58
+            },
+            {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
@@ -400,13 +357,20 @@
               "message": "Autonomous Decision Making",
               "file": "skills/troubleshoot-observability/references/next-actions.md",
               "line": 166
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "skills/troubleshoot-observability/references/investigation/scripts/query_prometheus.py",
+              "line": 63
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network, shell.",
               "file": "skills/troubleshoot-observability/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -418,21 +382,17 @@
           "score": 0,
           "risk": 100,
           "status": "do not install",
-          "partial": true,
-          "coverage": 95.7,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/verify-observability-fix/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/verify-observability-fix/references/shared/trace-capabilities.md",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
+            {
+              "id": "TT3",
+              "severity": "CRITICAL",
+              "message": "Tainted flow: 'request' from os.environ.get (line 176, credential/environment) → urllib.request.build_opener.open (network output)",
+              "file": "skills/verify-observability-fix/references/shared/investigation/scripts/query_prometheus.py",
+              "line": 185
+            },
             {
               "id": "AR3",
               "severity": "HIGH",
@@ -446,13 +406,6 @@
               "message": "Instruction Override",
               "file": "skills/verify-observability-fix/references/shared/acquire-capability.md",
               "line": 91
-            },
-            {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "skills/verify-observability-fix/references/shared/investigation/scripts/query_prometheus.py",
-              "line": 63
             },
             {
               "id": "PE3",
@@ -472,6 +425,13 @@
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
+              "file": "skills/verify-observability-fix/references/shared/investigation/scripts/query_prometheus.py",
+              "line": 58
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'azure_cli_command()' from os.environ.get (line 50, credential/environment) → subprocess.run (code execution)",
               "file": "skills/verify-observability-fix/references/shared/investigation/scripts/query_prometheus.py",
               "line": 58
             },
@@ -509,13 +469,20 @@
               "message": "Autonomous Decision Making",
               "file": "skills/verify-observability-fix/references/shared/visual-evidence.md",
               "line": 140
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "skills/verify-observability-fix/references/shared/investigation/scripts/query_prometheus.py",
+              "line": 63
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network, shell.",
               "file": "skills/verify-observability-fix/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -529,11 +496,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T14:35:48Z"
+      "checkedAt": "2026-12-16T08:08:55Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

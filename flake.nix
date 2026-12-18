@@ -31,23 +31,23 @@
     # take that pin away.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # SkillSpector's own source at a release tag, for pkgs/skillspector,
-    # which builds it from the uv.lock upstream ships there. The tag is
-    # the package's version. SkillSpector moves by editing the tag here
-    # in a reviewed pull request, never with the hourly update. ADR 0020.
-    skillspector-src = {
-      url = "github:NVIDIA/SkillSpector/v2.12.0";
+    # pi's own source at a release tag. overlays/llm-agents.nix builds
+    # pi from it with the patches agent-stacks needs, in place of
+    # llm-agents.nix's build from the npm tarball. The tag is the
+    # version, and it moves only by editing it here in a reviewed pull
+    # request, never with the hourly update. ADR 0033.
+    pi-src = {
+      url = "github:earendil-works/pi/v1.10.0";
       flake = false;
     };
 
     # What pkgs/skillspector and pkgs/omlx are built with: uv2nix
     # turns a uv.lock into a Python package set, pyproject-nix builds
     # that set, and pyproject-build-systems supplies the build
-    # backends the sdists in it need. Libraries evaluated, not packages built, so all three
-    # follow our nixpkgs as their READMEs recommend. The hourly
-    # flake.lock update leaves them alone: they shape the SkillSpector
-    # build the audit's score depends on, so they move only in a
-    # reviewed pull request. ADR 0020.
+    # backends the sdists in it need. Libraries evaluated, not
+    # packages built, so all three follow our nixpkgs as their READMEs
+    # recommend, and move with it in the hourly flake.lock update,
+    # which builds neither package before landing. ADR 0020.
     pyproject-nix = {
       url = "github:pyproject-nix/pyproject.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -65,19 +65,35 @@
     };
   };
 
-  outputs = { self, nixpkgs, llm-agents, skillspector-src, pyproject-nix, uv2nix, pyproject-build-systems }:
+  outputs = { self, nixpkgs, llm-agents, pi-src, pyproject-nix, uv2nix, pyproject-build-systems }:
     let
       # Every system this set is built, cached and published for.
       # x86_64-darwin is absent: Intel Macs are not a target.
       systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
 
+      # Whether lib/build-agent-plugin.nix builds pi packages: the
+      # builder that does takes piForCheck, and reads a call's `pi`
+      # key. A builder written by an older import has neither.
+      builderTakesPi =
+        (builtins.functionArgs (import ./lib/build-agent-plugin.nix)) ? piForCheck;
+
       # The predicate is scoped to the one pname rather than the whole
       # instance, so anything drifting into another package still fails
       # loudly. It governs only packages built through this flake; a
       # consumer's own nixpkgs config is untouched.
+      #
+      # The other unfree licence allowed is the CUDA EULA, and only it:
+      # NVIDIA's CUDA libraries, which agent-gateway-llama-cpp-cuda's
+      # llama.cpp links. A package under any other unfree licence still
+      # fails.
       pkgsFor = system: import nixpkgs {
         inherit system;
-        config.allowUnfreePredicate = pkg: nixpkgs.lib.getName pkg == "agent-stacks-bin";
+        config.allowUnfreePredicate = pkg:
+          nixpkgs.lib.getName pkg == "agent-stacks-bin"
+          || (let licenses = nixpkgs.lib.toList (pkg.meta.license or [ ]); in
+            licenses != [ ] && builtins.all
+              (l: builtins.elem l (with nixpkgs.lib.licenses; [ nvidiaCuda nvidiaCudaRedist ]))
+              licenses);
       };
 
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system: f (pkgsFor system));
@@ -97,7 +113,7 @@
         config.allowUnfree = true;
         overlays = [
           llm-agents.overlays.shared-nixpkgs
-          (import ./overlays/llm-agents.nix)
+          (import ./overlays/llm-agents.nix { inherit llm-agents pi-src; })
         ];
       };
 
@@ -140,6 +156,8 @@
         "formatter"
         "wrapBuddy"
         "site"
+        "cargoDefaultProfileHook"
+        "hindsight-client"
       ];
 
       # Real packages whose packager omitted meta.mainProgram. Empty
@@ -198,13 +216,30 @@
         #
         # lib/build-agent-plugin.nix and pkgs/agent-stacks are written by
         # `agent-stacks import`, which pins the binary that ran it; edit
-        # them in agent-stacks-cli (its ADR 0082). The builder takes the
-        # package and builds with its bare binary, passthru.unwrapped:
-        # a plugin build assembles and checks, never audits, so it must
-        # not depend on SkillSpector.
-        buildAgentPlugin = pkgs.callPackage ./lib/build-agent-plugin.nix {
-          agent-stacks = (mkPackages pkgs).agent-stacks;
-        };
+        # them in agent-stacks-cli (agent-stacks ADR 0012, "Import writes
+        # what builds its packages, and records where"). The builder
+        # takes the package and builds with its bare binary,
+        # passthru.unwrapped: a plugin build assembles and checks, never
+        # audits, so it must not depend on SkillSpector.
+        #
+        # A builder that builds pi packages (agent-stacks ADR 0082, "A
+        # plugin carries a pi package in dev.pi/") takes
+        # this set's patched pi as piForCheck: a plugin's pi package
+        # then fails to build unless `pi resources --json` lists every
+        # extension import recorded. A builder written by an older
+        # import has no such formal, and callPackage refuses an
+        # argument the function does not take, so it is passed only
+        # when the builder declares it. The reference is lazy: only a
+        # plugin with a `pi` block builds pi.
+        buildAgentPlugin =
+          let
+            builder = ./lib/build-agent-plugin.nix;
+          in
+          pkgs.callPackage builder ({
+            agent-stacks = (mkPackages pkgs).agent-stacks;
+          } // nixpkgs.lib.optionalAttrs builderTakesPi {
+            piForCheck = (llmAgentsPkgsFor pkgs.stdenv.hostPlatform.system).llm-agents.pi;
+          });
         # lib/build-agent-model.nix is written by import beside it, and
         # takes the same package: its bare binary writes each model's
         # model.json and checks it (agent-stacks ADR 0051, "A model
@@ -231,14 +266,15 @@
       mkPackages = pkgs:
         let
           lib' = mkLib pkgs;
-          # SkillSpector's source and the uv2nix inputs are in scope for
-          # pkgs/skillspector, which takes them as arguments, and the
-          # uv2nix inputs for pkgs/omlx; nothing else in pkgs/ names
-          # them. llmAgentsPkgsFor is in scope for
-          # pkgs/agent-sandbox-nono, which runs llm-agents.nix's nono.
+          # The uv2nix inputs are in scope for pkgs/skillspector and
+          # pkgs/omlx, which take them as arguments; nothing else in
+          # pkgs/ names them. SkillSpector's own source is pinned in
+          # pkgs/skillspector/source.json. llmAgentsPkgsFor is in scope
+          # for pkgs/agent-sandbox-nono, which runs llm-agents.nix's
+          # nono.
           scope = {
             inherit (lib') buildAgentPlugin buildAgentModel mkAgentStack;
-            inherit skillspector-src pyproject-nix uv2nix pyproject-build-systems llmAgentsPkgsFor;
+            inherit pyproject-nix uv2nix pyproject-build-systems llmAgentsPkgsFor;
           } // built;
           built = nixpkgs.lib.genAttrs (pluginDirs pkgs) (name:
             pkgs.newScope scope (./pkgs + "/${name}") { });
@@ -339,7 +375,9 @@
                 skills.one = "skills/one";
                 requiredRuntimes = [ "nodejs" "python3" "ruby" ];
                 # What import records; a hand-written call gets no
-                # defaults unless it names them (agent-stacks ADR 0082).
+                # defaults unless it names them (agent-stacks ADR 0012,
+                # "Import writes what builds its packages, and records
+                # where").
                 defaultDependencies = [ "bash" "python3" "nodejs" ];
               } // args);
               pinned = mk { dependencies = [ "python312" ]; };
@@ -606,6 +644,28 @@
               touch $out
             '';
 
+          # The script update-pkgs.yml moves pkgs/omlx with, against a
+          # stub curl and a stub uv: that it skips release candidates
+          # upstream does not flag, and changes nothing when the pin is
+          # already the newest release.
+          omlx-update = pkgs.runCommand "omlx-update"
+            { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.diffutils pkgs.gnugrep pkgs.gnused pkgs.python3 ]; }
+            ''
+              bash ${./pkgs/omlx/update.test.sh} ${./pkgs/omlx/update.sh}
+              touch $out
+            '';
+
+          # The script update-pkgs.yml moves pkgs/skillspector with,
+          # against a stub curl and a stub nix: the tag it picks, that
+          # it writes only the tag, revision and hash in source.json, and
+          # that it changes nothing when current or asked to re-lock.
+          skillspector-update = pkgs.runCommand "skillspector-update"
+            { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.diffutils pkgs.gnugrep pkgs.gnused pkgs.python3 ]; }
+            ''
+              bash ${./pkgs/skillspector/update.test.sh} ${./pkgs/skillspector/update.sh}
+              touch $out
+            '';
+
           # The page audit-plugins.yml publishes, built from a small
           # pkgs tree: which packages it lists, what it keeps of each
           # finding to link it upstream, and that no finding's text can
@@ -617,6 +677,16 @@
                 ${./scripts/audit-dashboard.py} ${./scripts/audit-dashboard.html}
               touch $out
             '';
+
+          # lib/drop-launch-args.sh, which the k8s and apple sandboxes
+          # inline, called directly; their contract checks cover the rest.
+          drop-launch-args =
+            pkgs.runCommand "drop-launch-args"
+              { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.gnugrep ]; }
+              ''
+                bash ${./lib/drop-launch-args.test.sh} ${./lib/drop-launch-args.sh}
+                touch $out
+              '';
 
           # agent-sandbox-k8s runs the agent in an agent-sandbox Sandbox on
           # Kubernetes. Its options, the manifests its dry run prints, and
@@ -669,7 +739,9 @@
               # always writes the key.
               requiredRuntimes = [ ];
               # Written into every generated source.json too: the
-              # builder holds no list of its own (agent-stacks ADR 0082).
+              # builder holds no list of its own (agent-stacks ADR 0012,
+              # "Import writes what builds its packages, and records
+              # where").
               defaultDependencies = [ "bash" "python3" "nodejs" ];
               meta = {
                 description = "Ultra-compressed communication mode";
@@ -916,6 +988,47 @@
               touch $out
             '';
 
+          # modelSampling reaches launch as AGENT_STACKS_MODEL_SAMPLING, a
+          # JSON object the launcher exports (agent-stacks ADR 0076,
+          # "Launch hands the agent each model's sampling settings"); a
+          # stack with none exports nothing, and a setting launch does
+          # not know fails evaluation.
+          stack-model-sampling =
+            let
+              lib' = mkLib pkgs;
+              call = modelSampling: lib'.mkAgentStack {
+                name = "sampling-stack";
+                harness = "pi";
+                inherit modelSampling;
+              };
+              stack = call { inkling = { temperature = 0.6; topK = null; }; };
+              none = call { };
+              refused = s: !(builtins.tryEval (call s).drvPath).success;
+            in
+            assert stack.passthru.agentStack.modelSampling.inkling.temperature == 0.6;
+            assert refused { inkling = { top_k = 20; }; };
+            assert refused { inkling = { temperature = "hot"; }; };
+            # The ranges launch holds them to (agent-stacks-cli,
+            # model/sampling.rs): checked at build instead.
+            assert !(refused { inkling = { temperature = 0; topP = 1; topK = 0; minP = 0.05; }; });
+            assert !(refused { inkling = { temperature = 1.5; topP = 0; topK = 40; minP = 1; }; });
+            assert refused { inkling = { temperature = -0.1; }; };
+            assert refused { inkling = { topP = 1.5; }; };
+            assert refused { inkling = { minP = -1; }; };
+            assert refused { inkling = { topK = 20.0; }; };
+            assert refused { inkling = { topK = -1; }; };
+            assert refused { inkling = 0.6; };
+            assert refused [ "inkling" ];
+            pkgs.runCommand "stack-model-sampling" { } ''
+              grep -qxF "export AGENT_STACKS_MODEL_SAMPLING='{\"inkling\":{\"temperature\":0.6,\"topK\":null}}'" \
+                ${stack}/bin/sampling-stack
+              if grep -q AGENT_STACKS_MODEL_SAMPLING ${none}/bin/sampling-stack; then
+                echo "a stack with no modelSampling exports AGENT_STACKS_MODEL_SAMPLING"
+                exit 1
+              fi
+              touch $out
+            '';
+
           # A stack's models are links into share/agent-models/, and its
           # gateway's serve is wrapped as bin/<name>-gateway over them
           # (ADR 0031). Evaluation refuses a model the gateway cannot
@@ -964,6 +1077,12 @@
               stack = call { };
               refused = extra: !(builtins.tryEval (call extra).drvPath).success;
               gateways = mkPackages pkgs;
+              router = gateway [ ];
+              routed = call {
+                models = [ ];
+                gateway = router;
+                modelRoles = { default = "coder"; haiku = "fast"; };
+              };
             in
             assert stack.passthru.agentStack.models == [ "tiny" ];
             # A format the gateway does not load.
@@ -972,6 +1091,9 @@
             assert refused { models = [ (model { meta.platforms = [ "riscv64-linux" ]; }) ]; };
             # A role naming a model the stack does not carry.
             assert refused { modelRoles = { default = "qwen3-8b"; }; };
+            # Sampling settings for a model the stack does not carry.
+            assert refused { modelSampling = { qwen3-8b = { temperature = 0.6; }; }; };
+            assert !(refused { modelSampling = { tiny = { temperature = 0.6; }; }; });
             assert refused { models = [ tiny tiny ]; };
             # One package, not a list: refused by mkAgentStack's own
             # message, which tryEval catches, and not by Nix's type
@@ -983,6 +1105,21 @@
             # The real gateways say what they load.
             assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.formats == [ "gguf" ];
             assert gateways.agent-gateway-omlx.passthru.agentGateway.formats == [ "mlx" ];
+            assert gateways.agent-gateway-ollama.passthru.agentGateway.formats == [ "gguf" ];
+            # The CUDA build is Linux only, and says it has CUDA,
+            # evaluated without building (or instantiating) it.
+            assert gateways.agent-gateway-llama-cpp-cuda.passthru.agentGateway == {
+              formats = [ "gguf" ];
+              platforms = [ "x86_64-linux" "aarch64-linux" ];
+              acceleration = [ "cuda" ];
+            };
+            assert gateways.agent-gateway-llama-cpp.passthru.agentGateway.acceleration
+              == nixpkgs.lib.optional pkgs.stdenv.hostPlatform.isDarwin "metal";
+            # A router loads no model files: it carries none, and its
+            # roles name the aliases its config lists.
+            assert gateways.agent-gateway-litellm.passthru.agentGateway.formats == [ ];
+            assert refused { gateway = router; };
+            assert routed.passthru.agentStack.models == [ ];
             pkgs.runCommand "stack-models" { } ''
               # Linked, never copied.
               [ -L ${stack}/share/agent-models/tiny ]
@@ -991,6 +1128,8 @@
               [ -f ${stack}/share/agent-models/tiny/model.json ]
               grep -qx "export AGENT_STACKS_GATEWAY=${gguf}/bin/agent-gateway-fake" \
                 ${stack}/bin/models-stack
+              grep -qx "export AGENT_STACKS_MODEL_ROLES='default=coder,haiku=fast'" \
+                ${routed}/bin/models-stack
               # The launcher never starts the gateway.
               if grep -q serve ${stack}/bin/models-stack; then
                 echo "the launcher starts the gateway"
@@ -1096,11 +1235,14 @@
                 inherit pkgs;
                 agent-stacks = null;
               });
+              # `pi` joins with the builder that builds pi packages, the
+              # one taking piForCheck: an import older than it neither
+              # writes the key nor the builder that reads it.
               written = [
                 "name" "version" "src" "sourceUrl" "manifest" "skills" "requiredRuntimes"
                 "dependencies" "defaultDependencies" "pluginRootPaths" "ignoredPaths" "mcpServers"
                 "hooks" "meta" "import"
-              ];
+              ] ++ nixpkgs.lib.optional builderTakesPi "pi";
               missing = builtins.filter (k: !(formals ? ${k})) written;
             in
             if missing != [ ] then

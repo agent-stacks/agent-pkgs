@@ -24,7 +24,7 @@ AE1 alone moves a score a long way: on launchdarkly, recording with
 it left out takes the plugin from 15 (`do not install`) to 50
 (`caution`), with 30 findings set aside.
 
-agent-stacks-cli #212 adds `audit --baseline FILE`. It hands the file
+agent-stacks 0.10.0 has `audit --baseline FILE`. It hands the file
 to SkillSpector, whose own baseline format drops matched findings
 before scoring; the CLI keeps each one under the component's
 `suppressed`, with the baseline's reason, and names the file by the
@@ -59,11 +59,11 @@ rule's `path` inside each component, so a rule cannot name one skill.
 - `+` Nothing is hidden. Every finding set aside is in `audit.json`
   with the reason, and `git log` on the baseline says who set a rule
   aside and why.
-- `+` Hooks, agents and scripts can be scanned (agent-stacks-cli
-  #212) without the dashboard filling up with the same noise.
+- `+` Hooks, agents and scripts can be scanned (agent-stacks
+  0.10.0) without the dashboard filling up with the same noise.
 - `-` A rule left out everywhere is left out where it would have been
   right: a real broken reference no longer weighs on a score. Its
   `reference_missing` exception is still listed.
-- `-` Until the pinned agent-stacks carries #212, the file is read by
-  nothing and scores are unchanged.
+- `-` With a pinned agent-stacks older than 0.10.0, the file is read
+  by nothing and scores are unchanged.
 - `-` Changing the baseline re-audits every package, a full run.

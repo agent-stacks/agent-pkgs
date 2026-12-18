@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "google-cloud-developer",
-      "dir": "/nix/store/bm7p432lfqqhnbw57ip2ck22k5x2h3la-agent-plugin-google-cloud-developer-1.1.21/share/agent-plugins/google-cloud-developer",
+      "dir": "/nix/store/pch9x55lyb9mpc0z7jxm7b4c7910cdyv-agent-plugin-google-cloud-developer-1.1.25/share/agent-plugins/google-cloud-developer",
       "spec": "1.1.0",
       "score": 44,
       "status": "do not install",
@@ -45,47 +45,67 @@
         },
         {
           "path": "com.openai/assets",
-          "score": 85,
-          "risk": 15,
+          "score": 100,
+          "risk": 0,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [
-            {
-              "id": "MP2",
-              "severity": "MEDIUM",
-              "message": "Context Window Stuffing",
-              "file": "com.openai/assets/logo.svg",
-              "line": 2
-            },
-            {
-              "id": "MP2",
-              "severity": "MEDIUM",
-              "message": "Context Window Stuffing",
-              "file": "com.openai/assets/logo.svg",
-              "line": 2
-            }
-          ],
+          "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/finding-google-skills",
-          "score": 79,
-          "risk": 21,
+          "score": 77,
+          "risk": 23,
           "status": "caution",
           "partial": true,
-          "coverage": 100,
+          "coverage": 0,
           "exceptions": [
             {
-              "reason": "reference_missing",
+              "reason": "static_parse_limit",
               "path": "skills/finding-google-skills/SKILL.md",
-              "line": 4
+              "line": 0
             },
             {
               "reason": "reference_missing",
               "path": "skills/finding-google-skills/SKILL.md",
               "line": 29
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/finding-google-skills/SKILL.md",
+              "line": 51
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/finding-google-skills/SKILL.md",
+              "line": 114
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/finding-google-skills/SKILL.md",
+              "line": 125
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/finding-google-skills/SKILL.md",
+              "line": 126
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/finding-google-skills/SKILL.md",
+              "line": 169
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/finding-google-skills/SKILL.md",
+              "line": 186
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/finding-google-skills/SKILL.md",
+              "line": 194
             }
           ],
           "findings": [
@@ -94,14 +114,21 @@
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "skills/finding-google-skills/SKILL.md",
-              "line": 46
+              "line": 98
             },
             {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/finding-google-skills/SKILL.md",
-              "line": 119
+              "line": 98
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/finding-google-skills/SKILL.md",
+              "line": 187
             }
           ],
           "suppressed": [
@@ -112,6 +139,22 @@
               "file": "skills/finding-google-skills/SKILL.md",
               "line": 122,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/finding-google-skills/SKILL.md",
+              "line": 189,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/finding-google-skills/SKILL.md",
+              "line": 196,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -119,14 +162,14 @@
           "path": "skills/gcloud",
           "score": 80,
           "risk": 20,
-          "status": "safe",
+          "status": "incomplete",
           "partial": true,
-          "coverage": 100,
+          "coverage": 75,
           "exceptions": [
             {
-              "reason": "reference_missing",
+              "reason": "static_parse_limit",
               "path": "skills/gcloud/SKILL.md",
-              "line": 4
+              "line": 0
             },
             {
               "reason": "reference_missing",
@@ -169,45 +212,9 @@
           "score": 74,
           "risk": 26,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-cloud-recipe-auth/SKILL.md",
-              "line": 4
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-cloud-recipe-auth/SKILL.md",
-              "line": 24
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-cloud-recipe-auth/SKILL.md",
-              "line": 25
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-cloud-recipe-auth/SKILL.md",
-              "line": 210
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-cloud-recipe-auth/SKILL.md",
-              "line": 211
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-cloud-recipe-auth/SKILL.md",
-              "line": 225
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-cloud-recipe-auth/SKILL.md",
-              "line": 236
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -230,21 +237,10 @@
           "path": "skills/google-cloud-recipe-onboarding",
           "score": 100,
           "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 50,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/google-cloud-recipe-onboarding/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/google-cloud-recipe-onboarding/SKILL.md",
-              "line": 4
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -253,20 +249,9 @@
           "score": 44,
           "risk": 56,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/retrieving-developer-knowledge/SKILL.md",
-              "line": 4
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/retrieving-developer-knowledge/SKILL.md",
-              "line": 43
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "P6",
@@ -313,11 +298,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-03T16:49:48Z"
+      "checkedAt": "2026-12-17T21:52:46Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

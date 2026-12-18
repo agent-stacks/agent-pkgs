@@ -1,7 +1,8 @@
 """What lib/agent-gateway's serve does with a server that misbehaves,
 which no real server in the agent-gateway-* builds can be made to do:
-one that ignores SIGTERM, one that never answers, and a reload that
-fails while the backend prepares it.
+one that ignores SIGTERM, one that never answers, a reload that fails
+while the backend prepares it, and a backend whose started hook (run
+once the server answers, before ready) fails.
 
   python3 serve_test.py <dir holding agent_gateway.py>
 
@@ -69,6 +70,12 @@ BACKEND.write_text(textwrap.dedent(f"""\
         return [sys.executable, {str(SERVER)!r}, str(port), os.environ["STUB_PIDFILE"]], None
     def reload(base, state, server_args):
         pass
+    def started(base, state, server_args):
+        if os.environ.get("STUB_STARTED_FILE"):
+            with open(os.environ["STUB_STARTED_FILE"], "a") as f:
+                f.write(base + "\\n")
+        if os.environ.get("STUB_STARTED_FAIL"):
+            raise RuntimeError("started failed on purpose")
     def status(base):
         return []
     if __name__ == "__main__":
@@ -111,7 +118,7 @@ def alive(pid):
     return True
 
 
-def start(name, dirs=(), **env):
+def start(name, dirs=(), server_args=(), **env):
     port = free_port()
     pidfile = WORK / f"{name}.pid"
     out = open(WORK / f"{name}.out", "w")
@@ -120,7 +127,8 @@ def start(name, dirs=(), **env):
     e.pop("AGENT_STACKS_MODELS_DIR", None)
     e.pop("FLOX_ENV", None)
     e.update(env)
-    gw = subprocess.Popen([sys.executable, "-I", str(BACKEND), "serve", "--listen", f"127.0.0.1:{port}", *dirs],
+    rest = ["--", *server_args] if server_args else []
+    gw = subprocess.Popen([sys.executable, "-I", str(BACKEND), "serve", "--listen", f"127.0.0.1:{port}", *dirs, *rest],
                           stdout=out, stderr=err, env=e)
     STARTED.append(gw.pid)
     return gw, port, pidfile
@@ -192,6 +200,28 @@ gw.wait(timeout=15)
 if read("reload", "out") != "ready\n":
     fail(f"stdout holds more than ready: {read('reload', 'out')!r}")
 
+# --- started runs once the server answers, before ready -------------
+marker = WORK / "started.marker"
+gw, port, pidfile = start("started", STUB_STARTED_FILE=str(marker))
+wait_for(lambda: read("started", "out") == "ready\n", 30, "ready")
+if not marker.exists() or marker.read_text() != f"http://127.0.0.1:{port}\n":
+    fail(f"started was not run once with the server's base URL before ready: {marker.read_text() if marker.exists() else None!r}")
+gw.send_signal(signal.SIGTERM)
+gw.wait(timeout=15)
+
+# --- a started that fails stops the server: no ready, an error --------
+gw, port, pidfile = start("started-fail", STUB_STARTED_FAIL="1")
+pid = server_pid(pidfile)
+try:
+    code = gw.wait(timeout=15)
+except subprocess.TimeoutExpired:
+    gw.kill()
+    fail("serve kept running when started failed")
+out = read("started-fail", "out")
+if code == 0 or not out.startswith("error other ") or "started failed on purpose" not in out or "ready" in out:
+    fail(f"a failing started: exit {code}, stdout {out!r}")
+wait_for(lambda: not alive(pid), 5, "the server to be stopped after started failed")
+
 # --- a Flox environment that is not a stack carries no models ---------
 # Its share/agent-models is derived, not named, so its absence is said
 # quietly; a models dir named and missing is a warning.
@@ -212,5 +242,31 @@ for name, how in (("named-dir", {"dirs": [str(WORK / "nowhere")]}),
         fail(f"{name}: a missing models dir named explicitly: {read(name, 'err')}")
     gw.send_signal(signal.SIGTERM)
     gw.wait(timeout=15)
+
+# --- server args may not move the server off --listen -----------------
+# Each server takes its address as --host and --port, and the last one
+# given wins, so one after `--` would bind where serve did not check,
+# and where a backend did not decide its rules for. serve refuses it
+# before it starts anything, in every spelling a server's parser takes:
+# with its value apart or after '=', or shortened as argparse allows.
+for i, args in enumerate((["--host", "0.0.0.0"], ["--host=0.0.0.0"], ["--port", "1"], ["--port=1"],
+                          ["--config", "x.yaml", "--host", "0.0.0.0"], ["--hos", "0.0.0.0"], ["--po=1"])):
+    name = f"moved-{i}"
+    gw, port, pidfile = start(name, server_args=args)
+    try:
+        code = gw.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        gw.kill()
+        fail(f"serve -- {' '.join(args)}: started")
+    out = read(name, "out")
+    if code == 0 or not out.startswith("error address ") or "--listen" not in out or out.count("\n") != 1:
+        fail(f"serve -- {' '.join(args)}: exit {code}, stdout {out!r}")
+    if pidfile.exists():
+        fail(f"serve -- {' '.join(args)}: the server was started")
+# An argument that only starts like one is the server's.
+gw, port, pidfile = start("not-moved", server_args=["--hostname-file", "x", "--ports-open"])
+wait_for(lambda: read("not-moved", "out") == "ready\n", 30, "ready with server args that do not move it")
+gw.send_signal(signal.SIGTERM)
+gw.wait(timeout=15)
 
 print("agent-gateway: serve OK")

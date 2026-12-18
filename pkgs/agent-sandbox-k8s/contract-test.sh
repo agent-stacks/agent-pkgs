@@ -244,8 +244,12 @@ run() { (cd "$root/live" && exec "$k8s" "$@"); }
 called() { grep -q -- "$1" "$root/log"; }
 
 fresh
+# Without flox-agent in the pod the agent runs as is, also without the
+# arguments launch put in front of the user's.
+staged=$root/.flox/cache/agent-stacks/launch/claude/4242
 run --options '{"environment":"garbas/claude-sandbox","context":"kind-x"}' \
-  -- /some/store/bin/claude --version >out 2>err || fail "live run: $(cat err)"
+  -- /some/store/bin/claude --plugin-dir="$staged/plugins/a" --settings "$staged/settings.json" --version \
+  >out 2>err || fail "live run: $(cat err)"
 order=$(while read -r line; do
   case "$line" in
     *"get namespace"*) echo "get namespace" ;;
@@ -261,7 +265,7 @@ done <"$root/log" | tr '\n' ' ')
 [ "$order" = "get namespace get crd create wait tar? copy-in agent delete sandbox " ] ||
   fail "calls out of order: $order"
 grep -v -- '--context kind-x -n agent-sandbox ' "$root/log" | grep -v 'get namespace\|get crd' && fail "a call without the context and namespace"
-called 'exec -i [^ ]* -c agent -- env -C /workspace claude --version' || fail "agent not run by its basename"
+called 'exec -i [^ ]* -c agent -- env -C /workspace claude --version$' || fail "agent not run by its basename"
 [ -f "$root/pod/a.txt" ] || fail "project not copied in"
 [ ! -e "$root/pod/.git" ] || fail ".git copied in"
 called 'tar -C /workspace -cf' && fail "copied back without copyWorkspaceBack"
@@ -275,6 +279,16 @@ fresh
   fail "live run with flox-agent: $(cat err)"
 called '-- env -C /workspace flox-agent --config-dir /tmp/agent-stacks launch claude -- --version' ||
   fail "agent not run through flox-agent launch"
+# The --plugin-dir and --settings the host's launch put in front of the
+# user's arguments name its own staged files, which the pod does not
+# have: dropped. The user's own stay, even with the same flags.
+fresh
+(cd "$root/live" && STUB_FLOX_AGENT=1 exec "$k8s" --options "$env_opt" -- claude \
+  --plugin-dir="$staged/plugins/a" --plugin-dir "$staged/plugins/b" --settings "$staged/settings.json" \
+  --settings mine.json --plugin-dir="$staged/plugins/c" -p hi) >out 2>err ||
+  fail "live run with launch's arguments: $(cat err)"
+called "launch claude -- --settings mine.json --plugin-dir=$staged/plugins/c -p hi\$" ||
+  fail "launch's arguments not dropped, or the user's not kept: $(grep -- '-- env' "$root/log")"
 
 # The Secret comes after the Sandbox, owned by it.
 fresh

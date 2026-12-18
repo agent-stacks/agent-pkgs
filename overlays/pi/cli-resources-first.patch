@@ -1,0 +1,141 @@
+diff --git a/packages/coding-agent/src/cli/args.ts b/packages/coding-agent/src/cli/args.ts
+index 99bde69c9..2264114ac 100644
+--- a/packages/coding-agent/src/cli/args.ts
++++ b/packages/coding-agent/src/cli/args.ts
+@@ -395,10 +395,13 @@ ${chalk.bold("Options:")}
+                                  Its servers win over same-named ones in mcp.json, and it loads
+                                  built-in MCP even with -ne or "-builtin:mcp"; only --no-mcp stops it
+   --skill <path>                 Load a skill file or directory (can be used multiple times)
++                                 It wins over a same-named skill from the user's or the project's
+   --no-skills, -ns               Disable skills discovery and loading
+   --prompt-template <path>       Load a prompt template file or directory (can be used multiple times)
++                                 It wins over a same-named prompt template from the user's or the project's
+   --no-prompt-templates, -np     Disable prompt template discovery and loading
+   --theme <path>                 Load a theme file or directory (can be used multiple times)
++                                 It wins over a same-named theme from the user's or the project's
+   --use-theme <name[/name]>      Set the initial interactive theme for this run
+   --no-themes                    Disable theme discovery and loading
+   --no-context-files, -nc        Disable AGENTS.md and CLAUDE.md discovery and loading
+diff --git a/packages/coding-agent/src/core/resource-loader.ts b/packages/coding-agent/src/core/resource-loader.ts
+index 38b6ce97f..c27409b79 100644
+--- a/packages/coding-agent/src/core/resource-loader.ts
++++ b/packages/coding-agent/src/core/resource-loader.ts
+@@ -642,9 +642,11 @@ export class DefaultResourceLoader implements ResourceLoader {
+ 		this.extensionsResult = this.extensionsOverride ? this.extensionsOverride(extensionsResult) : extensionsResult;
+ 		this.applyExtensionSourceInfo(this.extensionsResult.extensions, metadataByPath);
+ 
++		// --skill, --prompt-template and --theme paths rank with -e packages, before the user's and the
++		// project's resources: the first of a name wins, and whoever started pi chose them.
+ 		const skillPaths = this.noSkills
+ 			? this.mergePaths(cliEnabledSkills, this.additionalSkillPaths)
+-			: this.mergePaths([...cliEnabledSkills, ...enabledSkills], this.additionalSkillPaths);
++			: this.mergePaths([...cliEnabledSkills, ...this.additionalSkillPaths], enabledSkills);
+ 
+ 		this.lastSkillPaths = skillPaths;
+ 		this.updateSkillsFromPaths(skillPaths, metadataByPath);
+@@ -659,7 +661,7 @@ export class DefaultResourceLoader implements ResourceLoader {
+ 
+ 		const promptPaths = this.noPromptTemplates
+ 			? this.mergePaths(cliEnabledPrompts, this.additionalPromptTemplatePaths)
+-			: this.mergePaths([...cliEnabledPrompts, ...enabledPrompts], this.additionalPromptTemplatePaths);
++			: this.mergePaths([...cliEnabledPrompts, ...this.additionalPromptTemplatePaths], enabledPrompts);
+ 
+ 		this.lastPromptPaths = promptPaths;
+ 		this.updatePromptsFromPaths(promptPaths, metadataByPath);
+@@ -678,7 +680,7 @@ export class DefaultResourceLoader implements ResourceLoader {
+ 
+ 		const themePaths = this.noThemes
+ 			? this.mergePaths(cliEnabledThemes, this.additionalThemePaths)
+-			: this.mergePaths([...cliEnabledThemes, ...enabledThemes], this.additionalThemePaths);
++			: this.mergePaths([...cliEnabledThemes, ...this.additionalThemePaths], enabledThemes);
+ 
+ 		this.lastThemePaths = themePaths;
+ 		this.updateThemesFromPaths(themePaths, metadataByPath);
+diff --git a/packages/coding-agent/test/agentstacks-cli-resources-first.test.ts b/packages/coding-agent/test/agentstacks-cli-resources-first.test.ts
+new file mode 100644
+index 000000000..7effbe79f
+--- /dev/null
++++ b/packages/coding-agent/test/agentstacks-cli-resources-first.test.ts
+@@ -0,0 +1,82 @@
++import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { join } from "node:path";
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import { DefaultResourceLoader } from "../src/core/resource-loader.ts";
++
++describe("command-line resources rank first", () => {
++	let tempDir: string;
++	let agentDir: string;
++	let cwd: string;
++	let stackDir: string;
++
++	beforeEach(() => {
++		tempDir = mkdtempSync(join(tmpdir(), "pi-cli-first-"));
++		agentDir = join(tempDir, "agent");
++		cwd = join(tempDir, "project");
++		stackDir = join(tempDir, "stack");
++		mkdirSync(cwd, { recursive: true });
++	});
++
++	afterEach(() => {
++		rmSync(tempDir, { recursive: true, force: true });
++	});
++
++	function writeSkill(dir: string, name: string, description: string): string {
++		mkdirSync(join(dir, name), { recursive: true });
++		const path = join(dir, name, "SKILL.md");
++		writeFileSync(path, `---\nname: ${name}\ndescription: ${description}\n---\nBody of ${description}.\n`);
++		return path;
++	}
++
++	function writePrompt(dir: string, name: string, body: string): string {
++		mkdirSync(dir, { recursive: true });
++		const path = join(dir, `${name}.md`);
++		writeFileSync(path, `---\ndescription: ${body}\n---\n${body}\n`);
++		return path;
++	}
++
++	it("a --skill skill wins over the user's and the project's of the same name, with a collision", async () => {
++		const userSkill = writeSkill(join(agentDir, "skills"), "dupskill", "user");
++		const projectSkill = writeSkill(join(cwd, ".pi", "skills"), "dupskill", "project");
++		const stackSkill = writeSkill(join(stackDir, "skills"), "dupskill", "stack");
++
++		const loader = new DefaultResourceLoader({
++			cwd,
++			agentDir,
++			additionalSkillPaths: [join(stackDir, "skills", "dupskill")],
++		});
++		await loader.reload();
++
++		const { skills, diagnostics } = loader.getSkills();
++		const dup = skills.filter((skill) => skill.name === "dupskill");
++		expect(dup.map((skill) => skill.filePath)).toEqual([stackSkill]);
++		const collisions = diagnostics.filter((d) => d.type === "collision").map((d) => d.collision);
++		expect(collisions).toEqual(
++			expect.arrayContaining([
++				expect.objectContaining({ name: "dupskill", winnerPath: stackSkill, loserPath: userSkill }),
++				expect.objectContaining({ name: "dupskill", winnerPath: stackSkill, loserPath: projectSkill }),
++			]),
++		);
++	});
++
++	it("a --prompt-template template wins over the user's of the same name, with a collision", async () => {
++		const userPrompt = writePrompt(join(agentDir, "prompts"), "review", "user");
++		const stackPrompt = writePrompt(join(stackDir, "prompts"), "review", "stack");
++
++		const loader = new DefaultResourceLoader({
++			cwd,
++			agentDir,
++			additionalPromptTemplatePaths: [stackPrompt],
++		});
++		await loader.reload();
++
++		const { prompts, diagnostics } = loader.getPrompts();
++		expect(prompts.filter((prompt) => prompt.name === "review").map((prompt) => prompt.filePath)).toEqual([
++			stackPrompt,
++		]);
++		expect(diagnostics.filter((d) => d.type === "collision").map((d) => d.collision)).toEqual([
++			expect.objectContaining({ name: "review", winnerPath: stackPrompt, loserPath: userPrompt }),
++		]);
++	});
++});

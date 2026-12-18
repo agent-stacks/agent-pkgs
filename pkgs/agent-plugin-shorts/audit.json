@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "shorts",
-      "dir": "/nix/store/0gb1z8knib69570axrmnlqpnsv4adklf-agent-plugin-shorts-1.1.0/share/agent-plugins/shorts",
+      "dir": "/nix/store/s8sydc93am9lkyk0byqrw9c17dyq8h24-agent-plugin-shorts-1.1.0/share/agent-plugins/shorts",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -32,13 +32,8 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 81.4,
+          "coverage": 97.7,
           "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/shorts/SKILL.md",
-              "line": 0
-            },
             {
               "reason": "reference_missing",
               "path": "skills/shorts/SKILL.md",
@@ -190,38 +185,8 @@
               "line": 322
             },
             {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/shorts/remotion/package-lock.json",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/shorts/remotion/render.mjs",
-              "line": 0
-            },
-            {
               "reason": "output_limit",
               "path": "skills/shorts/requirements.txt",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/shorts/scripts/detect_gpu.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/shorts/scripts/export.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/shorts/scripts/preflight.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/shorts/scripts/validate.sh",
               "line": 0
             }
           ],
@@ -320,7 +285,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx remotion'.",
               "file": "skills/shorts/CLAUDE.md",
               "line": 32
             },
@@ -358,6 +323,13 @@
               "message": "Known Vulnerable Dependency: postcss-selector-parser==7.1.1 — 2 advisory(ies): CVE-2026-104844 (PostCSS: Quadratic complexity in flat selector parsing allows CPU exhaustion); CVE-2026-9358 (postcss-selector-parser allows denial of service through uncontrolled AST recurs)",
               "file": "skills/shorts/remotion/package-lock.json",
               "line": 2069
+            },
+            {
+              "id": "SC4",
+              "severity": "MEDIUM",
+              "message": "Known Vulnerable Dependency: semver==7.5.3 — 1 advisory(ies): CVE-2026-137201 (node-semver has Regular Expression Denial of Service (ReDoS) in range parsing)",
+              "file": "skills/shorts/remotion/package-lock.json",
+              "line": 2247
             },
             {
               "id": "SC4",
@@ -528,13 +500,6 @@
               "line": 21
             },
             {
-              "id": "EA3",
-              "severity": "LOW",
-              "message": "Scope Creep",
-              "file": "skills/shorts/remotion/public/fonts/OFL.txt",
-              "line": 88
-            },
-            {
               "id": "SC1",
               "severity": "LOW",
               "message": "Unpinned Dependencies",
@@ -579,11 +544,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": false,
-      "checkedAt": "2026-12-06T04:34:24Z"
+      "checkedAt": "2026-12-16T10:05:39Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

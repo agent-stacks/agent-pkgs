@@ -1,11 +1,11 @@
 {
   "name": "humanizer",
-  "version": "4.0.0",
+  "version": "5.0.0",
   "src": {
     "owner": "blader",
     "repo": "humanizer",
-    "rev": "a32f24407364c74c812b43c15926d638bee1e072",
-    "hash": "sha256-QlDk018RSGwHeLbPGQXSvtFpQTSsD+3pEVdaigTb3zQ="
+    "rev": "a7d8ee075f06e624024beac0d4485b179a5e16ab",
+    "hash": "sha256-68wIor6AOHc5s49HX4872VFlnTpNkgplGIlDMzSQqjg="
   },
   "sourceUrl": "https://github.com/blader/humanizer",
   "manifest": {
@@ -15,6 +15,25 @@
       "url": "https://github.com/blader"
     },
     "description": "Rewrite AI-sounding text so it reads like the writer without changing what it says.",
+    "extensions": {
+      "com.openai": {
+        "interface": {
+          "category": "Productivity",
+          "defaultPrompt": [
+            "Use $humanizer to rewrite this text in my voice without changing its facts.",
+            "Humanize this draft so it sounds like a person wrote it.",
+            "Rewrite this file's prose to remove AI writing tells."
+          ],
+          "developerName": "blader",
+          "displayName": "Humanizer",
+          "logo": "./skills/humanizer/.codex-plugin/logo.png",
+          "longDescription": "Humanizer rewrites AI-sounding prose so it reads like a person wrote it, without changing the facts. It targets the strongest Wikipedia signs of AI writing — not-X-but-Y contrasts, one-line closers, staged openers, forced triads, inflated claims, and chat residue — and works as an agent skill via /humanizer.",
+          "shortDescription": "Make AI-written text sound like the writer",
+          "websiteUrl": "https://github.com/blader/humanizer"
+        },
+        "skills": []
+      }
+    },
     "homepage": "https://github.com/blader/humanizer",
     "keywords": [
       "writing",
@@ -26,7 +45,7 @@
     "license": "MIT",
     "name": "humanizer",
     "repository": "https://github.com/blader/humanizer",
-    "version": "4.0.0"
+    "version": "5.0.0"
   },
   "skills": {
     "humanizer": "."
@@ -49,6 +68,14 @@
       "--pkgs-dir=pkgs"
     ],
     "warnings": [
+      {
+        "path": ".codex-plugin/plugin.json",
+        "message": "skills: \"./\" is the plugin directory itself, so Codex ignores it"
+      },
+      {
+        "path": ".codex-plugin/plugin.json",
+        "message": "skills: the Codex manifest names none, so Codex reads skills/ alone, not what the Claude manifest adds; recorded so"
+      },
       {
         "path": "skills/humanizer/package.json",
         "message": "declares dependencies import does not package; package them in this package's custom block; with no lockfile beside it, nothing pins the versions"

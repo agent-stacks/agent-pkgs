@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "youtube-scout",
-      "dir": "/nix/store/dr521r578pc5ri32raz7h4mkcgncswzy-agent-plugin-youtube-scout-0.2.0/share/agent-plugins/youtube-scout",
+      "dir": "/nix/store/kh4sxf5x8sab20fq5ffy7wj0f0q4b27i-agent-plugin-youtube-scout-0.2.0/share/agent-plugins/youtube-scout",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -32,7 +32,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 100,
+          "coverage": 95.2,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -48,23 +48,14 @@
               "reason": "reference_missing",
               "path": "skills/scout/SKILL.md",
               "line": 88
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/scout/scripts/scout.py",
+              "line": 0
             }
           ],
           "findings": [
-            {
-              "id": "TT3",
-              "severity": "CRITICAL",
-              "message": "Tainted flow: 'url' from os.environ.get (line 739, credential/environment) → urllib.request.urlopen (network output)",
-              "file": "skills/scout/scripts/scout.py",
-              "line": 650
-            },
-            {
-              "id": "TT3",
-              "severity": "CRITICAL",
-              "message": "Tainted flow: 'url' from os.environ.get (line 739, credential/environment) → urllib.request.urlopen (network output)",
-              "file": "skills/scout/scripts/scout.py",
-              "line": 1328
-            },
             {
               "id": "PE3",
               "severity": "HIGH",
@@ -110,21 +101,21 @@
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "MCP Least Privilege",
+              "message": "Code capability 'env' detected in scripts/scout.py but not covered by declared permissions.",
               "file": "skills/scout/scripts/scout.py",
               "line": 1
             },
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "MCP Least Privilege",
+              "message": "Code capability 'file_write' detected in scripts/scout.py but not covered by declared permissions.",
               "file": "skills/scout/scripts/scout.py",
               "line": 1
             },
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "MCP Least Privilege",
+              "message": "Code capability 'network' detected in scripts/scout.py but not covered by declared permissions.",
               "file": "skills/scout/scripts/scout.py",
               "line": 1
             },
@@ -147,47 +138,12 @@
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/scout/README.md",
-              "line": 74
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/scout/README.md",
               "line": 80
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/scout/README.md",
-              "line": 81
-            },
-            {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "skills/scout/SECURITY.md",
-              "line": 22
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/scout/scripts/scout.py",
-              "line": 2
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
-              "file": "skills/scout/scripts/scout.py",
-              "line": 640
-            },
-            {
-              "id": "TT2",
-              "severity": "MEDIUM",
-              "message": "Tainted flow: 'cmd' from os.environ.get (line 1279, credential/environment) → subprocess.run (code execution)",
               "file": "skills/scout/scripts/scout.py",
               "line": 640
             },
@@ -243,11 +199,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-04T04:23:01Z"
+      "checkedAt": "2026-12-16T09:59:34Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

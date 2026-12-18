@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "lllllllama-rigorpilot-skills",
-      "dir": "/nix/store/n9vw79pww422gdr71gn4wc6mnyard9wf-agent-plugin-lllllllama-rigorpilot-skills-0.0.0-unstable.2026-11-21.g4703664/share/agent-plugins/lllllllama-rigorpilot-skills",
+      "dir": "/nix/store/rrnbjbni632bk73xnmfal8sv1gzabl6s-agent-plugin-lllllllama-rigorpilot-skills-0.0.0-unstable.2026-11-21.g4703664/share/agent-plugins/lllllllama-rigorpilot-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -38,11 +38,11 @@
       "components": [
         {
           "path": "skills/ai-research-explore",
-          "score": 67,
-          "risk": 33,
+          "score": 56,
+          "risk": 44,
           "status": "caution",
           "partial": true,
-          "coverage": 73.5,
+          "coverage": 85.3,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -56,17 +56,7 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/ai-research-explore/scripts/lookup/inventory_writer.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
               "path": "skills/ai-research-explore/scripts/orchestrate_explore.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/ai-research-explore/scripts/passes/atomic_idea_decomposition.py",
               "line": 0
             },
             {
@@ -90,29 +80,12 @@
               "line": 0
             },
             {
-              "reason": "static_parse_limit",
-              "path": "skills/ai-research-explore/scripts/passes/implementation_fidelity.py",
-              "line": 0
-            },
-            {
               "reason": "obfuscated_instruction_text",
               "path": "skills/ai-research-explore/scripts/passes/lookup_sources.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/ai-research-explore/scripts/passes/source_mapping.py",
               "line": 0
             }
           ],
           "findings": [
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/ai-research-explore/SKILL.md",
-              "line": 73
-            },
             {
               "id": "E1",
               "severity": "MEDIUM",
@@ -161,13 +134,41 @@
               "message": "subprocess module call",
               "file": "skills/ai-research-explore/scripts/passes/execution_feasibility.py",
               "line": 103
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-explore/scripts/passes/execution_feasibility.py",
+              "line": 277
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-explore/scripts/passes/execution_feasibility.py",
+              "line": 339
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-explore/scripts/write_outputs.py",
+              "line": 20
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-explore/scripts/write_outputs.py",
+              "line": 21
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network, shell.",
               "file": "skills/ai-research-explore/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -188,7 +189,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 81.2,
+          "coverage": 93.8,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -206,33 +207,8 @@
               "line": 97
             },
             {
-              "reason": "static_parse_limit",
-              "path": "skills/ai-research-reproduction/_bundled/shared/scripts/write_explore_bundle.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/ai-research-reproduction/_bundled/shared/scripts/write_run_bundle.py",
-              "line": 0
-            },
-            {
               "reason": "obfuscated_instruction_text",
               "path": "skills/ai-research-reproduction/_bundled/skills/analyze-project/scripts/analyze_project.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/ai-research-reproduction/_bundled/skills/env-and-assets-bootstrap/scripts/plan_setup.py",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/ai-research-reproduction/_bundled/skills/repo-intake-and-plan/scripts/extract_commands.py",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/ai-research-reproduction/_bundled/skills/run-train/scripts/run_training.py",
               "line": 0
             },
             {
@@ -244,14 +220,16 @@
               "reason": "static_parse_limit",
               "path": "skills/ai-research-reproduction/scripts/orchestrate_repro.py",
               "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/ai-research-reproduction/scripts/repro_job.py",
-              "line": 0
             }
           ],
           "findings": [
+            {
+              "id": "TT3",
+              "severity": "CRITICAL",
+              "message": "Tainted flow: 'request' from os.getenv (line 94, credential/environment) → urllib.request.build_opener.open (network output)",
+              "file": "skills/ai-research-reproduction/_bundled/shared/scripts/agent_provider.py",
+              "line": 96
+            },
             {
               "id": "E2",
               "severity": "HIGH",
@@ -274,39 +252,11 @@
               "line": 1226
             },
             {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "skills/ai-research-reproduction/scripts/orchestrate_repro.py",
-              "line": 105
-            },
-            {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "skills/ai-research-reproduction/scripts/repro_job.py",
-              "line": 185
-            },
-            {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "skills/ai-research-reproduction/scripts/repro_job.py",
-              "line": 251
-            },
-            {
               "id": "OH1",
               "severity": "HIGH",
               "message": "Unvalidated Output Injection",
               "file": "skills/ai-research-reproduction/scripts/repro_job.py",
               "line": 190
-            },
-            {
-              "id": "P6",
-              "severity": "HIGH",
-              "message": "Direct Prompt Extraction",
-              "file": "skills/ai-research-reproduction/scripts/repro_job.py",
-              "line": 342
             },
             {
               "id": "PE3",
@@ -365,11 +315,60 @@
               "line": 632
             },
             {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-reproduction/_bundled/skills/minimal-run-and-audit/scripts/write_outputs.py",
+              "line": 20
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-reproduction/_bundled/skills/run-train/scripts/write_outputs.py",
+              "line": 20
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-reproduction/scripts/orchestrate_repro.py",
+              "line": 50
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-reproduction/_bundled/skills/minimal-run-and-audit/scripts/write_outputs.py",
+              "line": 21
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-reproduction/_bundled/skills/run-train/scripts/write_outputs.py",
+              "line": 21
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-reproduction/scripts/orchestrate_repro.py",
+              "line": 52
+            },
+            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/ai-research-reproduction/_bundled/skills/run-train/scripts/run_training.py",
               "line": 120
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/ai-research-reproduction/scripts/doctor.py",
+              "line": 49
             },
             {
               "id": "AST4",
@@ -433,13 +432,34 @@
               "message": "subprocess module call",
               "file": "skills/ai-research-reproduction/scripts/run_agent.py",
               "line": 72
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "skills/ai-research-reproduction/scripts/orchestrate_repro.py",
+              "line": 105
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "skills/ai-research-reproduction/scripts/repro_job.py",
+              "line": 185
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "skills/ai-research-reproduction/scripts/repro_job.py",
+              "line": 251
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network, shell.",
               "file": "skills/ai-research-reproduction/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -504,7 +524,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write.",
               "file": "skills/analyze-project/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -526,7 +546,7 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/env-and-assets-bootstrap/scripts/plan_setup.py",
+              "path": "skills/env-and-assets-bootstrap/scripts/bootstrap_env.sh",
               "line": 0
             }
           ],
@@ -543,7 +563,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write, shell.",
               "file": "skills/env-and-assets-bootstrap/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -561,110 +581,75 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/env-and-assets-bootstrap/SKILL.md",
-              "line": 53,
+              "line": 54,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/explore-code",
-          "score": 100,
-          "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 80,
-          "exceptions": [
+          "score": 86,
+          "risk": 14,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [
             {
-              "reason": "reference_missing",
-              "path": "skills/explore-code/SKILL.md",
-              "line": 39
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/explore-code/scripts/write_outputs.py",
+              "line": 20
             },
             {
-              "reason": "reference_missing",
-              "path": "skills/explore-code/SKILL.md",
-              "line": 40
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/explore-code/SKILL.md",
-              "line": 41
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/explore-code/SKILL.md",
-              "line": 42
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/explore-code/SKILL.md",
-              "line": 43
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/explore-code/scripts/plan_code_changes.py",
-              "line": 0
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/explore-code/scripts/write_outputs.py",
+              "line": 21
             }
           ],
-          "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read.",
               "file": "skills/explore-code/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/explore-code/SKILL.md",
-              "line": 47,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/explore-run",
-          "score": 100,
-          "risk": 0,
+          "score": 86,
+          "risk": 14,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
+          "exceptions": [],
+          "findings": [
             {
-              "reason": "reference_missing",
-              "path": "skills/explore-run/SKILL.md",
-              "line": 53
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/explore-run/scripts/write_outputs.py",
+              "line": 20
             },
             {
-              "reason": "reference_missing",
-              "path": "skills/explore-run/SKILL.md",
-              "line": 54
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/explore-run/SKILL.md",
-              "line": 55
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/explore-run/SKILL.md",
-              "line": 56
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/explore-run/SKILL.md",
-              "line": 57
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/explore-run/scripts/write_outputs.py",
+              "line": 21
             }
           ],
-          "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write.",
               "file": "skills/explore-run/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -673,28 +658,12 @@
         },
         {
           "path": "skills/minimal-run-and-audit",
-          "score": 65,
-          "risk": 35,
+          "score": 51,
+          "risk": 49,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/minimal-run-and-audit/SKILL.md",
-              "line": 51
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/minimal-run-and-audit/SKILL.md",
-              "line": 52
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/minimal-run-and-audit/SKILL.md",
-              "line": 54
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "E2",
@@ -709,13 +678,27 @@
               "message": "subprocess module call",
               "file": "skills/minimal-run-and-audit/scripts/run_command.py",
               "line": 75
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/minimal-run-and-audit/scripts/write_outputs.py",
+              "line": 20
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/minimal-run-and-audit/scripts/write_outputs.py",
+              "line": 21
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
               "file": "skills/minimal-run-and-audit/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -737,22 +720,16 @@
           "path": "skills/repo-intake-and-plan",
           "score": 100,
           "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 80,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/repo-intake-and-plan/scripts/extract_commands.py",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, shell.",
               "file": "skills/repo-intake-and-plan/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -761,48 +738,12 @@
         },
         {
           "path": "skills/run-train",
-          "score": 65,
-          "risk": 35,
+          "score": 51,
+          "risk": 49,
           "status": "caution",
-          "partial": true,
-          "coverage": 80,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/run-train/SKILL.md",
-              "line": 47
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/run-train/SKILL.md",
-              "line": 48
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/run-train/SKILL.md",
-              "line": 49
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/run-train/SKILL.md",
-              "line": 50
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/run-train/SKILL.md",
-              "line": 51
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/run-train/SKILL.md",
-              "line": 52
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/run-train/scripts/run_training.py",
-              "line": 0
-            }
-          ],
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "E2",
@@ -817,24 +758,30 @@
               "message": "subprocess module call",
               "file": "skills/run-train/scripts/run_training.py",
               "line": 120
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/run-train/scripts/write_outputs.py",
+              "line": 20
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/run-train/scripts/write_outputs.py",
+              "line": 21
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: shell.",
               "file": "skills/run-train/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/run-train/SKILL.md",
-              "line": 56,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
@@ -842,37 +789,16 @@
           "path": "skills/safe-debug",
           "score": 100,
           "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 75,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/safe-debug/SKILL.md",
-              "line": 39
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/safe-debug/SKILL.md",
-              "line": 40
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/safe-debug/SKILL.md",
-              "line": 41
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/safe-debug/scripts/safe_debug.py",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write.",
               "file": "skills/safe-debug/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -886,11 +812,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T23:54:52Z"
+      "checkedAt": "2026-12-16T08:33:43Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

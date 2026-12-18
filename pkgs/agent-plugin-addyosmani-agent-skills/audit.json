@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "addyosmani-agent-skills",
-      "dir": "/nix/store/8wbw711i2214c356xx7gyq9qx9vn8paq-agent-plugin-addyosmani-agent-skills-0.6.19/share/agent-plugins/addyosmani-agent-skills",
+      "dir": "/nix/store/qhwsy01v2y4fl1fv0mb28g7a5m0y30bs-agent-plugin-addyosmani-agent-skills-0.6.19/share/agent-plugins/addyosmani-agent-skills",
       "spec": "1.1.0",
       "score": 4,
       "status": "do not install",
@@ -66,21 +66,21 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -p chrome-devtools-mcp'.",
               "file": "com.anthropic.claude-code/.claude/commands/webperf.md",
               "line": 11
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -p chrome-devtools-mcp'.",
               "file": "com.anthropic.claude-code/.claude/commands/webperf.md",
               "line": 16
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx lighthouse'.",
               "file": "com.anthropic.claude-code/.claude/commands/webperf.md",
               "line": 11
             }
@@ -99,28 +99,28 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -p chrome-devtools-mcp'.",
               "file": "com.anthropic.claude-code/agents/web-performance-auditor.md",
               "line": 20
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -p chrome-devtools-mcp'.",
               "file": "com.anthropic.claude-code/agents/web-performance-auditor.md",
               "line": 25
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -p chrome-devtools-mcp'.",
               "file": "com.anthropic.claude-code/agents/web-performance-auditor.md",
               "line": 37
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx lighthouse'.",
               "file": "com.anthropic.claude-code/agents/web-performance-auditor.md",
               "line": 20
             },
@@ -138,29 +138,35 @@
           "path": "com.openai/commands",
           "score": 88,
           "risk": 12,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 90,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "com.openai/commands/build.toml",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -p chrome-devtools-mcp'.",
               "file": "com.openai/commands/webperf.toml",
               "line": 9
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx -p chrome-devtools-mcp'.",
               "file": "com.openai/commands/webperf.toml",
               "line": 14
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx lighthouse'.",
               "file": "com.openai/commands/webperf.toml",
               "line": 9
             }
@@ -172,31 +178,16 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/accessibility-engineering/SKILL.md",
-              "line": 37
-            }
-          ],
+          "exceptions": [],
           "findings": [],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/accessibility-engineering/SKILL.md",
-              "line": 43,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/api-and-interface-design",
-          "score": 80,
-          "risk": 20,
+          "score": 100,
+          "risk": 0,
           "status": "incomplete",
           "partial": true,
           "coverage": 0,
@@ -207,43 +198,22 @@
               "line": 0
             }
           ],
-          "findings": [
-            {
-              "id": "TM1",
-              "severity": "HIGH",
-              "message": "Tool Parameter Abuse",
-              "file": "skills/api-and-interface-design/SKILL.md",
-              "line": 228
-            }
-          ],
+          "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/browser-testing-with-devtools",
-          "score": 75,
-          "risk": 25,
-          "status": "caution",
-          "partial": true,
+          "score": 93,
+          "risk": 7,
+          "status": "safe",
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/browser-testing-with-devtools/SKILL.md",
-              "line": 28
-            }
-          ],
+          "exceptions": [],
           "findings": [
-            {
-              "id": "YR1",
-              "severity": "HIGH",
-              "message": "YARA rule 'info_stealer': Information stealer patterns (credential harvesting, browser data theft) [malware]",
-              "file": "skills/browser-testing-with-devtools/SKILL.md",
-              "line": 64
-            },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx install'.",
               "file": "skills/browser-testing-with-devtools/SKILL.md",
               "line": 41
             }
@@ -255,20 +225,9 @@
           "score": 73,
           "risk": 27,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/ci-cd-and-automation/SKILL.md",
-              "line": 61
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/ci-cd-and-automation/SKILL.md",
-              "line": 293
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -280,49 +239,49 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx tsc'.",
               "file": "skills/ci-cd-and-automation/SKILL.md",
               "line": 88
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx tsc'.",
               "file": "skills/ci-cd-and-automation/SKILL.md",
               "line": 353
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx prisma'.",
               "file": "skills/ci-cd-and-automation/SKILL.md",
               "line": 128
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx playwright'.",
               "file": "skills/ci-cd-and-automation/SKILL.md",
               "line": 152
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx playwright'.",
               "file": "skills/ci-cd-and-automation/SKILL.md",
               "line": 156
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx vercel'.",
               "file": "skills/ci-cd-and-automation/SKILL.md",
               "line": 207
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx vercel'.",
               "file": "skills/ci-cd-and-automation/SKILL.md",
               "line": 273
             }
@@ -367,21 +326,28 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx lighthouse'.",
+              "file": "skills/code-review-and-quality/references/shared/performance-checklist.md",
+              "line": 195
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx webpack-bundle-analyzer'.",
               "file": "skills/code-review-and-quality/references/shared/performance-checklist.md",
               "line": 198
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx vite-bundle-visualizer'.",
               "file": "skills/code-review-and-quality/references/shared/performance-checklist.md",
               "line": 200
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx bundlesize'.",
               "file": "skills/code-review-and-quality/references/shared/performance-checklist.md",
               "line": 203
             },
@@ -436,13 +402,8 @@
           "risk": 0,
           "status": "incomplete",
           "partial": true,
-          "coverage": 33.3,
+          "coverage": 66.7,
           "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/constraint-driven-development/SKILL.md",
-              "line": 0
-            },
             {
               "reason": "reference_missing",
               "path": "skills/constraint-driven-development/SKILL.md",
@@ -544,55 +505,9 @@
           "score": 48,
           "risk": 52,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/context-engineering/SKILL.md",
-              "line": 60
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/context-engineering/SKILL.md",
-              "line": 77
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/context-engineering/SKILL.md",
-              "line": 78
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/context-engineering/SKILL.md",
-              "line": 165
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/context-engineering/SKILL.md",
-              "line": 166
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/context-engineering/SKILL.md",
-              "line": 167
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/context-engineering/SKILL.md",
-              "line": 170
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/context-engineering/SKILL.md",
-              "line": 228
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/context-engineering/SKILL.md",
-              "line": 271
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "PE3",
@@ -611,7 +526,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx tsc'.",
               "file": "skills/context-engineering/SKILL.md",
               "line": 55
             },
@@ -636,16 +551,10 @@
           "path": "skills/debugging-and-error-recovery",
           "score": 100,
           "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 50,
-          "exceptions": [
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/debugging-and-error-recovery/SKILL.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -661,7 +570,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx migrate-check'.",
               "file": "skills/deprecation-and-migration/SKILL.md",
               "line": 91
             }
@@ -673,25 +582,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/documentation-and-adrs/SKILL.md",
-              "line": 41
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/documentation-and-adrs/SKILL.md",
-              "line": 273
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/documentation-and-adrs/SKILL.md",
-              "line": 274
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -700,9 +593,15 @@
           "score": 55,
           "risk": 45,
           "status": "caution",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "partial": true,
+          "coverage": 50,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/doubt-driven-development/SKILL.md",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "EA5",
@@ -737,55 +636,9 @@
           "score": 77,
           "risk": 23,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/git-workflow-and-versioning/SKILL.md",
-              "line": 200
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/git-workflow-and-versioning/SKILL.md",
-              "line": 201
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/git-workflow-and-versioning/SKILL.md",
-              "line": 204
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/git-workflow-and-versioning/SKILL.md",
-              "line": 205
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/git-workflow-and-versioning/SKILL.md",
-              "line": 251
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/git-workflow-and-versioning/SKILL.md",
-              "line": 252
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/git-workflow-and-versioning/SKILL.md",
-              "line": 253
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/git-workflow-and-versioning/SKILL.md",
-              "line": 269
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/git-workflow-and-versioning/SKILL.md",
-              "line": 281
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "TM1",
@@ -797,7 +650,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx tsc'.",
               "file": "skills/git-workflow-and-versioning/SKILL.md",
               "line": 234
             }
@@ -809,15 +662,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/idea-refine/SKILL.md",
-              "line": 31
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -826,25 +673,14 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/incremental-implementation/SKILL.md",
-              "line": 130
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/incremental-implementation/SKILL.md",
-              "line": 204
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx tsc'.",
               "file": "skills/incremental-implementation/SKILL.md",
               "line": 206
             }
@@ -853,21 +689,13 @@
         },
         {
           "path": "skills/interview-me",
-          "score": 93,
-          "risk": 7,
+          "score": 100,
+          "risk": 0,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [
-            {
-              "id": "TR2",
-              "severity": "MEDIUM",
-              "message": "Shadow Command Trigger",
-              "file": "skills/interview-me/SKILL.md",
-              "line": 1
-            }
-          ],
+          "findings": [],
           "suppressed": []
         },
         {
@@ -891,57 +719,43 @@
           "path": "skills/performance-optimization",
           "score": 80,
           "risk": 20,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 66.7,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/performance-optimization/SKILL.md",
-              "line": 136
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/performance-optimization/SKILL.md",
-              "line": 172
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/performance-optimization/SKILL.md",
-              "line": 245
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/performance-optimization/references/optimization-patterns.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx bundlesize'.",
               "file": "skills/performance-optimization/SKILL.md",
               "line": 206
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx bundlesize'.",
               "file": "skills/performance-optimization/references/shared/performance-checklist.md",
               "line": 203
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx lighthouse'.",
+              "file": "skills/performance-optimization/references/shared/performance-checklist.md",
+              "line": 195
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx webpack-bundle-analyzer'.",
               "file": "skills/performance-optimization/references/shared/performance-checklist.md",
               "line": 198
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx vite-bundle-visualizer'.",
               "file": "skills/performance-optimization/references/shared/performance-checklist.md",
               "line": 200
             },
@@ -953,150 +767,16 @@
               "line": 227
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/performance-optimization/SKILL.md",
-              "line": 123,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/performance-optimization/SKILL.md",
-              "line": 127,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/performance-optimization/SKILL.md",
-              "line": 128,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/performance-optimization/SKILL.md",
-              "line": 129,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/performance-optimization/SKILL.md",
-              "line": 130,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/performance-optimization/SKILL.md",
-              "line": 131,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/performance-optimization/SKILL.md",
-              "line": 135,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/performance-optimization/SKILL.md",
-              "line": 136,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/performance-optimization/SKILL.md",
-              "line": 137,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/planning-and-task-breakdown",
           "score": 89,
           "risk": 11,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 33
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 100
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 101
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 145
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 150
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 161
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 162
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 164
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 231
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 236
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 237
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/planning-and-task-breakdown/SKILL.md",
-              "line": 251
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -1362,21 +1042,28 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx lighthouse'.",
+              "file": "skills/shipping-and-launch/references/shared/performance-checklist.md",
+              "line": 195
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx webpack-bundle-analyzer'.",
               "file": "skills/shipping-and-launch/references/shared/performance-checklist.md",
               "line": 198
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx vite-bundle-visualizer'.",
               "file": "skills/shipping-and-launch/references/shared/performance-checklist.md",
               "line": 200
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx bundlesize'.",
               "file": "skills/shipping-and-launch/references/shared/performance-checklist.md",
               "line": 203
             },
@@ -1404,15 +1091,9 @@
           "score": 75,
           "risk": 25,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/source-driven-development/SKILL.md",
-              "line": 201
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "P2",
@@ -1436,35 +1117,9 @@
           "score": 79,
           "risk": 21,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/spec-driven-development/SKILL.md",
-              "line": 65
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/spec-driven-development/SKILL.md",
-              "line": 156
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/spec-driven-development/SKILL.md",
-              "line": 191
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/spec-driven-development/SKILL.md",
-              "line": 217
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/spec-driven-development/SKILL.md",
-              "line": 263
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -1501,36 +1156,10 @@
           "path": "skills/test-driven-development",
           "score": 93,
           "risk": 7,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 50,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/test-driven-development/SKILL.md",
-              "line": 28
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/test-driven-development/SKILL.md",
-              "line": 29
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/test-driven-development/SKILL.md",
-              "line": 288
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/test-driven-development/SKILL.md",
-              "line": 394
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/test-driven-development/references/shared/testing-patterns.md",
-              "line": 0
-            }
-          ],
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -1540,16 +1169,7 @@
               "line": 380
             }
           ],
-          "suppressed": [
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/test-driven-development/SKILL.md",
-              "line": 363,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
+          "suppressed": []
         },
         {
           "path": "skills/using-agent-skills",
@@ -1584,11 +1204,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-03T07:03:18Z"
+      "checkedAt": "2026-12-16T08:09:24Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

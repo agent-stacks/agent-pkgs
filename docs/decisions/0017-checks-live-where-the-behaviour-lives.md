@@ -75,3 +75,11 @@ package recorded that token, which can be months later.
 - `-` The rule needs applying, not just recording. The next Nix-side
   check that reaches for a fact about the binary's output will look
   reasonable at the time.
+
+## Amended 2026-12-16
+
+`agent-stacks-cli#106` above names a pull request of agent-stacks-cli
+from before that repository was published with a fresh history; the
+number does not refer to the public repository. The change it made,
+`mcp.json` commands written as plugin-relative paths, was released in
+agent-stacks 0.9.0.

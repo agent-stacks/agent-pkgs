@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "ouroboros",
-      "dir": "/nix/store/x6mjzfkc3cv38n2j9xx1pm1rqzmg3xlw-agent-plugin-ouroboros-0.65.7/share/agent-plugins/ouroboros",
+      "dir": "/nix/store/v78f313zj8l71hzfc5zcnz724b3120d7-agent-plugin-ouroboros-0.65.8/share/agent-plugins/ouroboros",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -87,17 +87,17 @@
           "exceptions": [
             {
               "reason": "static_parse_limit",
-              "path": "scripts/bump-homebrew-formula.sh",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
               "path": "scripts/install.sh",
               "line": 0
             },
             {
               "reason": "static_parse_limit",
-              "path": "scripts/probe-copilot-acp.py",
+              "path": "scripts/live-dsh-interview.cjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "scripts/mcp-serve.sh",
               "line": 0
             }
           ],
@@ -173,16 +173,16 @@
               "line": 213
             },
             {
-              "id": "E2",
-              "severity": "HIGH",
-              "message": "Env Variable Harvesting",
-              "file": "scripts/probe-copilot-acp.py",
-              "line": 130
-            },
-            {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
+              "file": "scripts/check-auto-perf-budget.py",
+              "line": 89
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'base' from os.environ.get (line 86, credential/environment) → subprocess.run (code execution)",
               "file": "scripts/check-auto-perf-budget.py",
               "line": 89
             },
@@ -238,14 +238,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'uvx environment'.",
               "file": "scripts/install.sh",
               "line": 1482
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'uvx environment'.",
               "file": "scripts/install.sh",
               "line": 1489
             },
@@ -278,25 +278,11 @@
               "line": 1851
             },
             {
-              "id": "PE2",
-              "severity": "MEDIUM",
-              "message": "Sudo/Root Execution",
-              "file": "scripts/install.sh",
-              "line": 1828
-            },
-            {
               "id": "AS3",
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
               "file": "scripts/keyword-detector.py",
               "line": 74
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "scripts/keyword-detector.py",
-              "line": 81
             },
             {
               "id": "AST4",
@@ -320,16 +306,30 @@
               "line": 53
             },
             {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "scripts/session-start.py",
+              "line": 19
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "scripts/session-start.py",
+              "line": 20
+            },
+            {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'uvx --from requirement'.",
               "file": "scripts/sync-plugin-version.py",
               "line": 38
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'uvx cache'.",
               "file": "scripts/sync-plugin-version.py",
               "line": 39
             },
@@ -390,6 +390,13 @@
               "line": 1003
             },
             {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "scripts/probe-copilot-acp.py",
+              "line": 130
+            },
+            {
               "id": "AST7",
               "severity": "LOW",
               "message": "Dynamic attribute access via getattr()",
@@ -404,25 +411,9 @@
           "score": 81,
           "risk": 19,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/auto/SKILL.md",
-              "line": 179
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/auto/SKILL.md",
-              "line": 180
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/auto/SKILL.md",
-              "line": 181
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "P4",
@@ -453,20 +444,9 @@
           "score": 94,
           "risk": 6,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/brownfield/SKILL.md",
-              "line": 32
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/brownfield/SKILL.md",
-              "line": 94
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "E3",
@@ -505,30 +485,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/evaluate/SKILL.md",
-              "line": 55
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/evaluate/SKILL.md",
-              "line": 59
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/evaluate/SKILL.md",
-              "line": 62
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/evaluate/SKILL.md",
-              "line": 65
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -553,8 +512,8 @@
         },
         {
           "path": "skills/help",
-          "score": 30,
-          "risk": 70,
+          "score": 36,
+          "risk": 64,
           "status": "do not install",
           "partial": false,
           "coverage": 100,
@@ -585,13 +544,6 @@
               "id": "AS3",
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
-              "file": "skills/help/TROUBLESHOOTING.md",
-              "line": 54
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
               "file": "skills/help/TROUBLESHOOTING.md",
               "line": 54
             },
@@ -635,55 +587,9 @@
           "score": 86,
           "risk": 14,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/interview/SKILL.md",
-              "line": 97
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/interview/SKILL.md",
-              "line": 253
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/interview/SKILL.md",
-              "line": 275
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/interview/SKILL.md",
-              "line": 313
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/interview/SKILL.md",
-              "line": 330
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/interview/SKILL.md",
-              "line": 352
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/interview/SKILL.md",
-              "line": 355
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/interview/SKILL.md",
-              "line": 358
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/interview/SKILL.md",
-              "line": 359
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -750,18 +656,12 @@
         },
         {
           "path": "skills/pm",
-          "score": 63,
-          "risk": 37,
+          "score": 69,
+          "risk": 31,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/pm/SKILL.md",
-              "line": 114
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "AS2",
@@ -769,13 +669,6 @@
               "message": "MCP Config Access",
               "file": "skills/pm/SKILL.md",
               "line": 26
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/pm/SKILL.md",
-              "line": 3
             },
             {
               "id": "EA2",
@@ -803,25 +696,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/qa/SKILL.md",
-              "line": 72
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qa/SKILL.md",
-              "line": 75
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/qa/SKILL.md",
-              "line": 78
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -830,20 +707,9 @@
           "score": 93,
           "risk": 7,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/ralph/SKILL.md",
-              "line": 40
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/ralph/SKILL.md",
-              "line": 67
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -868,36 +734,13 @@
         },
         {
           "path": "skills/run",
-          "score": 86,
-          "risk": 14,
+          "score": 92,
+          "risk": 8,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/run/SKILL.md",
-              "line": 154
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/run/SKILL.md",
-              "line": 155
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/run/SKILL.md",
-              "line": 156
-            }
-          ],
+          "exceptions": [],
           "findings": [
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/run/SKILL.md",
-              "line": 29
-            },
             {
               "id": "EA2",
               "severity": "MEDIUM",
@@ -910,80 +753,23 @@
         },
         {
           "path": "skills/seed",
-          "score": 77,
-          "risk": 23,
-          "status": "caution",
-          "partial": true,
-          "coverage": 0,
-          "exceptions": [
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/seed/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seed/SKILL.md",
-              "line": 98
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seed/SKILL.md",
-              "line": 101
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seed/SKILL.md",
-              "line": 104
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/seed/SKILL.md",
-              "line": 164
-            }
-          ],
-          "findings": [
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/seed/SKILL.md",
-              "line": 31
-            },
-            {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/seed/SKILL.md",
-              "line": 172
-            }
-          ],
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/setup",
-          "score": 13,
-          "risk": 87,
+          "score": 39,
+          "risk": 61,
           "status": "do not install",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/setup/SKILL.md",
-              "line": 150
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/setup/SKILL.md",
-              "line": 154
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/setup/SKILL.md",
-              "line": 160
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "AS2",
@@ -1028,25 +814,11 @@
               "line": 338
             },
             {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/setup/SKILL.md",
-              "line": 42
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/setup/SKILL.md",
-              "line": 188
-            },
-            {
               "id": "RA2",
               "severity": "MEDIUM",
               "message": "Session Persistence",
               "file": "skills/setup/SKILL.md",
-              "line": 121
+              "line": 130
             },
             {
               "id": "PE2",
@@ -1058,7 +830,7 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'uvx is'.",
               "file": "skills/setup/SKILL.md",
               "line": 347
             }
@@ -1092,15 +864,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/unstuck/SKILL.md",
-              "line": 98
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -1117,71 +883,13 @@
         },
         {
           "path": "skills/welcome",
-          "score": 33,
-          "risk": 67,
-          "status": "do not install",
-          "partial": true,
-          "coverage": 80,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/welcome/SKILL.md",
-              "line": 79
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/welcome/SKILL.md",
-              "line": 102
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/welcome/SKILL.md",
-              "line": 121
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/welcome/SKILL.md",
-              "line": 129
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/welcome/SKILL.md",
-              "line": 135
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/welcome/SKILL.md",
-              "line": 155
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/welcome/SKILL.md",
-              "line": 161
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/welcome/SKILL.md",
-              "line": 168
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/welcome/SKILL.md",
-              "line": 253
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/welcome/scripts/welcome_state.py",
-              "line": 0
-            }
-          ],
+          "score": 57,
+          "risk": 43,
+          "status": "caution",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/welcome/SKILL.md",
-              "line": 30
-            },
             {
               "id": "AS2",
               "severity": "HIGH",
@@ -1197,13 +905,6 @@
               "line": 214
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/welcome/SKILL.md",
-              "line": 109
-            },
-            {
               "id": "EA2",
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
@@ -1215,26 +916,10 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write.",
               "file": "skills/welcome/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/welcome/SKILL.md",
-              "line": 57,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/welcome/SKILL.md",
-              "line": 59,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         }
@@ -1245,11 +930,11 @@
   "status": "do not install",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-07T21:29:27Z"
+      "checkedAt": "2026-12-16T09:47:20Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

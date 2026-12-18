@@ -6,8 +6,8 @@
 #
 #   agent-sandbox-apple [--options '<json>'] -- <command> [args]
 #
-# The contract agent-stacks launch hands an agent to (agent-stacks-cli
-# ADR 0056). On each launch it:
+# The contract agent-stacks launch hands an agent to (agent-stacks ADR
+# 0007, its sandbox contract). On each launch it:
 #
 #   - mounts the project read-write at its own path, and inside it
 #     .git and .flox read-only, each as one mount (a worktree's .git
@@ -20,6 +20,10 @@
 #     in the project through `flox-agent launch` as uid 1000, with no
 #     capabilities and no new privileges. /nix is not writable by the
 #     agent;
+#   - drops the --plugin-dir launch put in front of the user's
+#     arguments, which name its staged copies on the Mac, and keeps its
+#     --settings (lib/drop-launch-args.sh, and where the command is
+#     built);
 #   - allows through the proxy (HTTPS CONNECT to host names only, no
 #     private addresses): Claude's hosts, every host an MCP server of
 #     the environment's plugins names (read in the VM, as root, before
@@ -150,6 +154,7 @@ in
       echo "agent-sandbox-apple: $*" >&2
       exit 2
     }
+    ${builtins.readFile ../../lib/drop-launch-args.sh}
     # Text the agent or container chose, made safe to print: each control
     # character but newline becomes '?', so none can drive the terminal.
     # GNU tr works on bytes whatever the locale. No LC_ALL=C here: set in
@@ -825,7 +830,13 @@ in
     for v in "''${env_names[@]}"; do run_args+=(-e "$v"); done
     # The cache volume goes on last, at the run: it can be a copy.
     run_args+=("''${mount_args[@]}")
-    command=("$guest" "$agent" "''${@:2}")
+    # Launch's --settings file stays: when it is under the start folder,
+    # as it is by default when launched from the environment's project
+    # folder, the VM reads it, and it is how a model gateway given only
+    # on the host, by a flag or a variable of the host's shell, reaches
+    # the agent.
+    drop_launch_args plugins "''${@:2}"
+    command=("$guest" "$agent" "''${agent_args[@]}")
 
     if [ -n "$dry_run" ]; then
       json_list() {

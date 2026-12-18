@@ -1,11 +1,11 @@
 {
   "name": "last30days",
-  "version": "4.9.0",
+  "version": "5.0.1",
   "src": {
     "owner": "mvanhorn",
     "repo": "last30days-skill",
-    "rev": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
-    "hash": "sha256-cQXP9dvz/T3OKH2IZcwTJFxdLk5vpVgl6wODl1QEtvg="
+    "rev": "38a6cfb52081aa77c3bf9264cc254bc959d3903a",
+    "hash": "sha256-pJr51sI8IumrEe2yr61YEXnwRh4/S/bpPiCPSJalS7Q="
   },
   "sourceUrl": "https://github.com/mvanhorn/last30days-skill",
   "manifest": {
@@ -61,7 +61,7 @@
     "license": "MIT",
     "name": "last30days",
     "repository": "https://github.com/mvanhorn/last30days-skill",
-    "version": "4.9.0"
+    "version": "5.0.1"
   },
   "skills": {
     "last30days": "skills/last30days"
@@ -69,7 +69,8 @@
   "requiredRuntimes": [
     "bash",
     "node",
-    "python3"
+    "python3",
+    "sh"
   ],
   "defaultDependencies": [
     "bash",
@@ -81,7 +82,7 @@
       {
         "hooks": [
           {
-            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/capture_brief_hook.py\"",
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/run-python.sh\" \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/capture_brief_hook.py\"",
             "timeout": 5,
             "type": "command"
           }
@@ -121,7 +122,7 @@
       },
       {
         "path": ".claude-plugin/hooks.json",
-        "message": "Claude Code runs this on Stop: python3 \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/capture_brief_hook.py\""
+        "message": "Claude Code runs this on Stop: sh \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/run-python.sh\" \"${CLAUDE_PLUGIN_ROOT}/skills/last30days/scripts/capture_brief_hook.py\""
       },
       {
         "path": "skills/last30days/scripts/lib/__init__.py",
@@ -165,6 +166,10 @@
       },
       {
         "path": "skills/last30days/scripts/lib/brightdata.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/last30days/scripts/lib/captions.py",
         "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       },
       {
@@ -452,7 +457,15 @@
         "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       },
       {
+        "path": "skills/last30days/scripts/lib/person_background.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
         "path": "skills/last30days/scripts/lib/person_linkedin.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/last30days/scripts/lib/person_privacy.py",
         "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       },
       {
@@ -661,6 +674,10 @@
       },
       {
         "path": "skills/last30days/scripts/lib/transcript_harvest.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/last30days/scripts/lib/treg.py",
         "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       },
       {

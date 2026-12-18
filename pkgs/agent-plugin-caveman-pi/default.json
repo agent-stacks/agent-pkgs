@@ -1,0 +1,113 @@
+{
+  "name": "caveman-pi",
+  "version": "0.4.0",
+  "src": {
+    "owner": "juliusbrussee",
+    "repo": "caveman",
+    "rev": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+    "hash": "sha256-Hra/NLY0SHebQ/UtflCmbmQ2+jGlYnNFcRpi0lqNTpE="
+  },
+  "sourceUrl": "https://github.com/juliusbrussee/caveman",
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+    "description": "Native Caveman extension for the Pi coding agent — proxy routing, exact-recovery caveman_retrieve tool, native lifecycle events, Core injection, and tool-output shrinking.",
+    "license": "Apache-2.0",
+    "name": "caveman-pi",
+    "version": "0.4.0"
+  },
+  "skills": {},
+  "requiredRuntimes": [],
+  "defaultDependencies": [
+    "bash",
+    "python3",
+    "nodejs"
+  ],
+  "pi": {
+    "root": "packages/pi-extension",
+    "packageJson": {
+      "description": "Native Caveman extension for the Pi coding agent — proxy routing, exact-recovery caveman_retrieve tool, native lifecycle events, Core injection, and tool-output shrinking.",
+      "engines": {
+        "node": ">=22.13"
+      },
+      "files": [
+        "dist",
+        "README.md",
+        "LICENSE",
+        "NOTICE"
+      ],
+      "homepage": "https://getcaveman.dev",
+      "keywords": [
+        "pi-package",
+        "caveman"
+      ],
+      "license": "Apache-2.0",
+      "name": "@caveman-ai/pi",
+      "overrides": {
+        "undici": "8.12.4"
+      },
+      "peerDependencies": {
+        "@earendil-works/pi-ai": "*",
+        "@earendil-works/pi-coding-agent": "*",
+        "typebox": "*"
+      },
+      "pi": {
+        "extensions": [
+          "./dist/index.mjs"
+        ]
+      },
+      "repository": {
+        "directory": "packages/pi-extension",
+        "type": "git",
+        "url": "git+https://github.com/JuliusBrussee/caveman.git"
+      },
+      "type": "module",
+      "version": "0.4.0"
+    },
+    "extensions": [
+      "dist/index.mjs"
+    ],
+    "bundle": {
+      "dist/index.mjs": "src/index.ts"
+    }
+  },
+  "meta": {
+    "description": "Native Caveman extension for the Pi coding agent",
+    "homepage": "https://github.com/juliusbrussee/caveman"
+  },
+  "import": {
+    "input": "juliusbrussee/caveman",
+    "flags": [
+      "--pkgs-dir=pkgs"
+    ],
+    "warnings": [
+      {
+        "path": "packages/pi-extension/dist/index.mjs",
+        "message": "extension dist/index.mjs runs inside pi with your rights"
+      },
+      {
+        "path": "packages/pi-extension/src/index.ts",
+        "message": "src/index.ts imports ../../cli/src/provider-routing.ts, which is outside the package"
+      },
+      {
+        "path": "packages/pi-extension/src/portable-command.ts",
+        "message": "src/portable-command.ts imports ../../cli/src/portable-command.ts, which is outside the package"
+      },
+      {
+        "path": "packages/pi-extension/src/protocol.ts",
+        "message": "src/protocol.ts imports ../../cli/src/provider-routing.ts, which is outside the package"
+      },
+      {
+        "path": "packages/pi-extension/src/provider.ts",
+        "message": "src/provider.ts imports ../../cli/src/provider-routing.ts, which is outside the package"
+      },
+      {
+        "path": "packages/pi-extension/tests/portable-command.runtime.mjs",
+        "message": "tests/portable-command.runtime.mjs imports ../../cli/src/portable-command.ts, which is outside the package"
+      },
+      {
+        "path": "packages/pi-extension/tests/portable-command.runtime.mjs",
+        "message": "tests/portable-command.runtime.mjs imports ../../cli/tests/harness/stub-agent.mjs, which is outside the package"
+      }
+    ]
+  }
+}

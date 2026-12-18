@@ -1,19 +1,20 @@
 {
   "name": "twilio-developer-kit",
-  "version": "0.3.2",
+  "version": "0.3.5",
   "src": {
     "owner": "twilio",
     "repo": "ai",
-    "rev": "bb61456b5ac968d70d185f0a3df59511e58951ae",
-    "hash": "sha256-dSYKxQy7aMkqbETYQxArwXAAuOGVCF6bfYvQuGwS+ac="
+    "rev": "0deeebc5056035b3c2ad79542d0d2847d89a82ae",
+    "hash": "sha256-QiA7eiDMmKIo1qy2inHoGSLe2WuD5RO0JMtasE4tt4I="
   },
   "sourceUrl": "https://github.com/twilio/ai",
   "manifest": {
     "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
     "author": {
-      "name": "Twilio"
+      "name": "Twilio",
+      "url": "https://www.twilio.com"
     },
-    "description": "Complete set of Twilio skills for Claude Code. Covers Setup, Planner, Product, and Guardrail skills across SMS, Voice, WhatsApp, identity verification, compliance, and 30+ products.",
+    "description": "Build transactional email with Twilio Email. Send SMS, MMS, RCS and WhatsApp messages, make voice calls and verify users with one-time codes. Use the included skills and API guides to track delivery or migrate from SendGrid.",
     "extensions": {
       "com.openai": {
         "interface": {
@@ -22,43 +23,99 @@
             "Read",
             "Write"
           ],
-          "category": "APIs",
+          "category": "Developer Tools",
+          "composerIcon": "./com.openai/assets/logo.png",
           "defaultPrompt": [
             "Help me send an SMS notification with delivery tracking",
-            "What Twilio API should I use to build a user verification flow?",
-            "How do I register for A2P 10DLC before sending US SMS?",
-            "Build me an AI voice agent with Twilio"
+            "Build me an AI voice agent with Twilio",
+            "Send a transactional email with Twilio and track delivery"
           ],
           "developerName": "Twilio",
-          "displayName": "Twilio Developer Kit",
-          "longDescription": "Procedural knowledge that guides AI coding agents to the right Twilio APIs for any use case. Covers channel selection, production best practices, compliance requirements, and common pitfalls across Messaging, Voice, Verify, SendGrid, and 30+ products. Skills follow a progressive disclosure architecture — your agent sees lightweight metadata at startup and loads full guidance only when a task matches.",
-          "shortDescription": "Twilio Skills for building, debugging, and shipping on Twilio",
+          "displayName": "Twilio",
+          "logo": "./com.openai/assets/logo.svg",
+          "longDescription": "Build transactional email with Twilio Email. Send SMS, MMS, RCS and WhatsApp messages, make voice calls and verify users with one-time codes. Use the included skills and API guides to track delivery or migrate from SendGrid.",
+          "privacyPolicyURL": "https://www.twilio.com/legal/privacy",
+          "shortDescription": "Send email, SMS and make calls",
+          "supportURL": "https://www.twilio.com/help/contact",
+          "termsOfServiceURL": "https://www.twilio.com/legal/tos",
           "websiteURL": "https://www.twilio.com"
         },
         "mcpServers": {},
         "skills": "./skills/"
       }
     },
+    "homepage": "https://www.twilio.com/docs",
     "keywords": [
       "twilio",
       "sms",
-      "voice",
-      "whatsapp",
+      "mms",
       "rcs",
-      "messaging",
-      "verify",
-      "sendgrid",
+      "whatsapp",
+      "voice",
       "email",
-      "compliance",
+      "twilio-email",
+      "sendgrid",
+      "messaging",
+      "messaging-services",
+      "verify",
+      "lookup",
+      "studio",
+      "taskrouter",
+      "twiml",
+      "content-templates",
+      "twilio-cli",
+      "voice-agent",
+      "ai-agents",
       "conversation-relay",
       "conversation-memory",
       "conversation-intelligence",
       "conversation-orchestrator",
       "agent-connect",
-      "enterprise-knowledge"
+      "enterprise-knowledge",
+      "human-handoff",
+      "notifications",
+      "reminders",
+      "two-way-sms",
+      "marketing",
+      "promotions",
+      "opt-out",
+      "otp",
+      "2fa",
+      "phone-verification",
+      "fraud-prevention",
+      "transactional-email",
+      "email-deliverability",
+      "inbound-email",
+      "outbound-calls",
+      "ivr",
+      "call-routing",
+      "conferences",
+      "call-recording",
+      "call-transfer",
+      "contact-center",
+      "customer-support",
+      "phone-numbers",
+      "toll-free",
+      "short-code",
+      "sender-id",
+      "compliance",
+      "a2p-10dlc",
+      "toll-free-verification",
+      "regulatory-bundles",
+      "hipaa",
+      "webhooks",
+      "error-codes",
+      "isv",
+      "text-messaging",
+      "phone-calls",
+      "delivery-tracking",
+      "status-callbacks",
+      "phone-validation"
     ],
+    "license": "MIT",
     "name": "twilio-developer-kit",
-    "version": "0.3.2"
+    "repository": "https://github.com/twilio/ai",
+    "version": "0.3.5"
   },
   "skills": {
     "twilio-account-setup": "skills/twilio/twilio-account-setup",
@@ -125,6 +182,9 @@
     "python3",
     "nodejs"
   ],
+  "pluginRootPaths": {
+    "com.openai/assets": "assets"
+  },
   "mcpServers": {
     "twilio-docs": {
       "type": "streamable-http",
@@ -132,7 +192,7 @@
     }
   },
   "meta": {
-    "description": "Complete set of Twilio skills for Claude Code",
+    "description": "Build transactional email with Twilio Email",
     "homepage": "https://github.com/twilio/ai"
   },
   "import": {
@@ -148,10 +208,6 @@
       {
         "path": "skills/twilio/twilio-agent-augmentation-architect/SKILL.md",
         "message": "unknown frontmatter fields: tier"
-      },
-      {
-        "path": "skills/twilio/twilio-agent-connect/SKILL.md",
-        "message": "missing YAML frontmatter (file must open with --- and close with ---)"
       },
       {
         "path": "skills/twilio/twilio-ai-agent-architect/SKILL.md",
@@ -184,10 +240,6 @@
       {
         "path": "skills/twilio/twilio-sms-isv-setup/SKILL.md/name",
         "message": "skill name \"twilio-isv-sms-best-practices\" must match directory name \"twilio-sms-isv-setup\""
-      },
-      {
-        "path": ".codex-plugin/plugin.json",
-        "message": "interface.logo: ./assets/logo.svg does not exist, so Codex gets nothing from it"
       },
       {
         "path": ".codex-plugin/plugin.json",

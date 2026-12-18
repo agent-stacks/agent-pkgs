@@ -1,11 +1,11 @@
 {
   "name": "ponytail",
-  "version": "5.3.3",
+  "version": "5.4.0",
   "src": {
     "owner": "DietrichGebert",
     "repo": "ponytail",
-    "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
-    "hash": "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc="
+    "rev": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
+    "hash": "sha256-HEOaEVuNmyjMYNSpZwHJxjfgYRbBqvaqqzYOs4zl7g8="
   },
   "sourceUrl": "https://github.com/DietrichGebert/ponytail",
   "manifest": {
@@ -45,7 +45,7 @@
       }
     },
     "name": "ponytail",
-    "version": "5.3.3"
+    "version": "5.4.0"
   },
   "skills": {
     "ponytail": "skills/ponytail",
@@ -53,7 +53,8 @@
     "ponytail-debt": "skills/ponytail-debt",
     "ponytail-gain": "skills/ponytail-gain",
     "ponytail-help": "skills/ponytail-help",
-    "ponytail-review": "skills/ponytail-review"
+    "ponytail-review": "skills/ponytail-review",
+    "ponytail-task-to-pr": "skills/ponytail-task-to-pr"
   },
   "requiredRuntimes": [
     "bash",
@@ -74,7 +75,7 @@
       {
         "hooks": [
           {
-            "command": "node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-activate.js'))\"",
+            "command": "node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/ponytail-activate.js",
             "statusMessage": "Loading ponytail mode...",
             "timeout": 15,
             "type": "command"
@@ -87,7 +88,7 @@
       {
         "hooks": [
           {
-            "command": "node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-subagent.js'))\"",
+            "command": "node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/ponytail-subagent.js",
             "statusMessage": "Loading ponytail mode...",
             "timeout": 15,
             "type": "command"
@@ -99,13 +100,72 @@
       {
         "hooks": [
           {
-            "command": "node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-mode-tracker.js'))\"",
+            "command": "node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/ponytail-mode-tracker.js",
             "statusMessage": "Tracking ponytail mode...",
             "timeout": 15,
             "type": "command"
           }
         ]
       }
+    ]
+  },
+  "pi": {
+    "root": ".",
+    "packageJson": {
+      "author": {
+        "name": "Dietrich Gebert",
+        "url": "https://github.com/DietrichGebert"
+      },
+      "bugs": {
+        "url": "https://github.com/DietrichGebert/ponytail/issues"
+      },
+      "description": "Lazy senior dev mode for AI agents. The best code is the code you never wrote.",
+      "exports": {
+        ".": "./.opencode/plugins/ponytail.mjs",
+        "./plugin": "./.opencode/plugins/ponytail.mjs"
+      },
+      "files": [
+        "AGENTS.md",
+        "hooks/",
+        "skills/",
+        ".opencode/",
+        ".qoder/",
+        ".qoder-plugin/",
+        "pi-extension/",
+        "!pi-extension/test/",
+        "scripts/uninstall.js",
+        "scripts/cursor-hooks.js",
+        "LICENSE"
+      ],
+      "homepage": "https://github.com/DietrichGebert/ponytail",
+      "keywords": [
+        "opencode-plugin",
+        "opencode",
+        "ponytail",
+        "pi-package",
+        "pi",
+        "skills",
+        "qoder"
+      ],
+      "license": "MIT",
+      "main": "./.opencode/plugins/ponytail.mjs",
+      "name": "@dietrichgebert/ponytail",
+      "pi": {
+        "extensions": [
+          "./pi-extension/index.js"
+        ]
+      },
+      "publishConfig": {
+        "access": "public"
+      },
+      "repository": {
+        "type": "git",
+        "url": "git+https://github.com/DietrichGebert/ponytail.git"
+      },
+      "version": "5.4.0"
+    },
+    "extensions": [
+      "pi-extension/index.js"
     ]
   },
   "meta": {
@@ -143,36 +203,48 @@
         "message": "skill \"ponytail-review\" already found at skills/ponytail-review, not imported"
       },
       {
+        "path": ".openclaw/skills/ponytail-task-to-pr",
+        "message": "skill \"ponytail-task-to-pr\" already found at skills/ponytail-task-to-pr, not imported"
+      },
+      {
         "path": "hooks/claude-band.json",
         "message": "modules: Claude Code loads the modules of hooks/hooks.json only; not packaged"
+      },
+      {
+        "path": "skills/ponytail-task-to-pr/SKILL.md",
+        "message": "unknown frontmatter fields: disable-model-invocation"
       },
       {
         "path": "skills/ponytail/SKILL.md",
         "message": "unknown frontmatter fields: argument-hint"
       },
       {
-        "path": "hooks/claude-codex-hooks.json",
-        "message": "Claude Code runs this on SessionStart: node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-activate.js'))\""
+        "path": "pi-extension/index.js",
+        "message": "extension pi-extension/index.js runs inside pi with your rights"
       },
       {
         "path": "hooks/claude-codex-hooks.json",
-        "message": "Claude Code runs this on SubagentStart: node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-subagent.js'))\""
+        "message": "Claude Code runs this on SessionStart: node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/ponytail-activate.js"
       },
       {
         "path": "hooks/claude-codex-hooks.json",
-        "message": "Claude Code runs this on UserPromptSubmit: node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-mode-tracker.js'))\""
+        "message": "Claude Code runs this on SubagentStart: node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/ponytail-subagent.js"
       },
       {
         "path": "hooks/claude-codex-hooks.json",
-        "message": "Codex runs this on SessionStart: node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-activate.js'))\""
+        "message": "Claude Code runs this on UserPromptSubmit: node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/ponytail-mode-tracker.js"
       },
       {
         "path": "hooks/claude-codex-hooks.json",
-        "message": "Codex runs this on SubagentStart: node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-subagent.js'))\""
+        "message": "Codex runs this on SessionStart: node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/ponytail-activate.js"
       },
       {
         "path": "hooks/claude-codex-hooks.json",
-        "message": "Codex runs this on UserPromptSubmit: node -e \"require(require('path').join(process.env.CLAUDE_PLUGIN_ROOT.split(String.fromCharCode(92)).join('/'), 'hooks/ponytail-mode-tracker.js'))\""
+        "message": "Codex runs this on SubagentStart: node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/ponytail-subagent.js"
+      },
+      {
+        "path": "hooks/claude-codex-hooks.json",
+        "message": "Codex runs this on UserPromptSubmit: node -e \"/*'*/require(path.join(process.env.CLAUDE_PLUGIN_ROOT.split(path.win32.sep).join(path.posix.sep),process.argv[1]))/*'*/\" hooks/ponytail-mode-tracker.js"
       },
       {
         "path": "assets/band/board.png",

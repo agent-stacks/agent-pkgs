@@ -7,10 +7,10 @@
   "plugins": [
     {
       "name": "deep-wiki",
-      "dir": "/nix/store/r5wzb57hmfbynwaqxn4l72639k0kwmlp-agent-plugin-deep-wiki-1.0.0/share/agent-plugins/deep-wiki",
+      "dir": "/nix/store/jvqcyj9j8bvrmd74wl051q5cx240m1w8-agent-plugin-deep-wiki-1.0.0/share/agent-plugins/deep-wiki",
       "spec": "1.1.0",
-      "score": 54,
-      "status": "caution",
+      "score": 80,
+      "status": "incomplete",
       "coverage": {
         "scanned": [
           "com.anthropic.claude-code/agents",
@@ -34,38 +34,28 @@
       "components": [
         {
           "path": "com.anthropic.claude-code/agents",
-          "score": 74,
-          "risk": 26,
-          "status": "caution",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "com.anthropic.claude-code/agents/wiki-researcher.md",
-              "line": 37
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "com.anthropic.claude-code/agents/wiki-writer.md",
-              "line": 37
-            }
-          ],
+          "findings": [],
           "suppressed": []
         },
         {
           "path": "com.anthropic.claude-code/commands",
-          "score": 54,
-          "risk": 46,
-          "status": "caution",
+          "score": 80,
+          "risk": 20,
+          "status": "incomplete",
           "partial": true,
-          "coverage": 84.6,
+          "coverage": 76.9,
           "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "com.anthropic.claude-code/commands/ado.md",
+              "line": 0
+            },
             {
               "reason": "static_parse_limit",
               "path": "com.anthropic.claude-code/commands/build.md",
@@ -73,7 +63,7 @@
             },
             {
               "reason": "static_parse_limit",
-              "path": "com.anthropic.claude-code/commands/deploy.md",
+              "path": "com.anthropic.claude-code/commands/page.md",
               "line": 0
             }
           ],
@@ -84,20 +74,6 @@
               "message": "YARA rule 'agent_skill_mcp_tool_poisoning_metadata': MCP/tool metadata poisoning indicators in tool schemas or skill manifests [agent_skills]",
               "file": "com.anthropic.claude-code/commands/build.md",
               "line": 2
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "com.anthropic.claude-code/commands/crisp.md",
-              "line": 78
-            },
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "com.anthropic.claude-code/commands/onboard.md",
-              "line": 87
             }
           ],
           "suppressed": []
@@ -106,14 +82,14 @@
           "path": "skills/wiki-ado-convert",
           "score": 100,
           "risk": 0,
-          "status": "safe",
+          "status": "incomplete",
           "partial": true,
-          "coverage": 100,
+          "coverage": 0,
           "exceptions": [
             {
-              "reason": "reference_missing",
+              "reason": "static_parse_limit",
               "path": "skills/wiki-ado-convert/SKILL.md",
-              "line": 7
+              "line": 0
             },
             {
               "reason": "reference_missing",
@@ -164,200 +140,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 12
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 16
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 18
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 19
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 21
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 42
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 47
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 54
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 55
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 56
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 58
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 59
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 86
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 88
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 89
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 90
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 98
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 124
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 207
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 209
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 210
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 212
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 213
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 264
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 281
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 289
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 291
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 308
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 311
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 312
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 313
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 330
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 340
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 342
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 349
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 352
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-agents-md/SKILL.md",
-              "line": 354
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -366,20 +151,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-architect/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-architect/SKILL.md",
-              "line": 27
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -388,20 +162,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-changelog/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-changelog/SKILL.md",
-              "line": 42
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -409,14 +172,14 @@
           "path": "skills/wiki-llms-txt",
           "score": 100,
           "risk": 0,
-          "status": "safe",
+          "status": "incomplete",
           "partial": true,
-          "coverage": 100,
+          "coverage": 0,
           "exceptions": [
             {
-              "reason": "reference_missing",
+              "reason": "static_parse_limit",
               "path": "skills/wiki-llms-txt/SKILL.md",
-              "line": 7
+              "line": 0
             },
             {
               "reason": "reference_missing",
@@ -514,116 +277,27 @@
         },
         {
           "path": "skills/wiki-onboarding",
-          "score": 83,
-          "risk": 17,
+          "score": 100,
+          "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 20
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 44
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 52
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 53
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 54
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 55
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 60
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 62
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 63
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 64
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 65
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 71
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 112
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 149
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-onboarding/SKILL.md",
-              "line": 180
-            }
-          ],
-          "findings": [
-            {
-              "id": "P2",
-              "severity": "HIGH",
-              "message": "Hidden Instructions",
-              "file": "skills/wiki-onboarding/SKILL.md",
-              "line": 105
-            }
-          ],
+          "exceptions": [],
+          "findings": [],
           "suppressed": []
         },
         {
           "path": "skills/wiki-page-writer",
           "score": 100,
           "risk": 0,
-          "status": "safe",
+          "status": "incomplete",
           "partial": true,
-          "coverage": 100,
+          "coverage": 0,
           "exceptions": [
             {
-              "reason": "reference_missing",
+              "reason": "static_parse_limit",
               "path": "skills/wiki-page-writer/SKILL.md",
-              "line": 7
+              "line": 0
             },
             {
               "reason": "reference_missing",
@@ -654,30 +328,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-qa/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-qa/SKILL.md",
-              "line": 26
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-qa/SKILL.md",
-              "line": 43
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-qa/SKILL.md",
-              "line": 44
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -686,25 +339,9 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-researcher/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-researcher/SKILL.md",
-              "line": 26
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-researcher/SKILL.md",
-              "line": 78
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         },
@@ -713,50 +350,24 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-vitepress/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-vitepress/SKILL.md",
-              "line": 37
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-vitepress/SKILL.md",
-              "line": 41
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-vitepress/SKILL.md",
-              "line": 69
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wiki-vitepress/SKILL.md",
-              "line": 81
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": []
         }
       ]
     }
   ],
-  "score": 54,
-  "status": "caution",
+  "score": 80,
+  "status": "incomplete",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T15:37:06Z"
+      "checkedAt": "2026-12-16T09:22:23Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

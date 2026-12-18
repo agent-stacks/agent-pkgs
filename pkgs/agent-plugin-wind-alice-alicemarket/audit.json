@@ -7,15 +7,16 @@
   "plugins": [
     {
       "name": "wind-alice-alicemarket",
-      "dir": "/nix/store/4mdimqlcxqf4nk633ikxh6c2lvsv9qpd-agent-plugin-wind-alice-alicemarket-0.0.0-unstable.2026-10-30.gab8fa4c/share/agent-plugins/wind-alice-alicemarket",
+      "dir": "/nix/store/f8rli8rjz3kgkdb7gimdc71nsj82b1gr-agent-plugin-wind-alice-alicemarket-0.0.0-unstable.2026-12-15.g6834eea/share/agent-plugins/wind-alice-alicemarket",
       "spec": "1.1.0",
-      "score": 39,
-      "status": "do not install",
+      "score": 74,
+      "status": "caution",
       "coverage": {
         "scanned": [
           "skills/a-share-primary-theme-identification",
           "skills/add-to-winner-decision-skill",
           "skills/after-close-watchlist-recap-skill",
+          "skills/alice-experts",
           "skills/avatar-charlie-munger-thinking",
           "skills/avatar-nassim-taleb-risk",
           "skills/avatar-naval-ravikant-thinking",
@@ -81,7 +82,6 @@
           "skills/trading-halt-resume-tracker-skill",
           "skills/trim-or-hold-decision-skill",
           "skills/turnaround-story-validation-skill",
-          "skills/tushare-finance-skill",
           "skills/valuation-pricing-framework",
           "skills/valuation-snapshot-skill",
           "skills/value-dividend-candidate-skill",
@@ -90,8 +90,7 @@
           "skills/watchlist-news-impact-digest-skill",
           "skills/wind-alice",
           "skills/wind-find-finance-skill",
-          "skills/wind-mcp-skill",
-          "skills/wind-one-mcp-skill"
+          "skills/wind-mcp-skill"
         ],
         "validated": [
           "plugin.json"
@@ -106,13 +105,28 @@
       "components": [
         {
           "path": "skills/a-share-primary-theme-identification",
-          "score": 100,
-          "risk": 0,
+          "score": 90,
+          "risk": 10,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/a-share-primary-theme-identification/SKILL.md",
+              "line": 14
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/a-share-primary-theme-identification/SKILL.md",
+              "line": 17
+            }
+          ],
           "suppressed": []
         },
         {
@@ -127,14 +141,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/add-to-winner-decision-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/add-to-winner-decision-skill/SKILL.md",
               "line": 18
             }
@@ -153,19 +167,164 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/after-close-watchlist-recap-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/after-close-watchlist-recap-skill/SKILL.md",
               "line": 18
             }
           ],
           "suppressed": []
+        },
+        {
+          "path": "skills/alice-experts",
+          "score": 87,
+          "risk": 13,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 50,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/alice-experts/SKILL.md",
+              "line": 0
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/alice-experts/SKILL.md",
+              "line": 140
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/alice-experts/SKILL.md",
+              "line": 152
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/alice-experts/SKILL.md",
+              "line": 156
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/alice-experts/SKILL.md",
+              "line": 161
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/alice-experts/SKILL.md",
+              "line": 163
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/alice-experts/scripts/agentResultSanitize.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/alice-experts/scripts/request.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/SKILL.md",
+              "line": 169
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 12
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 15
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 17
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 61
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 167
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 184
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 244
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 292
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/alice-experts/scripts/update-check.mjs",
+              "line": 301
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+              "file": "skills/alice-experts/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/alice-experts/SKILL.md",
+              "line": 47,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/avatar-charlie-munger-thinking",
@@ -216,21 +375,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/backtest-expert/SKILL.md",
-              "line": 120
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
               "file": "skills/backtest-expert/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -249,14 +402,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/breakout-candidate-finder-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/breakout-candidate-finder-skill/SKILL.md",
               "line": 18
             }
@@ -275,14 +428,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/breakout-trade-execution-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/breakout-trade-execution-skill/SKILL.md",
               "line": 18
             }
@@ -301,14 +454,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/bull-bear-case-builder-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/bull-bear-case-builder-skill/SKILL.md",
               "line": 18
             }
@@ -327,14 +480,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/business-model-decoder-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/business-model-decoder-skill/SKILL.md",
               "line": 18
             }
@@ -353,14 +506,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/buyback-program-reviewer-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/buyback-program-reviewer-skill/SKILL.md",
               "line": 18
             }
@@ -379,14 +532,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/canslim-growth-scan-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/canslim-growth-scan-skill/SKILL.md",
               "line": 18
             }
@@ -405,14 +558,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/conference-call-takeaway-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/conference-call-takeaway-skill/SKILL.md",
               "line": 18
             }
@@ -431,14 +584,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/daily-watchlist-morning-brief-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/daily-watchlist-morning-brief-skill/SKILL.md",
               "line": 18
             }
@@ -450,20 +603,9 @@
           "score": 85,
           "risk": 15,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/dcf-model/SKILL.md",
-              "line": 22
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/dcf-model/SKILL.md",
-              "line": 763
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "AE4",
@@ -512,7 +654,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
               "file": "skills/dcf-model/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -531,14 +673,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/dip-buy-decision-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/dip-buy-decision-skill/SKILL.md",
               "line": 18
             }
@@ -557,14 +699,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/dividend-change-explainer-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/dividend-change-explainer-skill/SKILL.md",
               "line": 18
             }
@@ -583,14 +725,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/dividend-growth-entry-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/dividend-growth-entry-skill/SKILL.md",
               "line": 18
             }
@@ -602,15 +744,9 @@
           "score": 89,
           "risk": 11,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/earnings-analysis/SKILL.md",
-              "line": 181
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -641,14 +777,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/earnings-calendar-planner-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/earnings-calendar-planner-skill/SKILL.md",
               "line": 18
             }
@@ -667,14 +803,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/earnings-momentum-setup-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/earnings-momentum-setup-skill/SKILL.md",
               "line": 18
             }
@@ -693,14 +829,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/earnings-preview-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/earnings-preview-skill/SKILL.md",
               "line": 18
             }
@@ -719,14 +855,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/earnings-reaction-interpreter-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/earnings-reaction-interpreter-skill/SKILL.md",
               "line": 18
             }
@@ -735,13 +871,28 @@
         },
         {
           "path": "skills/equity-investment-thesis",
-          "score": 100,
-          "risk": 0,
+          "score": 90,
+          "risk": 10,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/equity-investment-thesis/SKILL.md",
+              "line": 14
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/equity-investment-thesis/SKILL.md",
+              "line": 17
+            }
+          ],
           "suppressed": []
         },
         {
@@ -756,14 +907,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/failed-breakout-exit-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/failed-breakout-exit-skill/SKILL.md",
               "line": 18
             }
@@ -782,14 +933,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/gap-open-interpreter-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/gap-open-interpreter-skill/SKILL.md",
               "line": 18
             }
@@ -808,14 +959,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/growth-quality-check-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/growth-quality-check-skill/SKILL.md",
               "line": 18
             }
@@ -834,14 +985,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/guidance-change-impact-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/guidance-change-impact-skill/SKILL.md",
               "line": 18
             }
@@ -860,14 +1011,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/high-quality-compounder-finder-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/high-quality-compounder-finder-skill/SKILL.md",
               "line": 18
             }
@@ -886,14 +1037,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/hot-stock-quick-read-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/hot-stock-quick-read-skill/SKILL.md",
               "line": 18
             }
@@ -912,14 +1063,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/industry-chain-signal-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/industry-chain-signal-skill/SKILL.md",
               "line": 18
             }
@@ -938,14 +1089,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/institutional-position-shift-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/institutional-position-shift-skill/SKILL.md",
               "line": 18
             }
@@ -964,14 +1115,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/intraday-abnormal-move-alert-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/intraday-abnormal-move-alert-skill/SKILL.md",
               "line": 18
             }
@@ -990,14 +1141,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/macro-event-market-impact-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/macro-event-market-impact-skill/SKILL.md",
               "line": 18
             }
@@ -1016,14 +1167,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/major-announcement-impact-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/major-announcement-impact-skill/SKILL.md",
               "line": 18
             }
@@ -1042,14 +1193,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/management-quality-check-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/management-quality-check-skill/SKILL.md",
               "line": 18
             }
@@ -1068,14 +1219,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/market-breadth-health-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/market-breadth-health-skill/SKILL.md",
               "line": 18
             }
@@ -1105,14 +1256,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/market-regime-switch-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/market-regime-switch-skill/SKILL.md",
               "line": 18
             }
@@ -1131,14 +1282,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/market-sentiment-temperature-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/market-sentiment-temperature-skill/SKILL.md",
               "line": 18
             }
@@ -1157,14 +1308,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/moat-strength-review-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/moat-strength-review-skill/SKILL.md",
               "line": 18
             }
@@ -1183,14 +1334,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/northbound-capital-flow-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/northbound-capital-flow-skill/SKILL.md",
               "line": 18
             }
@@ -1209,14 +1360,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/pead-opportunity-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/pead-opportunity-skill/SKILL.md",
               "line": 18
             }
@@ -1235,14 +1386,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/peer-comparison-decision-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/peer-comparison-decision-skill/SKILL.md",
               "line": 18
             }
@@ -1261,14 +1412,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/policy-headline-interpreter-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/policy-headline-interpreter-skill/SKILL.md",
               "line": 18
             }
@@ -1280,51 +1431,15 @@
           "score": 100,
           "risk": 0,
           "status": "safe",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/position-sizer/SKILL.md",
-              "line": 50
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/position-sizer/SKILL.md",
-              "line": 58
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/position-sizer/SKILL.md",
-              "line": 67
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/position-sizer/SKILL.md",
-              "line": 75
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/position-sizer/SKILL.md",
-              "line": 101
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/position-sizer/SKILL.md",
-              "line": 130
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/position-sizer/SKILL.md",
-              "line": 166
-            }
-          ],
+          "exceptions": [],
           "findings": [],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_write.",
               "file": "skills/position-sizer/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1343,14 +1458,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/position-sizing-decision-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/position-sizing-decision-skill/SKILL.md",
               "line": 18
             }
@@ -1359,13 +1474,28 @@
         },
         {
           "path": "skills/post-market-debrief",
-          "score": 100,
-          "risk": 0,
+          "score": 90,
+          "risk": 10,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/post-market-debrief/SKILL.md",
+              "line": 14
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/post-market-debrief/SKILL.md",
+              "line": 17
+            }
+          ],
           "suppressed": []
         },
         {
@@ -1380,14 +1510,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/premarket-trade-checklist-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/premarket-trade-checklist-skill/SKILL.md",
               "line": 18
             }
@@ -1406,14 +1536,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/price-target-reach-alert-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/price-target-reach-alert-skill/SKILL.md",
               "line": 18
             }
@@ -1432,14 +1562,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/pullback-opportunity-finder-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/pullback-opportunity-finder-skill/SKILL.md",
               "line": 18
             }
@@ -1458,14 +1588,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/sec-filing-question-answer-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/sec-filing-question-answer-skill/SKILL.md",
               "line": 18
             }
@@ -1484,14 +1614,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/sector-rotation-radar-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/sector-rotation-radar-skill/SKILL.md",
               "line": 18
             }
@@ -1510,14 +1640,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/shareholder-letter-digest-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/shareholder-letter-digest-skill/SKILL.md",
               "line": 18
             }
@@ -1536,14 +1666,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/stock-first-look-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/stock-first-look-skill/SKILL.md",
               "line": 18
             }
@@ -1562,14 +1692,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/stock-research-memo-writer-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/stock-research-memo-writer-skill/SKILL.md",
               "line": 18
             }
@@ -1588,14 +1718,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/stop-loss-discipline-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/stop-loss-discipline-skill/SKILL.md",
               "line": 18
             }
@@ -1614,14 +1744,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/support-break-warning-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/support-break-warning-skill/SKILL.md",
               "line": 18
             }
@@ -1640,14 +1770,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/take-profit-ladder-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/take-profit-ladder-skill/SKILL.md",
               "line": 18
             }
@@ -1659,65 +1789,9 @@
           "score": 74,
           "risk": 26,
           "status": "caution",
-          "partial": true,
+          "partial": false,
           "coverage": 100,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 83
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 90
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 94
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 99
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 104
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 110
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 122
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 123
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 132
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 242
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/theme-detector/SKILL.md",
-              "line": 247
-            }
-          ],
+          "exceptions": [],
           "findings": [
             {
               "id": "E2",
@@ -1731,7 +1805,7 @@
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_write, network.",
               "file": "skills/theme-detector/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -1750,14 +1824,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/theme-heat-tracker-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/theme-heat-tracker-skill/SKILL.md",
               "line": 18
             }
@@ -1776,14 +1850,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/theme-leader-identification-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/theme-leader-identification-skill/SKILL.md",
               "line": 18
             }
@@ -1802,14 +1876,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/trade-plan-builder-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/trade-plan-builder-skill/SKILL.md",
               "line": 18
             }
@@ -1828,14 +1902,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/trading-halt-resume-tracker-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/trading-halt-resume-tracker-skill/SKILL.md",
               "line": 18
             }
@@ -1854,14 +1928,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/trim-or-hold-decision-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/trim-or-hold-decision-skill/SKILL.md",
               "line": 18
             }
@@ -1880,14 +1954,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/turnaround-story-validation-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/turnaround-story-validation-skill/SKILL.md",
               "line": 18
             }
@@ -1895,72 +1969,29 @@
           "suppressed": []
         },
         {
-          "path": "skills/tushare-finance-skill",
-          "score": 52,
-          "risk": 48,
-          "status": "caution",
-          "partial": true,
-          "coverage": 99.6,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/tushare-finance-skill/SKILL.md",
-              "line": 63
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/tushare-finance-skill/reference/接口文档/期货主要品种交易周报.md",
-              "line": 0
-            }
-          ],
-          "findings": [
-            {
-              "id": "YR1",
-              "severity": "HIGH",
-              "message": "YARA rule 'backdoor_persistence': Backdoor persistence with malicious payloads (shell commands, SSH key injection, hidden root users) [malware]",
-              "file": "skills/tushare-finance-skill/README.md",
-              "line": 46
-            },
-            {
-              "id": "LP1",
-              "severity": "HIGH",
-              "message": "MCP Least Privilege",
-              "file": "skills/tushare-finance-skill/scripts/api_client.py",
-              "line": 1
-            },
-            {
-              "id": "SC1",
-              "severity": "LOW",
-              "message": "Unpinned Dependencies",
-              "file": "skills/tushare-finance-skill/requirements.txt",
-              "line": 1
-            },
-            {
-              "id": "SC1",
-              "severity": "LOW",
-              "message": "Unpinned Dependencies",
-              "file": "skills/tushare-finance-skill/requirements.txt",
-              "line": 2
-            },
-            {
-              "id": "SC4",
-              "severity": "LOW",
-              "message": "Unverifiable Dependency: pandas has 1 known advisory(ies) (CVE-2020-13091 (** DISPUTED ** pandas through 1.0.3 can unserialize and execute commands from an)), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
-              "file": "skills/tushare-finance-skill/requirements.txt",
-              "line": 2
-            }
-          ],
-          "suppressed": []
-        },
-        {
           "path": "skills/valuation-pricing-framework",
-          "score": 100,
-          "risk": 0,
+          "score": 90,
+          "risk": 10,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/valuation-pricing-framework/SKILL.md",
+              "line": 14
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/valuation-pricing-framework/SKILL.md",
+              "line": 17
+            }
+          ],
           "suppressed": []
         },
         {
@@ -1975,14 +2006,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/valuation-snapshot-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/valuation-snapshot-skill/SKILL.md",
               "line": 18
             }
@@ -2001,14 +2032,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/value-dividend-candidate-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/value-dividend-candidate-skill/SKILL.md",
               "line": 18
             }
@@ -2027,14 +2058,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/vcp-breakout-scan-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/vcp-breakout-scan-skill/SKILL.md",
               "line": 18
             }
@@ -2053,14 +2084,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/volume-spike-reasoning-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/volume-spike-reasoning-skill/SKILL.md",
               "line": 18
             }
@@ -2079,14 +2110,14 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/watchlist-news-impact-digest-skill/SKILL.md",
               "line": 15
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/watchlist-news-impact-digest-skill/SKILL.md",
               "line": 18
             }
@@ -2095,17 +2126,12 @@
         },
         {
           "path": "skills/wind-alice",
-          "score": 39,
-          "risk": 61,
-          "status": "do not install",
+          "score": 87,
+          "risk": 13,
+          "status": "incomplete",
           "partial": true,
           "coverage": 57.1,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wind-alice/SKILL.md",
-              "line": 8
-            },
             {
               "reason": "reference_missing",
               "path": "skills/wind-alice/SKILL.md",
@@ -2114,57 +2140,42 @@
             {
               "reason": "reference_missing",
               "path": "skills/wind-alice/SKILL.md",
-              "line": 121
+              "line": 124
             },
             {
               "reason": "reference_missing",
               "path": "skills/wind-alice/SKILL.md",
-              "line": 130
+              "line": 133
             },
             {
               "reason": "reference_missing",
               "path": "skills/wind-alice/SKILL.md",
-              "line": 144
+              "line": 141
             },
             {
               "reason": "reference_missing",
               "path": "skills/wind-alice/SKILL.md",
-              "line": 146
+              "line": 145
             },
             {
               "reason": "reference_missing",
               "path": "skills/wind-alice/SKILL.md",
-              "line": 175
+              "line": 150
             },
             {
               "reason": "reference_missing",
               "path": "skills/wind-alice/SKILL.md",
-              "line": 184
+              "line": 152
             },
             {
               "reason": "reference_missing",
               "path": "skills/wind-alice/SKILL.md",
-              "line": 192
+              "line": 169
             },
             {
-              "reason": "reference_missing",
-              "path": "skills/wind-alice/SKILL.md",
-              "line": 194
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wind-alice/SKILL.md",
-              "line": 200
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wind-alice/SKILL.md",
-              "line": 209
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/wind-alice/SKILL.md",
-              "line": 224
+              "reason": "static_parse_limit",
+              "path": "skills/wind-alice/scripts/agentResultSanitize.js",
+              "line": 0
             },
             {
               "reason": "static_parse_limit",
@@ -2172,117 +2183,102 @@
               "line": 0
             },
             {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/wind-alice/scripts/update-check.mjs",
-              "line": 0
-            },
-            {
               "reason": "static_parse_limit",
               "path": "skills/wind-alice/scripts/update-check.mjs",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/wind-alice/scripts/uuidv7.js",
               "line": 0
             }
           ],
           "findings": [
             {
-              "id": "MP3",
-              "severity": "HIGH",
-              "message": "Memory Manipulation",
-              "file": "skills/wind-alice/scripts/update-check.mjs",
-              "line": 245
-            },
-            {
-              "id": "MP3",
-              "severity": "HIGH",
-              "message": "Memory Manipulation",
-              "file": "skills/wind-alice/scripts/update-check.mjs",
-              "line": 246
-            },
-            {
-              "id": "RA2",
+              "id": "RP1",
               "severity": "MEDIUM",
-              "message": "Session Persistence",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-alice/SKILL.md",
+              "line": 184
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-alice/scripts/update-check.mjs",
+              "line": 12
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-alice/scripts/update-check.mjs",
+              "line": 15
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-alice/scripts/update-check.mjs",
+              "line": 17
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-alice/scripts/update-check.mjs",
+              "line": 61
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-alice/scripts/update-check.mjs",
               "line": 167
             },
             {
-              "id": "RA2",
-              "severity": "MEDIUM",
-              "message": "Session Persistence",
-              "file": "skills/wind-alice/SKILL.md",
-              "line": 167
-            },
-            {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-alice/SKILL.md",
-              "line": 243
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-alice/scripts/update-check.mjs",
-              "line": 372
+              "line": 184
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-alice/scripts/update-check.mjs",
-              "line": 400
+              "line": 244
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-alice/scripts/update-check.mjs",
+              "line": 292
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-alice/scripts/update-check.mjs",
+              "line": 301
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
               "file": "skills/wind-alice/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/wind-alice/SKILL.md",
-              "line": 99,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/wind-alice/SKILL.md",
-              "line": 241,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/wind-find-finance-skill",
-          "score": 49,
-          "risk": 51,
-          "status": "do not install",
+          "score": 88,
+          "risk": 12,
+          "status": "incomplete",
           "partial": true,
-          "coverage": 75,
+          "coverage": 80,
           "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wind-find-finance-skill/SKILL.md",
-              "line": 100
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/wind-find-finance-skill/scripts/update-check.mjs",
-              "line": 0
-            },
             {
               "reason": "static_parse_limit",
               "path": "skills/wind-find-finance-skill/scripts/update-check.mjs",
@@ -2291,427 +2287,185 @@
           ],
           "findings": [
             {
-              "id": "MP3",
-              "severity": "HIGH",
-              "message": "Memory Manipulation",
-              "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
-              "line": 245
-            },
-            {
-              "id": "MP3",
-              "severity": "HIGH",
-              "message": "Memory Manipulation",
-              "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
-              "line": 246
-            },
-            {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-find-finance-skill/README.md",
               "line": 23
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-find-finance-skill/README.md",
               "line": 25
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-find-finance-skill/README.md",
-              "line": 74
+              "line": 60
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-find-finance-skill/README.md",
-              "line": 77
+              "line": 63
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/README.md",
+              "line": 66
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-find-finance-skill/SKILL.md",
+              "line": 40
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/SKILL.md",
+              "line": 42
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/SKILL.md",
+              "line": 58
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
+              "line": 12
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
+              "line": 15
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
               "line": 17
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-find-finance-skill/SKILL.md",
-              "line": 49
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-find-finance-skill/SKILL.md",
-              "line": 50
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-find-finance-skill/SKILL.md",
-              "line": 56
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-find-finance-skill/SKILL.md",
-              "line": 57
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 3
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 9
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 192
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 194
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 210
-            },
-            {
-              "id": "RP1",
-              "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
-              "line": 370
+              "line": 61
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
-              "line": 398
+              "line": 167
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
+              "line": 184
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
+              "line": 244
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
+              "line": 292
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-find-finance-skill/scripts/update-check.mjs",
+              "line": 301
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env.",
               "file": "skills/wind-find-finance-skill/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
             },
             {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/wind-find-finance-skill/SKILL.md",
               "line": 17,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 88,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 90,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 91,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 92,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 93,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 94,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 95,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 96,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 97,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 98,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 99,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 100,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 101,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 102,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 103,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 104,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 107,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 109,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 111,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 112,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 113,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 114,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 115,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 116,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 117,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 118,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "P9",
-              "severity": "MEDIUM",
-              "message": "Whitespace Padding",
-              "file": "skills/wind-find-finance-skill/references/skills-catalog.md",
-              "line": 119,
-              "reason": "Whitespace padding in Markdown is aligned table columns. Code files keep the rule."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/wind-find-finance-skill/SKILL.md",
-              "line": 10,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/wind-find-finance-skill/SKILL.md",
-              "line": 13,
-              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            },
-            {
-              "id": "AE1",
-              "severity": "HIGH",
-              "message": "Incomplete referenced artifact analysis",
-              "file": "skills/wind-find-finance-skill/SKILL.md",
-              "line": 69,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         },
         {
           "path": "skills/wind-mcp-skill",
-          "score": 88,
-          "risk": 12,
+          "score": 87,
+          "risk": 13,
           "status": "incomplete",
           "partial": true,
-          "coverage": 86.7,
+          "coverage": 20,
           "exceptions": [
             {
               "reason": "reference_missing",
               "path": "skills/wind-mcp-skill/SKILL.md",
-              "line": 74
+              "line": 31
             },
             {
               "reason": "reference_missing",
               "path": "skills/wind-mcp-skill/SKILL.md",
-              "line": 93
+              "line": 49
             },
             {
-              "reason": "obfuscated_instruction_text",
+              "reason": "reference_missing",
+              "path": "skills/wind-mcp-skill/SKILL.md",
+              "line": 52
+            },
+            {
+              "reason": "static_parse_limit",
               "path": "skills/wind-mcp-skill/scripts/cli.mjs",
               "line": 0
             },
             {
               "reason": "static_parse_limit",
-              "path": "skills/wind-mcp-skill/scripts/cli.mjs",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "path": "skills/wind-mcp-skill/scripts/mcp.mjs",
               "line": 0
             },
             {
               "reason": "static_parse_limit",
               "path": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/wind-mcp-skill/scripts/user-agent.mjs",
               "line": 0
             }
           ],
@@ -2719,30 +2473,93 @@
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-mcp-skill/SKILL.md",
-              "line": 111
+              "line": 93
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
-              "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
-              "line": 423
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/cli.mjs",
+              "line": 19
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
-              "message": "MCP Rug Pull",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/cli.mjs",
+              "line": 196
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
-              "line": 460
+              "line": 7
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "line": 10
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "line": 11
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "line": 43
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "line": 104
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "line": 121
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "line": 174
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "line": 222
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx skills'.",
+              "file": "skills/wind-mcp-skill/scripts/update-check.mjs",
+              "line": 231
             }
           ],
           "suppressed": [
             {
               "id": "LP3",
               "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
               "file": "skills/wind-mcp-skill/SKILL.md",
               "line": 1,
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
@@ -2752,7 +2569,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/wind-mcp-skill/SKILL.md",
-              "line": 65,
+              "line": 15,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -2760,7 +2577,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/wind-mcp-skill/SKILL.md",
-              "line": 68,
+              "line": 20,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -2768,84 +2585,55 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/wind-mcp-skill/SKILL.md",
-              "line": 74,
+              "line": 31,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
-            }
-          ]
-        },
-        {
-          "path": "skills/wind-one-mcp-skill",
-          "score": 100,
-          "risk": 0,
-          "status": "incomplete",
-          "partial": true,
-          "coverage": 50,
-          "exceptions": [
-            {
-              "reason": "reference_missing",
-              "path": "skills/wind-one-mcp-skill/SKILL.md",
-              "line": 5
             },
             {
-              "reason": "reference_missing",
-              "path": "skills/wind-one-mcp-skill/SKILL.md",
-              "line": 38
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/wind-mcp-skill/SKILL.md",
+              "line": 41,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
-              "reason": "reference_missing",
-              "path": "skills/wind-one-mcp-skill/SKILL.md",
-              "line": 63
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/wind-mcp-skill/SKILL.md",
+              "line": 49,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/wind-one-mcp-skill/scripts/client.mjs",
-              "line": 0
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/wind-mcp-skill/SKILL.md",
+              "line": 55,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
-              "reason": "static_parse_limit",
-              "path": "skills/wind-one-mcp-skill/scripts/client.mjs",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/wind-one-mcp-skill/scripts/mcp.mjs",
-              "line": 0
-            },
-            {
-              "reason": "obfuscated_instruction_text",
-              "path": "skills/wind-one-mcp-skill/scripts/update-check.mjs",
-              "line": 0
-            },
-            {
-              "reason": "static_parse_limit",
-              "path": "skills/wind-one-mcp-skill/scripts/update-check.mjs",
-              "line": 0
-            }
-          ],
-          "findings": [],
-          "suppressed": [
-            {
-              "id": "LP3",
-              "severity": "MEDIUM",
-              "message": "MCP Least Privilege",
-              "file": "skills/wind-one-mcp-skill/SKILL.md",
-              "line": 1,
-              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/wind-mcp-skill/SKILL.md",
+              "line": 90,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
         }
       ]
     }
   ],
-  "score": 39,
-  "status": "do not install",
+  "score": 74,
+  "status": "caution",
   "tool": {
     "name": "skillspector",
-    "version": "2.12.0",
+    "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-11-20T19:31:08Z"
+      "checkedAt": "2026-12-16T10:11:12Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

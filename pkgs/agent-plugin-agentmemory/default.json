@@ -1,11 +1,11 @@
 {
   "name": "agentmemory",
-  "version": "0.9.35",
+  "version": "0.9.38",
   "src": {
     "owner": "rohitg00",
     "repo": "agentmemory",
-    "rev": "041527b4c6dc5b601656f626b4670152c1dd8e72",
-    "hash": "sha256-kC04vcrsgAjU0V3M2uItOiVKFvVQgeVJitk9EokGvT4="
+    "rev": "806ffe7753c0e5247c995b296b860de45c964311",
+    "hash": "sha256-lgsZUPmFiRpN2VmR1yCzbHsgl3ZnvgxCg+5KAZ+62/0="
   },
   "sourceUrl": "https://github.com/rohitg00/agentmemory",
   "manifest": {
@@ -14,7 +14,7 @@
       "name": "Rohit Ghumare",
       "url": "https://github.com/rohitg00"
     },
-    "description": "Persistent memory for AI coding agents -- captures tool usage, compresses via LLM, injects context into future sessions",
+    "description": "Use a local AgentMemory server to capture work and recall project decisions across sessions. Model-based compression and context injection are optional.",
     "extensions": {
       "com.openai": {
         "hooks": "./com.openai/hooks/hooks.codex.json",
@@ -50,7 +50,7 @@
     "license": "Apache-2.0",
     "name": "agentmemory",
     "repository": "https://github.com/rohitg00/agentmemory",
-    "version": "0.9.35"
+    "version": "0.9.38"
   },
   "skills": {
     "agentmemory-agents": "plugin/skills/agentmemory-agents",
@@ -59,6 +59,7 @@
     "agentmemory-hooks": "plugin/skills/agentmemory-hooks",
     "agentmemory-mcp-tools": "plugin/skills/agentmemory-mcp-tools",
     "agentmemory-rest-api": "plugin/skills/agentmemory-rest-api",
+    "agentmemory-workspaces": "plugin/skills/agentmemory-workspaces",
     "commit-context": "plugin/skills/commit-context",
     "commit-history": "plugin/skills/commit-history",
     "forget": "plugin/skills/forget",
@@ -260,7 +261,7 @@
     ]
   },
   "meta": {
-    "description": "Persistent memory for AI coding agents",
+    "description": "Use a local AgentMemory server to capture work and recall project decisions across sessions",
     "homepage": "https://github.com/rohitg00/agentmemory"
   },
   "import": {
@@ -269,6 +270,14 @@
       "--pkgs-dir=pkgs"
     ],
     "warnings": [
+      {
+        "path": "integrations/grok/skills/project-memory/SKILL.md",
+        "message": "outside every imported plugin, not imported; --plugin integrations/grok/skills/project-memory=NAME imports it"
+      },
+      {
+        "path": "integrations/rex/skills/rex-team/SKILL.md",
+        "message": "outside every imported plugin, not imported; --plugin integrations/rex/skills/rex-team=NAME imports it"
+      },
       {
         "path": "plugin/skills/agentmemory-agents/SKILL.md",
         "message": "unknown frontmatter fields: user-invocable"
@@ -291,6 +300,10 @@
       },
       {
         "path": "plugin/skills/agentmemory-rest-api/SKILL.md",
+        "message": "unknown frontmatter fields: user-invocable"
+      },
+      {
+        "path": "plugin/skills/agentmemory-workspaces/SKILL.md",
         "message": "unknown frontmatter fields: user-invocable"
       },
       {
@@ -408,6 +421,10 @@
       {
         "path": "plugin/hooks/hooks.codex.json",
         "message": "Codex runs this on UserPromptSubmit: node \"${CLAUDE_PLUGIN_ROOT}/scripts/prompt-submit.mjs\""
+      },
+      {
+        "path": "skills/write-agentmemory-skill/evaluate.mjs",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       }
     ]
   }

@@ -1,0 +1,140 @@
+From fe7740e0c2ed0b3866ec2cab9eaa922252c0c9d5 Mon Sep 17 00:00:00 2001
+From: Rok Garbas <rok@garbas.si>
+Date: Wed, 16 Dec 2026 00:31:24 +0100
+Subject: [PATCH] test: skip AGENT_DECK_HOME tests below a directory with a
+ foreign owner
+
+In a user-namespace sandbox, such as the Nix build sandbox on Linux,
+/ is owned by the overflow uid 65534. agent-deck refuses every home
+below a directory owned by neither the user nor root, so nine tests
+that set AGENT_DECK_HOME under t.TempDir() fail there before they reach
+what they check. They now skip when a directory above the temp dir has
+such an owner. On an ordinary host nothing is skipped.
+---
+ cmd/agent-deck/agent_deck_home_check_test.go  |  2 +
+ .../home_tempdir_owner_other_test.go          |  9 +++++
+ .../home_tempdir_owner_unix_test.go           | 37 +++++++++++++++++++
+ cmd/agent-deck/migrate_paths_cmd_test.go      |  1 +
+ cmd/agent-deck/uninstall_home_test.go         |  1 +
+ cmd/agent-deck/voice_home_cache_home_test.go  |  1 +
+ 6 files changed, 51 insertions(+)
+ create mode 100644 cmd/agent-deck/home_tempdir_owner_other_test.go
+ create mode 100644 cmd/agent-deck/home_tempdir_owner_unix_test.go
+
+diff --git a/cmd/agent-deck/agent_deck_home_check_test.go b/cmd/agent-deck/agent_deck_home_check_test.go
+index a398a2c9..f6311afa 100644
+--- a/cmd/agent-deck/agent_deck_home_check_test.go
++++ b/cmd/agent-deck/agent_deck_home_check_test.go
+@@ -26,6 +26,7 @@ func unsafeAgentDeckHome(t *testing.T) string {
+ // migrate-paths validates the home before it reports there is nothing to
+ // migrate: an unsafe home is an error, not a success.
+ func TestMigratePathsCommand_RefusesUnsafeAgentDeckHome(t *testing.T) {
++	skipIfTempDirHasForeignOwner(t)
+ 	setupMigratePathsCommandHome(t)
+ 	t.Setenv("AGENT_DECK_HOME", unsafeAgentDeckHome(t))
+ 	var stdout, stderr bytes.Buffer
+@@ -43,6 +44,7 @@ func TestMigratePathsCommand_RefusesUnsafeAgentDeckHome(t *testing.T) {
+ // Every command fails fast on an unsafe active home, before the first
+ // config load; without an override nothing is checked or printed.
+ func TestAgentDeckHome_StartupCheck(t *testing.T) {
++	skipIfTempDirHasForeignOwner(t)
+ 	setupMigratePathsCommandHome(t)
+ 
+ 	for _, value := range []string{"", "relative/deck"} {
+diff --git a/cmd/agent-deck/home_tempdir_owner_other_test.go b/cmd/agent-deck/home_tempdir_owner_other_test.go
+new file mode 100644
+index 00000000..ebe7df78
+--- /dev/null
++++ b/cmd/agent-deck/home_tempdir_owner_other_test.go
+@@ -0,0 +1,9 @@
++//go:build !unix
++
++package main
++
++import "testing"
++
++// skipIfTempDirHasForeignOwner never skips here: directory owners are a
++// unix concern (see the unix version).
++func skipIfTempDirHasForeignOwner(t *testing.T) { t.Helper() }
+diff --git a/cmd/agent-deck/home_tempdir_owner_unix_test.go b/cmd/agent-deck/home_tempdir_owner_unix_test.go
+new file mode 100644
+index 00000000..d8de5d00
+--- /dev/null
++++ b/cmd/agent-deck/home_tempdir_owner_unix_test.go
+@@ -0,0 +1,37 @@
++//go:build unix
++
++package main
++
++import (
++	"os"
++	"path/filepath"
++	"syscall"
++	"testing"
++)
++
++// skipIfTempDirHasForeignOwner skips a test that sets AGENT_DECK_HOME below
++// t.TempDir() when a directory above the temp dir is owned by neither this
++// user nor root. agent-deck refuses any home under such a directory, so the
++// test could not reach what it checks. This happens in user-namespace
++// sandboxes such as the Nix build sandbox on Linux, where / is owned by the
++// overflow uid (65534). On an ordinary host every directory above the temp
++// dir is owned by root or the user, and nothing is skipped.
++func skipIfTempDirHasForeignOwner(t *testing.T) {
++	t.Helper()
++	dir, err := filepath.EvalSymlinks(os.TempDir())
++	if err != nil {
++		return
++	}
++	for q := dir; ; q = filepath.Dir(q) {
++		info, err := os.Lstat(q)
++		if err != nil {
++			return
++		}
++		if st, ok := info.Sys().(*syscall.Stat_t); ok && st.Uid != 0 && int(st.Uid) != os.Getuid() {
++			t.Skipf("%s is owned by uid %d, neither this user nor root: AGENT_DECK_HOME refuses every home below it", q, st.Uid)
++		}
++		if q == filepath.Dir(q) {
++			return
++		}
++	}
++}
+diff --git a/cmd/agent-deck/migrate_paths_cmd_test.go b/cmd/agent-deck/migrate_paths_cmd_test.go
+index f796ab87..e0d08cbb 100644
+--- a/cmd/agent-deck/migrate_paths_cmd_test.go
++++ b/cmd/agent-deck/migrate_paths_cmd_test.go
+@@ -100,6 +100,7 @@ func TestMigratePathsCommand_HelpExitsSuccess(t *testing.T) {
+ // Under AGENT_DECK_HOME the legacy and XDG roots are one directory, so there
+ // is nothing to copy and no XDG root to pin.
+ func TestMigratePathsCommand_AgentDeckHomeHasNothingToMigrate(t *testing.T) {
++	skipIfTempDirHasForeignOwner(t)
+ 	setupMigratePathsCommandHome(t)
+ 	deck := filepath.Join(t.TempDir(), "deck")
+ 	t.Setenv("AGENT_DECK_HOME", deck)
+diff --git a/cmd/agent-deck/uninstall_home_test.go b/cmd/agent-deck/uninstall_home_test.go
+index 3465991e..e945cfe9 100644
+--- a/cmd/agent-deck/uninstall_home_test.go
++++ b/cmd/agent-deck/uninstall_home_test.go
+@@ -13,6 +13,7 @@ import (
+ // home, the artifact paths and the unrelated paths.
+ func setupUninstallHomeOverride(t *testing.T) (deckHome string, artifacts, unrelated []string) {
+ 	t.Helper()
++	skipIfTempDirHasForeignOwner(t)
+ 	setupTask6XDGEnv(t)
+ 
+ 	deckHome = filepath.Join(t.TempDir(), "deck-home")
+diff --git a/cmd/agent-deck/voice_home_cache_home_test.go b/cmd/agent-deck/voice_home_cache_home_test.go
+index 5e3a5cd1..e79db06a 100644
+--- a/cmd/agent-deck/voice_home_cache_home_test.go
++++ b/cmd/agent-deck/voice_home_cache_home_test.go
+@@ -14,6 +14,7 @@ import (
+ // settings never read each other's cached home session. Without it the
+ // path is the user cache dir as before.
+ func TestVoiceHomeCachePath_FollowsAgentDeckHome(t *testing.T) {
++	skipIfTempDirHasForeignOwner(t)
+ 	t.Setenv("XDG_CACHE_HOME", t.TempDir())
+ 	unsetHome(t)
+ 	userCache, err := os.UserCacheDir()
+-- 
+2.56.1
+

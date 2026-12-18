@@ -1,0 +1,156 @@
+diff --git a/crates/pixel-kitty/src/lib.rs b/crates/pixel-kitty/src/lib.rs
+index f81e5e5..e3ab8f5 100644
+--- a/crates/pixel-kitty/src/lib.rs
++++ b/crates/pixel-kitty/src/lib.rs
+@@ -277,6 +277,10 @@ impl Kitty {
+         self.payloads.remove_all();
+         let delete = crate::kitty::kitty_delete(self.image_id, self.wrapper);
+         let _ = self.io.out().write_all(&delete);
++        if self.wrapper.relayed() {
++            // the other buffer of the relayed full presenter
++            let _ = self.io.out().write_all(&crate::kitty::kitty_delete(self.image_id ^ 1, self.wrapper));
++        }
+         let _ = self.io.out().flush();
+     }
+ 
+@@ -810,7 +814,17 @@ fn frame_image_id(relayed: bool) -> u32 {
+     if !relayed {
+         return 1;
+     }
+-    crate::kitty::placeholder_image_id(std::process::id())
++    relayed_image_id(std::process::id())
++}
++
++/// The first of a relayed browser's two frame buffers; the second is `id ^ 1`.
++/// Seeding with an even number keeps each pair to itself: the seed `2 * pid`
++/// gives an id with the low bit clear, and its partner is the id of seed
++/// `2 * pid + 1`, which no other pid starts from. Seeding with the pid itself
++/// made the partner of one browser the first buffer of the browser whose pid
++/// is one more or less, and the two panes then overwrote each other's frames.
++fn relayed_image_id(pid: u32) -> u32 {
++    crate::kitty::placeholder_image_id(pid.wrapping_mul(2))
+ }
+ 
+ 
+@@ -957,6 +971,24 @@ fn nearest_shape_ghostty_macos_draws(shape: &str) -> &str {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn relayed_browsers_with_neighbouring_pids_share_no_frame_buffer() {
++        let buffers = |pid: u32| {
++            let id = relayed_image_id(pid);
++            [id, id ^ 1]
++        };
++        let mut seen = std::collections::HashMap::new();
++        for pid in 0..30_720 {
++            for id in buffers(pid) {
++                assert_eq!((id >> 8) & 0xffff, 0, "pid {pid}: {id} needs more than 256 colors");
++                assert!(id & 0xff >= 16, "pid {pid}: {id} uses an ANSI color");
++                if let Some(other) = seen.insert(id, pid) {
++                    panic!("pids {other} and {pid} both draw to image {id}");
++                }
++            }
++        }
++    }
++
+     #[test]
+     fn probe_replies_span_only_the_reply() {
+         for reply in [
+diff --git a/crates/pixel-kitty/src/present/full.rs b/crates/pixel-kitty/src/present/full.rs
+index bf7f12b..0121aa9 100644
+--- a/crates/pixel-kitty/src/present/full.rs
++++ b/crates/pixel-kitty/src/present/full.rs
+@@ -31,8 +31,19 @@ impl Kitty {
+                 web.forget_images(&mut self.patches.ids);
+             }
+         }
++        // Through tmux the frame lands on a virtual placement shown by
++        // placeholder cells. Re-sending the image under the same id makes the
++        // terminal drop the shown image before the new one is in, so the pane
++        // blinks. Double-buffer instead: send the frame to the other of two
++        // ids, repoint the placeholder cells at it, then delete the old one.
++        let mut retired = None;
+         let placement = if self.wrapper.relayed() {
+             let (cols, rows) = self.grid_for(canvas);
++            if self.placeholders.is_some() {
++                retired = Some(self.image_id);
++                self.image_id ^= 1;
++                self.placeholders = None;
++            }
+             Placement::Cells { cols, rows }
+         } else {
+             if self.identity.deletes_before_replace() {
+@@ -54,6 +65,9 @@ impl Kitty {
+             out.extend_from_slice(&crate::kitty::placeholder_grid(self.image_id, cols, rows));
+             self.placeholders = Some((cols, rows));
+         }
++        if let Some(old) = retired {
++            out.extend_from_slice(&crate::kitty::kitty_delete(old, self.wrapper));
++        }
+         if self.highlight_transmits {
+             self.flash(out, Rect::sized(canvas.width, canvas.height), true);
+         }
+@@ -61,3 +75,62 @@ impl Kitty {
+         Ok(out.len() - start)
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::io;
++
++    use crate::Kitty;
++    use crate::wrapper::Wrapper;
++    use pixel_raster::Canvas;
++
++    fn at(out: &str, needle: &str) -> usize {
++        out.find(needle)
++            .unwrap_or_else(|| panic!("{needle:?} not sent"))
++    }
++
++    #[test]
++    fn relayed_frames_alternate_images_and_drop_the_shown_one_last() {
++        let mut kitty = Kitty::blank(
++            crate::Output::new(Box::new(io::sink()), None),
++            Wrapper::Tmux,
++            None,
++        );
++        let first = crate::kitty::placeholder_image_id(4242);
++        kitty.image_id = first;
++        let second = first ^ 1;
++        let canvas = Canvas::new(64, 64);
++        let (cols, rows) = kitty.grid_for(&canvas);
++        let draw = |kitty: &mut Kitty| {
++            let mut out = Vec::new();
++            kitty
++                .draw_full(&canvas, &canvas.pixels, &[], &mut out)
++                .unwrap();
++            String::from_utf8(out).unwrap()
++        };
++
++        let out = draw(&mut kitty);
++        at(&out, &format!("t=d,i={first},"));
++        assert!(!out.contains("a=d"), "nothing to drop on the first frame");
++
++        let out = draw(&mut kitty);
++        let sent = at(&out, &format!("t=d,i={second},"));
++        let grid = at(
++            &out,
++            &String::from_utf8(crate::kitty::placeholder_grid(second, cols, rows)).unwrap(),
++        );
++        let dropped = at(&out, &format!("a=d,d=I,i={first},"));
++        assert!(
++            !out.contains(&format!("t=d,i={first},")),
++            "the shown image is not replaced in place"
++        );
++        assert!(
++            sent < grid && grid < dropped,
++            "send the new image, repoint the cells, then drop the old one"
++        );
++
++        let out = draw(&mut kitty);
++        at(&out, &format!("t=d,i={first},"));
++        at(&out, &format!("a=d,d=I,i={second},"));
++    }
++}

@@ -17,8 +17,8 @@ the agent-stacks repo, `docs/reference/audit-command.md`. The
 `{ "version": … }`, what `agent-stacks --version` printed for the CLI
 that audited.
 
-A component is a skill, or, with a CLI that carries
-agent-stacks-cli #212, anything else the plugin carries: an entry of
+A component is a skill, or, with agent-stacks 0.10.0 or later,
+anything else the plugin carries: an entry of
 `com.anthropic.claude-code/` (hooks, agents, commands, workflows)
 or of `com.openai/` (what a Codex manifest names),
 `scripts/`, upstream's own files in `bin/`. With such a CLI the score
@@ -53,7 +53,7 @@ under it. A package with no `audit.json` has not been audited yet.
 | Trigger | Packages audited |
 | ------- | ---------------- |
 | Push to main changing `pkgs/agent-plugin-*/default.json` | The packages whose `default.json` changed |
-| Push to main changing `pkgs/skillspector/`, the `skillspector-src` input, `pkgs/agent-stacks/default.json` or `scripts/audit-baseline.yaml` | Every package |
+| Push to main changing `pkgs/skillspector/` (its `source.json` pins SkillSpector), `pkgs/agent-stacks/default.json` or `scripts/audit-baseline.yaml` | Every package |
 | Nightly | Every package |
 | Manual dispatch | The named package, or every package |
 
@@ -100,18 +100,19 @@ Each component's scan is stopped after 20 minutes, which large
 skills need on a CI runner (the CLI's own default is 5).
 `AUDIT_SCAN_TIMEOUT` changes that, as a duration such as `30m`.
 It is passed as `--scan-timeout` only when the pinned CLI lists that
-flag in `audit --help` (agent-stacks-cli #192); an older pin keeps
+flag in `audit --help` (agent-stacks 0.10.0); an older pin keeps
 its fixed 5 minutes.
 
 The scores leave out what `scripts/audit-baseline.yaml` lists
 (below). `AUDIT_BASELINE` names another file, or none when empty. It
 is passed as `--baseline` only when the pinned CLI lists that flag
-in `audit --help` (agent-stacks-cli #212); an older pin scores every
+in `audit --help` (agent-stacks 0.10.0); an older pin scores every
 finding. A baseline named but missing stops the script, exit 2.
 
 It prints `agent-plugin-humanizer: new|changed|unchanged (<score>)`.
-The pinned CLI has to carry agent-stacks-cli #186. With an older
-one the script finds no readable result, exits 2 and writes nothing.
+The pinned CLI has to be agent-stacks 0.10.0 or later. With an
+older one the script finds no readable result, exits 2 and writes
+nothing.
 
 ## The baseline
 

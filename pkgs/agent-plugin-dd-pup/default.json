@@ -1,0 +1,61 @@
+{
+  "name": "dd-pup",
+  "version": "0.1.0",
+  "src": {
+    "owner": "DataDog",
+    "repo": "pup",
+    "rev": "fbc11ca67d2fb269748a8083441167bfc75f3360",
+    "hash": "sha256-wniVsrAS2Gtqcb0m/4EYsgB8i6t5Lm6HBpDI616X81Q="
+  },
+  "sourceUrl": "https://github.com/DataDog/pup",
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+    "description": "pi extension exposing the Datadog pup CLI as LLM tools",
+    "name": "dd-pup",
+    "version": "0.1.0"
+  },
+  "skills": {},
+  "requiredRuntimes": [],
+  "defaultDependencies": [
+    "bash",
+    "python3",
+    "nodejs"
+  ],
+  "pi": {
+    "root": "skills/extensions/dd-pup-pi",
+    "packageJson": {
+      "description": "pi extension exposing the Datadog pup CLI as LLM tools",
+      "name": "dd-pup",
+      "peerDependencies": {
+        "@earendil-works/pi-coding-agent": "*",
+        "typebox": "*"
+      },
+      "pi": {
+        "extensions": [
+          "./index.ts"
+        ]
+      },
+      "private": true,
+      "version": "0.1.0"
+    },
+    "extensions": [
+      "index.ts"
+    ]
+  },
+  "meta": {
+    "description": "pi extension exposing the Datadog pup CLI as LLM tools",
+    "homepage": "https://github.com/DataDog/pup"
+  },
+  "import": {
+    "input": "DataDog/pup",
+    "flags": [
+      "--pkgs-dir=pkgs"
+    ],
+    "warnings": [
+      {
+        "path": "skills/extensions/dd-pup-pi/index.ts",
+        "message": "extension index.ts runs inside pi with your rights"
+      }
+    ]
+  }
+}

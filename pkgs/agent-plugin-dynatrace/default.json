@@ -1,11 +1,11 @@
 {
   "name": "dynatrace",
-  "version": "11.0.0",
+  "version": "13.0.0",
   "src": {
     "owner": "Dynatrace",
     "repo": "dynatrace-for-ai",
-    "rev": "7b281cfd442f43f9225cc8a58bdfacc561873d0a",
-    "hash": "sha256-khLy1NZDz5G9VZlxKe7feW21aBCW2R/1UBAqs2gyyXw="
+    "rev": "9d989322e1a9e9d84535322335b9a751ca3bfdee",
+    "hash": "sha256-2FV5nLpj/uPdRUuDEt4W8odE727jJ+35gcCgiotRiJ4="
   },
   "sourceUrl": "https://github.com/Dynatrace/dynatrace-for-ai",
   "manifest": {
@@ -18,13 +18,15 @@
     "license": "Apache-2.0",
     "name": "dynatrace",
     "repository": "https://github.com/Dynatrace/dynatrace-for-ai",
-    "version": "11.0.0"
+    "version": "13.0.0"
   },
   "skills": {
     "dt-alerting": "skills/dt-alerting",
     "dt-app-dashboards": "skills/dt-app-dashboards",
     "dt-app-notebooks": "skills/dt-app-notebooks",
     "dt-dql-essentials": "skills/dt-dql-essentials",
+    "dt-extension-development": "skills/dt-extension-development",
+    "dt-extension-plan": "skills/dt-extension-plan",
     "dt-js-runtime": "skills/dt-js-runtime",
     "dt-migration": "skills/dt-migration",
     "dt-obs-analytics": "skills/dt-obs-analytics",
@@ -61,9 +63,7 @@
     "dt-upgrade": "skills/dt-upgrade"
   },
   "requiredRuntimes": [
-    "bash",
-    "python3",
-    "ruby"
+    "python3"
   ],
   "defaultDependencies": [
     "bash",
@@ -74,7 +74,7 @@
     "dynatrace": {
       "headers": {
         "Authorization": "Bearer ${DT_PLATFORM_TOKEN}",
-        "Dt-External-Source": "dynatrace-for-ai/11.0.0"
+        "Dt-External-Source": "dynatrace-for-ai/13.0.0"
       },
       "type": "streamable-http",
       "url": "${DT_ENVIRONMENT}/platform-reserved/mcp-gateway/v0.1/servers/dynatrace-mcp/mcp"
@@ -95,6 +95,10 @@
         "message": "url or headers carry ${DT_ENVIRONMENT}, ${DT_PLATFORM_TOKEN}; a conforming client does not expand them and sends the text as written"
       },
       {
+        "path": "skills/dt-setup-android/SKILL.md",
+        "message": "unknown frontmatter fields: argument-hint"
+      },
+      {
         "path": "skills/dt-setup-ios/SKILL.md",
         "message": "unknown frontmatter fields: argument-hint"
       },
@@ -109,6 +113,26 @@
       {
         "path": "skills/dt-upgrade/references/edge-data-platform/classic-cloud-integrations/per-key-mappings.json",
         "message": "larger than 1MiB, so it was not read; a ${PLUGIN_ROOT} reference inside it ships nothing, and a script only it runs is not reported"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/check.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/templates/python/${module_name}/__init__.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/templates/python/${module_name}/__main__.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/templates/python/setup.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
+      },
+      {
+        "path": "skills/dt-extension-development/scripts/validate.py",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       },
       {
         "path": "skills/dt-upgrade/references/application-observability/calculated-service-metrics/scanner/src/calculated_service_metric_scanner/__init__.py",
