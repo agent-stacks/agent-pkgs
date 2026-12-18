@@ -82,12 +82,12 @@ the project's environment sets still reach launch.
 
 To get the project's sandbox back, name the file in
 `AGENT_STACKS_STACK_FILE` by its absolute path. The launcher sets the
-variable only when it is unset or empty, so it keeps yours. So does a
-value set before the launcher runs, by an environment's `[vars]` or
-your shell, and that value reaches every built stack you run there.
-The file must be there, or launch stops. For any harness but a desktop
-app, this is the only way to have launch start a built stack in a
-sandbox, since the launcher hands every argument to the agent. Inside
+variable only when it is unset or empty, so it keeps yours. It keeps
+a value set before it runs, by an environment's `[vars]` or your
+shell, in the same way, and that value reaches every built stack you
+run there. The file must be there, or launch stops. For any harness
+but a desktop app, this is the only way to have launch start a built
+stack in a sandbox, since the launcher hands every argument to the agent. Inside
 the project's own activated environment (not under
 `flox activate -r`, where `FLOX_ENV_PROJECT` is only the folder you
 started in), this names its file:
