@@ -10,7 +10,7 @@ single package that runs the same on every machine.
 This guide builds the following agent stack from scratch:
 
 - Claude Code as the harness
-- The `caveman` plugin and its 20 skills
+- The `caveman` plugin and its 22 skills
 
 By the end, you'll have a launcher that starts Claude Code with those
 skills wired in. To share this stack with someone else on your team,
@@ -93,7 +93,7 @@ result/
 ├── bin/caveman-stack                   # the launcher
 └── share/agent-plugins/caveman/        # the plugin, spec layout
     ├── plugin.json
-    ├── skills/                         # 20 skills: caveman, cavecrew, …
+    ├── skills/                         # 22 skills: caveman, cavecrew, …
     └── bin/                            # python3
 ```
 
@@ -116,7 +116,7 @@ and you don't need `agent-stacks` on your PATH. The binary in
 `result/bin` is the launcher.
 
 Type `/caveman:` at the prompt to see the skills from your stack.
-There should be 20 skills in the plugin, including `/caveman:caveman`.
+There should be 22 skills in the plugin, including `/caveman:caveman`.
 
 Alternatively, you can pass arguments to the launcher from the command
 line directly:
@@ -459,29 +459,46 @@ execs the agent pointed at it. Each adapter does that differently:
 To see what a stack holds without launching anything, run the
 `agent-stacks` from this repo against the stack's `share`. The stack
 carries its own copy for the launcher but does not put it on your PATH,
-so reach for it through `nix run`. Set `AGENT_STACKS_STACK_FILE=none`,
-as the launcher does, to keep a project's `stack.json` out of the
-report:
+so reach for it through `nix run`. Set `AGENT_STACKS_STACK_FILE` as
+the launcher does, so the report leaves out a project's `stack.json`
+just as the launch does:
 
 ```sh
-AGENT_STACKS_STACK_FILE=none \
+AGENT_STACKS_STACK_FILE="${AGENT_STACKS_STACK_FILE:-none}" \
   nix run github:agent-stacks/agent-pkgs#agent-stacks -- \
   --dir ./result/share doctor
 ```
 
 ```text
-agent-stacks 0.9.0 · flox extension not registered
+agent-stacks 0.10.0 · flox extension not registered
 
-Plugins   1 installed, 20 skills
+Plugins   1 installed, 22 skills
           /home/you/project/result/share/agent-plugins
-Config    .agent-stacks (active)
+Config    .agent-stacks (outside a launched agent)
+
+Stack     none (AGENT_STACKS_STACK_FILE is none)
+          agent            —
+          sandbox          —
+          sandbox-options  —
+          model-url        —
+          model-api        —
+          default-model    —
+          dir              /home/you/project/result/share (--dir)
 
 Agents
   agent-deck  —         not installed; install agent-stacks/agent-deck
   claude      —         not installed; install agent-stacks/claude-code
+    skills                yes       whole plugins, --plugin-dir and CLAUDE_CODE_PLUGIN_DIRS
+                          from: caveman
+    …
   codex       —         not installed; install agent-stacks/codex
+    …
   opencode    —         not installed; install agent-stacks/opencode
+    …
+  opencode2   —         not installed; install agent-stacks/opencode2
+    …
   pi          —         not installed; install agent-stacks/pi
+    …
   no agent installed; nothing can use these plugins
 
 Audit     skillspector not installed
