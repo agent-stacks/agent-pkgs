@@ -444,10 +444,12 @@ The built `claude-qwen3-8b` takes no `--sandbox`: it hands every
 argument to Claude Code. It also skips the `stack.json` of the project
 you run it in, a sandbox that file names included. To run it in a
 sandbox, name in `AGENT_STACKS_STACK_FILE` a `stack.json` that sets
-only the sandbox, such as `{"$schema": "…", "launch": {"sandbox":
-"nono"}}`. A file that also sets a `model-url` sends Claude Code there
-instead of to the carried Qwen3 8B, and stops the launch when that URL
-does not serve it. The variable stays set for the whole session
+only the sandbox and its `sandbox-options`, as the reference's example
+does. A file that also sets a `model-url` or a `default-model` sends
+Claude Code to that model instead of the carried Qwen3 8B, or stops
+the launch when it is not served. The variable stays set for the whole
+session, so a launch inside it, in another project, reads this file
+instead of its own and says nothing about the one it skips
 ([mkAgentStack reference](../reference/mk-agent-stack.md#a-projects-stackjson)).
 
 ## Where oMLX keeps its files
