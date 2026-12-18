@@ -71,6 +71,12 @@
       # x86_64-darwin is absent: Intel Macs are not a target.
       systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
 
+      # Whether lib/build-agent-plugin.nix builds pi packages: the
+      # builder that does takes piForCheck, and reads a call's `pi`
+      # key. A builder written by an older import has neither.
+      builderTakesPi =
+        (builtins.functionArgs (import ./lib/build-agent-plugin.nix)) ? piForCheck;
+
       # The predicate is scoped to the one pname rather than the whole
       # instance, so anything drifting into another package still fails
       # loudly. It governs only packages built through this flake; a
@@ -210,13 +216,30 @@
         #
         # lib/build-agent-plugin.nix and pkgs/agent-stacks are written by
         # `agent-stacks import`, which pins the binary that ran it; edit
-        # them in agent-stacks-cli (its ADR 0082). The builder takes the
-        # package and builds with its bare binary, passthru.unwrapped:
-        # a plugin build assembles and checks, never audits, so it must
-        # not depend on SkillSpector.
-        buildAgentPlugin = pkgs.callPackage ./lib/build-agent-plugin.nix {
-          agent-stacks = (mkPackages pkgs).agent-stacks;
-        };
+        # them in agent-stacks-cli (agent-stacks ADR 0012, "Import writes
+        # what builds its packages, and records where"). The builder
+        # takes the package and builds with its bare binary,
+        # passthru.unwrapped: a plugin build assembles and checks, never
+        # audits, so it must not depend on SkillSpector.
+        #
+        # A builder that builds pi packages (agent-stacks ADR 0082, "A
+        # plugin carries a pi package in dev.pi/") takes
+        # this set's patched pi as piForCheck: a plugin's pi package
+        # then fails to build unless `pi resources --json` lists every
+        # extension import recorded. A builder written by an older
+        # import has no such formal, and callPackage refuses an
+        # argument the function does not take, so it is passed only
+        # when the builder declares it. The reference is lazy: only a
+        # plugin with a `pi` block builds pi.
+        buildAgentPlugin =
+          let
+            builder = ./lib/build-agent-plugin.nix;
+          in
+          pkgs.callPackage builder ({
+            agent-stacks = (mkPackages pkgs).agent-stacks;
+          } // nixpkgs.lib.optionalAttrs builderTakesPi {
+            piForCheck = (llmAgentsPkgsFor pkgs.stdenv.hostPlatform.system).llm-agents.pi;
+          });
         # lib/build-agent-model.nix is written by import beside it, and
         # takes the same package: its bare binary writes each model's
         # model.json and checks it (agent-stacks ADR 0051, "A model
@@ -352,7 +375,9 @@
                 skills.one = "skills/one";
                 requiredRuntimes = [ "nodejs" "python3" "ruby" ];
                 # What import records; a hand-written call gets no
-                # defaults unless it names them (agent-stacks ADR 0082).
+                # defaults unless it names them (agent-stacks ADR 0012,
+                # "Import writes what builds its packages, and records
+                # where").
                 defaultDependencies = [ "bash" "python3" "nodejs" ];
               } // args);
               pinned = mk { dependencies = [ "python312" ]; };
@@ -714,7 +739,9 @@
               # always writes the key.
               requiredRuntimes = [ ];
               # Written into every generated source.json too: the
-              # builder holds no list of its own (agent-stacks ADR 0082).
+              # builder holds no list of its own (agent-stacks ADR 0012,
+              # "Import writes what builds its packages, and records
+              # where").
               defaultDependencies = [ "bash" "python3" "nodejs" ];
               meta = {
                 description = "Ultra-compressed communication mode";
@@ -1160,11 +1187,14 @@
                 inherit pkgs;
                 agent-stacks = null;
               });
+              # `pi` joins with the builder that builds pi packages, the
+              # one taking piForCheck: an import older than it neither
+              # writes the key nor the builder that reads it.
               written = [
                 "name" "version" "src" "sourceUrl" "manifest" "skills" "requiredRuntimes"
                 "dependencies" "defaultDependencies" "pluginRootPaths" "ignoredPaths" "mcpServers"
                 "hooks" "meta" "import"
-              ];
+              ] ++ nixpkgs.lib.optional builderTakesPi "pi";
               missing = builtins.filter (k: !(formals ? ${k})) written;
             in
             if missing != [ ] then

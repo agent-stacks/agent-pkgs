@@ -9,7 +9,14 @@ every argument.
 `lib/build-agent-plugin.nix` is written by `agent-stacks import`,
 whole, from `crates/agent-stacks/src/importer/nixlib/` in
 agent-stacks-cli; change it there. The file takes the binary package
-as `agent-stacks`, which `flake.nix` passes from this set.
+as `agent-stacks`, which `flake.nix` passes from this set. A builder
+that builds pi packages also takes `piForCheck`, a pi with
+`pi resources --json`: `flake.nix` passes this set's patched `pi`
+([pi.md](pi.md)) only when the builder declares the formal, and the
+pi package's install check then fails unless pi lists every entry of
+the call's `pi.extensions`, or when pi reports an extension of the
+package failing to load. Without it the check is skipped (see the
+[import contract](import-contract.md#generated-files)).
 
 ## Arguments
 
@@ -17,7 +24,7 @@ as `agent-stacks`, which `flake.nix` passes from this set.
 | -------------------- | ------- | ------------ |
 | `name` | required | Plugin name; also the package name and the output directory name. `check-plugin` requires it to match the manifest's `name`. |
 | `version` | `"0"` | Derivation version. |
-| `src` | required | Source tree (fetcher output or local path), or a `fetchFromGitHub` argument set — an attrset carrying `owner` and `repo` — which the builder fetches itself. A generated `default.json` always writes the pin form, since JSON cannot hold a derivation. |
+| `src` | required | Source tree (fetcher output or local path), or a `fetchFromGitHub` argument set — an attrset carrying `owner` and `repo` — which the builder fetches itself; or an npm pin, `{ npm; version; url; hash; }`, which it fetches with `fetchurl` by the registry's `hash` and unpacks so npm's `package/` directory is the root (agent-stacks ADR 0083, *Import takes pi packages from npm*). A generated `default.json` always writes a pin form, since JSON cannot hold a derivation. |
 | `sourceUrl` | `null` | Upstream URL recorded in `passthru.agentPlugin`. |
 | `import` | `null` | The import that produced this package, when it was generated: `{ input, flags, warnings }`. Nothing in the build reads it; it exists so a generated `default.json` can be passed whole, and it reaches `passthru` so a reader can see what produced the package. |
 | `manifest` | `null` | Attrset serialized to `plugin.json`, replacing a passed-through tree's own. Without it an assembled package takes a root `plugin.json` only when it declares an `agent-plugins.org` `$schema`, else fails (ADR 0009). |
@@ -25,6 +32,7 @@ as `agent-stacks`, which `flake.nix` passes from this set.
 | `pluginRootPaths` | `null` | Plugin-root entries to ship beside `skills/`, destination → path in src: what the skills and MCP servers reference, a Claude plugin's `agents/`, `commands/` and `hooks/` (whose `hooks.json` then comes from `hooks`), and, under `com.openai/`, what the Codex block names: the files a Codex manifest names and, for a plugin written only for Codex, its `hooks/` when `hooks/hooks.json` is a file and its `commands/` when a directory, each only where its manifest names none of its own, since Codex then reads them by default (agent-stacks ADR 0043, *Import records a Codex manifest beside a Claude one*, and agent-stacks ADR 0046, *Import finds plugins written only for Codex*). Copied before the runtime pass, pruned like a skill. See the [import contract](import-contract.md). |
 | `ignoredPaths` | `null` | Skill name → paths `--path-ignore` kept out of it, which `assemble-plugin` leaves out. The build fails if one is still in the tree, which means an older agent-stacks (agent-stacks ADR 0067). See the [import contract](import-contract.md). |
 | `hooks` | `null` | Claude Code's hooks, an event map, written under a `hooks` key as `com.anthropic.claude-code/hooks/hooks.json`, or as `hooks/hooks.json` when `pluginRootPaths` ships `hooks/` at the root. From the agent-stacks release carrying agent-stacks ADR 0046, the empty object `{}` writes that root file as `{"hooks": {}}` alone, with no events or modules of the copied file; a binary pinned before it keeps the copied file's `modules` and `description`. An agent-stacks older than the key ignores it and the build fails. Not the `hooks` a generated `default.nix` binds for `overrideAttrs` (agent-stacks ADR 0051). |
+| `pi` | `null` | The plugin's pi package, as import recorded it: `{ root; packageJson; lock; extensions; bundle; writesPiSettings; }` (agent-stacks ADR 0082, *A plugin carries a pi package in dev.pi/*). The builder hands it to `lib/build-pi-package.nix` with the fetched `src` and copies the result into the plugin's `dev.pi/`; with `writesPiSettings` it writes `dev.pi/agent-stacks.json`. The keys are in the [import contract](import-contract.md#generated-files). |
 | `mcpServers` | `null` | Attrset serialized to `mcp.json` at the `manifest`'s spec version (1.0.0 without one). Without it, a passed-through tree keeps its own `mcp.json`, rewritten to the manifest's version when `manifest` replaced its `plugin.json`; an assembled package takes a root `mcp.json` only when it declares an `agent-plugins.org` `$schema`, and reports one it skips. |
 | `agentStacks` | `null` | A package providing `bin/agent-stacks`, for this call only. Without it the builder runs the bare binary of the binary package it was called with (`pkgs/agent-stacks`'s `passthru.unwrapped` here), which assembles the plugin tree (`assemble-plugin`) and whose `check-plugin` validates the output (ADR 0013, [ADR 0026](../decisions/0026-the-builder-and-the-binary-come-from-import.md)). What it validates is documented in the agent-stacks repo, `docs/reference/check-plugin-command.md`. |
 | `strict` | `false` | Pass `--strict`, making warnings fail the build. Off by default: skills in the wild carry harness frontmatter fields the Agent Skills spec does not list, and those are warnings a correct plugin can have. |
@@ -87,6 +95,18 @@ the file under `assets/`. Design and trade-offs:
 [ADR 0006](../decisions/0006-runtime-substitution.md),
 [ADR 0013](../decisions/0013-assembly-lives-in-flox-agent.md) and
 [ADR 0023](../decisions/0023-the-plugin-declares-packages-and-the-build-finds-binaries-in-them.md).
+
+## Output
+
+The plugin is `$out/share/agent-plugins/<name>/`, laid out as the
+[import contract](import-contract.md#output-layout) shows. With a
+`pi` argument it holds `dev.pi/`, the pi package
+`agent-stacks launch pi` hands pi with `-e`: the call's
+`packageJson` as `package.json`, `node_modules/` when there is a
+lock, `agent-stacks.json` when `writesPiSettings` is set, and the
+package directory as `src` has it, with each `bundle` output built
+in place. It holds no `skills/`: the package's skills are in the
+plugin's own.
 
 ## Passthru
 
