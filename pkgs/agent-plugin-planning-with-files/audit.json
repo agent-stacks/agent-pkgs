@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "planning-with-files",
-      "dir": "/nix/store/hxxr9qvzsyl213f39pz0w10bj2mln4bh-agent-plugin-planning-with-files-3.33.0/share/agent-plugins/planning-with-files",
+      "dir": "/nix/store/07w3kmsz4ic22sk376isq716vf379jxj-agent-plugin-planning-with-files-3.34.0/share/agent-plugins/planning-with-files",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -144,7 +144,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 85.7,
+          "coverage": 86.7,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -171,9 +171,9 @@
             {
               "id": "TT5",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1430, user input) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1439, user input) → subprocess.run (code execution)",
               "file": "scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
             },
             {
               "id": "TM1",
@@ -194,7 +194,7 @@
               "severity": "HIGH",
               "message": "Hidden Instructions",
               "file": "scripts/check-complete.ps1",
-              "line": 85
+              "line": 90
             },
             {
               "id": "P2",
@@ -222,7 +222,7 @@
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "scripts/init-session.sh",
-              "line": 295
+              "line": 308
             },
             {
               "id": "E4",
@@ -439,56 +439,84 @@
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
               "file": "scripts/gate-stop.sh",
-              "line": 25
+              "line": 120
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1464, user input) → open (file write)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1483, user input) → open (file write)",
               "file": "scripts/inject-plan.py",
-              "line": 1469
+              "line": 1488
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "scripts/inject-plan.py",
+              "line": 1583
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'marker' from os.environ.get (line 1745, credential/environment) → open (file write)",
+              "message": "Tainted flow: 'marker' from os.environ.get (line 1813, credential/environment) → open (file write)",
               "file": "scripts/inject-plan.py",
-              "line": 1750
+              "line": 1818
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 192, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 193, credential/environment) → subprocess.run (code execution)",
               "file": "scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "OH3",
               "severity": "MEDIUM",
               "message": "Unbounded Output",
               "file": "scripts/inject-plan.sh",
-              "line": 732
+              "line": 746
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "MCP server referenced without pinned version: 'npx skills'.",
               "file": "scripts/sync-ide-folders.py",
-              "line": 194
+              "line": 201
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "scripts/verify-plan.py",
+              "line": 267
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "scripts/verify-plan.py",
+              "line": 376
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'root' from os.environ.get (line 354, credential/environment) → subprocess.run (code execution)",
+              "file": "scripts/verify-plan.py",
+              "line": 376
             }
           ],
           "suppressed": []
@@ -499,7 +527,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 88.2,
+          "coverage": 86.1,
           "exceptions": [
             {
               "reason": "reference_missing",
@@ -529,12 +557,12 @@
             {
               "reason": "reference_missing",
               "path": "skills/planning-with-files/SKILL.md",
-              "line": 68
+              "line": 81
             },
             {
               "reason": "reference_missing",
               "path": "skills/planning-with-files/SKILL.md",
-              "line": 70
+              "line": 83
             },
             {
               "reason": "static_parse_limit",
@@ -555,15 +583,20 @@
               "reason": "static_parse_limit",
               "path": "skills/planning-with-files/scripts/skill-hook.sh",
               "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/planning-with-files/verification.md",
+              "line": 0
             }
           ],
           "findings": [
             {
               "id": "TT5",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1430, user input) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1439, user input) → subprocess.run (code execution)",
               "file": "skills/planning-with-files/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
             },
             {
               "id": "TM1",
@@ -584,7 +617,7 @@
               "severity": "HIGH",
               "message": "Hidden Instructions",
               "file": "skills/planning-with-files/scripts/check-complete.ps1",
-              "line": 85
+              "line": 90
             },
             {
               "id": "P2",
@@ -608,24 +641,24 @@
               "line": 233
             },
             {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "Code capability 'env' detected in scripts/gate-stop.sh but not covered by declared permissions.",
+              "file": "skills/planning-with-files/scripts/gate-stop.sh",
+              "line": 1
+            },
+            {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "skills/planning-with-files/scripts/init-session.sh",
-              "line": 295
+              "line": 308
             },
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "Code capability 'env' detected in scripts/inject-plan.py but not covered by declared permissions.",
+              "message": "Code capability 'network' detected in scripts/inject-plan.py but not covered by declared permissions.",
               "file": "skills/planning-with-files/scripts/inject-plan.py",
-              "line": 1
-            },
-            {
-              "id": "LP1",
-              "severity": "HIGH",
-              "message": "Code capability 'network' detected in scripts/session-catchup.py but not covered by declared permissions.",
-              "file": "skills/planning-with-files/scripts/session-catchup.py",
               "line": 1
             },
             {
@@ -682,52 +715,89 @@
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
               "file": "skills/planning-with-files/scripts/gate-stop.sh",
-              "line": 25
+              "line": 120
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1464, user input) → open (file write)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1483, user input) → open (file write)",
               "file": "skills/planning-with-files/scripts/inject-plan.py",
-              "line": 1469
+              "line": 1488
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/planning-with-files/scripts/inject-plan.py",
+              "line": 1583
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'marker' from os.environ.get (line 1745, credential/environment) → open (file write)",
+              "message": "Tainted flow: 'marker' from os.environ.get (line 1813, credential/environment) → open (file write)",
               "file": "skills/planning-with-files/scripts/inject-plan.py",
-              "line": 1750
+              "line": 1818
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 192, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 193, credential/environment) → subprocess.run (code execution)",
               "file": "skills/planning-with-files/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "OH3",
               "severity": "MEDIUM",
               "message": "Unbounded Output",
               "file": "skills/planning-with-files/scripts/inject-plan.sh",
-              "line": 732
+              "line": 746
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/planning-with-files/scripts/verify-plan.py",
+              "line": 267
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/planning-with-files/scripts/verify-plan.py",
+              "line": 376
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'root' from os.environ.get (line 354, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/planning-with-files/scripts/verify-plan.py",
+              "line": 376
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/planning-with-files/SKILL.md",
+              "line": 111,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/planning-with-files-ar",
@@ -735,7 +805,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 81.5,
+          "coverage": 79.3,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -801,15 +871,20 @@
               "reason": "static_parse_limit",
               "path": "skills/planning-with-files-ar/scripts/skill-hook.sh",
               "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/planning-with-files-ar/verification.md",
+              "line": 0
             }
           ],
           "findings": [
             {
               "id": "TT5",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1430, user input) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1439, user input) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-ar/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
             },
             {
               "id": "TM1",
@@ -856,7 +931,14 @@
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "Code capability 'env' detected in scripts/inject-plan.py but not covered by declared permissions.",
+              "message": "Code capability 'env' detected in scripts/gate-stop.sh but not covered by declared permissions.",
+              "file": "skills/planning-with-files-ar/scripts/gate-stop.sh",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "Code capability 'network' detected in scripts/inject-plan.py but not covered by declared permissions.",
               "file": "skills/planning-with-files-ar/scripts/inject-plan.py",
               "line": 1
             },
@@ -872,49 +954,77 @@
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
               "file": "skills/planning-with-files-ar/scripts/gate-stop.sh",
-              "line": 25
+              "line": 120
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1464, user input) → open (file write)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1483, user input) → open (file write)",
               "file": "skills/planning-with-files-ar/scripts/inject-plan.py",
-              "line": 1469
+              "line": 1488
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-ar/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/planning-with-files-ar/scripts/inject-plan.py",
+              "line": 1583
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'marker' from os.environ.get (line 1745, credential/environment) → open (file write)",
+              "message": "Tainted flow: 'marker' from os.environ.get (line 1813, credential/environment) → open (file write)",
               "file": "skills/planning-with-files-ar/scripts/inject-plan.py",
-              "line": 1750
+              "line": 1818
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-ar/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 192, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 193, credential/environment) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-ar/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "OH3",
               "severity": "MEDIUM",
               "message": "Unbounded Output",
               "file": "skills/planning-with-files-ar/scripts/inject-plan.sh",
-              "line": 732
+              "line": 746
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/planning-with-files-ar/scripts/verify-plan.py",
+              "line": 267
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/planning-with-files-ar/scripts/verify-plan.py",
+              "line": 376
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'root' from os.environ.get (line 354, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/planning-with-files-ar/scripts/verify-plan.py",
+              "line": 376
             }
           ],
           "suppressed": []
@@ -925,7 +1035,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 81.5,
+          "coverage": 79.3,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -991,15 +1101,20 @@
               "reason": "static_parse_limit",
               "path": "skills/planning-with-files-de/scripts/skill-hook.sh",
               "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/planning-with-files-de/verification.md",
+              "line": 0
             }
           ],
           "findings": [
             {
               "id": "TT5",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1430, user input) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1439, user input) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-de/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
             },
             {
               "id": "TM1",
@@ -1046,7 +1161,14 @@
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "Code capability 'env' detected in scripts/inject-plan.py but not covered by declared permissions.",
+              "message": "Code capability 'env' detected in scripts/gate-stop.sh but not covered by declared permissions.",
+              "file": "skills/planning-with-files-de/scripts/gate-stop.sh",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "Code capability 'network' detected in scripts/inject-plan.py but not covered by declared permissions.",
               "file": "skills/planning-with-files-de/scripts/inject-plan.py",
               "line": 1
             },
@@ -1062,49 +1184,77 @@
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
               "file": "skills/planning-with-files-de/scripts/gate-stop.sh",
-              "line": 25
+              "line": 120
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1464, user input) → open (file write)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1483, user input) → open (file write)",
               "file": "skills/planning-with-files-de/scripts/inject-plan.py",
-              "line": 1469
+              "line": 1488
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-de/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/planning-with-files-de/scripts/inject-plan.py",
+              "line": 1583
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'marker' from os.environ.get (line 1745, credential/environment) → open (file write)",
+              "message": "Tainted flow: 'marker' from os.environ.get (line 1813, credential/environment) → open (file write)",
               "file": "skills/planning-with-files-de/scripts/inject-plan.py",
-              "line": 1750
+              "line": 1818
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-de/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 192, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 193, credential/environment) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-de/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "OH3",
               "severity": "MEDIUM",
               "message": "Unbounded Output",
               "file": "skills/planning-with-files-de/scripts/inject-plan.sh",
-              "line": 732
+              "line": 746
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/planning-with-files-de/scripts/verify-plan.py",
+              "line": 267
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/planning-with-files-de/scripts/verify-plan.py",
+              "line": 376
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'root' from os.environ.get (line 354, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/planning-with-files-de/scripts/verify-plan.py",
+              "line": 376
             }
           ],
           "suppressed": []
@@ -1115,7 +1265,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 81.5,
+          "coverage": 79.3,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -1181,15 +1331,20 @@
               "reason": "static_parse_limit",
               "path": "skills/planning-with-files-es/scripts/skill-hook.sh",
               "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/planning-with-files-es/verification.md",
+              "line": 0
             }
           ],
           "findings": [
             {
               "id": "TT5",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1430, user input) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1439, user input) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-es/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
             },
             {
               "id": "TM1",
@@ -1236,7 +1391,14 @@
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "Code capability 'env' detected in scripts/inject-plan.py but not covered by declared permissions.",
+              "message": "Code capability 'env' detected in scripts/gate-stop.sh but not covered by declared permissions.",
+              "file": "skills/planning-with-files-es/scripts/gate-stop.sh",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "Code capability 'network' detected in scripts/inject-plan.py but not covered by declared permissions.",
               "file": "skills/planning-with-files-es/scripts/inject-plan.py",
               "line": 1
             },
@@ -1252,49 +1414,77 @@
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
               "file": "skills/planning-with-files-es/scripts/gate-stop.sh",
-              "line": 25
+              "line": 120
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1464, user input) → open (file write)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1483, user input) → open (file write)",
               "file": "skills/planning-with-files-es/scripts/inject-plan.py",
-              "line": 1469
+              "line": 1488
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-es/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/planning-with-files-es/scripts/inject-plan.py",
+              "line": 1583
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'marker' from os.environ.get (line 1745, credential/environment) → open (file write)",
+              "message": "Tainted flow: 'marker' from os.environ.get (line 1813, credential/environment) → open (file write)",
               "file": "skills/planning-with-files-es/scripts/inject-plan.py",
-              "line": 1750
+              "line": 1818
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-es/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 192, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 193, credential/environment) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-es/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "OH3",
               "severity": "MEDIUM",
               "message": "Unbounded Output",
               "file": "skills/planning-with-files-es/scripts/inject-plan.sh",
-              "line": 732
+              "line": 746
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/planning-with-files-es/scripts/verify-plan.py",
+              "line": 267
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/planning-with-files-es/scripts/verify-plan.py",
+              "line": 376
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'root' from os.environ.get (line 354, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/planning-with-files-es/scripts/verify-plan.py",
+              "line": 376
             }
           ],
           "suppressed": []
@@ -1305,7 +1495,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 81.5,
+          "coverage": 79.3,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -1371,15 +1561,20 @@
               "reason": "static_parse_limit",
               "path": "skills/planning-with-files-zh/scripts/skill-hook.sh",
               "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/planning-with-files-zh/verification.md",
+              "line": 0
             }
           ],
           "findings": [
             {
               "id": "TT5",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1430, user input) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1439, user input) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-zh/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
             },
             {
               "id": "TM1",
@@ -1426,7 +1621,14 @@
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "Code capability 'env' detected in scripts/inject-plan.py but not covered by declared permissions.",
+              "message": "Code capability 'env' detected in scripts/gate-stop.sh but not covered by declared permissions.",
+              "file": "skills/planning-with-files-zh/scripts/gate-stop.sh",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "Code capability 'network' detected in scripts/inject-plan.py but not covered by declared permissions.",
               "file": "skills/planning-with-files-zh/scripts/inject-plan.py",
               "line": 1
             },
@@ -1442,49 +1644,77 @@
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
               "file": "skills/planning-with-files-zh/scripts/gate-stop.sh",
-              "line": 25
+              "line": 120
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1464, user input) → open (file write)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1483, user input) → open (file write)",
               "file": "skills/planning-with-files-zh/scripts/inject-plan.py",
-              "line": 1469
+              "line": 1488
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-zh/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/planning-with-files-zh/scripts/inject-plan.py",
+              "line": 1583
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'marker' from os.environ.get (line 1745, credential/environment) → open (file write)",
+              "message": "Tainted flow: 'marker' from os.environ.get (line 1813, credential/environment) → open (file write)",
               "file": "skills/planning-with-files-zh/scripts/inject-plan.py",
-              "line": 1750
+              "line": 1818
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-zh/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 192, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 193, credential/environment) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-zh/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "OH3",
               "severity": "MEDIUM",
               "message": "Unbounded Output",
               "file": "skills/planning-with-files-zh/scripts/inject-plan.sh",
-              "line": 732
+              "line": 746
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/planning-with-files-zh/scripts/verify-plan.py",
+              "line": 267
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/planning-with-files-zh/scripts/verify-plan.py",
+              "line": 376
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'root' from os.environ.get (line 354, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/planning-with-files-zh/scripts/verify-plan.py",
+              "line": 376
             }
           ],
           "suppressed": []
@@ -1495,7 +1725,7 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 81.5,
+          "coverage": 79.3,
           "exceptions": [
             {
               "reason": "static_parse_limit",
@@ -1561,15 +1791,20 @@
               "reason": "static_parse_limit",
               "path": "skills/planning-with-files-zht/scripts/skill-hook.sh",
               "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/planning-with-files-zht/verification.md",
+              "line": 0
             }
           ],
           "findings": [
             {
               "id": "TT5",
               "severity": "CRITICAL",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1430, user input) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1439, user input) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-zht/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
             },
             {
               "id": "TM1",
@@ -1616,7 +1851,14 @@
             {
               "id": "LP1",
               "severity": "HIGH",
-              "message": "Code capability 'env' detected in scripts/inject-plan.py but not covered by declared permissions.",
+              "message": "Code capability 'env' detected in scripts/gate-stop.sh but not covered by declared permissions.",
+              "file": "skills/planning-with-files-zht/scripts/gate-stop.sh",
+              "line": 1
+            },
+            {
+              "id": "LP1",
+              "severity": "HIGH",
+              "message": "Code capability 'network' detected in scripts/inject-plan.py but not covered by declared permissions.",
               "file": "skills/planning-with-files-zht/scripts/inject-plan.py",
               "line": 1
             },
@@ -1632,49 +1874,77 @@
               "severity": "MEDIUM",
               "message": "Skill Enumeration",
               "file": "skills/planning-with-files-zht/scripts/gate-stop.sh",
-              "line": 25
+              "line": 120
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1464, user input) → open (file write)",
+              "message": "Tainted flow: 'ledger_dir' from sys.stdin.read (line 1483, user input) → open (file write)",
               "file": "skills/planning-with-files-zht/scripts/inject-plan.py",
-              "line": 1469
+              "line": 1488
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-zht/scripts/inject-plan.py",
-              "line": 1519
+              "line": 1538
+            },
+            {
+              "id": "AST3",
+              "severity": "MEDIUM",
+              "message": "Dynamic import via __import__()",
+              "file": "skills/planning-with-files-zht/scripts/inject-plan.py",
+              "line": 1583
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'marker' from os.environ.get (line 1745, credential/environment) → open (file write)",
+              "message": "Tainted flow: 'marker' from os.environ.get (line 1813, credential/environment) → open (file write)",
               "file": "skills/planning-with-files-zht/scripts/inject-plan.py",
-              "line": 1750
+              "line": 1818
             },
             {
               "id": "AST4",
               "severity": "MEDIUM",
               "message": "subprocess module call",
               "file": "skills/planning-with-files-zht/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "TT2",
               "severity": "MEDIUM",
-              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 192, credential/environment) → subprocess.run (code execution)",
+              "message": "Tainted flow: 'shell_pwd()' from os.environ.get (line 193, credential/environment) → subprocess.run (code execution)",
               "file": "skills/planning-with-files-zht/scripts/inject-plan.py",
-              "line": 1765
+              "line": 1833
             },
             {
               "id": "OH3",
               "severity": "MEDIUM",
               "message": "Unbounded Output",
               "file": "skills/planning-with-files-zht/scripts/inject-plan.sh",
-              "line": 732
+              "line": 746
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/planning-with-files-zht/scripts/verify-plan.py",
+              "line": 267
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/planning-with-files-zht/scripts/verify-plan.py",
+              "line": 376
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'root' from os.environ.get (line 354, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/planning-with-files-zht/scripts/verify-plan.py",
+              "line": 376
             }
           ],
           "suppressed": []
@@ -1721,7 +1991,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T09:54:41Z"
+      "checkedAt": "2026-12-18T22:23:28Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
