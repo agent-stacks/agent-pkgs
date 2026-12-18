@@ -7,12 +7,13 @@
   "plugins": [
     {
       "name": "nx-cloud",
-      "dir": "/nix/store/3fp3q497xmmm6ap0vc75hdxxc4s4zyih-agent-plugin-nx-cloud-0.0.0-unstable.2026-12-17.g4fd87a7/share/agent-plugins/nx-cloud",
+      "dir": "/nix/store/c96hww30zlw89zn835sy6m4jjaabv7z7-agent-plugin-nx-cloud-0.0.0-unstable.2026-12-18.g1b867bf/share/agent-plugins/nx-cloud",
       "spec": "1.1.0",
       "score": 58,
       "status": "caution",
       "coverage": {
         "scanned": [
+          "skills/assess-ultracache-impact",
           "skills/ci-optimization",
           "skills/monitor-ci",
           "skills/nx-cloud-api",
@@ -30,6 +31,26 @@
         ]
       },
       "components": [
+        {
+          "path": "skills/assess-ultracache-impact",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+              "file": "skills/assess-ultracache-impact/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
         {
           "path": "skills/ci-optimization",
           "score": 71,
@@ -479,7 +500,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-17T15:14:22Z"
+      "checkedAt": "2026-12-18T19:08:07Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
