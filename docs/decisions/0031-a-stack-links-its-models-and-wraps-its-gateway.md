@@ -99,6 +99,6 @@ decision is unchanged.
 
 Every stack's launcher now also exports `AGENT_STACKS_STACK_FILE` (see
 [the mkAgentStack reference](../reference/mk-agent-stack.md#a-projects-stackjson)).
-That line is not behind this record's condition, so the stack checks'
-derivation paths changed with it. What this record adds still is. The
-decision is unchanged.
+That line is not behind this record's condition, so every stack's
+derivation changed with it, the stack checks' included. What this
+record adds is still behind its condition. The decision is unchanged.
