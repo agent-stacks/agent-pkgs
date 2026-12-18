@@ -106,6 +106,35 @@
       }
     ]
   },
+  "pi": {
+    "root": ".",
+    "packageJson": {
+      "description": "Superpowers skills and runtime bootstrap for coding agents",
+      "keywords": [
+        "pi-package",
+        "skills",
+        "tdd",
+        "debugging",
+        "collaboration",
+        "workflow"
+      ],
+      "main": ".opencode/plugins/superpowers.js",
+      "name": "superpowers",
+      "peerDependencies": {
+        "@earendil-works/pi-coding-agent": "*"
+      },
+      "pi": {
+        "extensions": [
+          "./.pi/extensions/superpowers.ts"
+        ]
+      },
+      "type": "module",
+      "version": "7.1.0"
+    },
+    "extensions": [
+      ".pi/extensions/superpowers.ts"
+    ]
+  },
   "meta": {
     "description": "Core skills library for Claude Code",
     "homepage": "https://github.com/obra/superpowers"
@@ -116,6 +145,10 @@
       "--pkgs-dir=pkgs"
     ],
     "warnings": [
+      {
+        "path": ".pi/extensions/superpowers.ts",
+        "message": "extension .pi/extensions/superpowers.ts runs inside pi with your rights"
+      },
       {
         "path": "hooks/hooks.json",
         "message": "Claude Code runs this on SessionStart: \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.cmd\" session-start"

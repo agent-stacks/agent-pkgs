@@ -1,0 +1,124 @@
+{
+  "name": "postman-plugin",
+  "version": "0.11.2",
+  "src": {
+    "owner": "postmanlabs",
+    "repo": "postman-plugin",
+    "rev": "b5e99a6e4d480f04ae07aefdf2515b64c9813770",
+    "hash": "sha256-1YfLP7pGafLUsolF4MlBQiGZZoHxYlsIIQHPWdMAQrs="
+  },
+  "sourceUrl": "https://github.com/postmanlabs/postman-plugin",
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+    "description": "Postman's API engineering skills for coding agents: a Pi package, and an npx installer that sets up Claude Code, Codex, Cursor, Kimi Code, Factory Droid, OpenCode and Pi.",
+    "license": "Apache-2.0",
+    "name": "postman-plugin",
+    "version": "0.11.2"
+  },
+  "skills": {},
+  "requiredRuntimes": [],
+  "defaultDependencies": [
+    "bash",
+    "python3",
+    "nodejs"
+  ],
+  "pi": {
+    "root": "installer",
+    "packageJson": {
+      "author": {
+        "email": "postman-plugins@postman.com",
+        "name": "Postman",
+        "url": "https://github.com/postmanlabs"
+      },
+      "bin": {
+        "postman-plugin": "dist/cli.js"
+      },
+      "bugs": "https://github.com/postmanlabs/postman-plugin/issues",
+      "description": "Postman's API engineering skills for coding agents: a Pi package, and an npx installer that sets up Claude Code, Codex, Cursor, Kimi Code, Factory Droid, OpenCode and Pi.",
+      "engines": {
+        "node": ">=22"
+      },
+      "files": [
+        "dist/",
+        "skills/",
+        "hooks/session-start-context.md",
+        "hooks/session-start-postman-dir.md",
+        "mcp.pi.json"
+      ],
+      "homepage": "https://github.com/postmanlabs/postman-plugin#install",
+      "keywords": [
+        "pi-package",
+        "pi",
+        "postman",
+        "claude-code",
+        "codex",
+        "cursor",
+        "factory.ai",
+        "kimi",
+        "opencode",
+        "agent-plugin"
+      ],
+      "license": "Apache-2.0",
+      "name": "@postman/postman-plugin",
+      "pi": {
+        "extensions": [
+          "./dist/pi-extension.js"
+        ],
+        "image": "https://assets.getpostman.com/common-share/postman-logo-horizontal-320x132.png"
+      },
+      "publishConfig": {
+        "access": "public"
+      },
+      "repository": {
+        "directory": "installer",
+        "type": "git",
+        "url": "git+https://github.com/postmanlabs/postman-plugin.git"
+      },
+      "type": "module",
+      "version": "0.11.2"
+    },
+    "extensions": [
+      "dist/pi-extension.js"
+    ],
+    "bundle": {
+      "dist/pi-extension.js": "src/pi-extension.ts"
+    }
+  },
+  "meta": {
+    "description": "Postman's API engineering skills for coding agents",
+    "homepage": "https://github.com/postmanlabs/postman-plugin"
+  },
+  "import": {
+    "input": "postmanlabs/postman-plugin",
+    "flags": [
+      "--path-ignore=.claude/skills",
+      "--pkgs-dir=pkgs"
+    ],
+    "warnings": [
+      {
+        "path": "installer/dist/pi-extension.js",
+        "message": "extension dist/pi-extension.js runs inside pi with your rights"
+      },
+      {
+        "path": "installer/scripts/codex-install-check.js",
+        "message": "scripts/codex-install-check.js imports ../../test/lib/harness.js, which is outside the package"
+      },
+      {
+        "path": "installer/scripts/pi-harness.js",
+        "message": "scripts/pi-harness.js imports ../../test/lib/cli.js, which is outside the package"
+      },
+      {
+        "path": "installer/scripts/pi-harness.js",
+        "message": "scripts/pi-harness.js imports ../../test/lib/harness.js, which is outside the package"
+      },
+      {
+        "path": "installer/scripts/smoke-check.js",
+        "message": "scripts/smoke-check.js imports ../../test/lib/cli.js, which is outside the package"
+      },
+      {
+        "path": "installer/test/smoke-plan.test.js",
+        "message": "test/smoke-plan.test.js imports ../../scripts/smoke-plan.mjs, which is outside the package"
+      }
+    ]
+  }
+}
