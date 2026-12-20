@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "mengto-skills",
-      "dir": "/nix/store/qbr8mv10n3wvb3g9kmlppd78rf10r5ra-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-20.g0135c1d/share/agent-plugins/mengto-skills",
+      "dir": "/nix/store/s5hab65nrlap88zzfr1qvp4xkngn2h15-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-20.g96c5cff/share/agent-plugins/mengto-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -121,6 +121,7 @@
           "skills/create-ai-avatar",
           "skills/create-game-vfx",
           "skills/create-photo-grid-ripples",
+          "skills/create-project-history",
           "skills/css-alpha-masking",
           "skills/css-border-gradient",
           "skills/daily-ui-inspiration-capture",
@@ -153,6 +154,7 @@
           "skills/framed-grid-layout",
           "skills/framed-tech-dark-border-gradient",
           "skills/funky-purple-container-tech",
+          "skills/game-bosses",
           "skills/game-dev-character-model",
           "skills/game-dev-combat-animation",
           "skills/game-dev-combat-skill-polish",
@@ -235,9 +237,11 @@
           "skills/performance-profiling",
           "skills/pixel-game",
           "skills/pixel-game-shaders",
+          "skills/plan-youtube-tutorial",
           "skills/pointer-trail-emitter",
           "skills/pollen-pointer-trail",
           "skills/pricing-page",
+          "skills/procedural-dungeons",
           "skills/product-proof-saas",
           "skills/progressive-blur",
           "skills/project-depth-mapped-layers",
@@ -304,6 +308,7 @@
           "skills/unsplash-asset-images",
           "skills/url-to-motion-design",
           "skills/vantajs",
+          "skills/video-to-animations",
           "skills/video-to-superprompt",
           "skills/water-crystal-skill-vfx",
           "skills/web-technique-to-skill",
@@ -3670,6 +3675,26 @@
           ]
         },
         {
+          "path": "skills/create-project-history",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write, network, shell.",
+              "file": "skills/create-project-history/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
           "path": "skills/css-alpha-masking",
           "score": 100,
           "risk": 0,
@@ -4464,6 +4489,53 @@
           "exceptions": [],
           "findings": [],
           "suppressed": []
+        },
+        {
+          "path": "skills/game-bosses",
+          "score": 100,
+          "risk": 0,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 71.4,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/game-bosses/scripts/encounter.mjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/game-bosses/scripts/inspect.mjs",
+              "line": 0
+            }
+          ],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/game-bosses/SKILL.md",
+              "line": 29,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/game-bosses/SKILL.md",
+              "line": 30,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/game-bosses/SKILL.md",
+              "line": 34,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/game-dev-character-model",
@@ -7547,7 +7619,7 @@
           "risk": 8,
           "status": "incomplete",
           "partial": true,
-          "coverage": 69.2,
+          "coverage": 61.5,
           "exceptions": [
             {
               "reason": "manifest_parse_error",
@@ -7593,6 +7665,11 @@
               "reason": "reference_missing",
               "path": "skills/illustration-teal-spot/SKILL.md",
               "line": 148
+            },
+            {
+              "reason": "runtime_limit",
+              "path": "skills/illustration-teal-spot/demo/index.html",
+              "line": 0
             },
             {
               "reason": "static_parse_limit",
@@ -9829,6 +9906,26 @@
           ]
         },
         {
+          "path": "skills/plan-youtube-tutorial",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read.",
+              "file": "skills/plan-youtube-tutorial/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
           "path": "skills/pointer-trail-emitter",
           "score": 100,
           "risk": 0,
@@ -9890,6 +9987,23 @@
               "line": 2
             }
           ],
+          "suppressed": []
+        },
+        {
+          "path": "skills/procedural-dungeons",
+          "score": 100,
+          "risk": 0,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 90,
+          "exceptions": [
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/procedural-dungeons/SKILL.md",
+              "line": 0
+            }
+          ],
+          "findings": [],
           "suppressed": []
         },
         {
@@ -10767,8 +10881,8 @@
         },
         {
           "path": "skills/review-video-scenes",
-          "score": 88,
-          "risk": 12,
+          "score": 86,
+          "risk": 14,
           "status": "safe",
           "partial": false,
           "coverage": 100,
@@ -10786,7 +10900,14 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/review-video-scenes/scripts/scene_audit.py",
-              "line": 221
+              "line": 301
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/review-video-scenes/scripts/test_scene_audit.py",
+              "line": 210
             }
           ],
           "suppressed": [
@@ -12582,6 +12703,66 @@
           "suppressed": []
         },
         {
+          "path": "skills/video-to-animations",
+          "score": 92,
+          "risk": 8,
+          "status": "incomplete",
+          "partial": true,
+          "coverage": 80,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/video-to-animations/SKILL.md",
+              "line": 23
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/video-to-animations/scripts/inspect.mjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/video-to-animations/scripts/study.mjs",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "AE4",
+              "severity": "MEDIUM",
+              "message": "analysis-evasion",
+              "file": "skills/video-to-animations/references/rain-hollow.md",
+              "line": 1
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/video-to-animations/SKILL.md",
+              "line": 19,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/video-to-animations/SKILL.md",
+              "line": 20,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/video-to-animations/SKILL.md",
+              "line": 38,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
           "path": "skills/video-to-superprompt",
           "score": 79,
           "risk": 21,
@@ -13145,7 +13326,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-20T05:44:52Z"
+      "checkedAt": "2026-12-20T08:05:18Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
