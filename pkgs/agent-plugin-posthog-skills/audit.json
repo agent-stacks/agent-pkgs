@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "posthog-skills",
-      "dir": "/nix/store/82dcxlr7mhg2i9zdyzsp81dznf1imdpi-agent-plugin-posthog-skills-0.0.0-unstable.2026-12-16.g0a7ea10/share/agent-plugins/posthog-skills",
+      "dir": "/nix/store/j2vnymp3byr6svj1d6cfirvl29p8jhw3-agent-plugin-posthog-skills-0.0.0-unstable.2026-12-20.g2ce5811/share/agent-plugins/posthog-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -243,16 +243,11 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 76.5,
+          "coverage": 82.4,
           "exceptions": [
             {
               "reason": "static_parse_limit",
               "path": "skills/posthog-customer-deep-dive/README.md",
-              "line": 0
-            },
-            {
-              "reason": "manifest_parse_error",
-              "path": "skills/posthog-customer-deep-dive/SKILL.md",
               "line": 0
             },
             {
@@ -462,6 +457,14 @@
           ],
           "suppressed": [
             {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_write, network, shell.",
+              "file": "skills/posthog-customer-deep-dive/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            },
+            {
               "id": "AE1",
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
@@ -653,7 +656,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T12:13:36Z"
+      "checkedAt": "2026-12-20T12:46:21Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
