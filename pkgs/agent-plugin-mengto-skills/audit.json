@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "mengto-skills",
-      "dir": "/nix/store/c7sb2x41n9hl7prdslnhykgapl4br573-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-19.gedf092b/share/agent-plugins/mengto-skills",
+      "dir": "/nix/store/qbr8mv10n3wvb3g9kmlppd78rf10r5ra-agent-plugin-mengto-skills-0.0.0-unstable.2026-12-20.g0135c1d/share/agent-plugins/mengto-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -257,6 +257,7 @@
           "skills/reveal-hover-effect",
           "skills/reveal-ink-on-hover",
           "skills/reverse-engineer-devices-and-apps",
+          "skills/review-video-scenes",
           "skills/ride-particles-and-clouds",
           "skills/rig-modular-characters",
           "skills/room-short-9x16",
@@ -10765,6 +10766,41 @@
           "suppressed": []
         },
         {
+          "path": "skills/review-video-scenes",
+          "score": 88,
+          "risk": 12,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/review-video-scenes/SKILL.md",
+              "line": 17
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/review-video-scenes/scripts/scene_audit.py",
+              "line": 221
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: file_read, file_write.",
+              "file": "skills/review-video-scenes/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
           "path": "skills/ride-particles-and-clouds",
           "score": 100,
           "risk": 0,
@@ -13109,7 +13145,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-19T12:48:21Z"
+      "checkedAt": "2026-12-20T05:44:52Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
