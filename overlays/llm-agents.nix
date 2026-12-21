@@ -71,7 +71,7 @@ final: prev: {
     # ~/.agent-deck are not read. `agent-stacks launch agent-deck` seeds
     # a config there, which upstream agent-deck ignores. The patch is
     # https://github.com/asheshgoplani/agent-deck/pull/3616 whole (its
-    # diff from 5d5bce3d to 8943e3df), proposed in
+    # diff from 5d5bce3d to 8943e3df), rebased onto v1.16.46, proposed in
     # https://github.com/asheshgoplani/agent-deck/discussions/2941.
     # Drop the patch once that pull request is merged and released.
     #
