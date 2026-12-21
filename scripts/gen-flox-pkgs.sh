@@ -10,9 +10,10 @@
 set -euo pipefail
 
 if [ $# -eq 0 ]; then
+  cd "$(dirname "$0")/.."
   nix eval --json .#hydraJobs.packages --apply \
     'ps: builtins.attrNames (builtins.foldl'"'"' (a: s: a // ps.${s}) {} (builtins.attrNames ps))' \
-    | jq -r '.[]' | "$0" write .flox/pkgs
+    | jq -r '.[]' | bash "$0" write .flox/pkgs
   exit
 fi
 
