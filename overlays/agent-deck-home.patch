@@ -90,7 +90,7 @@ index 00000000..a398a2c9
 +}
 diff --git a/cmd/agent-deck/agent_deck_home_cli_test.go b/cmd/agent-deck/agent_deck_home_cli_test.go
 new file mode 100644
-index 00000000..9e9360f0
+index 00000000..18af2eac
 --- /dev/null
 +++ b/cmd/agent-deck/agent_deck_home_cli_test.go
 @@ -0,0 +1,120 @@
@@ -129,7 +129,7 @@ index 00000000..9e9360f0
 +
 +// Without an active override (unset, empty or relative), --help must be the
 +// base release's text byte for byte: no AGENT_DECK_HOME row, no Home line.
-+// testdata/help_unset_base.txt is `agent-deck --help` of 5d5bce3d run with
++// testdata/help_unset_base.txt is `agent-deck --help` of v1.16.46 run with
 +// HOME=<HOME> and no XDG overrides.
 +func TestAgentDeckHome_HelpUnsetMatchesBase(t *testing.T) {
 +	want, err := os.ReadFile(filepath.Join("testdata", "help_unset_base.txt"))
@@ -534,7 +534,7 @@ index 00000000..8d9278d2
 +	<-done
 +}
 diff --git a/cmd/agent-deck/conductor_cmd.go b/cmd/agent-deck/conductor_cmd.go
-index c403c454..c11cd93d 100644
+index 940fb9c5..9ed00551 100644
 --- a/cmd/agent-deck/conductor_cmd.go
 +++ b/cmd/agent-deck/conductor_cmd.go
 @@ -16,6 +16,7 @@ import (
@@ -580,7 +580,7 @@ index c403c454..c11cd93d 100644
  
  	if !*allConductors && name == "" {
  		fmt.Fprintln(os.Stderr, "Error: conductor name or --all is required")
-@@ -1845,6 +1860,7 @@ func handleConductorMigrateDir(_ string, args []string) {
+@@ -1856,6 +1871,7 @@ func handleConductorMigrateDir(_ string, args []string) {
  	if err := parseCLIFlags(fs, normalizeArgs(fs, flagArgs)); err != nil {
  		exitCLI(1)
  	}
@@ -1161,7 +1161,7 @@ index d6c38748..b56d8c3a 100644
  	}
  	if !dashboardHostExists(tmuxBin, name) {
 diff --git a/cmd/agent-deck/doctor_cmd.go b/cmd/agent-deck/doctor_cmd.go
-index 08fbf824..f5b32b8a 100644
+index 188e4686..7e812a8e 100644
 --- a/cmd/agent-deck/doctor_cmd.go
 +++ b/cmd/agent-deck/doctor_cmd.go
 @@ -11,6 +11,7 @@ import (
@@ -1172,7 +1172,7 @@ index 08fbf824..f5b32b8a 100644
  	"github.com/asheshgoplani/agent-deck/internal/health"
  	"github.com/asheshgoplani/agent-deck/internal/session"
  	"github.com/asheshgoplani/agent-deck/internal/tmux"
-@@ -75,13 +76,14 @@ func handleDoctor(args []string) {
+@@ -78,13 +79,14 @@ func handleDoctor(args []string) {
  				State  string `json:"state"`
  				Config string `json:"config"`
  			} `json:"codex_hooks"`
@@ -1183,12 +1183,12 @@ index 08fbf824..f5b32b8a 100644
  			IndicMarks *tmux.IndicZeroWidthMarksInfo `json:"tmux_indic_zero_width_marks,omitempty"`
  			Telemetry  string                        `json:"telemetry"`
  			ShadowedBy []update.ShadowCopy           `json:"shadowed_by"`
--		}{AccountSlots: slots, Health: runtimeHealth, IndicMarks: indicMarks, Telemetry: telemetryDoctorLine(), ShadowedBy: shadowed, PiHooks: piHooks}
-+		}{AccountSlots: slots, Health: runtimeHealth, IndicMarks: indicMarks, Telemetry: telemetryDoctorLine(), ShadowedBy: shadowed, PiHooks: piHooks, Home: doctorHomeJSON()}
+-		}{ConfigWarnings: configWarnings, AccountSlots: slots, Health: runtimeHealth, IndicMarks: indicMarks, Telemetry: telemetryDoctorLine(), ShadowedBy: shadowed, PiHooks: piHooks}
++		}{ConfigWarnings: configWarnings, AccountSlots: slots, Health: runtimeHealth, IndicMarks: indicMarks, Telemetry: telemetryDoctorLine(), ShadowedBy: shadowed, PiHooks: piHooks, Home: doctorHomeJSON()}
  		report.CodexHooks.State = codexHooks
  		report.CodexHooks.Config = codexConfig
  		if storeRootsErr != nil {
-@@ -96,6 +98,9 @@ func handleDoctor(args []string) {
+@@ -99,6 +101,9 @@ func handleDoctor(args []string) {
  		return
  	}
  	fmt.Print(health.Format(runtimeHealth))
@@ -1198,7 +1198,7 @@ index 08fbf824..f5b32b8a 100644
  	fmt.Print(formatStoreRoots(storeRoots, storeRootsErr))
  	fmt.Printf("Codex notify %s\n", codexHooksLine(codexHooks, codexConfig))
  	fmt.Printf("pi %s\n", piHooksLine(piHooks))
-@@ -128,27 +133,58 @@ func handleDoctor(args []string) {
+@@ -134,27 +139,58 @@ func handleDoctor(args []string) {
  	}
  }
  
@@ -1409,10 +1409,10 @@ index 00000000..2e5e041a
 +	return agentpaths.DisplayPath(s)
 +}
 diff --git a/cmd/agent-deck/hook_handler.go b/cmd/agent-deck/hook_handler.go
-index 2fdbe52d..34590260 100644
+index 93d4934f..5088f229 100644
 --- a/cmd/agent-deck/hook_handler.go
 +++ b/cmd/agent-deck/hook_handler.go
-@@ -1962,7 +1962,7 @@ func resolvedTranscriptPath(path string) string {
+@@ -2095,7 +2095,7 @@ func resolvedTranscriptPath(path string) string {
  func getCostEventsDir() string {
  	path, err := agentpaths.EffectiveDataPath("cost-events", "cost-events")
  	if err != nil {
@@ -1422,7 +1422,7 @@ index 2fdbe52d..34590260 100644
  	return path
  }
 diff --git a/cmd/agent-deck/main.go b/cmd/agent-deck/main.go
-index e1f4d3f0..446ccf28 100644
+index a00119d5..6d282b98 100644
 --- a/cmd/agent-deck/main.go
 +++ b/cmd/agent-deck/main.go
 @@ -28,6 +28,7 @@ import (
@@ -1445,7 +1445,7 @@ index e1f4d3f0..446ccf28 100644
  	// Must run before the first config load (initUpdateSettings below).
  	configurePermissionWarnings(os.Args[1:])
  
-@@ -5484,16 +5490,27 @@ func printHelp() {
+@@ -5522,16 +5528,27 @@ func printHelp() {
  	fmt.Println()
  	fmt.Println("Environment Variables:")
  	fmt.Println("  AGENTDECK_PROFILE    Default profile to use")
@@ -1476,7 +1476,7 @@ index e1f4d3f0..446ccf28 100644
  	fmt.Println()
  	fmt.Println("Keyboard shortcuts (in TUI):")
  	fmt.Println("  n          New session")
-@@ -5715,6 +5732,10 @@ func handleUninstall(args []string) {
+@@ -5753,6 +5770,10 @@ func handleUninstall(args []string) {
  				continue
  			}
  			seenChecked[cleanPath] = struct{}{}
@@ -1487,7 +1487,7 @@ index e1f4d3f0..446ccf28 100644
  			fmt.Printf("  - %s (%s)\n", cleanPath, strings.ToLower(c.label))
  		}
  		fmt.Printf("  - %s (for agent-deck config)\n", tmuxConf)
-@@ -5765,6 +5786,8 @@ func handleUninstall(args []string) {
+@@ -5803,6 +5824,8 @@ func handleUninstall(args []string) {
  			}
  		}
  	}
@@ -1496,7 +1496,7 @@ index e1f4d3f0..446ccf28 100644
  
  	fmt.Println()
  
-@@ -5911,8 +5934,10 @@ func handleUninstall(args []string) {
+@@ -5949,8 +5972,10 @@ func handleUninstall(args []string) {
  		}
  	}
  
@@ -1509,7 +1509,7 @@ index e1f4d3f0..446ccf28 100644
  		// Data-safety (Blocker 1, 2026-06-04 incident): back up EVERY data
  		// location that will be deleted (XDG config + data + cache + legacy),
  		// not just legacy ~/.agent-deck. Refuse to delete an un-backed-up XDG
-@@ -5972,7 +5997,10 @@ func handleUninstall(args []string) {
+@@ -6010,7 +6035,10 @@ func handleUninstall(args []string) {
  	fmt.Println("╚════════════════════════════════════════╝")
  	fmt.Println()
  
@@ -1636,17 +1636,21 @@ index 617d1e10..fa682913 100644
  			return err
 diff --git a/cmd/agent-deck/testdata/help_unset_base.txt b/cmd/agent-deck/testdata/help_unset_base.txt
 new file mode 100644
-index 00000000..46cd52b3
+index 00000000..6a19f285
 --- /dev/null
 +++ b/cmd/agent-deck/testdata/help_unset_base.txt
-@@ -0,0 +1,228 @@
+@@ -0,0 +1,234 @@
 +Agent Deck v<VERSION>
 +Terminal session manager for AI coding agents
 +
 +Usage: agent-deck [-p profile] [-g group] [--select id|title] [command]
 +
 +Global Options:
-+  -p, --profile <name>   Use specific profile (default: 'default')
++  -p, --profile <name>   Select a profile (overrides AGENTDECK_PROFILE)
++    Commands that open the profile's sessions reject an unknown profile.
++    The TUI, web, add, launch, try, conductor setup, group create and
++    watcher create make a missing profile and report it on stderr.
++    To create one explicitly, run agent-deck profile create <name>.
 +    When -p differs from a nonempty AGENTDECK_PROFILE, inherited
 +    AGENTDECK_ACCOUNT, CLAUDE_CONFIG_DIR and CLAUDE_SECURESTORAGE_CONFIG_DIR
 +    are ignored. Explicit --account still overrides the selected profile.
@@ -1796,6 +1800,8 @@ index 00000000..46cd52b3
 +    --profile <name>                        Remote profile to use (default: default)
 +  remote add --provider <name> [--name x]   Create a provider sandbox and register it
 +  remote remove, rm <name>                  Remove a remote
++  remote pause <name>                       Pause remote polling and automatic updates
++  remote resume <name>                      Resume remote polling and automatic updates
 +  remote destroy <name> [--yes] [--force]   Stop a sandbox remote's sessions and destroy it
 +  remote list, ls [--json]                  List configured remotes
 +  remote sessions [name] [--json]           Show sessions on remote(s)
@@ -2314,7 +2320,7 @@ index 0ed27488..152098d6 100644
 +	}
 +}
 diff --git a/cmd/agent-deck/update_cli.go b/cmd/agent-deck/update_cli.go
-index b3566a8a..d6bee5e3 100644
+index 582f0ad5..433eb73f 100644
 --- a/cmd/agent-deck/update_cli.go
 +++ b/cmd/agent-deck/update_cli.go
 @@ -529,10 +529,23 @@ func remoteFollowUpForTrigger(trigger string, log *slog.Logger) func(latest stri
@@ -2352,7 +2358,7 @@ index b3566a8a..d6bee5e3 100644
  	if err != nil {
  		return err
  	}
-@@ -649,11 +662,27 @@ func unattendedSweepDecision(config *session.UserConfig, sweep session.RemoteSwe
+@@ -653,11 +666,27 @@ func unattendedSweepDecision(config *session.UserConfig, sweep session.RemoteSwe
  // it is a no-op. The returned error already names the agent and the repair
  // commands.
  func rebootstrapLaunchAgentsAfterInstall(log *slog.Logger) error {
@@ -2382,7 +2388,7 @@ index b3566a8a..d6bee5e3 100644
  	if err != nil {
  		return err
  	}
-@@ -715,6 +744,27 @@ type timerEnsureJSON struct {
+@@ -719,6 +748,27 @@ type timerEnsureJSON struct {
  
  func runTimerCommandOpts(cfg update.TimerConfig, r update.Runner, action string, opts timerCommandOptions, out io.Writer) int {
  	log := updateCLILog.With(slog.String("action", action), slog.Bool("dry_run", opts.DryRun))
@@ -2506,7 +2512,7 @@ index 484429e1..d6572a5c 100644
  
  func readVoiceHomeCache(profile, key string, now time.Time) (VoiceHome, bool) {
 diff --git a/docs/guide/conductor.md b/docs/guide/conductor.md
-index 02c67e10..2ef1bf6c 100644
+index 693a02ce..f525f6a3 100644
 --- a/docs/guide/conductor.md
 +++ b/docs/guide/conductor.md
 @@ -74,6 +74,8 @@ root (default `~/.local/share/agent-deck/conductor/`):
@@ -2519,10 +2525,10 @@ index 02c67e10..2ef1bf6c 100644
  
  ```bash
 diff --git a/docs/guide/sessions.md b/docs/guide/sessions.md
-index c78b63f4..17e5db50 100644
+index 110bfcd1..69a415e1 100644
 --- a/docs/guide/sessions.md
 +++ b/docs/guide/sessions.md
-@@ -278,6 +278,51 @@ Precedence at session creation: `--tmux-socket` flag > `[tmux].socket_name` > em
+@@ -292,6 +292,51 @@ Precedence at session creation: `--tmux-socket` flag > `[tmux].socket_name` > em
  
  **`TMUX_TMPDIR` is honored.** Socket path resolution follows tmux's standard rules: if you set `TMUX_TMPDIR=/custom/dir`, agent-deck's socket lives at `/custom/dir/tmux-<uid>/agent-deck`. No extra config needed.
  
@@ -5635,7 +5641,7 @@ index 00000000..8e4c3f0f
 +	}
 +}
 diff --git a/internal/session/conductor.go b/internal/session/conductor.go
-index afe6a124..36a3a588 100644
+index 6ed6958f..6eab850c 100644
 --- a/internal/session/conductor.go
 +++ b/internal/session/conductor.go
 @@ -15,6 +15,7 @@ import (
@@ -5646,7 +5652,7 @@ index afe6a124..36a3a588 100644
  	"github.com/asheshgoplani/agent-deck/internal/platform"
  	"github.com/asheshgoplani/agent-deck/internal/unitenv"
  )
-@@ -957,7 +958,55 @@ func ListConductorsForProfile(profile string) ([]ConductorMeta, error) {
+@@ -980,7 +981,55 @@ func ListConductorsForProfile(profile string) ([]ConductorMeta, error) {
  	return filtered, nil
  }
  
@@ -5702,7 +5708,7 @@ index afe6a124..36a3a588 100644
  	content := strings.ReplaceAll(baseTemplate, "{NAME}", name)
  	content = strings.ReplaceAll(content, "{AGENT}", spec.Agent)
  	content = strings.ReplaceAll(content, "{AGENT_DISPLAY}", spec.DisplayName)
-@@ -970,6 +1019,9 @@ func renderConductorInstructionsTemplate(baseTemplate, name, profile string, spe
+@@ -993,6 +1042,9 @@ func renderConductorInstructionsTemplate(baseTemplate, name, profile string, spe
  	} else {
  		content = strings.ReplaceAll(content, "{PROFILE}", profile)
  	}
@@ -5712,7 +5718,7 @@ index afe6a124..36a3a588 100644
  	return content
  }
  
-@@ -977,10 +1029,23 @@ func renderConductorInstructionsTemplate(baseTemplate, name, profile string, spe
+@@ -1000,10 +1052,23 @@ func renderConductorInstructionsTemplate(baseTemplate, name, profile string, spe
  // generation of baseTemplate, newest first, exactly as the release that shipped
  // it would have written the file.
  func renderConductorInstructionsGenerations(baseTemplate, name, profile string, spec ConductorAgentSpec) []string {
@@ -5738,7 +5744,7 @@ index afe6a124..36a3a588 100644
  	}
  	return rendered
  }
-@@ -1017,6 +1082,15 @@ func renderConductorClaudeTemplate(baseTemplate, name, profile string) string {
+@@ -1040,6 +1105,15 @@ func renderConductorClaudeTemplate(baseTemplate, name, profile string) string {
  	return renderConductorInstructionsTemplate(baseTemplate, name, profile, spec)
  }
  
@@ -5754,7 +5760,7 @@ index afe6a124..36a3a588 100644
  func matchesTemplateContent(actual, expected string) bool {
  	return strings.TrimSuffix(actual, "\n") == strings.TrimSuffix(expected, "\n")
  }
-@@ -1073,6 +1147,7 @@ func retireStaleConductorInstructions(dir, fileName, name, profile string) (stri
+@@ -1096,6 +1170,7 @@ func retireStaleConductorInstructions(dir, fileName, name, profile string) (stri
  // generatedConductorInstructions renders every template generation that any
  // agent writing fileName would have produced for this conductor.
  func generatedConductorInstructions(fileName, name, profile string) []string {
@@ -5762,7 +5768,7 @@ index afe6a124..36a3a588 100644
  	var rendered []string
  	for _, agent := range slices.Sorted(maps.Keys(conductorAgentSpecs)) {
  		spec := conductorAgentSpecs[agent]
-@@ -1080,8 +1155,8 @@ func generatedConductorInstructions(fileName, name, profile string) []string {
+@@ -1103,8 +1178,8 @@ func generatedConductorInstructions(fileName, name, profile string) []string {
  			continue
  		}
  		template := conductorPerNameTemplateFor(spec.Agent)
@@ -5773,7 +5779,7 @@ index afe6a124..36a3a588 100644
  	}
  	return rendered
  }
-@@ -1189,16 +1264,17 @@ func SetupConductorWithAgent(name, profile, agent string, heartbeatEnabled bool,
+@@ -1212,16 +1287,17 @@ func SetupConductorWithAgent(name, profile, agent string, heartbeatEnabled bool,
  		// symlink keeps the user's customization; an existing regular file may
  		// carry in-place edits, so re-running setup must not clobber it.
  		perNameTemplate := conductorPerNameTemplateFor(spec.Agent)
@@ -5795,7 +5801,7 @@ index afe6a124..36a3a588 100644
  		}
  		if err := writeGeneratedFileOrMigrate(targetPath, oldGenerations, content, 0o644); err != nil {
  			return fmt.Errorf("failed to write %s: %w", spec.InstructionsFileName, err)
-@@ -1394,13 +1470,17 @@ func GenerateHeartbeatPlist(name string, intervalMinutes int) (string, error) {
+@@ -1417,13 +1493,17 @@ func GenerateHeartbeatPlist(name string, intervalMinutes int) (string, error) {
  		return "", err
  	}
  
@@ -5820,7 +5826,7 @@ index afe6a124..36a3a588 100644
  	return withServiceConfigHome(plist, true, "the conductor heartbeat")
  }
  
-@@ -1419,7 +1499,13 @@ func withServiceConfigHome(content string, launchd bool, what string) (string, e
+@@ -1442,7 +1522,13 @@ func withServiceConfigHome(content string, launchd bool, what string) (string, e
  	if launchd {
  		entry = unitenv.LaunchdConfigHomeEntry(configHome)
  	}
@@ -5835,7 +5841,7 @@ index afe6a124..36a3a588 100644
  }
  
  // HeartbeatPlistPath returns the path where a conductor's heartbeat plist should be installed
-@@ -1455,28 +1541,43 @@ func RemoveHeartbeatPlist(name string) error {
+@@ -1478,28 +1564,43 @@ func RemoveHeartbeatPlist(name string) error {
  // launchctl/systemctl calls) and best-effort: a missing or unreadable daemon
  // returns false, since there is nothing installed to warn about.
  func HeartbeatDaemonStale(name string) bool {
@@ -5883,7 +5889,7 @@ index afe6a124..36a3a588 100644
  		}
  	}
  	return false
-@@ -1965,8 +2066,9 @@ func InstallSharedConductorInstructions(agent, customPath string) error {
+@@ -1988,8 +2089,9 @@ func InstallSharedConductorInstructions(agent, customPath string) error {
  	// No custom path: create the current generated template, or migrate an exact
  	// copy of a prior generated-template generation. Customized files and
  	// symlinks are preserved.
@@ -5895,7 +5901,7 @@ index afe6a124..36a3a588 100644
  	if err := writeGeneratedFileOrMigrate(targetPath, oldGenerations, content, 0o644); err != nil {
  		return fmt.Errorf("failed to write shared %s: %w", spec.InstructionsFileName, err)
  	}
-@@ -2132,7 +2234,7 @@ func MigrateConductorPolicySplit() ([]string, error) {
+@@ -2155,7 +2257,7 @@ func MigrateConductorPolicySplit() ([]string, error) {
  			continue
  		}
  
@@ -5904,7 +5910,7 @@ index afe6a124..36a3a588 100644
  		if err := os.WriteFile(claudePath, []byte(updatedTemplate), 0o644); err != nil {
  			return migrated, fmt.Errorf("failed to migrate %s CLAUDE.md: %w", name, err)
  		}
-@@ -2224,7 +2326,7 @@ func MigrateConductorLearnings() ([]string, error) {
+@@ -2247,7 +2349,7 @@ func MigrateConductorLearnings() ([]string, error) {
  			continue
  		}
  
@@ -5913,7 +5919,7 @@ index afe6a124..36a3a588 100644
  		if err := os.WriteFile(claudePath, []byte(updated), 0o644); err != nil {
  			return migrated, fmt.Errorf("failed to migrate %s CLAUDE.md: %w", name, err)
  		}
-@@ -2378,19 +2480,18 @@ func GenerateLaunchdPlist() (string, error) {
+@@ -2401,19 +2503,18 @@ func GenerateLaunchdPlist() (string, error) {
  		return "", err
  	}
  
@@ -5945,7 +5951,7 @@ index afe6a124..36a3a588 100644
  }
  
  // LaunchdPlistPath returns the path where the plist should be installed
-@@ -2772,14 +2873,14 @@ func GenerateSystemdBridgeService() (string, error) {
+@@ -2795,14 +2896,14 @@ func GenerateSystemdBridgeService() (string, error) {
  		unitenv.SystemdLine(unitenv.ConfigHomeEnv, configBase) +
  		strings.TrimSuffix(unitenv.SystemdLine("AGENT_DECK_CONDUCTOR_DIR", condDir), "\n")
  
@@ -5968,7 +5974,7 @@ index afe6a124..36a3a588 100644
  }
  
  // GenerateTransitionNotifierLaunchdPlist returns a launchd plist for the transition notifier daemon.
-@@ -2798,10 +2899,15 @@ func GenerateTransitionNotifierLaunchdPlist() (string, error) {
+@@ -2821,10 +2922,15 @@ func GenerateTransitionNotifierLaunchdPlist() (string, error) {
  		return "", fmt.Errorf("transition notifier log path: %w", err)
  	}
  
@@ -5988,7 +5994,7 @@ index afe6a124..36a3a588 100644
  	return withServiceConfigHome(plist, true, "the notify daemon")
  }
  
-@@ -2830,10 +2936,15 @@ func GenerateSystemdTransitionNotifierService() (string, error) {
+@@ -2853,10 +2959,15 @@ func GenerateSystemdTransitionNotifierService() (string, error) {
  		return "", fmt.Errorf("transition notifier log path: %w", err)
  	}
  
@@ -6008,7 +6014,7 @@ index afe6a124..36a3a588 100644
  	return withServiceConfigHome(unit, false, "the notify daemon")
  }
  
-@@ -2856,11 +2967,15 @@ func GenerateSystemdHeartbeatService(name string) (string, error) {
+@@ -2879,11 +2990,15 @@ func GenerateSystemdHeartbeatService(name string) (string, error) {
  		return "", err
  	}
  	scriptPath := filepath.Join(dir, "heartbeat.sh")
@@ -6029,7 +6035,7 @@ index afe6a124..36a3a588 100644
  	return withServiceConfigHome(unit, false, "the conductor heartbeat")
  }
  
-@@ -2893,6 +3008,9 @@ func systemdUserAvailable() bool {
+@@ -2916,6 +3031,9 @@ func systemdUserAvailable() bool {
  // macOS: launchd plist; Linux: systemd user service.
  // Returns the unit/plist file path on success.
  func InstallBridgeDaemon() (string, error) {
@@ -6039,7 +6045,7 @@ index afe6a124..36a3a588 100644
  	plat := platform.Detect()
  	switch plat {
  	case platform.PlatformMacOS:
-@@ -2971,6 +3089,9 @@ func installBridgeDaemonSystemd() (string, error) {
+@@ -2994,6 +3112,9 @@ func installBridgeDaemonSystemd() (string, error) {
  
  // InstallTransitionNotifierDaemon installs and starts the transition notifier daemon.
  func InstallTransitionNotifierDaemon() (string, error) {
@@ -6049,7 +6055,7 @@ index afe6a124..36a3a588 100644
  	plat := platform.Detect()
  	switch plat {
  	case platform.PlatformMacOS:
-@@ -3090,6 +3211,9 @@ func installTransitionNotifierSystemd() (string, error) {
+@@ -3113,6 +3234,9 @@ func installTransitionNotifierSystemd() (string, error) {
  
  // UninstallBridgeDaemon stops and removes the bridge daemon.
  func UninstallBridgeDaemon() error {
@@ -6059,7 +6065,7 @@ index afe6a124..36a3a588 100644
  	plat := platform.Detect()
  	switch plat {
  	case platform.PlatformMacOS:
-@@ -3131,6 +3255,9 @@ func uninstallBridgeDaemonSystemd() error {
+@@ -3154,6 +3278,9 @@ func uninstallBridgeDaemonSystemd() error {
  
  // UninstallTransitionNotifierDaemon stops and removes the transition notifier daemon.
  func UninstallTransitionNotifierDaemon() error {
@@ -6069,7 +6075,7 @@ index afe6a124..36a3a588 100644
  	plat := platform.Detect()
  	switch plat {
  	case platform.PlatformMacOS:
-@@ -3261,6 +3388,9 @@ func TransitionNotifierDaemonHint() string {
+@@ -3284,6 +3411,9 @@ func TransitionNotifierDaemonHint() string {
  // InstallHeartbeatDaemon installs and starts the heartbeat timer for a conductor.
  // macOS: launchd plist; Linux: systemd timer/service pair.
  func InstallHeartbeatDaemon(name, profile string, intervalMinutes int) error {
@@ -6079,7 +6085,7 @@ index afe6a124..36a3a588 100644
  	plat := platform.Detect()
  	switch plat {
  	case platform.PlatformMacOS:
-@@ -3339,6 +3469,9 @@ func installHeartbeatDaemonSystemd(name string, intervalMinutes int) error {
+@@ -3362,6 +3492,9 @@ func installHeartbeatDaemonSystemd(name string, intervalMinutes int) error {
  
  // UninstallHeartbeatDaemon stops and removes the heartbeat timer for a conductor.
  func UninstallHeartbeatDaemon(name string) error {
@@ -6572,7 +6578,7 @@ index beca6d0a..a302a6cc 100644
  	home := setupDirLocalHome(t)
  
 diff --git a/internal/session/env.go b/internal/session/env.go
-index 91a16df5..ac655960 100644
+index 803d3189..21f0f987 100644
 --- a/internal/session/env.go
 +++ b/internal/session/env.go
 @@ -7,9 +7,37 @@ import (
@@ -7023,10 +7029,10 @@ index 00000000..36f31cb1
 +	}
 +}
 diff --git a/internal/session/hook_watcher.go b/internal/session/hook_watcher.go
-index cd253ec1..66009f53 100644
+index ed382aec..a1ed5de1 100644
 --- a/internal/session/hook_watcher.go
 +++ b/internal/session/hook_watcher.go
-@@ -894,7 +894,10 @@ func (w *StatusFileWatcher) processFile(filePath string) {
+@@ -957,7 +957,10 @@ func (w *StatusFileWatcher) processFile(filePath string) {
  	}
  }
  
@@ -7039,10 +7045,10 @@ index cd253ec1..66009f53 100644
  	path, err := dataPath("hooks", "hooks")
  	if err != nil {
 diff --git a/internal/session/instance_cmd_build.go b/internal/session/instance_cmd_build.go
-index 459dc654..6d388d41 100644
+index 5364b61f..c7e831cb 100644
 --- a/internal/session/instance_cmd_build.go
 +++ b/internal/session/instance_cmd_build.go
-@@ -506,7 +506,13 @@ func (i *Instance) setInteractiveShellLaunchEnv() {
+@@ -567,7 +567,13 @@ func (i *Instance) setInteractiveShellLaunchEnv() {
  // is the remote one behind the ssh client, which a local launch environment
  // never reaches (ssh forwards no AGENTDECK_* variables).
  func (i *Instance) shellEnvAtLaunch() bool {
@@ -7122,7 +7128,7 @@ index 00000000..80a2e8a6
 +	}
 +}
 diff --git a/internal/session/instance_sandbox_ssh.go b/internal/session/instance_sandbox_ssh.go
-index 1d637c9e..52a43506 100644
+index 51ea515f..60a781a6 100644
 --- a/internal/session/instance_sandbox_ssh.go
 +++ b/internal/session/instance_sandbox_ssh.go
 @@ -15,6 +15,7 @@ import (
@@ -7133,7 +7139,7 @@ index 1d637c9e..52a43506 100644
  	"github.com/asheshgoplani/agent-deck/internal/docker"
  	"github.com/asheshgoplani/agent-deck/internal/shellwords"
  	"github.com/asheshgoplani/agent-deck/internal/sshcontrol"
-@@ -399,6 +400,10 @@ func collectDockerEnvVars(names []string) map[string]string {
+@@ -409,6 +410,10 @@ func collectDockerEnvVars(names []string) map[string]string {
  		}
  	}
  	for _, name := range names {
@@ -7144,7 +7150,7 @@ index 1d637c9e..52a43506 100644
  		if val, ok := os.LookupEnv(name); ok {
  			env[name] = val
  		}
-@@ -406,6 +411,38 @@ func collectDockerEnvVars(names []string) map[string]string {
+@@ -416,6 +421,38 @@ func collectDockerEnvVars(names []string) map[string]string {
  	return env
  }
  
@@ -7183,7 +7189,7 @@ index 1d637c9e..52a43506 100644
  // ensureSandboxContainer creates and starts the Docker container if needed,
  // then returns the tool command wrapped in "docker exec" and the container name.
  // The userCfg parameter avoids a redundant LoadUserConfig call — the caller
-@@ -623,7 +660,7 @@ func buildSandboxConfig(
+@@ -633,7 +670,7 @@ func buildSandboxConfig(
  	}
  
  	if userCfg != nil && len(userCfg.Docker.EnvironmentValues) > 0 {
@@ -7564,21 +7570,21 @@ index 00000000..28178f0a
 +	return sb.String(), nil
 +}
 diff --git a/internal/session/store_root.go b/internal/session/store_root.go
-index 84cad78d..387c708f 100644
+index cbe87df0..3756ee3c 100644
 --- a/internal/session/store_root.go
 +++ b/internal/session/store_root.go
-@@ -230,8 +230,12 @@ func selectStoreRoot(countAll bool) (StoreRootSelection, error) {
+@@ -236,8 +236,12 @@ func selectStoreRoot(countAll bool) (StoreRootSelection, error) {
  	if err != nil {
  		return StoreRootSelection{}, err
  	}
--	legacy, err := inspectStoreRoot(storeRootLegacyLabel, legacyDir, countAll)
+-	legacy, err := inspectStoreRoot(storeRootLegacyLabel, legacyDir, open)
 -	if err != nil {
 +	var legacy StoreRootInfo
 +	if filepath.Clean(legacyDir) == filepath.Clean(xdgDir) {
 +		// AGENT_DECK_HOME makes both candidates one directory. There is one
 +		// root, so it is never divergent: report the legacy side as absent.
-+		legacy = StoreRootInfo{Kind: storeRootLegacyLabel, Path: legacyDir, Profiles: map[string]int{}, Counted: countAll}
-+	} else if legacy, err = inspectStoreRoot(storeRootLegacyLabel, legacyDir, countAll); err != nil {
++		legacy = StoreRootInfo{Kind: storeRootLegacyLabel, Path: legacyDir, Profiles: map[string]int{}, Counted: open != nil}
++	} else if legacy, err = inspectStoreRoot(storeRootLegacyLabel, legacyDir, open); err != nil {
  		return StoreRootSelection{}, err
  	}
  
@@ -7620,7 +7626,7 @@ index b80d5e23..c69ea678 100644
  		if off != "" {
  			return skip(off)
 diff --git a/internal/session/userconfig.go b/internal/session/userconfig.go
-index 8f62caf9..1c971be5 100644
+index f3facd84..e50cab0e 100644
 --- a/internal/session/userconfig.go
 +++ b/internal/session/userconfig.go
 @@ -2,8 +2,10 @@ package session
@@ -7634,7 +7640,7 @@ index 8f62caf9..1c971be5 100644
  	"log/slog"
  	"maps"
  	"os"
-@@ -4270,7 +4272,9 @@ type TmuxSettings struct {
+@@ -4351,7 +4353,9 @@ type TmuxSettings struct {
  	// migration procedure.
  	//
  	// Precedence at Instance creation: CLI flag `--tmux-socket <name>`
@@ -7645,7 +7651,7 @@ index 8f62caf9..1c971be5 100644
  	SocketName string `toml:"socket_name,omitempty"`
  
  	// Binaries maps a tmux -L socket name to the tmux binary agent-deck runs
-@@ -4318,12 +4322,23 @@ func (t TmuxSettings) GetInjectStatusLine() bool {
+@@ -4399,12 +4403,23 @@ func (t TmuxSettings) GetInjectStatusLine() bool {
  	return *t.InjectStatusLine
  }
  
@@ -7674,7 +7680,7 @@ index 8f62caf9..1c971be5 100644
  }
  
  // GetMouse returns whether tmux mouse mode should be enabled, defaulting to
-@@ -4935,6 +4950,14 @@ func LoadUserConfig() (*UserConfig, error) {
+@@ -5016,6 +5031,14 @@ func LoadUserConfig() (*UserConfig, error) {
  	// the way out, after any reload below has replaced the cache.
  	defer userConfigValidatedAt.Store(int64(userConfigClock()))
  	configPath, pathErr := GetUserConfigPath()
@@ -7689,7 +7695,7 @@ index 8f62caf9..1c971be5 100644
  
  	// Stat the file once up front so both the fast-path and the slow-path
  	// agree on the same mtime. A missing file is not an error — we fall
-@@ -4977,22 +5000,47 @@ func LoadUserConfig() (*UserConfig, error) {
+@@ -5058,22 +5081,47 @@ func LoadUserConfig() (*UserConfig, error) {
  		return userConfigCache, nil
  	}
  
@@ -8989,7 +8995,7 @@ index a0981b1a..87756b42 100644
 +	}
 +}
 diff --git a/internal/tmux/socket_binary.go b/internal/tmux/socket_binary.go
-index 6f37d81f..cf283b3d 100644
+index 96886209..0d5e0d8a 100644
 --- a/internal/tmux/socket_binary.go
 +++ b/internal/tmux/socket_binary.go
 @@ -160,10 +160,11 @@ func withSocketBinaryPATH(socketName string, env []string) []string {
@@ -9007,10 +9013,10 @@ index 6f37d81f..cf283b3d 100644
  }
  
 diff --git a/internal/tmux/tmux.go b/internal/tmux/tmux.go
-index aa85b5a4..0f18ca91 100644
+index c5aeb27c..2d5f67dd 100644
 --- a/internal/tmux/tmux.go
 +++ b/internal/tmux/tmux.go
-@@ -1183,6 +1183,13 @@ func (s *Session) Start(command string) error {
+@@ -1222,6 +1222,13 @@ func (s *Session) Start(command string) error {
  	// Commands containing bash-specific syntax are wrapped for fish compatibility.
  	//
  	// workDir was resolved and validated at the top of Start (#1713).
@@ -9024,7 +9030,7 @@ index aa85b5a4..0f18ca91 100644
  	launcher, args := s.startCommandSpec(workDir, command)
  	// This spawn may start the socket's server: a no-server proof recorded
  	// before it must not answer for the session it creates.
-@@ -1193,9 +1200,10 @@ func (s *Session) Start(command string) error {
+@@ -1232,9 +1239,10 @@ func (s *Session) Start(command string) error {
  	// is later deleted. See workdir_guard.go.
  	cmd := newSpawnCommand(launcher, args...)
  	// The socket's own binary goes first on the client's PATH, which tmux
@@ -9038,7 +9044,7 @@ index aa85b5a4..0f18ca91 100644
  	output, err := commandCombinedOutput(cmd)
  	if err != nil {
  		if isDirectTmuxLauncher(s.SocketName, launcher) {
-@@ -1241,6 +1249,11 @@ func (s *Session) Start(command string) error {
+@@ -1280,6 +1288,11 @@ func (s *Session) Start(command string) error {
  		}
  
  		tmuxArgs := stripSystemdRunPrefix(args, BinaryFor(s.SocketName))
@@ -9050,7 +9056,7 @@ index aa85b5a4..0f18ca91 100644
  
  		// Tier 2: if the first attempt was service-mode, try scope-mode
  		// as an intermediate step BEFORE falling all the way to direct.
-@@ -2450,6 +2463,14 @@ func (s *Session) RespawnPane(command string) error {
+@@ -2481,6 +2494,14 @@ func (s *Session) RespawnPane(command string) error {
  	// command: New command to run
  	target := s.Name + ":" // Append colon to target the active pane
  	args := []string{"respawn-pane", "-k", "-t", target}
@@ -9417,10 +9423,10 @@ index 00000000..ee15357e
 +	}
 +}
 diff --git a/llms-full.txt b/llms-full.txt
-index a6158955..0a1869ba 100644
+index 12af43ea..a7b67bf5 100644
 --- a/llms-full.txt
 +++ b/llms-full.txt
-@@ -1318,6 +1318,7 @@ description = "GitHub access"
+@@ -1340,6 +1340,7 @@ description = "GitHub access"
  | Variable | Purpose |
  |----------|---------|
  | `AGENTDECK_PROFILE` | Override default profile |
@@ -9428,7 +9434,7 @@ index a6158955..0a1869ba 100644
  | `CLAUDE_CONFIG_DIR` | Override Claude config dir |
  | `AGENTDECK_DEBUG=1` | Enable debug logging |
  
-@@ -1523,7 +1524,7 @@ curl -fsSL https://raw.githubusercontent.com/asheshgoplani/agent-deck/main/unins
+@@ -1545,7 +1546,7 @@ curl -fsSL https://raw.githubusercontent.com/asheshgoplani/agent-deck/main/unins
  - **Binary:** `~/.local/bin/agent-deck` or `/usr/local/bin/agent-deck`
  - **Homebrew:** `agent-deck` package (if installed via brew)
  - **tmux config:** The `# agent-deck configuration` block in `~/.tmux.conf` <!-- docsgen:ignore -->
@@ -9545,10 +9551,10 @@ index f8e9721a..66580bac 100755
  WATCHDOG_DIR = AGENT_DECK_ROOT / "watchdog"
  AUTORESTART_DIR = WATCHDOG_DIR / "autorestart"
 diff --git a/skills/agent-deck/references/config-reference.md b/skills/agent-deck/references/config-reference.md
-index 89f8d69b..8d86a063 100644
+index 5acb3bbb..1668967f 100644
 --- a/skills/agent-deck/references/config-reference.md
 +++ b/skills/agent-deck/references/config-reference.md
-@@ -2152,12 +2152,15 @@ description = "GitHub access"
+@@ -2221,12 +2221,15 @@ description = "GitHub access"
  | Variable | Purpose |
  |----------|---------|
  | `AGENTDECK_PROFILE` | Override default profile |
