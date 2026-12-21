@@ -293,7 +293,10 @@ jobs:
       # upstream code, so they are checked before anything here commits
       # them: the base is a commit on main, the title is this package's,
       # the patch touches only the package's directory, the flake's
-      # own files and the .flox/pkgs shims, and it gives the tree every build built.
+      # own files and the .flox/pkgs shims, and it gives the tree every
+      # build built. A shim must be one the generator writes, byte for
+      # byte, for a valid package name: the patch came from a job that
+      # ran upstream code, so it may not add anything else there.
       - name: "Apply and check the change"
         env:
           BASE: ${{ needs.prepare.outputs.base }}
@@ -321,6 +324,32 @@ jobs:
                 bad=1
                 ;;
             esac
+          done < <(git diff --cached --name-only --no-renames -z)
+          [ "$bad" = 0 ]
+          # scripts/ is outside the allow-list, so the generator here
+          # is the base's own. A deleted shim needs only the path
+          # check; an added or changed one must equal its output.
+          shims="$(mktemp -d)"
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              .flox/pkgs/*) ;;
+              *) continue ;;
+            esac
+            name="${path#.flox/pkgs/}"
+            name="${name%/default.nix}"
+            if [ "$path" != ".flox/pkgs/$name/default.nix" ] ||
+              ! [[ "$name" =~ ^[a-z0-9][a-z0-9_-]*$ ]]; then
+              echo "::error::$path is not a shim path"
+              bad=1
+              continue
+            fi
+            [ -e "$path" ] || continue
+            printf '%s\n' "$name" |
+              bash scripts/gen-flox-pkgs.sh write "$shims/$name"
+            if ! git show ":$path" | cmp -s - "$shims/$name/$name/default.nix"; then
+              echo "::error::$path is not what the generator writes"
+              bad=1
+            fi
           done < <(git diff --cached --name-only --no-renames -z)
           [ "$bad" = 0 ]
           if [ "$(git write-tree)" != "$TREE" ]; then
