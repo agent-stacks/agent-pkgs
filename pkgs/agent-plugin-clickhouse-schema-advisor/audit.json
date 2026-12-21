@@ -7,10 +7,10 @@
   "plugins": [
     {
       "name": "clickhouse-schema-advisor",
-      "dir": "/nix/store/24frliakhngbmrlj3z5rxqm9h3rj2bms-agent-plugin-clickhouse-schema-advisor-0.1.0/share/agent-plugins/clickhouse-schema-advisor",
+      "dir": "/nix/store/i812ivm226fkxqxg5s9977gpj3z27w5i-agent-plugin-clickhouse-schema-advisor-0.1.0/share/agent-plugins/clickhouse-schema-advisor",
       "spec": "1.1.0",
-      "score": 78,
-      "status": "caution",
+      "score": 83,
+      "status": "safe",
       "coverage": {
         "scanned": [
           "skills/clickhouse-schema-advisor"
@@ -18,63 +18,22 @@
         "validated": [
           "plugin.json"
         ],
-        "notChecked": []
+        "notChecked": [
+          {
+            "path": "bin/",
+            "reason": "interpreter links into /nix/store"
+          }
+        ]
       },
       "components": [
         {
           "path": "skills/clickhouse-schema-advisor",
-          "score": 78,
-          "risk": 22,
-          "status": "caution",
-          "partial": true,
-          "coverage": 50,
-          "exceptions": [
-            {
-              "reason": "manifest_parse_error",
-              "path": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 0
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 7
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 142
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 310
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 316
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 343
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 368
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 376
-            },
-            {
-              "reason": "reference_missing",
-              "path": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 382
-            }
-          ],
+          "score": 83,
+          "risk": 17,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
           "findings": [
             {
               "id": "EA2",
@@ -91,69 +50,36 @@
               "line": 56
             },
             {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 116
-            },
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 181
-            },
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 272
-            },
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 318
-            },
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 337
-            },
-            {
-              "id": "E1",
-              "severity": "MEDIUM",
-              "message": "External Transmission",
-              "file": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 384
-            },
-            {
               "id": "PE1",
               "severity": "LOW",
               "message": "Excessive Permissions",
               "file": "skills/clickhouse-schema-advisor/SKILL.md",
-              "line": 206
+              "line": 222
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network.",
+              "file": "skills/clickhouse-schema-advisor/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
         }
       ]
     }
   ],
-  "score": 78,
-  "status": "caution",
+  "score": 83,
+  "status": "safe",
   "tool": {
     "name": "skillspector",
     "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-21T18:47:04Z"
+      "checkedAt": "2026-12-21T20:46:57Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
