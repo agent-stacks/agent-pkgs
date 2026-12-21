@@ -644,6 +644,42 @@
               touch $out
             '';
 
+          # The script that writes .flox/pkgs, against a scratch
+          # directory: what it writes, that a name dropped from the
+          # input is removed, and that a run repeats exactly.
+          gen-flox-pkgs = pkgs.runCommand "gen-flox-pkgs"
+            { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.diffutils pkgs.findutils ]; }
+            ''
+              bash ${./scripts/gen-flox-pkgs.test.sh} \
+                ${./scripts/gen-flox-pkgs.sh}
+              touch $out
+            '';
+
+          # The committed .flox/pkgs shims are what the generator writes
+          # for every package any system builds. A package added or
+          # dropped without rerunning scripts/gen-flox-pkgs.sh fails
+          # here. A missing .flox/pkgs counts as empty, so that failure
+          # is a diff, not an evaluation error.
+          flox-pkgs-in-sync =
+            let
+              names = nixpkgs.lib.unique (nixpkgs.lib.concatMap
+                (s: builtins.attrNames (mkAllPackages (pkgsFor s)))
+                systems);
+              committed =
+                if builtins.pathExists ./.flox/pkgs then ./.flox/pkgs else pkgs.emptyDirectory;
+            in
+            pkgs.runCommand "flox-pkgs-in-sync"
+              { nativeBuildInputs = [ pkgs.bash pkgs.coreutils pkgs.diffutils ]; }
+              ''
+                bash ${./scripts/gen-flox-pkgs.sh} write "$TMPDIR/pkgs" \
+                  < ${pkgs.writeText "flox-pkgs-names" (builtins.concatStringsSep "\n" names + "\n")}
+                diff -r ${committed} "$TMPDIR/pkgs" || {
+                  echo "run scripts/gen-flox-pkgs.sh and commit .flox/pkgs" >&2
+                  exit 1
+                }
+                touch $out
+              '';
+
           # The script update-pkgs.yml moves pkgs/omlx with, against a
           # stub curl and a stub uv: that it skips release candidates
           # upstream does not flag, and changes nothing when the pin is
