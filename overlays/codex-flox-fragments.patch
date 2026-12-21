@@ -1,5 +1,5 @@
 diff --git a/core-plugins/src/loader.rs b/core-plugins/src/loader.rs
-index 1e76918..4174ceb 100644
+index 64f5712..0d82b39 100644
 --- a/core-plugins/src/loader.rs
 +++ b/core-plugins/src/loader.rs
 @@ -451,6 +451,11 @@ pub fn refresh_curated_plugin_cache(
@@ -26,11 +26,11 @@ index 1e76918..4174ceb 100644
          let plugin_key = plugin_id.as_key();
          let Some((source, manifest_fallback_contents)) = plugin_sources.get(&plugin_key).cloned()
          else {
-diff --git a/core-plugins/src/store.rs b/core-plugins/src/store.rs
-index 087eae6..15bc532 100644
---- a/core-plugins/src/store.rs
-+++ b/core-plugins/src/store.rs
-@@ -32,6 +32,27 @@ const DEFAULT_AGENT_PLUGIN_VERSION: &str = "1.0.0";
+diff --git a/plugin-materialization/src/store.rs b/plugin-materialization/src/store.rs
+index 9961592..61407cd 100644
+--- a/plugin-materialization/src/store.rs
++++ b/plugin-materialization/src/store.rs
+@@ -37,6 +37,27 @@ const DEFAULT_AGENT_PLUGIN_VERSION: &str = "1.0.0";
  
  use codex_core_plugin_common::installed::RemotePluginInstallMetadata;
  
@@ -44,7 +44,7 @@ index 087eae6..15bc532 100644
 +//
 +// The folder is canonicalized because hook fingerprinting refuses a
 +// plugin root that is a link.
-+pub(crate) fn flox_plugin_root(plugin_id: &PluginId) -> Option<AbsolutePathBuf> {
++pub fn flox_plugin_root(plugin_id: &PluginId) -> Option<AbsolutePathBuf> {
 +    let raw = std::env::var_os("CODEX_FLOX_PLUGIN_ROOT")?;
 +    let root = AbsolutePathBuf::from_absolute_path_checked(PathBuf::from(raw)).ok()?;
 +    let root = root
@@ -58,7 +58,7 @@ index 087eae6..15bc532 100644
  #[derive(Debug, Clone, PartialEq, Eq)]
  pub struct PluginInstallResult {
      pub plugin_id: PluginId,
-@@ -148,12 +169,18 @@ impl PluginStore {
+@@ -149,12 +170,18 @@ impl PluginStore {
      }
  
      pub fn active_plugin_version(&self, plugin_id: &PluginId) -> Option<String> {
@@ -78,10 +78,10 @@ index 087eae6..15bc532 100644
              .map(|plugin_version| self.plugin_root(plugin_id, &plugin_version))
      }
 diff --git a/ext/skills/src/host_roots.rs b/ext/skills/src/host_roots.rs
-index 940b263..d832c46 100644
+index 69bdf9b..a3faa9e 100644
 --- a/ext/skills/src/host_roots.rs
 +++ b/ext/skills/src/host_roots.rs
-@@ -105,6 +105,19 @@ async fn resolve_skill_roots_with_home_dir<'a>(
+@@ -106,6 +106,19 @@ async fn resolve_skill_roots_with_home_dir<'a>(
              .into_iter()
              .map(|root| HostSkillRoot::plugin(root, host)),
      );
@@ -102,10 +102,10 @@ index 940b263..d832c46 100644
          extra_skill_roots
              .into_iter()
 diff --git a/cli/src/main.rs b/cli/src/main.rs
-index 0e01eab9..4aac16c7 100644
+index 9651ecf..b0722b8 100644
 --- a/cli/src/main.rs
 +++ b/cli/src/main.rs
-@@ -279,6 +279,15 @@ enum DebugSubcommand {
+@@ -269,6 +269,15 @@ enum DebugSubcommand {
      /// Internal: reset local memory state for a fresh start.
      #[clap(hide = true)]
      ClearMemories,
@@ -121,7 +121,7 @@ index 0e01eab9..4aac16c7 100644
  }
  
  #[derive(Debug, Parser)]
-@@ -1928,6 +1937,9 @@ async fn dispatch_cli(
+@@ -2009,6 +2018,9 @@ async fn dispatch_cli(
                  )?;
                  run_debug_clear_memories_command(&root_config_overrides).await?;
              }
