@@ -234,6 +234,10 @@ jobs:
         run: |
           set -euo pipefail
           git add -A lib pkgs
+          # The shims follow the package set, which the staged files
+          # now define.
+          scripts/gen-flox-pkgs.sh
+          git add -A .flox/pkgs
           if git diff --cached --quiet; then
             echo "nothing changed"
             echo "changed=false" >> "$GITHUB_OUTPUT"
