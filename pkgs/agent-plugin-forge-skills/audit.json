@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "forge-skills",
-      "dir": "/nix/store/i8jpgqh5imh7l829sblprz4wdlvprn7h-agent-plugin-forge-skills-0.1.0/share/agent-plugins/forge-skills",
+      "dir": "/nix/store/fvcsn7cqhxycz79n76aqrmr8pf8wnh34-agent-plugin-forge-skills-0.1.0/share/agent-plugins/forge-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -15,6 +15,7 @@
         "scanned": [
           "com.openai/.mcp.json",
           "skills/forge-app-builder",
+          "skills/forge-app-design",
           "skills/forge-app-review",
           "skills/forge-connector",
           "skills/forge-cost-optimizer",
@@ -166,6 +167,25 @@
               "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
             }
           ]
+        },
+        {
+          "path": "skills/forge-app-design",
+          "score": 80,
+          "risk": 20,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [
+            {
+              "id": "AR2",
+              "severity": "HIGH",
+              "message": "Anti-Refusal Statement",
+              "file": "skills/forge-app-design/design-rules.md",
+              "line": 115
+            }
+          ],
+          "suppressed": []
         },
         {
           "path": "skills/forge-app-review",
@@ -1049,7 +1069,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T08:39:36Z"
+      "checkedAt": "2026-12-21T02:52:32Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
