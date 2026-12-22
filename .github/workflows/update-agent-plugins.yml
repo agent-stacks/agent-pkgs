@@ -283,8 +283,11 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
 
-      # No nix here any more: this job applies patches and writes a
-      # commit, and the shards are what run the importer.
+      # Nix is here only to evaluate the flake for the .flox/pkgs
+      # shims below: this job applies patches and writes a commit, and
+      # the shards are what run the importer.
+      - uses: ./.github/actions/nix-setup
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: replay-*
@@ -326,6 +329,15 @@ jobs:
             } >> "$GITHUB_OUTPUT"
           fi
 
+      # The shims follow the package set, so they are generated from
+      # what the patches staged, and a refused shard is left out of
+      # them as it is out of pkgs.
+      - name: "Regenerate .flox/pkgs"
+        run: |
+          set -euo pipefail
+          scripts/gen-flox-pkgs.sh
+          git add -A .flox/pkgs
+
       - name: "Stage the commit"
         id: stage
         env:
@@ -333,7 +345,7 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
-          if git diff --cached --quiet -- pkgs; then
+          if git diff --cached --quiet -- pkgs .flox/pkgs; then
             echo "no packages changed"
             echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
