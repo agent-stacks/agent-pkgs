@@ -1,11 +1,11 @@
 {
   "name": "review-agent-governance",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "src": {
     "owner": "wshobson",
     "repo": "agents",
-    "rev": "9b7e23a38c2224c4e5d04bcda73b690a529f9e97",
-    "hash": "sha256-EWZjwOzvrqdAjBlZ8dYTEzs+Dn0uDTMPzKzJVA199Qw="
+    "rev": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "hash": "sha256-4Cyta5kAwEk34suTxxjpMAsUxE0wpXjinmriL1Pb94A="
   },
   "sourceUrl": "https://github.com/wshobson/agents",
   "manifest": {
@@ -38,7 +38,7 @@
     ],
     "license": "MIT",
     "name": "review-agent-governance",
-    "version": "0.2.1"
+    "version": "0.3.0"
   },
   "skills": {
     "review-agent-setup": "plugins/review-agent-governance/skills/review-agent-setup"
@@ -78,6 +78,17 @@
         ],
         "matcher": ".*"
       }
+    ],
+    "UserPromptExpansion": [
+      {
+        "hooks": [
+          {
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/approve.sh",
+            "type": "command"
+          }
+        ],
+        "matcher": ".*"
+      }
     ]
   },
   "meta": {
@@ -98,6 +109,14 @@
       {
         "path": "plugins/review-agent-governance/hooks/hooks.json",
         "message": "Claude Code runs this on PreToolUse: \"${CLAUDE_PLUGIN_ROOT}\"/hooks/evaluate.sh"
+      },
+      {
+        "path": "plugins/review-agent-governance/hooks/hooks.json",
+        "message": "Claude Code runs this on UserPromptExpansion: \"${CLAUDE_PLUGIN_ROOT}\"/hooks/approve.sh"
+      },
+      {
+        "path": "com.anthropic.claude-code/hooks/approval-lib.sh",
+        "message": "script has no shebang; the build links no interpreter for it and this package is not self-contained"
       }
     ]
   }
