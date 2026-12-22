@@ -902,10 +902,61 @@
               touch $out
             '');
 
+          # A built stack's launcher tells launch to read no project
+          # stack.json: it sets AGENT_STACKS_STACK_FILE=none when the
+          # variable is unset or empty, and keeps any other value
+          # (agent-stacks ADR 0075; spec Proposal 0007, rule 2.3). The
+          # second stack has the launcher's other exports too.
+          stack-skips-stack-file =
+            let
+              lib' = mkLib pkgs;
+              call = extra: lib'.mkAgentStack ({
+                name = "skip-stack";
+                harness = "claude";
+              } // extra);
+              # A gateway that is never started: the launcher only exports it.
+              gateway = (pkgs.writeShellScriptBin "agent-gateway-fake" "").overrideAttrs (old: {
+                passthru = (old.passthru or { }) // {
+                  agentGateway = { formats = [ "gguf" ]; platforms = systems; };
+                };
+              });
+              stacks = [
+                (call { })
+                (call {
+                  harness = pkgs.writeShellScriptBin "claude" "";
+                  modelRoles = { default = "qwen3-8b"; };
+                  modelSampling = { qwen3-8b = { temperature = 0.6; }; };
+                  inherit gateway;
+                })
+              ];
+              # Stands in for agent-stacks and prints the variable.
+              fakeAgentStacks = pkgs.writeShellScript "agent-stacks-fake" ''
+                printf '%s\n' "$AGENT_STACKS_STACK_FILE"
+              '';
+            in
+            pkgs.runCommand "stack-skips-stack-file" { } (''
+              unset AGENT_STACKS_STACK_FILE
+              export AGENT_STACKS_BIN=${fakeAgentStacks}
+              expect() {
+                if [ "$3" != "$2" ]; then
+                  echo "$1: launch got AGENT_STACKS_STACK_FILE='$3', want '$2'"
+                  exit 1
+                fi
+              }
+            '' + nixpkgs.lib.concatMapStrings (stack: ''
+              launcher=${stack}/bin/skip-stack
+              expect "$launcher, unset" none "$($launcher)"
+              expect "$launcher, empty" none "$(AGENT_STACKS_STACK_FILE= $launcher)"
+              expect "$launcher, a path" /elsewhere/stack.json \
+                "$(AGENT_STACKS_STACK_FILE=/elsewhere/stack.json $launcher)"
+            '') stacks + ''
+              touch $out
+            '');
+
           # modelRoles reaches launch as AGENT_STACKS_MODEL_ROLES, which
           # the launcher exports (agent-stacks ADR 0054, "Launch runs
           # each model role on the model the stack declares"); a stack with
-          # none exports nothing, and a role or model that cannot be
+          # none does not export it, and a role or model that cannot be
           # written into the variable fails evaluation.
           stack-model-roles =
             let
@@ -943,7 +994,7 @@
           # modelSampling reaches launch as AGENT_STACKS_MODEL_SAMPLING, a
           # JSON object the launcher exports (agent-stacks ADR 0076,
           # "Launch hands the agent each model's sampling settings"); a
-          # stack with none exports nothing, and a setting launch does
+          # stack with none does not export it, and a setting launch does
           # not know fails evaluation.
           stack-model-sampling =
             let

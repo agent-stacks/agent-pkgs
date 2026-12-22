@@ -41,6 +41,12 @@ no per-harness trees, because `agent-stacks launch` adapts plugins to
 the agent just in time; how that staging works is described in the
 agent-stacks repo, `docs/architecture/launch.md`.
 
+A built stack already says what it runs, so its launcher sets
+`AGENT_STACKS_STACK_FILE=none` when the variable is unset or empty,
+and launch then skips the `stack.json` of an activated project or
+home environment
+([reference](../reference/mk-agent-stack.md#a-projects-stackjson)).
+
 A stack can also carry models and name a model gateway
 ([ADR 0031][adr-0031]).
 Each model, a `buildAgentModel` package, is linked into
