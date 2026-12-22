@@ -34,8 +34,8 @@
     # pi's own source at a release tag. overlays/llm-agents.nix builds
     # pi from it with the patches agent-stacks needs, in place of
     # llm-agents.nix's build from the npm tarball. The tag is the
-    # version, and it moves only by editing it here in a reviewed pull
-    # request, never with the hourly update. ADR 0033.
+    # version llm-agents.nix packages: the hourly update-flake-lock.yml
+    # rewrites it to that version and locks it again. ADR 0033, 0034.
     pi-src = {
       url = "github:earendil-works/pi/v1.11.0";
       flake = false;
