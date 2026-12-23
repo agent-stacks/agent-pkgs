@@ -1,11 +1,11 @@
 {
   "name": "aws-continuum",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "src": {
     "owner": "aws",
     "repo": "agent-toolkit-for-aws",
-    "rev": "a3d724ceaeef745546240d3df0542f1c459874f2",
-    "hash": "sha256-TtMcwP6k77bsdC1x3dt8NqL+o3ZkdbVXUqCpSsT34cY="
+    "rev": "d607605503d579bd92e0ff65d920d643f16bc81c",
+    "hash": "sha256-cCz90I60YrcPLqabhSYbFIDx7DasgvqyzEw1Tug2/Dw="
   },
   "sourceUrl": "https://github.com/aws/agent-toolkit-for-aws",
   "manifest": {
@@ -52,7 +52,7 @@
     "license": "Apache-2.0",
     "name": "aws-continuum",
     "repository": "https://github.com/aws/agent-toolkit-for-aws/tree/main/plugins/aws-continuum",
-    "version": "1.0.2"
+    "version": "1.0.3"
   },
   "skills": {
     "continuum-fix": "plugins/aws-continuum/skills/continuum-fix",
@@ -87,6 +87,14 @@
       {
         "path": "skills",
         "message": "141 SKILL.md outside every imported plugin, not imported"
+      },
+      {
+        "path": "plugins/aws-continuum/skills/continuum-fix/assets/vendor/mermaid.min.js",
+        "message": "larger than 1MiB, so it was not read; a ${PLUGIN_ROOT} reference inside it ships nothing, and a script only it runs is not reported"
+      },
+      {
+        "path": "skills/continuum-fix/scripts/test/package.json",
+        "message": "declares dependencies import does not package; package them in this package's custom block; with no lockfile beside it, nothing pins the versions"
       },
       {
         "path": "skills/continuum-setup/scripts/test/package.json",
