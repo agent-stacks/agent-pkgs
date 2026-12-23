@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "payment-processing",
-      "dir": "/nix/store/5xb8vi1h6dpl00swsia5i1lllzlql4fs-agent-plugin-payment-processing-1.2.4/share/agent-plugins/payment-processing",
+      "dir": "/nix/store/i6q5nrx7ihs482x87v7gjhh02w5vcr6z-agent-plugin-payment-processing-1.2.5/share/agent-plugins/payment-processing",
       "spec": "1.1.0",
       "score": 71,
       "status": "caution",
@@ -52,9 +52,20 @@
           "score": 71,
           "risk": 29,
           "status": "caution",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "partial": true,
+          "coverage": 50,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/paypal-integration/SKILL.md",
+              "line": 108
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/paypal-integration/references/details.md",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "PE3",
@@ -75,24 +86,41 @@
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/paypal-integration/references/details.md",
-              "line": 199
+              "line": 213
             },
             {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/paypal-integration/references/details.md",
-              "line": 223
+              "line": 237
             },
             {
               "id": "E1",
               "severity": "MEDIUM",
               "message": "External Transmission",
               "file": "skills/paypal-integration/references/details.md",
-              "line": 258
+              "line": 272
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/paypal-integration/SKILL.md",
+              "line": 101,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/paypal-integration/SKILL.md",
+              "line": 143,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         },
         {
           "path": "skills/pci-compliance",
@@ -162,7 +190,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T08:34:10Z"
+      "checkedAt": "2026-12-23T17:50:41Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
