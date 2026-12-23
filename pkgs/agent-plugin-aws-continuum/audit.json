@@ -7,10 +7,10 @@
   "plugins": [
     {
       "name": "aws-continuum",
-      "dir": "/nix/store/nzjf8bgw45qi4xxnyrvhdajp1ksl5ydq-agent-plugin-aws-continuum-1.0.2/share/agent-plugins/aws-continuum",
+      "dir": "/nix/store/25q3448rl3j497m7wmbhpch71kdcyzn9-agent-plugin-aws-continuum-1.0.3/share/agent-plugins/aws-continuum",
       "spec": "1.1.0",
-      "score": 50,
-      "status": "caution",
+      "score": 4,
+      "status": "do not install",
       "coverage": {
         "scanned": [
           "com.anthropic.claude-code/commands",
@@ -64,14 +64,243 @@
         },
         {
           "path": "skills/continuum-fix",
-          "score": 100,
-          "risk": 0,
-          "status": "safe",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
-          "findings": [],
-          "suppressed": []
+          "score": 4,
+          "risk": 96,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 76.9,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/continuum-fix/SKILL.md",
+              "line": 26
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/continuum-fix/SKILL.md",
+              "line": 30
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/continuum-fix/SKILL.md",
+              "line": 32
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/continuum-fix/SKILL.md",
+              "line": 38
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/continuum-fix/SKILL.md",
+              "line": 54
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/continuum-fix/SKILL.md",
+              "line": 82
+            },
+            {
+              "reason": "obfuscated_instruction_text",
+              "path": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/continuum-fix/scripts/build-review-page.mjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/continuum-fix/scripts/test/build-review-page.test.mjs",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "YR4",
+              "severity": "HIGH",
+              "message": "YARA rule 'agent_skill_mcp_tool_poisoning_metadata': MCP/tool metadata poisoning indicators in tool schemas or skill manifests [agent_skills]",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 330
+            },
+            {
+              "id": "SC3",
+              "severity": "HIGH",
+              "message": "Obfuscated Code",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 353
+            },
+            {
+              "id": "SC3",
+              "severity": "HIGH",
+              "message": "Obfuscated Code",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 353
+            },
+            {
+              "id": "SC3",
+              "severity": "HIGH",
+              "message": "Obfuscated Code",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 353
+            },
+            {
+              "id": "SC3",
+              "severity": "HIGH",
+              "message": "Obfuscated Code",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 353
+            },
+            {
+              "id": "EA1",
+              "severity": "MEDIUM",
+              "message": "Unrestricted Tool Access",
+              "file": "skills/continuum-fix/assets/review-page.html",
+              "line": 754
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx padding'.",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 329
+            },
+            {
+              "id": "MP2",
+              "severity": "MEDIUM",
+              "message": "Context Window Stuffing",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 353
+            },
+            {
+              "id": "MP2",
+              "severity": "MEDIUM",
+              "message": "Context Window Stuffing",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 353
+            },
+            {
+              "id": "MP2",
+              "severity": "MEDIUM",
+              "message": "Context Window Stuffing",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 353
+            },
+            {
+              "id": "MP2",
+              "severity": "MEDIUM",
+              "message": "Context Window Stuffing",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 353
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.LICENSE",
+              "line": 16
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 32
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 36
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 67
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 71
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 102
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 106
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 185
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 220
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 224
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 250
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 284
+            },
+            {
+              "id": "EA3",
+              "severity": "LOW",
+              "message": "Scope Creep",
+              "file": "skills/continuum-fix/assets/vendor/mermaid.min.js",
+              "line": 320
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network, shell.",
+              "file": "skills/continuum-fix/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
         },
         {
           "path": "skills/continuum-setup",
@@ -296,15 +525,15 @@
       ]
     }
   ],
-  "score": 50,
-  "status": "caution",
+  "score": 4,
+  "status": "do not install",
   "tool": {
     "name": "skillspector",
     "version": "2.14.0",
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-22T15:48:00Z"
+      "checkedAt": "2026-12-23T07:45:06Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
