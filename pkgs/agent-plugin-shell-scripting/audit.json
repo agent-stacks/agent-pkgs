@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "shell-scripting",
-      "dir": "/nix/store/487h2w9jn0249vm97rf3v9yhxa52dc1s-agent-plugin-shell-scripting-1.2.5/share/agent-plugins/shell-scripting",
+      "dir": "/nix/store/8w8ckxi0fq2ikl690cqvgy7wyby5p092-agent-plugin-shell-scripting-1.2.6/share/agent-plugins/shell-scripting",
       "spec": "1.1.0",
       "score": 75,
       "status": "caution",
@@ -96,26 +96,41 @@
           "score": 75,
           "risk": 25,
           "status": "caution",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "partial": true,
+          "coverage": 50,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/shellcheck-configuration/references/details.md",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "TM2",
               "severity": "HIGH",
               "message": "Chaining Abuse",
               "file": "skills/shellcheck-configuration/references/details.md",
-              "line": 232
+              "line": 226
             },
             {
               "id": "PE2",
               "severity": "MEDIUM",
               "message": "Sudo/Root Execution",
               "file": "skills/shellcheck-configuration/references/details.md",
-              "line": 233
+              "line": 227
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/shellcheck-configuration/SKILL.md",
+              "line": 23,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
         }
       ]
     }
@@ -128,7 +143,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T08:45:16Z"
+      "checkedAt": "2026-12-24T16:52:35Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"

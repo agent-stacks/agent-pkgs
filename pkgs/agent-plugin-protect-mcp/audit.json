@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "protect-mcp",
-      "dir": "/nix/store/gmzysmb8jm0i8ymq3vnxyv353schia07-agent-plugin-protect-mcp-0.2.3/share/agent-plugins/protect-mcp",
+      "dir": "/nix/store/k84a8ln98j4j82jdyhm8iv88qqfgmhw4-agent-plugin-protect-mcp-0.2.4/share/agent-plugins/protect-mcp",
       "spec": "1.1.0",
       "score": 50,
       "status": "caution",
@@ -84,13 +84,28 @@
         },
         {
           "path": "com.anthropic.claude-code/commands",
-          "score": 100,
-          "risk": 0,
+          "score": 90,
+          "risk": 10,
           "status": "safe",
           "partial": false,
           "coverage": 100,
           "exceptions": [],
-          "findings": [],
+          "findings": [
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx runs'.",
+              "file": "com.anthropic.claude-code/commands/audit-chain.md",
+              "line": 84
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx runs'.",
+              "file": "com.anthropic.claude-code/commands/verify-receipt.md",
+              "line": 51
+            }
+          ],
           "suppressed": []
         },
         {
@@ -142,8 +157,8 @@
         },
         {
           "path": "skills/protect-mcp-setup",
-          "score": 93,
-          "risk": 7,
+          "score": 90,
+          "risk": 10,
           "status": "incomplete",
           "partial": true,
           "coverage": 50,
@@ -231,17 +246,17 @@
             {
               "reason": "reference_missing",
               "path": "skills/protect-mcp-setup/SKILL.md",
-              "line": 199
+              "line": 201
             },
             {
               "reason": "reference_missing",
               "path": "skills/protect-mcp-setup/SKILL.md",
-              "line": 207
+              "line": 209
             },
             {
               "reason": "reference_missing",
               "path": "skills/protect-mcp-setup/SKILL.md",
-              "line": 216
+              "line": 218
             }
           ],
           "findings": [
@@ -251,6 +266,13 @@
               "message": "MCP server referenced without pinned version: 'npx @veritasacta/verify'.",
               "file": "skills/protect-mcp-setup/SKILL.md",
               "line": 22
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx runs'.",
+              "file": "skills/protect-mcp-setup/SKILL.md",
+              "line": 199
             }
           ],
           "suppressed": []
@@ -266,7 +288,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-22T20:50:38Z"
+      "checkedAt": "2026-12-24T16:51:03Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
