@@ -4,8 +4,8 @@
   "src": {
     "owner": "aws",
     "repo": "agent-toolkit-for-aws",
-    "rev": "a643d1ad933cf1e8b9e995c6ce7596820a26d848",
-    "hash": "sha256-HfT6FRYpZCHd781XV4Zdvupw99Xu+drT8OMNsT8XAnU="
+    "rev": "554ab0a7d67c5f12181c09873c1cf19afa3b270a",
+    "hash": "sha256-gyz52qqTx2KVqSbj3ZLbafbWyHRFqKgweGJibZMYRtk="
   },
   "sourceUrl": "https://github.com/aws/agent-toolkit-for-aws",
   "manifest": {
@@ -16,7 +16,7 @@
     "description": "Build, deploy, and operate applications on AWS. Skills to author infrastructure-as-code (CDK, CloudFormation), use core services (Lambda, API Gateway, Step Functions, ECS/Fargate, ECR, IAM, Amazon Bedrock with Knowledge Bases and Guardrails, AWS Blocks, AWS Amplify), select and operate databases across relational, key-value, document, wide-column, graph, time-series, and in-memory engines, and complete common tasks across observability, messaging and streaming, AWS SDKs, cost optimization, and Well-Architected Framework reviews across all six pillars.",
     "extensions": {
       "com.openai": {
-        "hooks": {},
+        "hooks": "./com.openai/hooks/hooks.json",
         "interface": {
           "brandColor": "#FF9900",
           "capabilities": [
@@ -147,8 +147,9 @@
     "nodejs"
   ],
   "pluginRootPaths": {
-    "com.anthropic.claude-code/hooks": "plugins/aws-core/com.anthropic.claude-code/hooks",
-    "com.openai/.mcp.json": "plugins/aws-core/.mcp.json"
+    "com.anthropic.claude-code/hooks": "plugins/aws-core/hooks",
+    "com.openai/.mcp.json": "plugins/aws-core/.mcp.json",
+    "com.openai/hooks": "plugins/aws-core/hooks"
   },
   "mcpServers": {
     "aws-mcp": {
@@ -203,16 +204,24 @@
         "message": "139 SKILL.md outside every imported plugin, not imported"
       },
       {
-        "path": "plugins/aws-core/.codex-plugin/plugin.json",
-        "message": "hooks: ./com.openai/com.anthropic.claude-code/hooks/hooks.json is not in the package (see its warning), so Codex gets nothing from it"
-      },
-      {
-        "path": "plugins/aws-core/com.anthropic.claude-code/hooks/hooks.json",
+        "path": "plugins/aws-core/hooks/hooks.json",
         "message": "Claude Code runs this on PreToolUse: sh -c 'python3 \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\" 2>/dev/null || py -3 \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\"'"
       },
       {
-        "path": "plugins/aws-core/com.anthropic.claude-code/hooks/hooks.json",
+        "path": "plugins/aws-core/hooks/hooks.json",
         "message": "Claude Code runs this on PreToolUse: sh -c 'python3 \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\" 2>/dev/null || py -3 \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\"'"
+      },
+      {
+        "path": "plugins/aws-core/hooks/hooks.json",
+        "message": "Codex runs this on PreToolUse: sh -c 'python3 \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\" 2>/dev/null || py -3 \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\"'"
+      },
+      {
+        "path": "plugins/aws-core/hooks/hooks.json",
+        "message": "Codex runs this on PreToolUse: sh -c 'python3 \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\" 2>/dev/null || python \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\" 2>/dev/null || py -3 \"${CLAUDE_PLUGIN_ROOT}/com.anthropic.claude-code/hooks/secret-safety.py\"'"
+      },
+      {
+        "path": "com.anthropic.claude-code/hooks/secret-safety.py",
+        "message": "the plugin root's hooks ships, and a package carries one entry per name; launch stages the namespace's at the plugin root, where the root's takes precedence, so it is not carried"
       },
       {
         "path": "com.openai/com.anthropic.claude-code",
