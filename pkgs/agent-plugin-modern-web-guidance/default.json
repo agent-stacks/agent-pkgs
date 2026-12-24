@@ -1,0 +1,54 @@
+{
+  "name": "modern-web-guidance",
+  "version": "1.0.5",
+  "src": {
+    "npm": "modern-web-guidance",
+    "version": "1.0.5",
+    "url": "https://registry.npmjs.org/modern-web-guidance/-/modern-web-guidance-1.0.5.tgz",
+    "hash": "sha512-/v3qjzCq5qJJT2WfILhMpBGwmkcYTYPW7RiXvdasHzjaAOZyhzdy7aVUb3/PxL43AcT8VJEIDnG1WE6YSyxqfQ=="
+  },
+  "sourceUrl": "https://www.npmjs.com/package/modern-web-guidance",
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+    "description": "Keep your agent up to date on the latest web best practices.",
+    "license": "Apache-2.0",
+    "name": "modern-web-guidance",
+    "version": "1.0.5"
+  },
+  "skills": {
+    "chrome-extensions": "skills/chrome-extensions",
+    "modern-web-guidance": "skills/modern-web-guidance"
+  },
+  "requiredRuntimes": [
+    "node"
+  ],
+  "defaultDependencies": [
+    "bash",
+    "python3",
+    "nodejs"
+  ],
+  "meta": {
+    "description": "Keep your agent up to date on the latest web best practices",
+    "homepage": "https://www.npmjs.com/package/modern-web-guidance"
+  },
+  "import": {
+    "input": "npm:modern-web-guidance",
+    "flags": [
+      "--pkgs-dir=pkgs"
+    ],
+    "warnings": [
+      {
+        "path": "skills/modern-web-guidance/gen/query-words.i8",
+        "message": "larger than 1MiB, so it was not read; a ${PLUGIN_ROOT} reference inside it ships nothing, and a script only it runs is not reported"
+      },
+      {
+        "path": "skills/modern-web-guidance/legacy-scan.mjs",
+        "message": "larger than 1MiB, so it was not read; a ${PLUGIN_ROOT} reference inside it ships nothing, and a script only it runs is not reported"
+      },
+      {
+        "path": "skills/modern-web-guidance/package.json",
+        "message": "declares dependencies import does not package; package them in this package's custom block; with no lockfile beside it, nothing pins the versions"
+      }
+    ]
+  }
+}
