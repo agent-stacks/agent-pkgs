@@ -4,6 +4,11 @@ Date: 2026-12-06
 
 Status: Proposed
 
+Note: how the tag moves is superseded by
+[0034](0034-pi-follows-the-version-llm-agents-nix-packages.md): the
+hourly lock update moves it to llm-agents.nix's version, not a
+reviewed pull request. The rest of this decision stands.
+
 ## Context
 
 `agent-stacks launch pi` hands pi a stack's skills, MCP servers and pi

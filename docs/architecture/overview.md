@@ -138,7 +138,9 @@ config
 It replaces pi with a build from pi's git tag, pinned by the
 `pi-src` input, with the patches `agent-stacks launch pi` needs
 ([decisions/0033](../decisions/0033-pi-is-built-from-its-git-tag-with-agent-stacks-patches.md),
-[reference/pi.md](../reference/pi.md)).
+[reference/pi.md](../reference/pi.md)). The hourly lock update moves
+the tag to the version llm-agents.nix packages
+([decisions/0034](../decisions/0034-pi-follows-the-version-llm-agents-nix-packages.md)).
 Until a release carries the fix, it also rebuilds terminal-browser's
 engine so a tmux split stops blinking while scrolling.
 
