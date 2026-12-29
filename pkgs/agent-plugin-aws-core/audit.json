@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "aws-core",
-      "dir": "/nix/store/kszilqcmqjd499x1dkk6xd3261xc3rlh-agent-plugin-aws-core-1.5.0/share/agent-plugins/aws-core",
+      "dir": "/nix/store/334074qvdq8xcr0p61zin7aw071zp5l2-agent-plugin-aws-core-1.5.0/share/agent-plugins/aws-core",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -6369,9 +6369,15 @@
           "score": 62,
           "risk": 38,
           "status": "caution",
-          "partial": false,
-          "coverage": 100,
-          "exceptions": [],
+          "partial": true,
+          "coverage": 97.5,
+          "exceptions": [
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/aws-security/scripts/connector-diagnostics.mjs",
+              "line": 0
+            }
+          ],
           "findings": [
             {
               "id": "TM2",
@@ -6406,10 +6412,19 @@
               "severity": "MEDIUM",
               "message": "Autonomous Decision Making",
               "file": "skills/aws-security/references/service-recommendations/enablement-checks.md",
-              "line": 174
+              "line": 175
             }
           ],
-          "suppressed": []
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, network.",
+              "file": "skills/aws-security/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
         },
         {
           "path": "skills/aws-serverless",
@@ -7020,7 +7035,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-24T13:47:39Z"
+      "checkedAt": "2026-12-29T18:28:54Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
