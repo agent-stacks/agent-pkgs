@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "nvidia-skill-library",
-      "dir": "/nix/store/gm1dzmy4gl80ki5fcy22bczcvbhz4gws-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-29.g580e775/share/agent-plugins/nvidia-skill-library",
+      "dir": "/nix/store/x3fgn97p48786ijjff903pqzwq8hqr0s-agent-plugin-nvidia-skill-library-0.0.0-unstable.2026-12-30.g8ddc557/share/agent-plugins/nvidia-skill-library",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -118,9 +118,11 @@
           "skills/cuphoton-read-fits",
           "skills/cuphoton-run-transient-chain",
           "skills/cute-dsl-deprecation-migration",
+          "skills/dali",
           "skills/dali-dynamic-mode",
           "skills/daqiri-onboarding",
           "skills/data-designer",
+          "skills/data-loading-bottleneck",
           "skills/deepstream-dev",
           "skills/deepstream-generate-pipeline",
           "skills/deepstream-import-vision-model",
@@ -11183,6 +11185,17 @@
           ]
         },
         {
+          "path": "skills/dali",
+          "score": 100,
+          "risk": 0,
+          "status": "safe",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [],
+          "suppressed": []
+        },
+        {
           "path": "skills/dali-dynamic-mode",
           "score": 98,
           "risk": 2,
@@ -11245,6 +11258,88 @@
           "coverage": 100,
           "exceptions": [],
           "findings": [],
+          "suppressed": []
+        },
+        {
+          "path": "skills/data-loading-bottleneck",
+          "score": 17,
+          "risk": 83,
+          "status": "do not install",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/data-loading-bottleneck/evals/.reference/Dockerfile.dali-gpu-image",
+              "line": 11
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/data-loading-bottleneck/evals/.reference/Dockerfile.dali-gpu-image",
+              "line": 11
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/data-loading-bottleneck/evals/.reference/Dockerfile.dali-gpu-image",
+              "line": 12
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/data-loading-bottleneck/evals/.reference/Dockerfile.dali-gpu-image",
+              "line": 12
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/data-loading-bottleneck/evals/.reference/Dockerfile.dali-gpu-image",
+              "line": 16
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/data-loading-bottleneck/evals/.reference/Dockerfile.dali-gpu-image",
+              "line": 16
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/data-loading-bottleneck/evals/.reference/Dockerfile.dali-gpu-image",
+              "line": 16
+            },
+            {
+              "id": "TM1",
+              "severity": "HIGH",
+              "message": "Tool Parameter Abuse",
+              "file": "skills/data-loading-bottleneck/evals/.reference/Dockerfile.dali-gpu-image",
+              "line": 36
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/data-loading-bottleneck/scripts/collect_preflight.py",
+              "line": 100
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/data-loading-bottleneck/scripts/summarize_nsys.py",
+              "line": 101
+            }
+          ],
           "suppressed": []
         },
         {
@@ -55551,7 +55646,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-30T00:50:50Z"
+      "checkedAt": "2026-12-30T18:14:48Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
