@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "mcollina-skills",
-      "dir": "/nix/store/y66f14r00g7fafjavbsgv84p97rbkzbm-agent-plugin-mcollina-skills-0.0.0-unstable.2026-12-14.g3a0074d/share/agent-plugins/mcollina-skills",
+      "dir": "/nix/store/m6ab95p6wkdi1403hs1s3hagvgaghdr1-agent-plugin-mcollina-skills-0.0.0-unstable.2026-12-31.g70f7c23/share/agent-plugins/mcollina-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -15,10 +15,12 @@
         "scanned": [
           "skills/documentation",
           "skills/fastify",
+          "skills/hackerone",
           "skills/init",
           "skills/linting-neostandard-eslint9",
           "skills/node",
           "skills/nodejs-core",
+          "skills/npm-trusted-publishing",
           "skills/oauth",
           "skills/octocat",
           "skills/skill-optimizer",
@@ -28,7 +30,12 @@
         "validated": [
           "plugin.json"
         ],
-        "notChecked": []
+        "notChecked": [
+          {
+            "path": "bin/",
+            "reason": "interpreter links into /nix/store"
+          }
+        ]
       },
       "components": [
         {
@@ -256,6 +263,39 @@
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
+        },
+        {
+          "path": "skills/hackerone",
+          "score": 73,
+          "risk": 27,
+          "status": "caution",
+          "partial": false,
+          "coverage": 100,
+          "exceptions": [],
+          "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/hackerone/rules/cli.md",
+              "line": 20
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/hackerone/rules/cli.md",
+              "line": 23
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/hackerone/rules/cli.md",
+              "line": 15
+            }
+          ],
+          "suppressed": []
         },
         {
           "path": "skills/init",
@@ -561,37 +601,62 @@
           "risk": 100,
           "status": "do not install",
           "partial": true,
-          "coverage": 66.7,
+          "coverage": 67.6,
           "exceptions": [
             {
               "reason": "reference_missing",
               "path": "skills/nodejs-core/SKILL.md",
-              "line": 59
+              "line": 66
             },
             {
               "reason": "reference_missing",
               "path": "skills/nodejs-core/SKILL.md",
-              "line": 101
+              "line": 72
             },
             {
               "reason": "reference_missing",
               "path": "skills/nodejs-core/SKILL.md",
-              "line": 106
+              "line": 108
             },
             {
               "reason": "reference_missing",
               "path": "skills/nodejs-core/SKILL.md",
-              "line": 146
+              "line": 109
             },
             {
               "reason": "reference_missing",
               "path": "skills/nodejs-core/SKILL.md",
-              "line": 184
+              "line": 111
             },
             {
               "reason": "reference_missing",
               "path": "skills/nodejs-core/SKILL.md",
-              "line": 212
+              "line": 115
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nodejs-core/SKILL.md",
+              "line": 138
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nodejs-core/SKILL.md",
+              "line": 143
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nodejs-core/SKILL.md",
+              "line": 183
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nodejs-core/SKILL.md",
+              "line": 221
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/nodejs-core/SKILL.md",
+              "line": 249
             },
             {
               "reason": "static_parse_limit",
@@ -601,6 +666,11 @@
             {
               "reason": "static_parse_limit",
               "path": "skills/nodejs-core/rules/documentation.md",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/nodejs-core/rules/internal-errors.md",
               "line": 0
             },
             {
@@ -650,21 +720,21 @@
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "skills/nodejs-core/SKILL.md",
-              "line": 87
+              "line": 100
             },
             {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "skills/nodejs-core/SKILL.md",
-              "line": 125
+              "line": 162
             },
             {
               "id": "TM1",
               "severity": "HIGH",
               "message": "Tool Parameter Abuse",
               "file": "skills/nodejs-core/SKILL.md",
-              "line": 151
+              "line": 188
             },
             {
               "id": "TM1",
@@ -818,14 +888,14 @@
               "severity": "MEDIUM",
               "message": "MCP server referenced without pinned version: 'npx core-validate-commit'.",
               "file": "skills/nodejs-core/SKILL.md",
-              "line": 87
+              "line": 100
             },
             {
               "id": "RP1",
               "severity": "MEDIUM",
               "message": "MCP server referenced without pinned version: 'npx core-validate-commit'.",
               "file": "skills/nodejs-core/SKILL.md",
-              "line": 125
+              "line": 162
             },
             {
               "id": "RP1",
@@ -1079,7 +1149,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/nodejs-core/SKILL.md",
-              "line": 68,
+              "line": 54,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -1087,7 +1157,7 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/nodejs-core/SKILL.md",
-              "line": 73,
+              "line": 81,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             },
             {
@@ -1095,7 +1165,136 @@
               "severity": "HIGH",
               "message": "Incomplete referenced artifact analysis",
               "file": "skills/nodejs-core/SKILL.md",
-              "line": 74,
+              "line": 86,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/nodejs-core/SKILL.md",
+              "line": 87,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            }
+          ]
+        },
+        {
+          "path": "skills/npm-trusted-publishing",
+          "score": 54,
+          "risk": 46,
+          "status": "caution",
+          "partial": true,
+          "coverage": 85.7,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/npm-trusted-publishing/SKILL.md",
+              "line": 26
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/npm-trusted-publishing/SKILL.md",
+              "line": 32
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/npm-trusted-publishing/SKILL.md",
+              "line": 65
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/npm-trusted-publishing/scripts/setup-trusted-publishing.sh",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/npm-trusted-publishing/rules/release-workflow.md",
+              "line": 148
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/npm-trusted-publishing/rules/troubleshooting.md",
+              "line": 65
+            },
+            {
+              "id": "EA2",
+              "severity": "MEDIUM",
+              "message": "Autonomous Decision Making",
+              "file": "skills/npm-trusted-publishing/SKILL.md",
+              "line": 72
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx napi'.",
+              "file": "skills/npm-trusted-publishing/rules/prebuilt-binaries.md",
+              "line": 34
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx napi'.",
+              "file": "skills/npm-trusted-publishing/rules/prebuilt-binaries.md",
+              "line": 78
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx napi'.",
+              "file": "skills/npm-trusted-publishing/rules/prebuilt-binaries.md",
+              "line": 112
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx napi'.",
+              "file": "skills/npm-trusted-publishing/rules/prebuilt-binaries.md",
+              "line": 113
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx napi'.",
+              "file": "skills/npm-trusted-publishing/rules/prebuilt-binaries.md",
+              "line": 114
+            },
+            {
+              "id": "RP1",
+              "severity": "MEDIUM",
+              "message": "MCP server referenced without pinned version: 'npx napi'.",
+              "file": "skills/npm-trusted-publishing/rules/prebuilt-binaries.md",
+              "line": 151
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/npm-trusted-publishing/SKILL.md",
+              "line": 36,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/npm-trusted-publishing/SKILL.md",
+              "line": 39,
+              "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
+            },
+            {
+              "id": "AE1",
+              "severity": "HIGH",
+              "message": "Incomplete referenced artifact analysis",
+              "file": "skills/npm-trusted-publishing/SKILL.md",
+              "line": 49,
               "reason": "One finding per reference_missing exception. Sampled across the recorded audits, those are version strings (version: \"1.0.0\"), dotted ids, example and runtime paths, and sibling skills named as other-skill/SKILL.md; the rare real broken link is not a security finding. The exceptions stay listed."
             }
           ]
@@ -1319,7 +1518,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-16T08:35:00Z"
+      "checkedAt": "2026-12-31T21:54:57Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
