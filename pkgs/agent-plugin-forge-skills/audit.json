@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "forge-skills",
-      "dir": "/nix/store/fvcsn7cqhxycz79n76aqrmr8pf8wnh34-agent-plugin-forge-skills-0.1.0/share/agent-plugins/forge-skills",
+      "dir": "/nix/store/31iys8c4cv17v731zks36f8154y7hd2v-agent-plugin-forge-skills-0.1.0/share/agent-plugins/forge-skills",
       "spec": "1.1.0",
       "score": 0,
       "status": "do not install",
@@ -21,6 +21,7 @@
           "skills/forge-cost-optimizer",
           "skills/forge-debugger",
           "skills/forge-onboarding",
+          "skills/forge-remote-agent",
           "skills/forge-security-review"
         ],
         "validated": [
@@ -566,6 +567,651 @@
           "suppressed": []
         },
         {
+          "path": "skills/forge-remote-agent",
+          "score": 0,
+          "risk": 100,
+          "status": "do not install",
+          "partial": true,
+          "coverage": 87.1,
+          "exceptions": [
+            {
+              "reason": "reference_missing",
+              "path": "skills/forge-remote-agent/SKILL.md",
+              "line": 27
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/forge-remote-agent/SKILL.md",
+              "line": 35
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/forge-remote-agent/SKILL.md",
+              "line": 44
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/forge-remote-agent/SKILL.md",
+              "line": 62
+            },
+            {
+              "reason": "reference_missing",
+              "path": "skills/forge-remote-agent/SKILL.md",
+              "line": 76
+            },
+            {
+              "reason": "output_limit",
+              "path": "skills/forge-remote-agent/assets/templates/agent-python/requirements.txt",
+              "line": 0
+            },
+            {
+              "reason": "output_limit",
+              "path": "skills/forge-remote-agent/assets/templates/agent-typescript/package.json",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/forge-remote-agent/assets/templates/agent-typescript/src/a2a.ts",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/forge-remote-agent/assets/templates/agent-typescript/src/installations.ts",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/forge-remote-agent/assets/templates/agent-typescript/src/server.ts",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/forge-remote-agent/assets/templates/agent-typescript/test/agent.test.ts",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/forge-remote-agent/assets/templates/build/forge-app/src/frontend/index.jsx",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/forge-remote-agent/assets/templates/forge-app/validate-manifest.cjs",
+              "line": 0
+            },
+            {
+              "reason": "static_parse_limit",
+              "path": "skills/forge-remote-agent/assets/templates/forge-app/with-env.sh",
+              "line": 0
+            }
+          ],
+          "findings": [
+            {
+              "id": "TT3",
+              "severity": "CRITICAL",
+              "message": "Tainted flow: 'req' from os.environ.get (line 64, credential/environment) → urllib.request.urlopen (network output)",
+              "file": "skills/forge-remote-agent/scripts/site_smoke.py",
+              "line": 70
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/app/config.py",
+              "line": 39
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/assets/templates/agent-typescript/src/config.ts",
+              "line": 32
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/build_stage.py",
+              "line": 101
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/build_stage.py",
+              "line": 119
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/scaffold.py",
+              "line": 21
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/scaffold.py",
+              "line": 135
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/scaffold.py",
+              "line": 142
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/scaffold.py",
+              "line": 172
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/references/forge-app.md",
+              "line": 23
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/build_stage.py",
+              "line": 13
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/build_stage.py",
+              "line": 95
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/scaffold.py",
+              "line": 5
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 56
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 88
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 116
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/forge-remote-agent/scripts/detect_env.py",
+              "line": 79
+            },
+            {
+              "id": "E2",
+              "severity": "HIGH",
+              "message": "Env Variable Harvesting",
+              "file": "skills/forge-remote-agent/scripts/forge_run.py",
+              "line": 99
+            },
+            {
+              "id": "TT1",
+              "severity": "HIGH",
+              "message": "Direct flow: os.environ (credential/environment) → subprocess.run (code execution)",
+              "file": "skills/forge-remote-agent/scripts/forge_run.py",
+              "line": 292
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/scaffold.py",
+              "line": 20
+            },
+            {
+              "id": "PE3",
+              "severity": "HIGH",
+              "message": "Credential Access",
+              "file": "skills/forge-remote-agent/scripts/scaffold.py",
+              "line": 20
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/app/jira.py",
+              "line": 17
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/assets/templates/agent-typescript/src/jira.ts",
+              "line": 5
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/assets/templates/build/agent-python/app/config_state.py",
+              "line": 21
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/assets/templates/build/agent-python/app/jira_tools.py",
+              "line": 27
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/references/auth.md",
+              "line": 26
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/references/build.md",
+              "line": 49
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/references/platform-facts.md",
+              "line": 24
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/assets/templates/build/agent-python/app/config_api.py",
+              "line": 80
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/assets/templates/build/forge-app/src/frontend/index.jsx",
+              "line": 25
+            },
+            {
+              "id": "E1",
+              "severity": "MEDIUM",
+              "message": "External Transmission",
+              "file": "skills/forge-remote-agent/scripts/build_stage.py",
+              "line": 122
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 32
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/build_stage.py",
+              "line": 36
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/dev_tunnel.py",
+              "line": 38
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/forge_run.py",
+              "line": 53
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/scaffold.py",
+              "line": 27
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/site_smoke.py",
+              "line": 36
+            },
+            {
+              "id": "SSRF2",
+              "severity": "MEDIUM",
+              "message": "Internal Network Request",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 49
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 76
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 77
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 79
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 87
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 91
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 118
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/agent_ctl.py",
+              "line": 150
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/cleanup.py",
+              "line": 20
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/contract_test.py",
+              "line": 227
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/contract_test.py",
+              "line": 245
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/detect_env.py",
+              "line": 35
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'env' from os.environ (line 79, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/forge-remote-agent/scripts/detect_env.py",
+              "line": 35
+            },
+            {
+              "id": "SSRF3",
+              "severity": "MEDIUM",
+              "message": "Dynamic Request Target",
+              "file": "skills/forge-remote-agent/scripts/detect_env.py",
+              "line": 170
+            },
+            {
+              "id": "SSRF3",
+              "severity": "MEDIUM",
+              "message": "Dynamic Request Target",
+              "file": "skills/forge-remote-agent/scripts/site_smoke.py",
+              "line": 135
+            },
+            {
+              "id": "SSRF2",
+              "severity": "MEDIUM",
+              "message": "Internal Network Request",
+              "file": "skills/forge-remote-agent/scripts/dev_tunnel.py",
+              "line": 108
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/dev_tunnel.py",
+              "line": 164
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/dev_tunnel.py",
+              "line": 172
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/forge_run.py",
+              "line": 82
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/forge_run.py",
+              "line": 139
+            },
+            {
+              "id": "AST4",
+              "severity": "MEDIUM",
+              "message": "subprocess module call",
+              "file": "skills/forge-remote-agent/scripts/forge_run.py",
+              "line": 292
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'cmd' from os.environ.get (line 290, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/forge-remote-agent/scripts/forge_run.py",
+              "line": 292
+            },
+            {
+              "id": "TT2",
+              "severity": "MEDIUM",
+              "message": "Tainted flow: 'args' from os.environ.get (line 55, credential/environment) → subprocess.run (code execution)",
+              "file": "skills/forge-remote-agent/scripts/site_smoke.py",
+              "line": 36
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements-dev.txt",
+              "line": 2
+            },
+            {
+              "id": "SC4",
+              "severity": "LOW",
+              "message": "Unverifiable Dependency: pytest has 2 known advisory(ies) (CVE-2025-71176 (pytest has vulnerable tmpdir handling); CVE-2025-71176 (pytest has vulnerable tmpdir handling)), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements-dev.txt",
+              "line": 2
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements-dev.txt",
+              "line": 3
+            },
+            {
+              "id": "SC4",
+              "severity": "LOW",
+              "message": "Unverifiable Dependency: cryptography has 42 known advisory(ies) (GHSA-39hc-v87j-747x (Vulnerable OpenSSL included in cryptography wheels); CVE-2023-50782 (Python Cryptography package vulnerable to Bleichenbacher timing oracle attack); GHSA-537c-gmf6-5ccf (Vulnerable OpenSSL included in cryptography wheels) +39 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements-dev.txt",
+              "line": 3
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements.txt",
+              "line": 1
+            },
+            {
+              "id": "SC4",
+              "severity": "LOW",
+              "message": "Unverifiable Dependency: starlette has 20 known advisory(ies) (CVE-2025-54121 (Starlette has possible denial-of-service vector when parsing large files in mult); CVE-2023-30798 (MultipartParser denial of service with too many fields or files); CVE-2025-62727 (Starlette vulnerable to O(n^2) DoS via Range header merging in ``starlette.respo) +17 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements.txt",
+              "line": 1
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements.txt",
+              "line": 2
+            },
+            {
+              "id": "SC4",
+              "severity": "LOW",
+              "message": "Unverifiable Dependency: uvicorn has 4 known advisory(ies) (GHSA-33c7-2mpw-hg34; GHSA-f97h-2pfx-f59f; PYSEC-2020-150 +1 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements.txt",
+              "line": 2
+            },
+            {
+              "id": "SC4",
+              "severity": "LOW",
+              "message": "Unverifiable Dependency: pyjwt has 48 known advisory(ies) (GHSA-2gx3-rcp4-g85q; GHSA-42vr-xj54-vc7v; GHSA-752w-5fwx-jx9f +45 more), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements.txt",
+              "line": 3
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements.txt",
+              "line": 4
+            },
+            {
+              "id": "SC4",
+              "severity": "LOW",
+              "message": "Unverifiable Dependency: httpx has 2 known advisory(ies) (GHSA-h8pj-cxx2-jfg2; PYSEC-2022-183), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "file": "skills/forge-remote-agent/assets/templates/agent-python/requirements.txt",
+              "line": 4
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/agent-typescript/package.json",
+              "line": 17
+            },
+            {
+              "id": "SC4",
+              "severity": "LOW",
+              "message": "Unverifiable Dependency: jose has 3 known advisory(ies) (GHSA-58f5-hfqc-jgch; GHSA-hhhv-q57g-882q; GHSA-jv3g-j58f-9mq9), but the manifest does not pin a version, so it is unknown whether the installed release is affected",
+              "file": "skills/forge-remote-agent/assets/templates/agent-typescript/package.json",
+              "line": 17
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/agent-typescript/package.json",
+              "line": 20
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/agent-typescript/package.json",
+              "line": 21
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/agent-typescript/package.json",
+              "line": 22
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/forge-app/package.json",
+              "line": 12
+            },
+            {
+              "id": "SC1",
+              "severity": "LOW",
+              "message": "Unpinned Dependencies",
+              "file": "skills/forge-remote-agent/assets/templates/forge-app/package.json",
+              "line": 13
+            },
+            {
+              "id": "E2",
+              "severity": "LOW",
+              "message": "Environment Pass-Through to Child Process",
+              "file": "skills/forge-remote-agent/scripts/forge_run.py",
+              "line": 292
+            }
+          ],
+          "suppressed": [
+            {
+              "id": "LP3",
+              "severity": "MEDIUM",
+              "message": "Skill declares no tool scope ('permissions' or 'allowed-tools') but code capabilities were detected: env, file_read, file_write, network, shell.",
+              "file": "skills/forge-remote-agent/SKILL.md",
+              "line": 1,
+              "reason": "A SKILL.md with no allowed-tools, on line 1 of nearly every upstream skill. It says the author did not declare tools, which this set cannot change, not that a tool is misused."
+            }
+          ]
+        },
+        {
           "path": "skills/forge-security-review",
           "score": 0,
           "risk": 100,
@@ -1069,7 +1715,7 @@
     "mode": "static",
     "osv": {
       "live": true,
-      "checkedAt": "2026-12-21T02:52:32Z"
+      "checkedAt": "2026-12-31T01:48:14Z"
     },
     "baseline": {
       "sha256": "996e9cb6d86be00ebb0672c35cdbc9e88011ee84ce64ef13954679ed1d2cb36f"
