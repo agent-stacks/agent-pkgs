@@ -94,3 +94,11 @@ models, sends its agent to that gateway only with an agent-stacks
 build that makes `AGENT_STACKS_GATEWAY` a model source. With an older
 build, only `AGENT_STACKS_MODEL_URL` or a model flag does. The
 decision is unchanged.
+
+## Amended 2026-12-18
+
+Every stack's launcher now also exports `AGENT_STACKS_STACK_FILE` (see
+[the mkAgentStack reference](../reference/mk-agent-stack.md#a-projects-stackjson)).
+That line is not behind this record's condition, so every stack's
+derivation changed with it, the stack checks' included. What this
+record adds is still behind its condition. The decision is unchanged.

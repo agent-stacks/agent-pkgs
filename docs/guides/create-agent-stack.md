@@ -10,7 +10,7 @@ single package that runs the same on every machine.
 This guide builds the following agent stack from scratch:
 
 - Claude Code as the harness
-- The `caveman` plugin and its 20 skills
+- The `caveman` plugin and its 22 skills
 
 By the end, you'll have a launcher that starts Claude Code with those
 skills wired in. To share this stack with someone else on your team,
@@ -93,7 +93,7 @@ result/
 ├── bin/caveman-stack                   # the launcher
 └── share/agent-plugins/caveman/        # the plugin, spec layout
     ├── plugin.json
-    ├── skills/                         # 20 skills: caveman, cavecrew, …
+    ├── skills/                         # 22 skills: caveman, cavecrew, …
     └── bin/                            # python3
 ```
 
@@ -116,7 +116,7 @@ and you don't need `agent-stacks` on your PATH. The binary in
 `result/bin` is the launcher.
 
 Type `/caveman:` at the prompt to see the skills from your stack.
-There should be 20 skills in the plugin, including `/caveman:caveman`.
+There should be 22 skills in the plugin, including `/caveman:caveman`.
 
 Alternatively, you can pass arguments to the launcher from the command
 line directly:
@@ -315,8 +315,8 @@ for the full argument list.
 
 ### Where the stack lives
 
-Stacks are typically defined in a repository of your own. No
-directory under `pkgs/` calls `mkAgentStack`. A stack is a reusable
+Stacks are typically defined in a repository of your own. This repo
+ships one, `agent-stack-claude-qwen3-8b`. A stack is a reusable
 composition: your harness, at the version you want, with the plugins
 you happen to use for your team or organization.
 
@@ -417,7 +417,8 @@ explains how the launcher works:
 
 ```sh
 export PATH="/nix/store/…-claude-code-…/bin:$PATH"
-exec "${AGENT_STACKS_BIN:-/nix/store/…-agent-stacks-bin-…/bin/agent-stacks}" \
+export AGENT_STACKS_STACK_FILE="${AGENT_STACKS_STACK_FILE:-none}"
+exec "${AGENT_STACKS_BIN:-${FLOX_AGENT_BIN:-/nix/store/…-agent-stacks-bin-…/bin/agent-stacks}}" \
   --dir "/nix/store/…-agent-stack-caveman-stack-0/share" \
   launch claude -- "$@"
 ```
@@ -428,9 +429,19 @@ its own `agent-stacks` in its closure rather than hoping the consumer
 has one on PATH, points it at its own `share`, and names the agent.
 Arguments you pass reach the agent verbatim — `./result/bin/caveman-stack
 --version` prints the pinned agent's version. `AGENT_STACKS_BIN` overrides the
-pinned agent-stacks, which is how you run a stack against a local build.
+pinned agent-stacks, which is how you run a stack against a local build;
+`FLOX_AGENT_BIN` is its deprecated name.
 
-Without a pinned harness that first line is absent.
+`AGENT_STACKS_STACK_FILE=none`, set when the variable is unset or
+empty, tells launch to skip the `stack.json` of an activated project
+or home environment, since
+the stack already says what it runs. Launch prints a `note:` when it
+skips one. [A project's stack.json][stack-json] says how to name a
+file on purpose, and where the variable does not reach.
+
+[stack-json]: ../reference/mk-agent-stack.md#a-projects-stackjson
+
+Without a pinned harness the `export PATH` line is absent.
 
 ### What reaches the agent
 
@@ -444,31 +455,52 @@ execs the agent pointed at it. Each adapter does that differently:
 | `pi` | `--skill <staged>/skills/caveman` |
 | `codex` | staged to `<staged>/skills/caveman`, reached through the environment rather than a flag |
 | `opencode` | staged to `<staged>/skills/caveman`, same shape as codex |
+| `opencode2` | staged to `<staged>/skills/caveman` and listed in its inline config, as for opencode |
 | `agent-deck` | a seeded `config.toml` whose tool command is `agent-stacks launch claude --`, so it inherits claude's staging |
 
 To see what a stack holds without launching anything, run the
 `agent-stacks` from this repo against the stack's `share`. The stack
 carries its own copy for the launcher but does not put it on your PATH,
-so reach for it through `nix run`:
+so reach for it through `nix run`. Set `AGENT_STACKS_STACK_FILE` as
+the launcher does, so the report reads the same `stack.json` as the
+launch: none, unless you set one:
 
 ```sh
-nix run github:agent-stacks/agent-pkgs#agent-stacks -- \
+AGENT_STACKS_STACK_FILE="${AGENT_STACKS_STACK_FILE:-none}" \
+  nix run github:agent-stacks/agent-pkgs#agent-stacks -- \
   --dir ./result/share doctor
 ```
 
 ```text
-agent-stacks 0.9.0 · flox extension not registered
+agent-stacks 0.10.0 · flox extension not registered
 
-Plugins   1 installed, 20 skills
-          /home/you/project/result/share/agent-plugins
-Config    .agent-stacks (active)
+Plugins   1 installed, 22 skills
+          /home/you/caveman-stack/result/share/agent-plugins
+Config    .agent-stacks (outside a launched agent)
+
+Stack     none (AGENT_STACKS_STACK_FILE is none)
+          agent            —
+          sandbox          —
+          sandbox-options  —
+          model-url        —
+          model-api        —
+          default-model    —
+          dir              /home/you/caveman-stack/result/share (--dir)
 
 Agents
   agent-deck  —         not installed; install agent-stacks/agent-deck
   claude      —         not installed; install agent-stacks/claude-code
+    skills                yes       whole plugins, --plugin-dir and CLAUDE_CODE_PLUGIN_DIRS
+                          from: caveman
+    …
   codex       —         not installed; install agent-stacks/codex
+    …
   opencode    —         not installed; install agent-stacks/opencode
+    …
+  opencode2   —         not installed; install agent-stacks/opencode2
+    …
   pi          —         not installed; install agent-stacks/pi
+    …
   no agent installed; nothing can use these plugins
 
 Audit     skillspector not installed
