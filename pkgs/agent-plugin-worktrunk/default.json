@@ -1,0 +1,253 @@
+{
+  "name": "worktrunk",
+  "version": "0.0.0-unstable.2026-12-29.ge705c7f",
+  "src": {
+    "owner": "max-sixty",
+    "repo": "worktrunk",
+    "rev": "e705c7fc44513ee96e4c9e1a75ed7dbeabebd03a",
+    "hash": "sha256-4xgL/HucrTIqshtbrSyNkYLEtApz72vUCRoL5L+yn80="
+  },
+  "sourceUrl": "https://github.com/max-sixty/worktrunk",
+  "manifest": {
+    "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+    "author": {
+      "name": "Worktrunk",
+      "url": "https://github.com/max-sixty/worktrunk"
+    },
+    "description": "Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows. This plugin provides configuration guidance (LLM commit messages, project hooks, worktree paths), automatic activity tracking (🤖/💬 indicators in `wt list` showing active Claude sessions), and a `/wt-diff` pane showing each worktree's changes.",
+    "extensions": {
+      "com.anthropic.claude-code": {
+        "types": "./types/index.d.ts"
+      },
+      "com.openai": {
+        "hooks": {
+          "hooks": {}
+        },
+        "interface": {
+          "capabilities": [
+            "Interactive",
+            "Write"
+          ],
+          "category": "Productivity",
+          "composerIcon": "./com.openai/assets/icon.png",
+          "developerName": "Worktrunk",
+          "displayName": "Worktrunk",
+          "logo": "./com.openai/assets/icon.png",
+          "longDescription": "Use Worktrunk from Codex to manage linked worktrees, set up LLM commit workflows, and configure project hooks.",
+          "shortDescription": "Git worktree workflows for parallel Codex sessions.",
+          "websiteURL": "https://worktrunk.dev"
+        }
+      }
+    },
+    "homepage": "https://worktrunk.dev",
+    "keywords": [
+      "git",
+      "worktree",
+      "claude-code",
+      "agent"
+    ],
+    "license": "MIT OR Apache-2.0",
+    "name": "worktrunk",
+    "repository": "https://github.com/max-sixty/worktrunk"
+  },
+  "skills": {
+    "worktrunk": "plugins/worktrunk/skills/worktrunk",
+    "wt-switch-create": "plugins/worktrunk/skills/wt-switch-create"
+  },
+  "requiredRuntimes": [
+    "bash"
+  ],
+  "defaultDependencies": [
+    "bash",
+    "python3",
+    "nodejs"
+  ],
+  "pluginRootPaths": {
+    "com.anthropic.claude-code/hooks": "plugins/worktrunk/hooks",
+    "com.anthropic.claude-code/types": "plugins/worktrunk/types",
+    "com.openai/assets": "plugins/worktrunk/assets"
+  },
+  "hooks": {
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "async": true,
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
+            "type": "command"
+          }
+        ],
+        "matcher": ""
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
+            "type": "command"
+          }
+        ],
+        "matcher": ""
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "async": true,
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
+            "type": "command"
+          }
+        ],
+        "matcher": "AskUserQuestion"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
+            "type": "command"
+          }
+        ],
+        "matcher": ""
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "async": true,
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "async": true,
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "async": true,
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "WorktreeCreate": [
+      {
+        "hooks": [
+          {
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "WorktreeRemove": [
+      {
+        "hooks": [
+          {
+            "command": "bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "meta": {
+    "description": "Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows",
+    "homepage": "https://github.com/max-sixty/worktrunk"
+  },
+  "import": {
+    "input": "max-sixty/worktrunk",
+    "flags": [
+      "--pkgs-dir=pkgs"
+    ],
+    "warnings": [
+      {
+        "path": ".claude",
+        "message": "3 SKILL.md outside every imported plugin, not imported"
+      },
+      {
+        "path": "plugins/worktrunk/skills/wt-switch-create/SKILL.md",
+        "message": "unknown frontmatter fields: argument-hint"
+      },
+      {
+        "path": "skills",
+        "message": "2 SKILL.md outside every imported plugin, not imported"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on Interrupt: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on Notification: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on PermissionRequest: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on PreToolUse: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on SessionEnd: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on Stop: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on StopFailure: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on UserPromptSubmit: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook || true"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on WorktreeCreate: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code runs this on WorktreeRemove: bash \"$CLAUDE_PLUGIN_ROOT/hooks/wt.sh\" config plugins claude hook"
+      },
+      {
+        "path": "plugins/worktrunk/hooks/hooks.json",
+        "message": "Claude Code loads this module into its own process whenever the plugin is enabled: ./register.tsx"
+      },
+      {
+        "path": ".claude-plugin/marketplace.json",
+        "message": "license \"MIT OR Apache-2.0\" is not one SPDX identifier or a spelling import recognises, so the package carries no meta.license"
+      }
+    ]
+  }
+}
