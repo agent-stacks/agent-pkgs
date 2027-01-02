@@ -83,8 +83,7 @@ jobs:
       # moves through the pull request update-pkgs.yml opens (ADR
       # 0020). pyproject-nix, uv2nix and pyproject-build-systems float
       # with nixpkgs, which they follow. pi-src names a tag in its URL,
-      # so an update leaves it where it is: pi moves only by editing
-      # that tag in a reviewed pull request (ADR 0033).
+      # so an update leaves it where it is; the next step moves it.
       #
       # What guards a bad bump is verify, which evaluates every output
       # for every system and builds the gates, and build-skillspector.
@@ -92,6 +91,36 @@ jobs:
       # only omlx lands on main unbuilt, and Hydra reports it after.
       - name: "Update flake inputs"
         run: nix flake update
+
+      # pi follows the version llm-agents.nix packages (ADR 0034).
+      # Its source is pi's git tag, whose hash Nix cannot derive from
+      # llm-agents.nix's npm one, so the tag in flake.nix is rewritten
+      # here and pi-src locked again. patchLevel goes back to 1, as on
+      # every new tag. Nothing builds pi before this lands: a patch
+      # that no longer applies or builds fails pi on Hydra, and the
+      # plugins that build their pi package against it, until the
+      # patches are rebased by hand.
+      - name: "Move pi to llm-agents.nix's version"
+        run: |
+          set -euo pipefail
+          llm_agents="$(nix flake archive --json --dry-run \
+            | jq -r '.inputs["llm-agents"].path')"
+          version="$(jq -r .version "$llm_agents/packages/pi/hashes.json")"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "llm-agents.nix's pi version is '$version', not x.y.z" >&2
+            exit 1
+          fi
+          pinned="$(sed -nE 's|.*"github:earendil-works/pi/v([^"]+)".*|\1|p' flake.nix)"
+          if [ "$pinned" = "$version" ]; then
+            echo "pi is at $version, as in llm-agents.nix"
+            exit 0
+          fi
+          echo "pi: $pinned -> $version"
+          sed -i -E \
+            "s|\"github:earendil-works/pi/v[^\"]+\"|\"github:earendil-works/pi/v$version\"|" \
+            flake.nix
+          sed -i -E 's|^(  patchLevel = )[0-9]+;|\11;|' overlays/pi/package.nix
+          nix flake update pi-src
 
       # An update can add or drop a package the flake builds, and the
       # shims are one per package.
@@ -105,7 +134,7 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           set -euo pipefail
-          git add -A -- flake.lock .flox/pkgs
+          git add -A -- flake.lock flake.nix overlays/pi/package.nix .flox/pkgs
           if git diff --cached --quiet; then
             echo "flake.lock unchanged, nothing to do"
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -121,7 +150,8 @@ jobs:
           # still a valid noreply address.
           id="$(gh api "/users/${slug}%5Bbot%5D" --jq .id 2>/dev/null || true)"
           git config user.email "${id:+$id+}${slug}[bot]@users.noreply.github.com"
-          git commit -q -m "chore: update flake.lock" -- flake.lock .flox/pkgs
+          git commit -q -m "chore: update flake.lock" -- \
+            flake.lock flake.nix overlays/pi/package.nix .flox/pkgs
           git push --force origin "HEAD:refs/heads/$STAGING_BRANCH"
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"

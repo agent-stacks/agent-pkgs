@@ -1,5 +1,5 @@
 diff --git a/packages/coding-agent/src/cli/args.ts b/packages/coding-agent/src/cli/args.ts
-index 62112849f..99bde69c9 100644
+index 62112849f7..99bde69c9e 100644
 --- a/packages/coding-agent/src/cli/args.ts
 +++ b/packages/coding-agent/src/cli/args.ts
 @@ -36,6 +36,7 @@ export interface Args {
@@ -45,7 +45,7 @@ index 62112849f..99bde69c9 100644
    --no-skills, -ns               Disable skills discovery and loading
    --prompt-template <path>       Load a prompt template file or directory (can be used multiple times)
 diff --git a/packages/coding-agent/src/extensions/mcp/cli.ts b/packages/coding-agent/src/extensions/mcp/cli.ts
-index c55bc8002..70df39d8d 100644
+index c55bc80020..70df39d8dc 100644
 --- a/packages/coding-agent/src/extensions/mcp/cli.ts
 +++ b/packages/coding-agent/src/extensions/mcp/cli.ts
 @@ -6,7 +6,7 @@
@@ -152,7 +152,7 @@ index c55bc8002..70df39d8d 100644
  			log(
  				report.authProvider
 diff --git a/packages/coding-agent/src/extensions/mcp/config.ts b/packages/coding-agent/src/extensions/mcp/config.ts
-index 519efce63..28b284cf5 100644
+index 519efce63b..28b284cf50 100644
 --- a/packages/coding-agent/src/extensions/mcp/config.ts
 +++ b/packages/coding-agent/src/extensions/mcp/config.ts
 @@ -27,10 +27,15 @@
@@ -349,7 +349,7 @@ index 519efce63..28b284cf5 100644
  export interface McpServerConfigPatch {
  	enabled?: boolean;
 diff --git a/packages/coding-agent/src/extensions/mcp/index.ts b/packages/coding-agent/src/extensions/mcp/index.ts
-index 4deb7f09f..2ed58fb8a 100644
+index 4deb7f09fb..2ed58fb8a8 100644
 --- a/packages/coding-agent/src/extensions/mcp/index.ts
 +++ b/packages/coding-agent/src/extensions/mcp/index.ts
 @@ -736,7 +736,8 @@ export function createMcpExtension(options: McpExtensionOptions = {}): Extension
@@ -383,7 +383,7 @@ index 4deb7f09f..2ed58fb8a 100644
  					value: exposure,
  					label: `${exposure === current ? "✓ " : "  "}${exposure}`,
 diff --git a/packages/coding-agent/src/main.ts b/packages/coding-agent/src/main.ts
-index dbd72f52b..3fd9611da 100644
+index f0cf810a4f..fdf4c313ee 100644
 --- a/packages/coding-agent/src/main.ts
 +++ b/packages/coding-agent/src/main.ts
 @@ -68,6 +68,7 @@ import { printTimings, resetTimings, time } from "./core/timings.ts";
@@ -410,7 +410,7 @@ index dbd72f52b..3fd9611da 100644
  	const resolvedSkillPaths = resolveCliPaths(cwd, parsed.skills);
  	const resolvedPromptTemplatePaths = resolveCliPaths(cwd, parsed.promptTemplates);
  	const resolvedThemePaths = resolveCliPaths(cwd, parsed.themes);
-@@ -968,7 +976,14 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+@@ -986,7 +994,14 @@ export async function main(cliArgs: string[], options?: MainOptions) {
  		...startupSettingsDiagnostics,
  		...runtime.takeUnreportedDiagnostics(),
  	]);
@@ -424,11 +424,11 @@ index dbd72f52b..3fd9611da 100644
 +		runtime.diagnostics.some((diagnostic) => diagnostic.type === "error") ||
 +		startupDiagnostics.some((diagnostic) => diagnostic.type === "error");
  
- 	if (parsed.help) {
- 		writeDiagnosticsToStderr(startupDiagnostics);
+ 	// Read piped stdin content (if any) - skip for RPC mode which uses stdin for JSON-RPC
+ 	let stdinContent: string | undefined;
 diff --git a/packages/coding-agent/test/agentstacks-mcp-config.test.ts b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
 new file mode 100644
-index 000000000..764b18507
+index 0000000000..764b18507d
 --- /dev/null
 +++ b/packages/coding-agent/test/agentstacks-mcp-config.test.ts
 @@ -0,0 +1,164 @@

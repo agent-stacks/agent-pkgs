@@ -23,7 +23,7 @@ puts fd and ripgrep on `PATH`.
 ## Version
 
 `pi --version` prints `<version>+agentstacks.<N>`, for example
-`1.10.0+agentstacks.1`. `<version>` is the tag's. `<N>` is
+`1.11.0+agentstacks.1`. `<version>` is the tag's. `<N>` is
 `patchLevel` in `package.nix`: it starts at 1 for each tag and is
 raised by one whenever the patches change and the tag does not.
 agent-stacks reads the suffix to know this build's flags are there.
@@ -135,7 +135,7 @@ below have the same limit.
 
 ```json
 {
-  "version": "1.10.0+agentstacks.1",
+  "version": "1.11.0+agentstacks.1",
   "cwd": "/path/to/project",
   "projectTrusted": true,
   "skills": [
@@ -195,26 +195,34 @@ below have the same limit.
 - `errors` holds problems found while loading: missing paths, invalid
   files, extensions that failed to load, MCP config errors.
 
-## The pin, and how to bump it
+## The pin, and how it moves
 
 pi is pinned to one release tag, the `pi-src` input in `flake.nix`.
 Evaluation fails for a tag below 0.99.0, the first with the built-in
-MCP extension and `pi.registerMcpServer`. The tag is in the input's
-URL, so the hourly lock update, which runs `nix flake update` on every
-input, resolves it to the same commit and leaves pi alone: pi changes
-only in a reviewed pull request that edits the tag. pi releases about
-twice a week; bump when a release brings something a stack needs, or a
-fix, not on every one.
+MCP extension and `pi.registerMcpServer`.
+
+The tag follows the version llm-agents.nix packages
+([ADR 0034](../decisions/0034-pi-follows-the-version-llm-agents-nix-packages.md)).
+The hourly `update-flake-lock.yml` run reads `version` from
+llm-agents.nix's `packages/pi/hashes.json` after updating the inputs.
+When it differs from the tag, the run rewrites the tag to
+`v<version>`, sets `patchLevel` back to 1 and locks `pi-src` again,
+in the same commit as the rest of the lock update.
+
+Nothing builds pi before that lands. When a patch no longer applies
+or builds, Hydra fails `pi` and every plugin whose pi package is
+checked against it, and the patches have to be rebased by hand, as
+below, keeping the tag the lock update chose.
 
 To change the patches without changing the tag, edit them as in steps
 2 and 3 below and raise `patchLevel` in `package.nix` by one.
 
-To bump the tag:
+To rebase the patches onto a new tag:
 
-1. Read pi's `CHANGELOG.md` between the pinned tag and the new one for
-   changes where the patches sit: `src/cli/args.ts`, `src/main.ts`,
-   `src/core/resource-loader.ts` and `src/extensions/mcp/` in
-   `packages/coding-agent`.
+1. Read pi's `CHANGELOG.md` between the last tag that built and the
+   new one for changes where the patches sit: `src/cli/args.ts`,
+   `src/main.ts`, `src/core/resource-loader.ts` and
+   `src/extensions/mcp/` in `packages/coding-agent`.
 2. Apply the patches to a clone of the new tag, in the order
    `package.nix` lists them, committing each, then write each back as
    the diff of its own commit:
@@ -254,8 +262,9 @@ To bump the tag:
    The patches bring their own tests, `test/agentstacks-*.test.ts`.
    A failure in pi's other tests that the unpatched tag shares is
    upstream's; one that it doesn't is the patches'.
-4. In this repository, change the tag of `pi-src` in `flake.nix`, run
-   `nix flake update pi-src`, and set `patchLevel` back to 1.
+4. In this repository, check that the tag of `pi-src` in `flake.nix`
+   is the new one and `patchLevel` is 1. The lock update has set both;
+   set them by hand only to rebase ahead of it.
 5. `nix build .#pi`. The install check runs each patch's behaviour
    against the built binary and fails the build when one is lost.
 6. Run agent-stacks' conformance suite for pi against the result,

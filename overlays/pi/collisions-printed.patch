@@ -1,6 +1,6 @@
 diff --git a/packages/coding-agent/src/core/collisions.ts b/packages/coding-agent/src/core/collisions.ts
 new file mode 100644
-index 000000000..6479186a0
+index 0000000000..6479186a0c
 --- /dev/null
 +++ b/packages/coding-agent/src/core/collisions.ts
 @@ -0,0 +1,66 @@
@@ -71,7 +71,7 @@ index 000000000..6479186a0
 +	return [...resources, ...servers].map((message) => ({ type: "warning", message }));
 +}
 diff --git a/packages/coding-agent/src/main.ts b/packages/coding-agent/src/main.ts
-index 3fd9611da..aa73805ae 100644
+index fdf4c313ee..bb2e842561 100644
 --- a/packages/coding-agent/src/main.ts
 +++ b/packages/coding-agent/src/main.ts
 @@ -46,6 +46,7 @@ import {
@@ -82,14 +82,14 @@ index 3fd9611da..aa73805ae 100644
  import { exportFromFile } from "./core/export-html/index.ts";
  import type { InlineExtension } from "./core/extensions/types.ts";
  import { applyHttpProxySettings, configureHttpDispatcher } from "./core/http-dispatcher.ts";
-@@ -1022,6 +1023,16 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+@@ -1024,6 +1025,16 @@ export async function main(cliArgs: string[], options?: MainOptions) {
  	}
  
  	time("resolveModelScope");
 +	// Name clashes, once appMode is final. The interactive startup header lists resource clashes itself.
 +	startupDiagnostics.push(
 +		...getCollisionDiagnostics({
-+			loader: resourceLoader,
++			loader: services.resourceLoader,
 +			settingsManager,
 +			agentDir,
 +			cwd: session.sessionManager.getCwd(),
@@ -101,7 +101,7 @@ index 3fd9611da..aa73805ae 100644
  	}
 diff --git a/packages/coding-agent/test/agentstacks-collisions.test.ts b/packages/coding-agent/test/agentstacks-collisions.test.ts
 new file mode 100644
-index 000000000..428178755
+index 0000000000..428178755d
 --- /dev/null
 +++ b/packages/coding-agent/test/agentstacks-collisions.test.ts
 @@ -0,0 +1,71 @@

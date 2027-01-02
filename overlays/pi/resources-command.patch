@@ -1,5 +1,5 @@
 diff --git a/packages/coding-agent/src/cli/args.ts b/packages/coding-agent/src/cli/args.ts
-index 2264114ac..3655ed31f 100644
+index 2264114acf..3655ed31f4 100644
 --- a/packages/coding-agent/src/cli/args.ts
 +++ b/packages/coding-agent/src/cli/args.ts
 @@ -21,6 +21,8 @@ export interface Args {
@@ -21,7 +21,7 @@ index 2264114ac..3655ed31f 100644
  ${chalk.bold("Options:")}
 diff --git a/packages/coding-agent/src/core/resources-report.ts b/packages/coding-agent/src/core/resources-report.ts
 new file mode 100644
-index 000000000..14b5c9ecf
+index 0000000000..14b5c9ecfc
 --- /dev/null
 +++ b/packages/coding-agent/src/core/resources-report.ts
 @@ -0,0 +1,178 @@
@@ -204,7 +204,7 @@ index 000000000..14b5c9ecf
 +	};
 +}
 diff --git a/packages/coding-agent/src/main.ts b/packages/coding-agent/src/main.ts
-index aa73805ae..b019e7059 100644
+index bb2e842561..d40531a934 100644
 --- a/packages/coding-agent/src/main.ts
 +++ b/packages/coding-agent/src/main.ts
 @@ -55,6 +55,7 @@ import { ModelRuntime } from "./core/model-runtime.ts";
@@ -271,29 +271,33 @@ index aa73805ae..b019e7059 100644
  	const projectTrustByCwd = new Map<string, boolean>();
  
  	// --mcp-config names servers explicitly, so it loads built-in MCP the way `-e builtin:mcp` does,
-@@ -995,6 +1009,19 @@ export async function main(cliArgs: string[], options?: MainOptions) {
- 		process.exit(0);
- 	}
+@@ -937,13 +951,22 @@ export async function main(cliArgs: string[], options?: MainOptions) {
+ 		}
  
-+	if (parsed.resources) {
-+		writeDiagnosticsToStderr(startupDiagnostics);
-+		const report = buildResourcesReport({
-+			version: VERSION,
-+			loader: resourceLoader,
-+			settingsManager,
-+			agentDir,
-+			cwd: session.sessionManager.getCwd(),
-+		});
-+		console.log(JSON.stringify(report, null, 2));
-+		process.exit(0);
-+	}
-+
- 	if (parsed.listModels !== undefined) {
- 		writeDiagnosticsToStderr(startupDiagnostics);
- 		const searchPattern = typeof parsed.listModels === "string" ? parsed.listModels : undefined;
+ 		// These commands need extension flags or the catalog, not a session or its account default.
+-		if (parsed.help || parsed.listModels !== undefined) {
++		if (parsed.help || parsed.resources || parsed.listModels !== undefined) {
+ 			writeDiagnosticsToStderr(deduplicateDiagnostics([...startupSettingsDiagnostics, ...diagnostics]));
+ 			if (parsed.help) {
+ 				const flags = resourceLoader
+ 					.getExtensions()
+ 					.extensions.flatMap((extension) => Array.from(extension.flags.values()));
+ 				printHelp(flags);
++			} else if (parsed.resources) {
++				const report = buildResourcesReport({
++					version: VERSION,
++					loader: resourceLoader,
++					settingsManager,
++					agentDir,
++					cwd,
++				});
++				console.log(JSON.stringify(report, null, 2));
+ 			} else {
+ 				const pattern = typeof parsed.listModels === "string" ? parsed.listModels : undefined;
+ 				await listModels(modelRuntime, pattern, AbortSignal.timeout(15_000));
 diff --git a/packages/coding-agent/test/agentstacks-resources-report.test.ts b/packages/coding-agent/test/agentstacks-resources-report.test.ts
 new file mode 100644
-index 000000000..e0a38a5ae
+index 0000000000..e0a38a5aef
 --- /dev/null
 +++ b/packages/coding-agent/test/agentstacks-resources-report.test.ts
 @@ -0,0 +1,78 @@
